@@ -4,17 +4,20 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sl\n"
+"Project-Id-Version: FileZilla3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-12-31 19:29+0100\n"
-"PO-Revision-Date: 2004-11-25 20:15+0100\n"
+"POT-Creation-Date: 2005-03-28 13:02+0200\n"
+"PO-Revision-Date: 2005-03-28 12:27+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
-"Language-Team: Slovenian <sl@li.org>\n"
+"Language-Team: LUGOS <sl@li.org>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
+"X-Poedit-Language: Slovenian\n"
+"X-Poedit-Country: SLOVENIA\n"
+"X-Poedit-SourceCharset: iso-8859-1\n"
 
 #: ../../locales/../src/interface/statuslinectrl.cpp:44
 #: ../../locales/../src/interface/statuslinectrl.cpp:95
@@ -29,7 +32,7 @@ msgstr "Preostane še %H:%M:%S"
 #: ../../locales/../src/interface/QueueView.cpp:120
 #, c-format
 msgid "%d files added to queue"
-msgstr ""
+msgstr "%d datotek dodanih v vrsto"
 
 #: ../../locales/../src/interface/statuslinectrl.cpp:107
 #, c-format
@@ -55,9 +58,9 @@ msgstr "%s bajtov (? B/s)"
 msgid "&Active"
 msgstr "&Aktiven"
 
-#: resources.h:127 resources.h:137
+#: resources.h:130 resources.h:140
 msgid "&Add files to queue"
-msgstr ""
+msgstr "&Dodaj datoteke v vrsto"
 
 #: resources.h:16
 msgid "&Always use this action"
@@ -65,17 +68,17 @@ msgstr "Vedno uporabi to &akcijo"
 
 #: resources.h:80
 msgid "&Auto"
-msgstr ""
+msgstr "&samodejno"
 
 #: resources.h:82
 msgid "&Binary"
-msgstr ""
+msgstr "&binarno"
 
 #: resources.h:49
 msgid "&Browse..."
 msgstr "Pre&brskaj ..."
 
-#: resources.h:20 resources.h:73 resources.h:77
+#: resources.h:20 resources.h:73 resources.h:77 resources.h:116
 msgid "&Cancel"
 msgstr "&Razveljavi"
 
@@ -83,71 +86,77 @@ msgstr "&Razveljavi"
 msgid "&Connect"
 msgstr "&Poveži"
 
-#: resources.h:129 resources.h:139
-#, fuzzy
+#: resources.h:156
+msgid "&Copy to clipboard"
+msgstr "&Kopiraj na odložišče"
+
+#: resources.h:132 resources.h:142
 msgid "&Create directory"
-msgstr "Privzeti &oddaljeni imenik:"
+msgstr "&Ustvari imenik"
 
 #: resources.h:26
 msgid "&Delete"
 msgstr "&Zbriši"
 
-#: resources.h:135
+#: resources.h:138
 msgid "&Download"
-msgstr ""
+msgstr "Prenesi &s strežnika"
 
-#: resources.h:119
+#: resources.h:122
 msgid "&Edit"
 msgstr "Ur&edi"
 
+#: resources.h:155
+msgid "&Enter custom command..."
+msgstr "&Vnesi ukaz po meri ..."
+
 #: resources.h:100
 msgid "&External IP address:"
-msgstr ""
+msgstr "&Zunanji naslov IP:"
 
-#: resources.h:114
+#: resources.h:117
 msgid "&File"
 msgstr "&Datoteka"
 
-#: resources.h:147
+#: resources.h:150
 msgid "&Highest"
-msgstr ""
+msgstr "&visoko"
 
 #: resources.h:97
 msgid "&Highest available port:"
-msgstr ""
+msgstr "&Najvišja vrata na voljo:"
 
-#: resources.h:29 resources.h:152
+#: resources.h:29 resources.h:158
 msgid "&Host:"
 msgstr "&Gostitelj:"
 
 #: resources.h:94
 msgid "&Limit local ports used by FileZilla"
-msgstr ""
+msgstr "&Omeji krajevna vrata, ki jih uporablja FileZilla"
 
 #: resources.h:59
 msgid "&Limit number of simultaneous connections"
-msgstr ""
+msgstr "&Omeji število hkratnih povezav"
 
 #: resources.h:33
 msgid "&Logontype:"
 msgstr "&Vrsta prijave:"
 
-#: resources.h:150
+#: resources.h:153
 msgid "&Low"
-msgstr ""
+msgstr "&nizko"
 
 #: resources.h:60
 msgid "&Maximum number of connections:"
-msgstr ""
+msgstr "&Največje število povezav:"
 
 #: resources.h:23
 msgid "&New Site"
 msgstr "&Nov strežnik"
 
-#: resources.h:149
-#, fuzzy
+#: resources.h:152
 msgid "&Normal"
-msgstr "Običajno"
+msgstr "O&bičajno"
 
 #: resources.h:62 resources.h:72 resources.h:76
 msgid "&OK"
@@ -165,11 +174,11 @@ msgstr "&Pasiven"
 msgid "&Password:"
 msgstr "&Geslo:"
 
-#: resources.h:30 resources.h:156
+#: resources.h:30 resources.h:162
 msgid "&Port:"
 msgstr "&Vrata:"
 
-#: resources.h:158
+#: resources.h:164
 msgid "&Quickconnect"
 msgstr "&Hitro poveži"
 
@@ -178,11 +187,10 @@ msgid "&Remember password for this session"
 msgstr "&Zapomni si geslo za to sejo"
 
 #: resources.h:86
-#, fuzzy
 msgid "&Remove"
-msgstr "P&reimenuj"
+msgstr "&Odstrani"
 
-#: resources.h:25 resources.h:133 resources.h:143
+#: resources.h:25 resources.h:136 resources.h:146
 msgid "&Rename"
 msgstr "P&reimenuj"
 
@@ -192,18 +200,17 @@ msgstr "&Nadaljuj"
 
 #: resources.h:112
 msgid "&Select language:"
-msgstr ""
+msgstr "&Izberite jezik"
 
-#: resources.h:122
-#, fuzzy
+#: resources.h:125
 msgid "&Server"
-msgstr "&Tip strežnika"
+msgstr "&Strežnik"
 
-#: resources.h:120
+#: resources.h:123
 msgid "&Settings"
 msgstr "Na&stavitve"
 
-#: resources.h:115
+#: resources.h:118
 msgid "&Site Manager"
 msgstr "Upravljalec &strežnikov"
 
@@ -213,25 +220,25 @@ msgstr "&Preskoči"
 
 #: resources.h:102
 msgid "&Theme:"
-msgstr ""
+msgstr "&Tema:"
 
 #: resources.h:55
 msgid "&Transfer mode:"
 msgstr "&Način prenosa:"
 
-#: resources.h:125
+#: resources.h:128
 msgid "&Upload"
-msgstr ""
+msgstr "Prenesi &na strežnik"
 
 #: resources.h:91
 msgid "&Use passive mode"
-msgstr ""
+msgstr "&Uporabi pasiven način"
 
 #: resources.h:38
 msgid "&User:"
 msgstr "&Uporabnik:"
 
-#: resources.h:154
+#: resources.h:160
 msgid "&Username:"
 msgstr "&Uporabniško ime:"
 
@@ -242,7 +249,7 @@ msgstr "--:--:-- preostalega časa"
 
 #: resources.h:85
 msgid "A&dd"
-msgstr ""
+msgstr "&Dodaj"
 
 #: ../../locales/../src/interface/fileexistsdlg.cpp:90
 msgid "A&pply only to downloads"
@@ -254,15 +261,15 @@ msgstr "&Uporabi le pri prenosih od sebe"
 
 #: resources.h:81
 msgid "A&scii"
-msgstr ""
+msgstr "A&scii"
 
 #: resources.h:98
 msgid "Active mode IP"
-msgstr ""
+msgstr "Aktivni način IP"
 
-#: resources.h:128 resources.h:138
+#: resources.h:131 resources.h:141
 msgid "Add selected files and folders to the transfer queue"
-msgstr ""
+msgstr "Dodaj izbrane datoteke in imenike v vrsto za prenos"
 
 #: resources.h:51
 msgid "Adjust server timezone offset:"
@@ -272,9 +279,9 @@ msgstr "Prilagodi odmik časovnega pasu strežnika:"
 msgid "Advanced"
 msgstr "Napredno"
 
-#: resources.h:34 ../../locales/../src/interface/sitemanager.cpp:515
-#: ../../locales/../src/interface/sitemanager.cpp:566
-#: ../../locales/../src/interface/sitemanager.cpp:683
+#: resources.h:34 ../../locales/../src/interface/sitemanager.cpp:559
+#: ../../locales/../src/interface/sitemanager.cpp:727
+#: ../../locales/../src/interface/sitemanager.cpp:778
 msgid "Anonymous"
 msgstr "Anonimno"
 
@@ -282,21 +289,21 @@ msgstr "Anonimno"
 msgid "Apply to &current queue only"
 msgstr "Uporabi le na &trenutni vrsti"
 
-#: resources.h:36 ../../locales/../src/interface/sitemanager.cpp:560
-#: ../../locales/../src/interface/sitemanager.cpp:714
+#: resources.h:36 ../../locales/../src/interface/sitemanager.cpp:590
+#: ../../locales/../src/interface/sitemanager.cpp:772
 msgid "Ask for password"
 msgstr "Vprašaj za geslo"
 
 #: resources.h:103
 msgid "Author:"
-msgstr ""
+msgstr "Avtor:"
 
 #: resources.h:83
 msgid "Automatic file type classification"
-msgstr ""
+msgstr "Samodejna razvrstitev vrst datotek"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:360
-#: ../../locales/../src/interface/Mainfrm.cpp:764
+#: ../../locales/../src/interface/Mainfrm.cpp:382
+#: ../../locales/../src/interface/Mainfrm.cpp:789
 msgid "Break current connection?"
 msgstr "Želite prekinitev trenutne povezave?"
 
@@ -306,6 +313,13 @@ msgid ""
 "mode. If you want to limit FileZilla to use only a small range of ports,\n"
 "please enter the port range below."
 msgstr ""
+"Privzeto uporabi katera koli lokalna vrata za vzpostavitev povezave\n"
+"v lokalnem načinu. Če želite omejiti FileZillo na samo manjši obseg vrat,\n"
+"prosimo vnesite ta razpon vrat spodaj."
+
+#: resources.h:157
+msgid "C&lear all"
+msgstr "&Zbriši vse"
 
 #: ../../locales/../src/engine/transfersocket.cpp:296
 msgid "Can't read from file"
@@ -320,23 +334,23 @@ msgstr "Podatkov ni možno zapisati v datoteko, ker je disk poln."
 msgid "Can't write data to file."
 msgstr "V datoteko ni mogoče zapisovati podatkov."
 
-#: resources.h:165
+#: resources.h:179
 msgid "Cancel current operation"
 msgstr "Prekliči trenutno operacijo"
 
-#: resources.h:166
+#: resources.h:180
 msgid "Cancels the current operation"
 msgstr "Prekine trenutno operacijo."
 
-#: ../../locales/../src/interface/Mainfrm.cpp:273
+#: ../../locales/../src/interface/Mainfrm.cpp:295
 msgid "Cannot load Quickconnect bar from resource file"
 msgstr "Vrstice Quickconnect ni mogoče naložiti iz datoteke virov."
 
-#: ../../locales/../src/interface/Mainfrm.cpp:255
+#: ../../locales/../src/interface/Mainfrm.cpp:277
 msgid "Cannot load main menu from resource file"
 msgstr "Glavnega menija ni mogoče naložiti iz datoteke virov."
 
-#: ../../locales/../src/interface/Mainfrm.cpp:444
+#: ../../locales/../src/interface/Mainfrm.cpp:469
 msgid "Cannot load toolbar from resource file"
 msgstr "Orodne vrstice ni mogoče naložiti iz datoteke virov."
 
@@ -344,11 +358,11 @@ msgstr "Orodne vrstice ni mogoče naložiti iz datoteke virov."
 msgid "Challenge:"
 msgstr "Izzovi:"
 
-#: ../../locales/../src/interface/sitemanager.cpp:795
+#: ../../locales/../src/interface/sitemanager.cpp:671
 msgid "Choose the default local directory"
 msgstr "Izberite privzeti lokalni imenik"
 
-#: resources.h:118
+#: resources.h:121
 msgid "Close FileZilla"
 msgstr "Zapri FileZillo"
 
@@ -356,24 +370,28 @@ msgstr "Zapri FileZillo"
 msgid "Co&mments:"
 msgstr "Ko&mentarji"
 
-#: ../../locales/../src/interface/StatusView.cpp:64
-#: ../../locales/../src/interface/StatusView.cpp:107
+#: ../../locales/../src/interface/StatusView.cpp:69
+#: ../../locales/../src/interface/StatusView.cpp:111
 msgid "Command:"
 msgstr "Ukaz:"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:287
+#: ../../locales/../src/interface/LocalListView.cpp:883
+#: ../../locales/../src/interface/RemoteListView.cpp:804
+msgid "Confirmation needed"
+msgstr "Potrditev je potrebna"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:293
 msgid "Connected"
 msgstr "Povezano"
 
 #: ../../locales/../src/interface/QueueView.cpp:1111
-#, fuzzy
 msgid "Connecting"
-msgstr "&Poveži"
+msgstr "Povezovanje v teku ..."
 
 #: ../../locales/../src/interface/statuslinectrl.cpp:151
-#, fuzzy, c-format
+#, c-format
 msgid "Connecting to %s"
-msgstr "Povezovanje z %s:%d ..."
+msgstr "Povezovanje z %s"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:108
 #, c-format
@@ -392,11 +410,11 @@ msgstr "Kop&iraj"
 msgid "Could not connect to server"
 msgstr "Povezava s strežnikom ni uspela"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:541
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:547
 msgid "Could not establish connection to server"
 msgstr "Povezave s strežnikom ni mogoče vzpostaviti"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1560
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1591
 msgid "Could not establish passive connection to server"
 msgstr "Pasivne povezave s strežnikom ni mogoče vzpostaviti"
 
@@ -413,7 +431,7 @@ msgstr ""
 "FZ_DATADIR."
 
 #: ../../locales/../src/interface/Options.cpp:56
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Could not load \"%s\", make sure the file is valid.\n"
 "For this session, default settings will be used and any changes to the "
@@ -423,27 +441,27 @@ msgstr ""
 "Za to sejo bodo uporabljene privzete nastavitve in vsakršna sprememba "
 "nastavitev ne bo trajna."
 
-#: ../../locales/../src/interface/sitemanager.cpp:243
-#, fuzzy, c-format
+#: ../../locales/../src/interface/sitemanager.cpp:245
+#, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
 "accessed.\n"
 "Any changes made in the Site Manager could not be saved."
 msgstr ""
-"\"%s\" ni mogoče naložiti, preverite, če je datoteka veljavna.\n"
-"Za to sejo bodo uporabljene privzete nastavitve in vsakršna sprememba "
-"nastavitev ne bo trajna."
+"\"%s\" ni mogoče naložiti, preverite, če je datoteka veljavna in "
+"dosegljiva.\n"
+"Vsakršne spremembe nastavitev ni bilo mogoče shraniti."
 
-#: ../../locales/../src/interface/sitemanager.cpp:155
-#, fuzzy, c-format
+#: ../../locales/../src/interface/sitemanager.cpp:157
+#, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
 "accessed.\n"
 "Any changes made in the Site Manager will not be saved."
 msgstr ""
-"\"%s\" ni mogoče naložiti, preverite, če je datoteka veljavna.\n"
-"Za to sejo bodo uporabljene privzete nastavitve in vsakršna sprememba "
-"nastavitev ne bo trajna."
+"\"%s\" ni mogoče naložiti, preverite, če je datoteka veljavna in "
+"dosegljiva.\n"
+"Vsakršne spremembe nastavitev ne bo mogoče shraniti."
 
 #: ../../locales/../src/interface/QueueView.cpp:1444
 #: ../../locales/../src/interface/QueueView.cpp:1480
@@ -453,35 +471,49 @@ msgid ""
 "accessed.\n"
 "The queue will not be saved."
 msgstr ""
+"\"%s\" ni bilo mogoče naložiti, prosimo preverite, da je datoteka veljavna "
+"in dosegljiva.\n"
+"Vrsta ne bo shranjena."
 
-#: ../../locales/../src/interface/Mainfrm.cpp:335
+#: ../../locales/../src/interface/Mainfrm.cpp:357
 msgid "Could not parse server address:"
 msgstr "Naslova strežnika ni mogoče razbrati:"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1291
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1321
 msgid "Could not seek to end of file"
 msgstr "Iskanje do konca datoteke ni možno."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1271
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1301
 #, c-format
 msgid "Could not seek to offset %s within file"
 msgstr "Iskanje do odmika %s v datoteki ni možno."
 
-#: ../../locales/../src/interface/sitemanager.cpp:268
+#: ../../locales/../src/interface/sitemanager.cpp:270
 #, c-format
 msgid ""
 "Could not write \"%s\", any changes to the Site Manager could not be saved."
 msgstr ""
+"Pisanje \"%s\" ni bilo možno, zato spremembe Upravljalca strežnikov niso "
+"shranjene."
 
 #: ../../locales/../src/interface/QueueView.cpp:1463
 #: ../../locales/../src/interface/QueueView.cpp:1549
 #, c-format
 msgid "Could not write \"%s\", the queue could not be saved."
-msgstr ""
+msgstr "Pisanje \"%s\" ni bilo možno, zato vrsta ni bila shranjena."
 
-#: resources.h:130 resources.h:140
+#: resources.h:133 resources.h:143
 msgid "Create a new subdirectory in the current directory"
-msgstr ""
+msgstr "Ustvari nov podimenik v trenutnem imeniku"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:743
+msgid "Create directory"
+msgstr "Ustvari imenik"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2135
+#, c-format
+msgid "Creating directory '%s'..."
+msgstr "Ustvarjanje imenika '%s' ..."
 
 #: ../../locales/../src/engine/ControlSocket.cpp:214
 msgid "Critical error"
@@ -491,8 +523,7 @@ msgstr "Kritična napaka"
 msgid "D&efault"
 msgstr "Pri&vzeto"
 
-#: resources.h:131 resources.h:141
-#, fuzzy
+#: resources.h:134 resources.h:144
 msgid "D&elete"
 msgstr "&Zbriši"
 
@@ -500,7 +531,7 @@ msgstr "&Zbriši"
 msgid "D&iscard"
 msgstr "&Opusti"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:53
+#: ../../locales/../src/interface/RemoteListView.cpp:63
 msgid "Date"
 msgstr "Datun"
 
@@ -511,8 +542,8 @@ msgstr "Datun"
 msgid "Date/time unknown"
 msgstr "Datum/čas neznan"
 
-#: resources.h:43 ../../locales/../src/interface/sitemanager.cpp:520
-#: ../../locales/../src/interface/sitemanager.cpp:589
+#: resources.h:43 ../../locales/../src/interface/sitemanager.cpp:732
+#: ../../locales/../src/interface/sitemanager.cpp:801
 msgid "Default"
 msgstr "Privzeto"
 
@@ -526,22 +557,21 @@ msgstr "Privzeti &oddaljeni imenik:"
 
 #: resources.h:79
 msgid "Default transfer type:"
-msgstr ""
+msgstr "Privzeti način prenosa:"
 
-#: resources.h:132 resources.h:142
-#, fuzzy
+#: resources.h:135 resources.h:145
 msgid "Delete selected files and folders"
-msgstr "Osveži sezname datotek in imenikov"
+msgstr "Zbriši izbrane datoteke in imenike"
 
 #: ../../locales/../src/interface/QueueView.cpp:570
 msgid "Direction"
-msgstr ""
+msgstr "Smer"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:232
 msgid "Directory listing successful"
 msgstr "Pridobivanje seznama imenika uspešno."
 
-#: resources.h:167
+#: resources.h:181
 msgid "Disconnect from server"
 msgstr "Razveži s strežnikom"
 
@@ -553,45 +583,43 @@ msgstr "Razvezan s strežnikom"
 
 #: ../../locales/../src/interface/QueueView.cpp:1100
 #: ../../locales/../src/interface/statuslinectrl.cpp:145
-#, fuzzy
 msgid "Disconnecting from previous server"
-msgstr "Razveži s strežnikom"
+msgstr "Prekini povezavo s prejšnjim strežnikom"
 
-#: resources.h:168
+#: resources.h:182
 msgid "Disconnects from the currently visible server"
 msgstr "Razveže povezavo od trenutno vidnega strežnika."
 
-#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:580
-#: ../../locales/../src/interface/sitemanager.cpp:728
+#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:604
+#: ../../locales/../src/interface/sitemanager.cpp:792
 msgid "Dos"
 msgstr "Dos"
 
-#: resources.h:136
-#, fuzzy
+#: resources.h:139
 msgid "Download selected files and folders"
-msgstr "Osveži sezname datotek in imenikov"
+msgstr "Prenesi sem izbrane datoteke in imenike"
 
-#: resources.h:117
+#: resources.h:120
 msgid "E&xit"
 msgstr "Izhod"
 
 #: resources.h:105
 msgid "Email:"
-msgstr ""
+msgstr "E-pošta:"
 
-#: resources.h:123
-msgid "Enter &custom command"
-msgstr ""
+#: resources.h:126
+msgid "Enter &custom command..."
+msgstr "Vnesi ukaz &po meri ..."
 
-#: ../../locales/../src/interface/Mainfrm.cpp:298
+#: ../../locales/../src/interface/Mainfrm.cpp:320
 msgid "Enter custom command"
-msgstr ""
+msgstr "Vnesi ukaz po meri"
 
 #: resources.h:64
 msgid "Enter password"
 msgstr "Vnesite geslo"
 
-#: resources.h:153
+#: resources.h:159
 msgid ""
 "Enter the address of the server.\n"
 "To specify the server protocol, prepend the host with the protocol "
@@ -607,7 +635,7 @@ msgstr ""
 "Prav tako lahko tukaj vnesete celotne naslove URL v obliki protocol://user:"
 "pass@host:port, vrednosti v drugih poljih bodo s tem prepisane."
 
-#: resources.h:157
+#: resources.h:163
 msgid ""
 "Enter the port on which the server listens.\n"
 "The default for FTP is 21, the default for SFTP is 22."
@@ -623,36 +651,35 @@ msgstr "Napaka %d pri pisanju na vrata"
 #: ../../locales/../src/interface/Options.cpp:57
 #: ../../locales/../src/interface/QueueView.cpp:1445
 #: ../../locales/../src/interface/QueueView.cpp:1481
-#: ../../locales/../src/interface/sitemanager.cpp:156
-#: ../../locales/../src/interface/sitemanager.cpp:244
+#: ../../locales/../src/interface/sitemanager.cpp:158
+#: ../../locales/../src/interface/sitemanager.cpp:246
 msgid "Error loading xml file"
 msgstr "Napaka pri nalaganju datoteke xml"
 
 #: ../../locales/../src/interface/QueueView.cpp:1464
 #: ../../locales/../src/interface/QueueView.cpp:1550
-#: ../../locales/../src/interface/sitemanager.cpp:269
-#, fuzzy
+#: ../../locales/../src/interface/sitemanager.cpp:271
 msgid "Error writing xml file"
-msgstr "Napaka pri nalaganju datoteke xml"
+msgstr "Napaka pri pisanju datoteke xml"
 
-#: ../../locales/../src/interface/StatusView.cpp:60
-#: ../../locales/../src/interface/StatusView.cpp:105
+#: ../../locales/../src/interface/StatusView.cpp:65
+#: ../../locales/../src/interface/StatusView.cpp:109
 msgid "Error:"
 msgstr "Napaka:"
 
-#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:514
-#: ../../locales/../src/interface/sitemanager.cpp:547
-#: ../../locales/../src/interface/sitemanager.cpp:706
+#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:582
+#: ../../locales/../src/interface/sitemanager.cpp:726
+#: ../../locales/../src/interface/sitemanager.cpp:759
 msgid "FTP"
 msgstr "FTP"
 
 #: ../../locales/../src/interface/FileZilla.cpp:49
 #: ../../locales/../src/interface/optionspage_language.cpp:64
 msgid "Failed to change language"
-msgstr ""
+msgstr "Sprememba jezika ni uspela"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:521
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1521
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:527
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1552
 msgid ""
 "Failed to create listening socket for active mode transfer, trying passive "
 "mode"
@@ -660,17 +687,17 @@ msgstr ""
 "Za aktiven način prenosa ni mogoče ustvariti socketa za poslušanje, sledi "
 "poskus v pasivnem načinu"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1231
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1261
 #, c-format
 msgid "Failed to open \"%s\" for appending / writing"
 msgstr "\"%s\" ni mogoče odpreti za dopisovanje / pisanje"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1256
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1286
 #, c-format
 msgid "Failed to open \"%s\" for reading"
 msgstr "\"%s\" ni mogoče odpreti za branje"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1242
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1272
 #, c-format
 msgid "Failed to open \"%s\" for writing"
 msgstr "\"%s\" ni mogoče odpreti za pisanje"
@@ -684,37 +711,37 @@ msgstr "Seznama imenika ni mogoče pridobiti"
 #, c-format
 msgid "Failed to set language to %s, using default system language"
 msgstr ""
+"Jezika ni bilo mogoče nastaviti na %s, zato je v uporabi privzeti sistemski "
+"jezik."
 
 #: ../../locales/../src/interface/optionspage.cpp:6
-#, fuzzy
 msgid "Failed to validate settings"
-msgstr "Seznama imenika ni mogoče pridobiti"
+msgstr "Nastavitev ni mogoče preveriti"
 
-#: ../../locales/../src/interface/LocalListView.cpp:491
-#: ../../locales/../src/interface/LocalListView.cpp:509
-#: ../../locales/../src/interface/LocalListView.cpp:513
-#: ../../locales/../src/interface/RemoteListView.cpp:508
-#: ../../locales/../src/interface/RemoteListView.cpp:526
-#: ../../locales/../src/interface/RemoteListView.cpp:530
+#: ../../locales/../src/interface/LocalListView.cpp:501
+#: ../../locales/../src/interface/LocalListView.cpp:519
+#: ../../locales/../src/interface/LocalListView.cpp:523
+#: ../../locales/../src/interface/RemoteListView.cpp:518
+#: ../../locales/../src/interface/RemoteListView.cpp:536
+#: ../../locales/../src/interface/RemoteListView.cpp:540
 msgid "File"
 msgstr "Datoteka"
 
 #: ../../locales/../src/interface/settingsdialog.cpp:74
-#, fuzzy
 msgid "File Types"
-msgstr "Vrsta datoteke"
+msgstr "Vrsta datotek"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:235
 msgid "File transfer successful"
 msgstr "Prenos datoteke je bil uspešen"
 
 #: ../../locales/../src/interface/FileZilla.cpp:176
-#: ../../locales/../src/interface/Mainfrm.cpp:338
+#: ../../locales/../src/interface/Mainfrm.cpp:360
 msgid "FileZilla Error"
 msgstr "Napaka FileZilla"
 
-#: ../../locales/../src/interface/LocalListView.cpp:47
-#: ../../locales/../src/interface/RemoteListView.cpp:50
+#: ../../locales/../src/interface/LocalListView.cpp:58
+#: ../../locales/../src/interface/RemoteListView.cpp:60
 msgid "Filename"
 msgstr "Ime datoteke"
 
@@ -722,18 +749,31 @@ msgstr "Ime datoteke"
 msgid "Filename unchanged"
 msgstr "Nespremenjeno ime datoteke"
 
-#: ../../locales/../src/interface/LocalListView.cpp:48
-#: ../../locales/../src/interface/RemoteListView.cpp:51
+#: ../../locales/../src/interface/LocalListView.cpp:1144
+msgid "Filenames may not contain any of the following characters: / * ? < > |"
+msgstr ""
+"Imena datotek ne smejo vsebovati nobenega od naslednjih znakov: / * ? < > |"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1109
+msgid ""
+"Filenames may not contain any of the following characters: / \\ : * ? \" < > "
+"|"
+msgstr ""
+"Imena datotek ne smejo vsebovati nobenega od naslednjih znakov: / \\ : * ? "
+"\" < > |"
+
+#: ../../locales/../src/interface/LocalListView.cpp:59
+#: ../../locales/../src/interface/RemoteListView.cpp:61
 msgid "Filesize"
 msgstr "Velikost datoteke"
 
-#: ../../locales/../src/interface/LocalListView.cpp:49
-#: ../../locales/../src/interface/RemoteListView.cpp:52
+#: ../../locales/../src/interface/LocalListView.cpp:60
+#: ../../locales/../src/interface/RemoteListView.cpp:62
 msgid "Filetype"
 msgstr "Vrsta datoteke"
 
-#: ../../locales/../src/interface/LocalListView.cpp:513
-#: ../../locales/../src/interface/RemoteListView.cpp:530
+#: ../../locales/../src/interface/LocalListView.cpp:523
+#: ../../locales/../src/interface/RemoteListView.cpp:540
 msgid "Folder"
 msgstr "Imenik"
 
@@ -741,21 +781,21 @@ msgstr "Imenik"
 msgid "General"
 msgstr "Splošno"
 
-#: resources.h:148
+#: resources.h:151
 msgid "H&igh"
-msgstr ""
+msgstr "&visoko"
 
 #: ../../locales/../src/interface/QueueView.cpp:719
 msgid "High"
-msgstr ""
+msgstr "visoko"
 
 #: ../../locales/../src/interface/QueueView.cpp:721
 msgid "Highest"
-msgstr ""
+msgstr "najvišja"
 
 #: ../../locales/../src/interface/optionspage_passive.cpp:63
 msgid "Highest available port has to be a number between 1 and 65535."
-msgstr ""
+msgstr "Najvišja vrata na voljo morajo imeti številko med 1 in 65535."
 
 #: resources.h:67
 msgid "Host:"
@@ -773,10 +813,13 @@ msgid ""
 "enter\n"
 " the external IP address here."
 msgstr ""
+"Če se vaš računalnik nahaja za usmernikom, FileZilla morda ne more zaznati\n"
+"vašega zunanjega naslova IP za aktivne (ne pasivne) prenose. V tem primeru\n"
+"vnesite tukaj zunanji naslov IP."
 
 #: resources.h:113
 msgid "If you change the language, you should restart FileZilla."
-msgstr ""
+msgstr "Če spremenite jezik, bi morali FileZillo ponovno zagnati."
 
 #: resources.h:87
 msgid ""
@@ -784,21 +827,31 @@ msgid ""
 "those files may get corrupted\n"
 "when transferred."
 msgstr ""
+"Če vnesete napačne vrste datotek,\n"
+"se lahko te datoteke ob prenosu\n"
+"okvarijo."
 
 #: resources.h:92
 msgid ""
 "If you have problems to retrieve directory listings or to transfer files,\n"
 "try to toggle the passive mode setting."
 msgstr ""
+"Če imate težave s pridobivanjem seznama imenikov ali prenosom datotek,\n"
+"poskusite preklapljati nastavitev pasivnega načina."
 
-#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:563
-#: ../../locales/../src/interface/sitemanager.cpp:716
+#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:592
+#: ../../locales/../src/interface/sitemanager.cpp:775
 msgid "Interactive"
 msgstr "Interaktivno"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:343
 msgid "Interrupted by user"
 msgstr "Prekinil uporabnik"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1109
+#: ../../locales/../src/interface/LocalListView.cpp:1144
+msgid "Invalid filename"
+msgstr "Neveljavno ime datoteke"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:140
 msgid "Invalid hostname or host not found"
@@ -821,71 +874,74 @@ msgstr ""
 msgid "Invalid username given."
 msgstr "Podano uporabniško ime ni veljavno."
 
-#: resources.h:151
-#, fuzzy
+#: resources.h:154
 msgid "L&owest"
-msgstr "&Gostitelj:"
+msgstr "Naj&nižje"
 
 #: resources.h:96
 msgid "L&owest available port:"
-msgstr ""
+msgstr "Naj&nižja vrata na voljo:"
 
 #: resources.h:111 ../../locales/../src/interface/settingsdialog.cpp:76
 msgid "Language"
-msgstr ""
+msgstr "Jezik"
 
 #: resources.h:110
 msgid "Large icons"
-msgstr ""
+msgstr "velike ikone"
 
-#: ../../locales/../src/interface/LocalListView.cpp:50
+#: ../../locales/../src/interface/LocalListView.cpp:61
 msgid "Last modified"
 msgstr "Zadnjič spremenjeno"
 
 #: resources.h:93
 msgid "Limit local ports"
-msgstr ""
+msgstr "Omeji lokalna vrata"
 
-#: ../../locales/../src/interface/StatusView.cpp:79
-#: ../../locales/../src/interface/StatusView.cpp:116
+#: ../../locales/../src/interface/StatusView.cpp:84
+#: ../../locales/../src/interface/StatusView.cpp:120
 msgid "Listing:"
 msgstr "Seznam:"
 
+#: ../../locales/../src/interface/viewheader.cpp:246
+msgid "Local site:"
+msgstr "Lokalni strežnik:"
+
 #: ../../locales/../src/interface/QueueView.cpp:714
 msgid "Low"
-msgstr ""
+msgstr "nizko"
 
 #: ../../locales/../src/interface/QueueView.cpp:712
 msgid "Lowest"
-msgstr ""
+msgstr "najnižje"
 
 #: ../../locales/../src/interface/optionspage_passive.cpp:52
 msgid "Lowest available port has to be a number between 1 and 65535."
-msgstr ""
+msgstr "Najnižja vrata na voljo morajo imeti številko med 1 in 65535."
 
-#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:583
-#: ../../locales/../src/interface/sitemanager.cpp:732
+#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:608
+#: ../../locales/../src/interface/sitemanager.cpp:795
 msgid "MVS"
 msgstr "MVS"
 
 #: resources.h:109
 msgid "Medium icons"
-msgstr ""
+msgstr "Srednje ikone"
 
 #: resources.h:53
 msgid "Minutes"
 msgstr "minut"
 
-#: ../../locales/../src/interface/sitemanager.cpp:142
+#: ../../locales/../src/interface/sitemanager.cpp:144
 msgid "My Sites"
 msgstr "Moji naslovi"
 
 #: ../../locales/../src/interface/optionspage_themes.cpp:58
 #: ../../locales/../src/interface/optionspage_themes.cpp:60
-#: ../../locales/../src/interface/optionspage_themes.cpp:199
 #: ../../locales/../src/interface/optionspage_themes.cpp:201
+#: ../../locales/../src/interface/optionspage_themes.cpp:203
 msgid "N/a"
-msgstr ""
+msgstr "ni na voljo"
 
 #: resources.h:66
 msgid "Name:"
@@ -895,13 +951,14 @@ msgstr "Ime:"
 msgid "New &Folder"
 msgstr "Nov &imenik"
 
-#: ../../locales/../src/interface/sitemanager.cpp:344
-#: ../../locales/../src/interface/sitemanager.cpp:367
+#: ../../locales/../src/interface/RemoteListView.cpp:757
+#: ../../locales/../src/interface/sitemanager.cpp:346
+#: ../../locales/../src/interface/sitemanager.cpp:369
 msgid "New folder"
 msgstr "Nov imenik"
 
-#: ../../locales/../src/interface/sitemanager.cpp:636
-#: ../../locales/../src/interface/sitemanager.cpp:659
+#: ../../locales/../src/interface/sitemanager.cpp:512
+#: ../../locales/../src/interface/sitemanager.cpp:535
 msgid "New site"
 msgstr "Nov naslov"
 
@@ -911,34 +968,34 @@ msgstr "Nov naslov"
 msgid "No host given, please enter a host."
 msgstr "Gostitelj ni podan, prosimo vnesite gostitelja."
 
-#: ../../locales/../src/interface/optionspage_themes.cpp:164
+#: ../../locales/../src/interface/optionspage_themes.cpp:166
 msgid "No images available"
-msgstr ""
+msgstr "Slik ni na voljo"
 
 #: ../../locales/../src/interface/themeprovider.cpp:77
 msgid "No themes in themes.xml"
-msgstr ""
+msgstr "Ni tem v themes.xml"
 
 #: resources.h:35 ../../locales/../src/interface/QueueView.cpp:717
-#: ../../locales/../src/interface/sitemanager.cpp:557
-#: ../../locales/../src/interface/sitemanager.cpp:684
-#: ../../locales/../src/interface/sitemanager.cpp:712
+#: ../../locales/../src/interface/sitemanager.cpp:560
+#: ../../locales/../src/interface/sitemanager.cpp:588
+#: ../../locales/../src/interface/sitemanager.cpp:769
 msgid "Normal"
 msgstr "Običajno"
 
-#: resources.h:19
+#: resources.h:19 resources.h:115
 msgid "OK"
 msgstr "V redu"
 
-#: resources.h:159 resources.h:160
+#: resources.h:165 resources.h:166
 msgid "Open the Site Manager"
 msgstr "Odpri Upravljalca naslovov"
 
-#: resources.h:121
+#: resources.h:124
 msgid "Open the settings dialog of FileZilla"
 msgstr "Odpri pogovorno okno nastavitev FileZille"
 
-#: resources.h:116
+#: resources.h:119
 msgid "Opens the Site Manager"
 msgstr "Odpre Upravljalca naslovov"
 
@@ -946,20 +1003,19 @@ msgstr "Odpre Upravljalca naslovov"
 msgid "Overwrite &if newer"
 msgstr "Prepiši, &če je novejši"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:56
+#: ../../locales/../src/interface/RemoteListView.cpp:66
 msgid "Owner / Group"
 msgstr "Lastnik / skupina"
 
-#: resources.h:39 resources.h:155
+#: resources.h:39 resources.h:161
 msgid "Pass&word:"
 msgstr "Ge&slo:"
 
 #: resources.h:90
-#, fuzzy
 msgid "Passive Mode"
-msgstr "&Pasiven"
+msgstr "Pasiven način"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:55
+#: ../../locales/../src/interface/RemoteListView.cpp:65
 msgid "Permissions"
 msgstr "Dovoljenja"
 
@@ -967,11 +1023,17 @@ msgstr "Dovoljenja"
 msgid "Please enter a password for this server:"
 msgstr "Prosimo vnesite geslo za ta strežnik:"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:298
+#: ../../locales/../src/interface/Mainfrm.cpp:320
 msgid ""
 "Please enter raw FTP command.\n"
 "Using raw ftp commands will clear the directory cache."
 msgstr ""
+"Prosimo vnestite surov ukaz FTP.\n"
+"Z uporabo surovih ukazov se počisti medpomnilnik imenika."
+
+#: ../../locales/../src/interface/RemoteListView.cpp:743
+msgid "Please enter the name of the directory which should be created:"
+msgstr "Prosimo vnesite ime imenika, ki naj bo ustvarjen:"
 
 #: resources.h:10
 msgid "Please select an action:"
@@ -979,86 +1041,92 @@ msgstr "Prosimo izberite akcijo:"
 
 #: resources.h:107
 msgid "Preview"
-msgstr ""
+msgstr "Predogled"
 
 #: ../../locales/../src/interface/QueueView.cpp:573
 msgid "Priority"
-msgstr ""
+msgstr "Prioriteta"
 
-#: resources.h:145
+#: resources.h:148
 msgid "Process &Queue"
-msgstr ""
+msgstr "Obdelaj &vrsto"
 
 #: ../../locales/../src/interface/QueueView.cpp:1312
 #, c-format
 msgid "Queue: %s%d KB"
-msgstr ""
+msgstr "Vrsta: %s%d KB"
 
 #: ../../locales/../src/interface/QueueView.cpp:1307
 #, c-format
 msgid "Queue: %s%d MB"
-msgstr ""
+msgstr "Vrsta: %s%d MB"
 
 #: ../../locales/../src/interface/QueueView.cpp:1315
 #, c-format
 msgid "Queue: %s%d bytes"
-msgstr ""
+msgstr "Vrsta: %s%d bajtov"
 
 #: ../../locales/../src/interface/QueueView.cpp:1303
 msgid "Queue: empty"
-msgstr ""
+msgstr "Vrsta: prazna"
 
 #: resources.h:14
 msgid "Re&name"
 msgstr "Preime&nuj"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:477
+#: ../../locales/../src/interface/Mainfrm.cpp:502
 msgid "Really cancel current operation?"
 msgstr "Resnično želite prekinitev trenutne operacije?"
 
-#: resources.h:169 resources.h:170
+#: ../../locales/../src/interface/LocalListView.cpp:883
+#: ../../locales/../src/interface/RemoteListView.cpp:804
+msgid "Really delete all selected files and/or directories?"
+msgstr "Resnično želite izbrisati vse izbrane datotek in/ali imenike?"
+
+#: resources.h:183 resources.h:184
 msgid "Reconnects to the last used server"
 msgstr "Ponovna povezava z na zadnje uporabljenim strežnikom"
 
-#: resources.h:161 resources.h:162
+#: resources.h:175 resources.h:176
 msgid "Refresh the file and folder lists"
 msgstr "Osveži sezname datotek in imenikov"
 
 #: ../../locales/../src/interface/QueueView.cpp:571
-#, fuzzy
 msgid "Remote file"
-msgstr "Preimenuj datoteko"
+msgstr "Oddaljena datoteka"
+
+#: ../../locales/../src/interface/viewheader.cpp:348
+msgid "Remote site:"
+msgstr "Oddaljen naslov:"
 
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:69
 msgid "Rename file"
 msgstr "Preimenuj datoteko"
 
-#: resources.h:134 resources.h:144
-#, fuzzy
+#: resources.h:137 resources.h:147
 msgid "Rename selected files and folders"
-msgstr "Osveži sezname datotek in imenikov"
+msgstr "Preimenuj izbrane datoteke in imenike"
 
-#: ../../locales/../src/interface/StatusView.cpp:68
-#: ../../locales/../src/interface/StatusView.cpp:110
+#: ../../locales/../src/interface/StatusView.cpp:73
+#: ../../locales/../src/interface/StatusView.cpp:114
 msgid "Response:"
 msgstr "Odgovor:"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:420
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:426
 msgid "Retrieving directory listing..."
 msgstr "Prenos seznama imenika ..."
 
 #: ../../locales/../src/interface/QueueView.cpp:1370
 msgid "Scanning for files to add to queue"
-msgstr ""
+msgstr "Iskanje datotek za dodajanje v vrsto"
 
 #: ../../locales/../src/interface/QueueView.cpp:1372
 msgid "Scanning for files to upload"
-msgstr ""
+msgstr "Iskanje datotek za prenos na strežnik"
 
 #: resources.h:75
-#, fuzzy
 msgid "Select &page:"
-msgstr "Izberite vnos:"
+msgstr "Izberite &stran:"
 
 #: resources.h:22
 msgid "Select Entry:"
@@ -1066,41 +1134,39 @@ msgstr "Izberite vnos:"
 
 #: resources.h:101
 msgid "Select Theme"
-msgstr ""
+msgstr "Izberite temo"
 
-#: resources.h:124
+#: resources.h:127
 msgid "Send custom command to the server otherwise not available"
-msgstr ""
+msgstr "Pošiljanje ukaza po meri na strežnik sicer ni na voljo."
 
 #: ../../locales/../src/interface/QueueView.cpp:569
 msgid "Server / Local file"
-msgstr ""
+msgstr "Strežnik / lokalna datoteka"
 
 #: resources.h:31 resources.h:42
 msgid "Server&type:"
 msgstr "&Tip strežnika"
 
-#: resources.h:146
+#: resources.h:149
 msgid "Set &Priority"
-msgstr ""
+msgstr "Nastavi &prioriteto"
 
 #: resources.h:74
-#, fuzzy
 msgid "Settings"
-msgstr "Na&stavitve"
+msgstr "Nastavitve"
 
 #: resources.h:21
 msgid "Site Manager"
 msgstr "Upravljalec naslovov"
 
 #: ../../locales/../src/interface/sitemanager.cpp:44
-#, fuzzy
 msgid "Site Manager already open"
-msgstr "Upravljalec naslovov"
+msgstr "Upravljalec naslovov je že odprt"
 
 #: ../../locales/../src/interface/QueueView.cpp:572
 msgid "Size"
-msgstr ""
+msgstr "Velikost"
 
 #: ../../locales/../src/interface/fileexistsdlg.cpp:50
 #: ../../locales/../src/interface/fileexistsdlg.cpp:74
@@ -1109,39 +1175,38 @@ msgstr ""
 msgid "Size unknown"
 msgstr "Velikost ni znana"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1818
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1893
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1849
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1924
 #, c-format
 msgid "Skipping download of %s"
 msgstr "Preskok dol potega %s"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1822
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1897
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1853
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1928
 #, c-format
 msgid "Skipping upload of %s"
 msgstr "Preskok gor potega %s"
 
 #: resources.h:108
 msgid "Small icons"
-msgstr ""
+msgstr "Majhne ikone"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1003
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1026
 #, c-format
 msgid "Starting download of %s"
 msgstr "Pričetek prenasanja %s na naslov"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1007
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1030
 #, c-format
 msgid "Starting upload of %s"
 msgstr "Pričetek prenašanja %s sem"
 
 #: ../../locales/../src/interface/QueueView.cpp:574
-#, fuzzy
 msgid "Status"
-msgstr "Stanje:"
+msgstr "Stanje"
 
-#: ../../locales/../src/interface/StatusView.cpp:83
-#: ../../locales/../src/interface/StatusView.cpp:119
+#: ../../locales/../src/interface/StatusView.cpp:88
+#: ../../locales/../src/interface/StatusView.cpp:123
 msgid "Status:"
 msgstr "Stanje:"
 
@@ -1155,11 +1220,13 @@ msgid ""
 "Do you want to continue? Any changes made in the Site Manager won't be saved "
 "then."
 msgstr ""
+"Upravljalec strežnikov je odprt v drugi instanci FileZille 3.\n"
+"Želite nadaljevati? Nobena sprememba v upravljalcu zato ne bo shranjena."
 
 #: ../../locales/../src/interface/optionspage_filetype.cpp:158
 #, c-format
 msgid "The extenstion '%s' does already exist in the list"
-msgstr ""
+msgstr "Razširitev '%s' že obstaja v seznamu."
 
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:59
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:66
@@ -1176,6 +1243,8 @@ msgid ""
 "The lowest available port has to be less or equal than the highest available "
 "port."
 msgstr ""
+"Najnižja vrata na voljo morajo biti manjša ali enaka kot najvišja vrata na "
+"voljo."
 
 #: resources.h:2
 msgid ""
@@ -1188,29 +1257,44 @@ msgstr ""
 #: ../../locales/../src/interface/themeprovider.cpp:58
 #: ../../locales/../src/interface/themeprovider.cpp:77
 msgid "Theme error"
-msgstr ""
+msgstr "Napaka teme"
 
 #: ../../locales/../src/interface/settingsdialog.cpp:75
 msgid "Themes"
-msgstr ""
+msgstr "Teme"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:54
+#: ../../locales/../src/interface/RemoteListView.cpp:64
 msgid "Time"
 msgstr "Čas"
 
-#: resources.h:163 resources.h:164
+#: resources.h:177 resources.h:178
 msgid "Toggles processing of the transfer queue"
-msgstr ""
+msgstr "Preklopi obdelovanje prenosne vrste"
 
-#: ../../locales/../src/interface/StatusView.cpp:75
-#: ../../locales/../src/interface/StatusView.cpp:113
+#: resources.h:169 resources.h:170
+msgid "Toggles the display of the local directory tree"
+msgstr "Preklopi prikaz drevesa lokalnih imenikov"
+
+#: resources.h:167 resources.h:168
+msgid "Toggles the display of the message log"
+msgstr "Preklopi prikaz sporočil dnevnika"
+
+#: resources.h:171 resources.h:172
+msgid "Toggles the display of the remote directory tree"
+msgstr "Preklopi prikaz drevesa oddaljenega imenika"
+
+#: resources.h:173 resources.h:174
+msgid "Toggles the display of the transfer queue"
+msgstr "Preklopi prikaz vrste prenosov"
+
+#: ../../locales/../src/interface/StatusView.cpp:80
+#: ../../locales/../src/interface/StatusView.cpp:117
 msgid "Trace:"
 msgstr "Sledi:"
 
 #: ../../locales/../src/interface/settingsdialog.cpp:73
-#, fuzzy
 msgid "Transfer Mode"
-msgstr "&Način prenosa:"
+msgstr "Način prenosa"
 
 #: resources.h:54
 msgid "Transfer settings"
@@ -1218,49 +1302,48 @@ msgstr "Nastavitve prenašanja"
 
 #: ../../locales/../src/interface/QueueView.cpp:1136
 #: ../../locales/../src/interface/statuslinectrl.cpp:154
-#, fuzzy
 msgid "Transferring"
-msgstr "Nastavitve prenašanja"
+msgstr "Prenašanje v teku"
 
 #: resources.h:89
 msgid "Treat dotfiles (filenames starting with a dot) as Ascii files"
 msgstr ""
+"Obravnavaj imena s piko (imena datotek, ki se začnejo s piko) kot datoteke "
+"Ascii"
 
 #: resources.h:88
 msgid "Treat files &without extention as Ascii file"
-msgstr ""
+msgstr "Obravnavaj datotek &brez končnice kot datoteke Ascii"
 
 #: resources.h:84
 msgid "Treat the &following filetypes as Ascii files:"
-msgstr ""
+msgstr "Obravnavaj &sledeče vrste datotek kot datoteke Ascii:"
 
-#: resources.h:44 ../../locales/../src/interface/sitemanager.cpp:577
-#: ../../locales/../src/interface/sitemanager.cpp:726
+#: resources.h:44 ../../locales/../src/interface/sitemanager.cpp:602
+#: ../../locales/../src/interface/sitemanager.cpp:789
 msgid "Unix"
 msgstr "Unix"
 
-#: resources.h:126
-#, fuzzy
+#: resources.h:129
 msgid "Upload selected files and folders"
-msgstr "Osveži sezname datotek in imenikov"
+msgstr "Prenesi izbrane datoteke in imenike"
 
 #: resources.h:68
 msgid "User:"
 msgstr "Uporabnik:"
 
-#: resources.h:45 ../../locales/../src/interface/sitemanager.cpp:586
-#: ../../locales/../src/interface/sitemanager.cpp:730
+#: resources.h:45 ../../locales/../src/interface/sitemanager.cpp:606
+#: ../../locales/../src/interface/sitemanager.cpp:798
 msgid "VMS"
 msgstr "VMS"
 
 #: ../../locales/../src/interface/QueueView.cpp:1335
-#, fuzzy
 msgid "Waiting"
-msgstr "Seznam:"
+msgstr "Čakanje"
 
 #: ../../locales/../src/interface/statuslinectrl.cpp:148
 msgid "Waiting for transfer to be canceled"
-msgstr ""
+msgstr "Čakanje na prekinitev prenosa"
 
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:81
 msgid "You did not enter a new name for the file. Overwrite the file instead?"
@@ -1274,20 +1357,24 @@ msgstr ""
 msgid "bytes"
 msgstr "bytov"
 
-#: ../../locales/../src/interface/LocalListView.cpp:488
-#: ../../locales/../src/interface/LocalListView.cpp:506
-#: ../../locales/../src/interface/RemoteListView.cpp:505
-#: ../../locales/../src/interface/RemoteListView.cpp:523
+#: ../../locales/../src/interface/LocalListView.cpp:498
+#: ../../locales/../src/interface/LocalListView.cpp:516
+#: ../../locales/../src/interface/RemoteListView.cpp:515
+#: ../../locales/../src/interface/RemoteListView.cpp:533
 msgid "file"
 msgstr "datoteka"
 
 #: ../../locales/../src/interface/themeprovider.cpp:58
 msgid "themes.xml missing, can not get theme data"
-msgstr ""
+msgstr "themes.xml manjka, ni mogoče pridobiti podatkov o temi"
 
 #: resources.h:6
 msgid "with the following file?"
 msgstr "z naslednjo datoteko?"
 
-#~ msgid "Server allows &multiple connections"
-#~ msgstr "Strežnik omogoča &večkratne povezave"
+#~ msgid ""
+#~ "<description> is really long and longer and longest and hyperlong and "
+#~ "hyperlonger and hyperlongest"
+#~ msgstr ""
+#~ "<opis> je resnično dolg in daljši in najdaljši in hiperdolg in "
+#~ "hiperdaljši in hipernajdaljši"
