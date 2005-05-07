@@ -9,56 +9,60 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: filezilla_lt\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-03-18 22:12+0200\n"
+"POT-Creation-Date: 2005-05-07 19:02+0200\n"
 "PO-Revision-Date: 2005-03-19 00:14+0200\n"
 "Last-Translator: Darius Žitkevicius <skystis@splius.lt>\n"
 "Language-Team:  <lt@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Generator: KBabel 1.9.1\n"
 
-#: ../src/interface/statuslinectrl.cpp:44
-#: ../src/interface/statuslinectrl.cpp:95
+#: ../../locales/../src/interface/statuslinectrl.cpp:44
+#: ../../locales/../src/interface/statuslinectrl.cpp:95
 msgid "%H:%M:%S elapsed"
 msgstr "%H:%M:%S praėjo"
 
-#: ../src/interface/statuslinectrl.cpp:48
-#: ../src/interface/statuslinectrl.cpp:115
+#: ../../locales/../src/interface/statuslinectrl.cpp:48
+#: ../../locales/../src/interface/statuslinectrl.cpp:115
 msgid "%H:%M:%S left"
 msgstr "%H:%M:%S liko"
 
-#: ../src/interface/QueueView.cpp:120
+#: ../../locales/../src/interface/QueueView.cpp:120
 #, c-format
 msgid "%d files added to queue"
 msgstr "Į eilę pridėtų bylų skaičius: %d"
 
-#: ../src/interface/statuslinectrl.cpp:107
+#: ../../locales/../src/interface/statuslinectrl.cpp:107
 #, c-format
 msgid "%s bytes (%d B/s)"
 msgstr "%s baitų (%d B/s)"
 
-#: ../src/interface/statuslinectrl.cpp:105
+#: ../../locales/../src/interface/statuslinectrl.cpp:105
 #, c-format
 msgid "%s bytes (%d.%d KB/s)"
 msgstr "%s baitų (%d.%d KB/s)"
 
-#: ../src/interface/statuslinectrl.cpp:103
+#: ../../locales/../src/interface/statuslinectrl.cpp:103
 #, c-format
 msgid "%s bytes (%d.%d MB/s)"
 msgstr "%s baitų (%d.%d MB/s)"
 
-#: ../src/interface/statuslinectrl.cpp:125
+#: ../../locales/../src/interface/statuslinectrl.cpp:125
 #, c-format
 msgid "%s bytes (? B/s)"
 msgstr "%s baitų (? B/s)"
+
+#: resources.h:158
+msgid "&About..."
+msgstr ""
 
 #: resources.h:57
 msgid "&Active"
 msgstr "&Aktyvus"
 
-#: resources.h:130 resources.h:140
+#: resources.h:162 resources.h:172
 msgid "&Add files to queue"
 msgstr "&Pridėti bylas į eilę"
 
@@ -86,11 +90,11 @@ msgstr "&Atšaukti"
 msgid "&Connect"
 msgstr "&Prisijungti"
 
-#: resources.h:156
+#: resources.h:190
 msgid "&Copy to clipboard"
 msgstr "&Kopijuoti į talpyklę"
 
-#: resources.h:132 resources.h:142
+#: resources.h:164 resources.h:174
 msgid "&Create directory"
 msgstr "&Sukurti aplanką"
 
@@ -98,27 +102,39 @@ msgstr "&Sukurti aplanką"
 msgid "&Delete"
 msgstr "&Ištrinti"
 
-#: resources.h:138
+#: resources.h:170
 msgid "&Download"
 msgstr "&Gauti"
 
-#: resources.h:122
+#: resources.h:151
 msgid "&Edit"
 msgstr "&Redaguoti"
 
-#: resources.h:155
+#: resources.h:189
 msgid "&Enter custom command..."
 msgstr "Į&vesti kitą komandą..."
+
+#: resources.h:122
+msgid "&Execute"
+msgstr ""
 
 #: resources.h:100
 msgid "&External IP address:"
 msgstr "&Išorinis IP adresas"
 
-#: resources.h:117
+#: resources.h:146
 msgid "&File"
 msgstr "&Byla"
 
-#: resources.h:150
+#: resources.h:180
+msgid "&File Attributes"
+msgstr ""
+
+#: resources.h:157
+msgid "&Help"
+msgstr ""
+
+#: resources.h:184
 msgid "&Highest"
 msgstr "&Didžiausias"
 
@@ -126,7 +142,7 @@ msgstr "&Didžiausias"
 msgid "&Highest available port:"
 msgstr "&Didžiausias galimas portas:"
 
-#: resources.h:29 resources.h:158
+#: resources.h:29 resources.h:192
 msgid "&Host:"
 msgstr "&Mazgas:"
 
@@ -142,7 +158,7 @@ msgstr "&Riboti lygiagrečių prisijungimų skaičių"
 msgid "&Logontype:"
 msgstr "&Prisijungimo tipas:"
 
-#: resources.h:153
+#: resources.h:187
 msgid "&Low"
 msgstr "Ž&emas"
 
@@ -154,9 +170,13 @@ msgstr "&Maksimalus prisijungimų skaičius:"
 msgid "&New Site"
 msgstr "&Naujas serveris"
 
-#: resources.h:152
+#: resources.h:186
 msgid "&Normal"
 msgstr "&Normalus"
+
+#: resources.h:131
+msgid "&Numeric value:"
+msgstr ""
 
 #: resources.h:62 resources.h:72 resources.h:76
 msgid "&OK"
@@ -174,13 +194,18 @@ msgstr "&Pasyvus"
 msgid "&Password:"
 msgstr "&Slaptažodis:"
 
-#: resources.h:30 resources.h:162
+#: resources.h:30 resources.h:196
 msgid "&Port:"
 msgstr "&Portas:"
 
-#: resources.h:164
+#: resources.h:198
 msgid "&Quickconnect"
 msgstr "&Jungtis dabar"
+
+#: resources.h:120
+#, fuzzy
+msgid "&Read"
+msgstr "&Pervadinti"
 
 #: resources.h:71
 msgid "&Remember password for this session"
@@ -190,7 +215,7 @@ msgstr "&Atsiminti slaptažodį tik šiai sesijai"
 msgid "&Remove"
 msgstr "&Pašalinti"
 
-#: resources.h:25 resources.h:136 resources.h:146
+#: resources.h:25 resources.h:168 resources.h:178
 msgid "&Rename"
 msgstr "&Pervadinti"
 
@@ -202,15 +227,15 @@ msgstr "&Tęsti"
 msgid "&Select language:"
 msgstr "&Pasirinkite kalbą:"
 
-#: resources.h:125
+#: resources.h:154
 msgid "&Server"
 msgstr "&Serveris:"
 
-#: resources.h:123
+#: resources.h:152
 msgid "&Settings"
 msgstr "&Nustatymai"
 
-#: resources.h:118
+#: resources.h:147
 msgid "&Site Manager"
 msgstr "&Serverių tvarkyklė"
 
@@ -226,7 +251,7 @@ msgstr "&Tema:"
 msgid "&Transfer mode:"
 msgstr "&Siuntimo būdas:"
 
-#: resources.h:128
+#: resources.h:160
 msgid "&Upload"
 msgstr "&Išsiųsti"
 
@@ -238,30 +263,29 @@ msgstr "&Naudoti pasyvią veikseną"
 msgid "&User:"
 msgstr "&Vartotojas:"
 
-#: resources.h:160
+#: resources.h:194
 msgid "&Username:"
 msgstr "&Vartotojo vardas:"
 
-#: ../src/interface/statuslinectrl.cpp:119
-#: ../src/interface/statuslinectrl.cpp:124
+#: resources.h:121
+#, fuzzy
+msgid "&Write"
+msgstr "&Perrašyti"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:119
+#: ../../locales/../src/interface/statuslinectrl.cpp:124
 msgid "--:--:-- left"
 msgstr "--:--:-- liko"
-
-#: resources.h:114
-msgid ""
-"<description> is really long and longer and longest and hyperlong and "
-"hyperlonger and hyperlongest"
-msgstr "<description> yra tikrai ilgas ir ilgesnis ir ilgiausias ir hyper ilgas ir hyperilgesnis ir hyperilgiausias :)"
 
 #: resources.h:85
 msgid "A&dd"
 msgstr "&Pridėti"
 
-#: ../src/interface/fileexistsdlg.cpp:90
+#: ../../locales/../src/interface/fileexistsdlg.cpp:90
 msgid "A&pply only to downloads"
 msgstr "&Pritaikyti tik gavimams"
 
-#: ../src/interface/fileexistsdlg.cpp:146
+#: ../../locales/../src/interface/fileexistsdlg.cpp:146
 msgid "A&pply only to uploads"
 msgstr "&Pritaikyti tik išsiuntimams"
 
@@ -269,11 +293,16 @@ msgstr "&Pritaikyti tik išsiuntimams"
 msgid "A&scii"
 msgstr "A&scii"
 
+#: resources.h:136
+#, fuzzy
+msgid "About FileZilla"
+msgstr "Uždaryti FileZilla"
+
 #: resources.h:98
 msgid "Active mode IP"
 msgstr "Aktyvios veiksenos IP"
 
-#: resources.h:131 resources.h:141
+#: resources.h:163 resources.h:173
 msgid "Add selected files and folders to the transfer queue"
 msgstr "Pažymėtas bylas ir aplankus pridėti į siuntimų eilę"
 
@@ -285,8 +314,9 @@ msgstr "Derinti serverio laiko juostos kompensaciją:"
 msgid "Advanced"
 msgstr "Sudėtingiau"
 
-#: resources.h:34 ../src/interface/sitemanager.cpp:559
-#: ../src/interface/sitemanager.cpp:727 ../src/interface/sitemanager.cpp:778
+#: resources.h:34 ../../locales/../src/interface/sitemanager.cpp:559
+#: ../../locales/../src/interface/sitemanager.cpp:727
+#: ../../locales/../src/interface/sitemanager.cpp:778
 msgid "Anonymous"
 msgstr "Anonimiškai"
 
@@ -294,8 +324,8 @@ msgstr "Anonimiškai"
 msgid "Apply to &current queue only"
 msgstr "Pritaikyti &tik šiai eilei"
 
-#: resources.h:36 ../src/interface/sitemanager.cpp:590
-#: ../src/interface/sitemanager.cpp:772
+#: resources.h:36 ../../locales/../src/interface/sitemanager.cpp:590
+#: ../../locales/../src/interface/sitemanager.cpp:772
 msgid "Ask for password"
 msgstr "Klausti slaptažodžio"
 
@@ -307,9 +337,18 @@ msgstr "Autorius:"
 msgid "Automatic file type classification"
 msgstr "Automatinis bylų tipų klasifikavimas"
 
-#: ../src/interface/Mainfrm.cpp:382 ../src/interface/Mainfrm.cpp:789
+#: ../../locales/../src/interface/Mainfrm.cpp:384
+#: ../../locales/../src/interface/Mainfrm.cpp:791
 msgid "Break current connection?"
 msgstr "Nutraukti dabartinį prisijungimą?"
+
+#: resources.h:142
+msgid "Build date:"
+msgstr ""
+
+#: resources.h:141
+msgid "Build information"
+msgstr ""
 
 #: resources.h:95
 msgid ""
@@ -321,51 +360,71 @@ msgstr ""
 "esant aktyviai veiksenai. Jei norite naudoti tik mažą portų\n"
 "sritį, nurodykite ją žemiau."
 
-#: resources.h:157
+#: resources.h:191
 msgid "C&lear all"
 msgstr "&Valyti viską"
 
-#: ../src/engine/transfersocket.cpp:296
+#: ../../locales/../src/engine/transfersocket.cpp:298
 msgid "Can't read from file"
 msgstr "Negaliu perskaityti bylos"
 
-#: ../src/engine/transfersocket.cpp:220
+#: ../../locales/../src/engine/transfersocket.cpp:222
 msgid "Can't write data to file, disk is full."
 msgstr "Negaliu įrašyti duomenų, diskas pilnas."
 
-#: ../src/engine/transfersocket.cpp:222 ../src/engine/transfersocket.cpp:225
+#: ../../locales/../src/engine/transfersocket.cpp:224
+#: ../../locales/../src/engine/transfersocket.cpp:227
 msgid "Can't write data to file."
 msgstr "Negaliu įrašyti duomenų į bylą."
 
-#: resources.h:179
+#: resources.h:135
+#, fuzzy
+msgid "Cancel"
+msgstr "&Atšaukti"
+
+#: resources.h:213
 msgid "Cancel current operation"
 msgstr "Atšaukti dabartinę operaciją"
 
-#: resources.h:180
+#: resources.h:214
 msgid "Cancels the current operation"
 msgstr "Atšaukia dabartinę operaciją"
 
-#: ../src/interface/Mainfrm.cpp:295
+#: ../../locales/../src/interface/Mainfrm.cpp:297
 msgid "Cannot load Quickconnect bar from resource file"
 msgstr "Negaliu pakrauti greito prisijungimo juostos iš resursų bylos"
 
-#: ../src/interface/Mainfrm.cpp:277
+#: ../../locales/../src/interface/Mainfrm.cpp:279
 msgid "Cannot load main menu from resource file"
 msgstr "Negaliu pakrauti pagrindinio meniu iš resursų bylos"
 
-#: ../src/interface/Mainfrm.cpp:469
+#: ../../locales/../src/interface/Mainfrm.cpp:471
 msgid "Cannot load toolbar from resource file"
 msgstr "Negaliu pakrauti įrankinės iš resursų bylos"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1136
+#, fuzzy
+msgid "Cannot rename file"
+msgstr "Negaliu perskaityti bylos"
 
 #: resources.h:69
 msgid "Challenge:"
 msgstr "Iššūkis:"
 
-#: ../src/interface/sitemanager.cpp:671
+#: resources.h:117
+msgid "Change file attributes"
+msgstr ""
+
+#: resources.h:181
+#, fuzzy
+msgid "Change the file permissions."
+msgstr "Teisės"
+
+#: ../../locales/../src/interface/sitemanager.cpp:671
 msgid "Choose the default local directory"
 msgstr "Nurodykite numatytą vietinį katalogą"
 
-#: resources.h:121
+#: resources.h:150
 msgid "Close FileZilla"
 msgstr "Uždaryti FileZilla"
 
@@ -373,34 +432,43 @@ msgstr "Uždaryti FileZilla"
 msgid "Co&mments:"
 msgstr "Ko&mentarai:"
 
-#: ../src/interface/StatusView.cpp:69 ../src/interface/StatusView.cpp:111
+#: ../../locales/../src/interface/StatusView.cpp:69
+#: ../../locales/../src/interface/StatusView.cpp:111
 msgid "Command:"
 msgstr "Komanda:"
 
-#: ../src/interface/LocalListView.cpp:883
-#: ../src/interface/RemoteListView.cpp:804
+#: resources.h:143
+msgid "Compiled with:"
+msgstr ""
+
+#: resources.h:144
+msgid "Compiler flags:"
+msgstr ""
+
+#: ../../locales/../src/interface/LocalListView.cpp:883
+#: ../../locales/../src/interface/RemoteListView.cpp:809
 msgid "Confirmation needed"
 msgstr "Reikalingas patvirtinimas"
 
-#: ../src/engine/ftpcontrolsocket.cpp:290
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:296
 msgid "Connected"
 msgstr "Prisijungta"
 
-#: ../src/interface/QueueView.cpp:1111
+#: ../../locales/../src/interface/QueueView.cpp:1111
 msgid "Connecting"
 msgstr "Jungiamasi"
 
-#: ../src/interface/statuslinectrl.cpp:151
+#: ../../locales/../src/interface/statuslinectrl.cpp:151
 #, c-format
 msgid "Connecting to %s"
 msgstr "Jungiuosi prie: %s"
 
-#: ../src/engine/ControlSocket.cpp:108
+#: ../../locales/../src/engine/ControlSocket.cpp:108
 #, c-format
 msgid "Connecting to %s:%d..."
 msgstr "Jungiuosi prie: %s:%d..."
 
-#: ../src/engine/ftpcontrolsocket.cpp:175
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:175
 msgid "Connection established, waiting for welcome message..."
 msgstr "Prisijungta, laukiu pasveikinimo pranešimo..."
 
@@ -408,19 +476,19 @@ msgstr "Prisijungta, laukiu pasveikinimo pranešimo..."
 msgid "Cop&y"
 msgstr "Kopijuot&i"
 
-#: ../src/engine/ControlSocket.cpp:218
+#: ../../locales/../src/engine/ControlSocket.cpp:215
 msgid "Could not connect to server"
 msgstr "Negaliu prisijungti prie serverio"
 
-#: ../src/engine/ftpcontrolsocket.cpp:544
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:552
 msgid "Could not establish connection to server"
 msgstr "Negaliu nustatyti ryšio su serveriu"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1586
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1598
 msgid "Could not establish passive connection to server"
 msgstr "Negaliu nustatyti pasyvaus ryšio su serveriu"
 
-#: ../src/interface/FileZilla.cpp:175
+#: ../../locales/../src/interface/FileZilla.cpp:175
 msgid ""
 "Could not find the resource files for FileZilla, closing FileZilla.\n"
 "You can set the data directory of FileZilla using the '--datadir "
@@ -432,7 +500,7 @@ msgstr ""
 "<custompath>“ komandinės eilutės nuostata arba nustatant FZ_DATADIR aplinkos "
 "kintamąjį."
 
-#: ../src/interface/Options.cpp:56
+#: ../../locales/../src/interface/Options.cpp:56
 #, c-format
 msgid ""
 "Could not load \"%s\", make sure the file is valid.\n"
@@ -443,7 +511,7 @@ msgstr ""
 "Šiai sesijai bus naudojamos numatytos nuostatos ir jokie nuostatų pakeitimai "
 "nebus išsaugomi."
 
-#: ../src/interface/sitemanager.cpp:245
+#: ../../locales/../src/interface/sitemanager.cpp:245
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -453,7 +521,7 @@ msgstr ""
 "Negaliu pakrauti „%s“, įsitikinkite, kad byla teisinga ir yra prieinama.\n"
 "Bet kokie serverių tvarkyklės pakeitimai negali būti išsaugoti."
 
-#: ../src/interface/sitemanager.cpp:157
+#: ../../locales/../src/interface/sitemanager.cpp:157
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -463,7 +531,8 @@ msgstr ""
 "Negaliu pakrauti „%s“, įsitikinkite, kad byla teisinga ir yra prieinama.\n"
 "Bet kokie serverių tvarkyklės pakeitimai nebus išsaugoti."
 
-#: ../src/interface/QueueView.cpp:1444 ../src/interface/QueueView.cpp:1480
+#: ../../locales/../src/interface/QueueView.cpp:1444
+#: ../../locales/../src/interface/QueueView.cpp:1480
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -473,43 +542,47 @@ msgstr ""
 "Negaliu pakrauti „%s“, įsitikinkite, kad byla teisinga ir yra prieinama.\n"
 "Eilė nebus išsaugota."
 
-#: ../src/interface/Mainfrm.cpp:357
+#: ../../locales/../src/interface/Mainfrm.cpp:359
 msgid "Could not parse server address:"
 msgstr "Negaliu interpretuoti serverio adreso:"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1316
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1328
 msgid "Could not seek to end of file"
 msgstr "Negaliu pereiti į bylos pabaigą"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1296
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1308
 #, c-format
 msgid "Could not seek to offset %s within file"
 msgstr "Negaliu pasiekti pozicijos %s byloje"
 
-#: ../src/interface/sitemanager.cpp:270
+#: ../../locales/../src/interface/sitemanager.cpp:270
 #, c-format
-msgid "Could not write \"%s\", any changes to the Site Manager could not be saved."
-msgstr "Nepavyko įrašyti į „%s“, bet kokie serverių tvarkyklės pakeitimai negali būti išsaugoti."
+msgid ""
+"Could not write \"%s\", any changes to the Site Manager could not be saved."
+msgstr ""
+"Nepavyko įrašyti į „%s“, bet kokie serverių tvarkyklės pakeitimai negali "
+"būti išsaugoti."
 
-#: ../src/interface/QueueView.cpp:1463 ../src/interface/QueueView.cpp:1549
+#: ../../locales/../src/interface/QueueView.cpp:1463
+#: ../../locales/../src/interface/QueueView.cpp:1549
 #, c-format
 msgid "Could not write \"%s\", the queue could not be saved."
 msgstr "Nepavyko įrašyti į „%s“, eilė negali būti išsaugota."
 
-#: resources.h:133 resources.h:143
+#: resources.h:165 resources.h:175
 msgid "Create a new subdirectory in the current directory"
 msgstr "Sukurti aplanką šiame aplanke."
 
-#: ../src/interface/RemoteListView.cpp:743
+#: ../../locales/../src/interface/RemoteListView.cpp:748
 msgid "Create directory"
 msgstr "Sukurti aplanką"
 
-#: ../src/engine/ftpcontrolsocket.cpp:2130
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2142
 #, c-format
 msgid "Creating directory '%s'..."
 msgstr "Kuriamas aplankas „%s“..."
 
-#: ../src/engine/ControlSocket.cpp:214
+#: ../../locales/../src/engine/ControlSocket.cpp:211
 msgid "Critical error"
 msgstr "Kritinė klaida"
 
@@ -517,7 +590,7 @@ msgstr "Kritinė klaida"
 msgid "D&efault"
 msgstr "N&umatytas"
 
-#: resources.h:134 resources.h:144
+#: resources.h:166 resources.h:176
 msgid "D&elete"
 msgstr "&Ištrinti"
 
@@ -525,18 +598,19 @@ msgstr "&Ištrinti"
 msgid "D&iscard"
 msgstr "&Atmesti"
 
-#: ../src/interface/RemoteListView.cpp:63
+#: ../../locales/../src/interface/RemoteListView.cpp:68
 msgid "Date"
 msgstr "Data"
 
-#: ../src/interface/fileexistsdlg.cpp:59 ../src/interface/fileexistsdlg.cpp:83
-#: ../src/interface/fileexistsdlg.cpp:115
-#: ../src/interface/fileexistsdlg.cpp:139
+#: ../../locales/../src/interface/fileexistsdlg.cpp:59
+#: ../../locales/../src/interface/fileexistsdlg.cpp:83
+#: ../../locales/../src/interface/fileexistsdlg.cpp:115
+#: ../../locales/../src/interface/fileexistsdlg.cpp:139
 msgid "Date/time unknown"
 msgstr "Data/laikas nežinomas"
 
-#: resources.h:43 ../src/interface/sitemanager.cpp:732
-#: ../src/interface/sitemanager.cpp:801
+#: resources.h:43 ../../locales/../src/interface/sitemanager.cpp:732
+#: ../../locales/../src/interface/sitemanager.cpp:801
 msgid "Default"
 msgstr "Numatytas"
 
@@ -552,45 +626,56 @@ msgstr "Numatytas nut&olęs aplankas:"
 msgid "Default transfer type:"
 msgstr "Numatytas perdavimo tipas:"
 
-#: resources.h:135 resources.h:145
+#: resources.h:167 resources.h:177
 msgid "Delete selected files and folders"
 msgstr "Pašalinti pažymėtas bylas ir aplankus"
 
-#: ../src/interface/QueueView.cpp:570
+#: ../../locales/../src/interface/QueueView.cpp:570
 msgid "Direction"
 msgstr "Kryptis"
 
-#: ../src/engine/ControlSocket.cpp:232
+#: ../../locales/../src/engine/ControlSocket.cpp:229
 msgid "Directory listing successful"
 msgstr "Katalogų sąrašas gautas"
 
-#: resources.h:181
+#: resources.h:215
 msgid "Disconnect from server"
 msgstr "Atsijungti nuo serverio"
 
-#: ../src/engine/ftpcontrolsocket.cpp:97 ../src/engine/ControlSocket.cpp:102
-#: ../src/engine/ControlSocket.cpp:157
+#: ../../locales/../src/engine/ControlSocket.cpp:102
+#: ../../locales/../src/engine/ControlSocket.cpp:154
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:97
 msgid "Disconnected from server"
 msgstr "Atsijungta nuo serverio"
 
-#: ../src/interface/statuslinectrl.cpp:145 ../src/interface/QueueView.cpp:1100
+#: ../../locales/../src/interface/QueueView.cpp:1100
+#: ../../locales/../src/interface/statuslinectrl.cpp:145
 msgid "Disconnecting from previous server"
 msgstr "Atsijungti nuo ankstesnio serverio"
 
-#: resources.h:182
+#: resources.h:216
 msgid "Disconnects from the currently visible server"
 msgstr "Atsijungia nuo šiuo metu matomo serverio"
 
-#: resources.h:47 ../src/interface/sitemanager.cpp:604
-#: ../src/interface/sitemanager.cpp:792
+#: resources.h:159
+msgid "Display about dialog"
+msgstr ""
+
+#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:604
+#: ../../locales/../src/interface/sitemanager.cpp:792
 msgid "Dos"
 msgstr "Dos"
 
-#: resources.h:139
+#: resources.h:171
 msgid "Download selected files and folders"
 msgstr "Gauti pažymėtas bylas ir aplankus"
 
-#: resources.h:120
+#: resources.h:126
+#, fuzzy
+msgid "E&xecute"
+msgstr "Iš&eiti"
+
+#: resources.h:149
 msgid "E&xit"
 msgstr "Iš&eiti"
 
@@ -598,11 +683,11 @@ msgstr "Iš&eiti"
 msgid "Email:"
 msgstr "El. paštas:"
 
-#: resources.h:126
+#: resources.h:155
 msgid "Enter &custom command..."
 msgstr "Įveskite &savo komandą..."
 
-#: ../src/interface/Mainfrm.cpp:320
+#: ../../locales/../src/interface/Mainfrm.cpp:322
 msgid "Enter custom command"
 msgstr "Įveskite savo komandą"
 
@@ -610,7 +695,7 @@ msgstr "Įveskite savo komandą"
 msgid "Enter password"
 msgstr "Įveskite slaptažodį"
 
-#: resources.h:159
+#: resources.h:193
 msgid ""
 "Enter the address of the server.\n"
 "To specify the server protocol, prepend the host with the protocol "
@@ -625,7 +710,7 @@ msgstr ""
 "Taip pat formoje galima nurodyti pilną URL adresą protokolas://vartotojas:"
 "slaptažodis@mazgas:portas tokiu atveju kitų laukų reikšmės bus ignoruojamos."
 
-#: resources.h:163
+#: resources.h:197
 msgid ""
 "Enter the port on which the server listens.\n"
 "The default for FTP is 21, the default for SFTP is 22."
@@ -633,124 +718,147 @@ msgstr ""
 "Nurodykite portą, kuriuo serveris lauks užklausų.\n"
 "Numatytas FTP portas yra 21, naudojant SFTP numatytas portas yra 22."
 
-#: ../src/engine/transfersocket.cpp:333
+#: ../../locales/../src/engine/transfersocket.cpp:335
 #, c-format
 msgid "Error %d writing to socket"
 msgstr "Klaida %d rašant į lizdą (socket)"
 
-#: ../src/interface/Options.cpp:57 ../src/interface/sitemanager.cpp:158
-#: ../src/interface/sitemanager.cpp:246 ../src/interface/QueueView.cpp:1445
-#: ../src/interface/QueueView.cpp:1481
+#: ../../locales/../src/interface/Options.cpp:57
+#: ../../locales/../src/interface/QueueView.cpp:1445
+#: ../../locales/../src/interface/QueueView.cpp:1481
+#: ../../locales/../src/interface/sitemanager.cpp:158
+#: ../../locales/../src/interface/sitemanager.cpp:246
 msgid "Error loading xml file"
 msgstr "Klaida kraunant xml bylą"
 
-#: ../src/interface/sitemanager.cpp:271 ../src/interface/QueueView.cpp:1464
-#: ../src/interface/QueueView.cpp:1550
+#: ../../locales/../src/interface/QueueView.cpp:1464
+#: ../../locales/../src/interface/QueueView.cpp:1550
+#: ../../locales/../src/interface/sitemanager.cpp:271
 msgid "Error writing xml file"
 msgstr "Klaida rašant į xml bylą"
 
-#: ../src/interface/StatusView.cpp:65 ../src/interface/StatusView.cpp:109
+#: ../../locales/../src/interface/StatusView.cpp:65
+#: ../../locales/../src/interface/StatusView.cpp:109
 msgid "Error:"
 msgstr "Klaida:"
 
-#: resources.h:32 ../src/interface/sitemanager.cpp:582
-#: ../src/interface/sitemanager.cpp:726 ../src/interface/sitemanager.cpp:759
+#: resources.h:130
+msgid "Exe&cute"
+msgstr ""
+
+#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:582
+#: ../../locales/../src/interface/sitemanager.cpp:726
+#: ../../locales/../src/interface/sitemanager.cpp:759
 msgid "FTP"
 msgstr "FTP"
 
-#: ../src/interface/FileZilla.cpp:49
-#: ../src/interface/optionspage_language.cpp:64
+#: ../../locales/../src/interface/FileZilla.cpp:49
+#: ../../locales/../src/interface/optionspage_language.cpp:64
 msgid "Failed to change language"
 msgstr "Nepavyko pakeisti kalbos"
 
-#: ../src/engine/ftpcontrolsocket.cpp:524
-#: ../src/engine/ftpcontrolsocket.cpp:1547
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:532
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1559
 msgid ""
 "Failed to create listening socket for active mode transfer, trying passive "
 "mode"
-msgstr "Nepavyko sukurti klausymo lizdo aktyviam bylų perdavimui, bandau pasyvų rėžimą"
+msgstr ""
+"Nepavyko sukurti klausymo lizdo aktyviam bylų perdavimui, bandau pasyvų "
+"rėžimą"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1256
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1268
 #, c-format
 msgid "Failed to open \"%s\" for appending / writing"
 msgstr "Nepavyko atidaryti „%s“ pildymui/rašymui"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1281
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1293
 #, c-format
 msgid "Failed to open \"%s\" for reading"
 msgstr "Nepavyko atidaryti „%s“ skaitymui"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1267
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1279
 #, c-format
 msgid "Failed to open \"%s\" for writing"
 msgstr "Nepavyko atidaryti „%s“ rašymui"
 
-#: ../src/engine/ControlSocket.cpp:221
+#: ../../locales/../src/engine/ControlSocket.cpp:218
 msgid "Failed to retrieve directory listing"
 msgstr "Nepavyko gauti katalogų sąrašo"
 
-#: ../src/interface/FileZilla.cpp:49
-#: ../src/interface/optionspage_language.cpp:64
+#: ../../locales/../src/interface/FileZilla.cpp:49
+#: ../../locales/../src/interface/optionspage_language.cpp:64
 #, c-format
 msgid "Failed to set language to %s, using default system language"
 msgstr "Naudojant numatytą sistemos kalbą, nepavyksta nustatyti kalbą į %s, "
 
-#: ../src/interface/optionspage.cpp:6
+#: ../../locales/../src/interface/optionspage.cpp:6
 msgid "Failed to validate settings"
 msgstr "Nepavyko patvirtini nuostatų"
 
-#: ../src/interface/LocalListView.cpp:501
-#: ../src/interface/LocalListView.cpp:519
-#: ../src/interface/LocalListView.cpp:523
-#: ../src/interface/RemoteListView.cpp:518
-#: ../src/interface/RemoteListView.cpp:536
-#: ../src/interface/RemoteListView.cpp:540
+#: ../../locales/../src/interface/LocalListView.cpp:501
+#: ../../locales/../src/interface/LocalListView.cpp:519
+#: ../../locales/../src/interface/LocalListView.cpp:523
+#: ../../locales/../src/interface/RemoteListView.cpp:523
+#: ../../locales/../src/interface/RemoteListView.cpp:541
+#: ../../locales/../src/interface/RemoteListView.cpp:545
 msgid "File"
 msgstr "Byla"
 
-#: ../src/interface/settingsdialog.cpp:74
+#: ../../locales/../src/interface/settingsdialog.cpp:74
 msgid "File Types"
 msgstr "Bylų tipai"
 
-#: ../src/engine/ControlSocket.cpp:235
+#: ../../locales/../src/interface/RemoteListView.cpp:1151
+#, fuzzy
+msgid "File exists"
+msgstr "Bylų tipai"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:232
 msgid "File transfer successful"
 msgstr "Byla perduota sėkmingai"
 
-#: ../src/interface/FileZilla.cpp:176 ../src/interface/Mainfrm.cpp:360
+#: ../../locales/../src/interface/FileZilla.cpp:176
+#: ../../locales/../src/interface/Mainfrm.cpp:362
 msgid "FileZilla Error"
 msgstr "FileZilla klaida"
 
-#: ../src/interface/LocalListView.cpp:58
-#: ../src/interface/RemoteListView.cpp:60
+#: ../../locales/../src/interface/LocalListView.cpp:58
+#: ../../locales/../src/interface/RemoteListView.cpp:65
 msgid "Filename"
 msgstr "Bylos pavadinimas"
 
-#: ../src/interface/asyncrequestqueue.cpp:81
+#: ../../locales/../src/interface/RemoteListView.cpp:1136
+#, fuzzy
+msgid "Filename invalid"
+msgstr "Bylos pavadinimas nepakeistas"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:81
 msgid "Filename unchanged"
 msgstr "Bylos pavadinimas nepakeistas"
 
-#: ../src/interface/LocalListView.cpp:1144
+#: ../../locales/../src/interface/LocalListView.cpp:1144
 msgid "Filenames may not contain any of the following characters: / * ? < > |"
 msgstr "Bylų pavadinimai negali būti sudaryti iš šių simbolių: / * ? < > |"
 
-#: ../src/interface/LocalListView.cpp:1109
+#: ../../locales/../src/interface/LocalListView.cpp:1109
 msgid ""
 "Filenames may not contain any of the following characters: / \\ : * ? \" < > "
 "|"
-msgstr "Bylų pavadinimai negali būti sudaryti iš šių simbolių: / \\ : * ? \" < > |"
+msgstr ""
+"Bylų pavadinimai negali būti sudaryti iš šių simbolių: / \\ : * ? \" < > |"
 
-#: ../src/interface/LocalListView.cpp:59
-#: ../src/interface/RemoteListView.cpp:61
+#: ../../locales/../src/interface/LocalListView.cpp:59
+#: ../../locales/../src/interface/RemoteListView.cpp:66
 msgid "Filesize"
 msgstr "Bylos dydis"
 
-#: ../src/interface/LocalListView.cpp:60
-#: ../src/interface/RemoteListView.cpp:62
+#: ../../locales/../src/interface/LocalListView.cpp:60
+#: ../../locales/../src/interface/RemoteListView.cpp:67
 msgid "Filetype"
 msgstr "Bylos tipas"
 
-#: ../src/interface/LocalListView.cpp:523
-#: ../src/interface/RemoteListView.cpp:540
+#: ../../locales/../src/interface/LocalListView.cpp:523
+#: ../../locales/../src/interface/RemoteListView.cpp:545
 msgid "Folder"
 msgstr "Aplankas"
 
@@ -758,21 +866,30 @@ msgstr "Aplankas"
 msgid "General"
 msgstr "Pagrindinis"
 
-#: resources.h:151
+#: resources.h:123
+#, fuzzy
+msgid "Group permissions"
+msgstr "Teisės"
+
+#: resources.h:185
 msgid "H&igh"
 msgstr "Au&kštis"
 
-#: ../src/interface/QueueView.cpp:719
+#: ../../locales/../src/interface/QueueView.cpp:719
 msgid "High"
 msgstr "Aukštis"
 
-#: ../src/interface/QueueView.cpp:721
+#: ../../locales/../src/interface/QueueView.cpp:721
 msgid "Highest"
 msgstr "Aukščiausias"
 
-#: ../src/interface/optionspage_passive.cpp:63
+#: ../../locales/../src/interface/optionspage_passive.cpp:63
 msgid "Highest available port has to be a number between 1 and 65535."
 msgstr "Didžiausias galimas portas turi būti skaičius tarp 1 ir 65535."
+
+#: resources.h:139
+msgid "Homepage:"
+msgstr ""
 
 #: resources.h:67
 msgid "Host:"
@@ -816,37 +933,41 @@ msgstr ""
 "Jei jums nepavyksta gauti aplankų sąrašo ar persiųsti bylas,\n"
 "pamėginkite perjungti pasyvios veiksenos nuostatą."
 
-#: resources.h:37 ../src/interface/sitemanager.cpp:592
-#: ../src/interface/sitemanager.cpp:775
+#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:592
+#: ../../locales/../src/interface/sitemanager.cpp:775
 msgid "Interactive"
 msgstr "Interaktyviai"
 
-#: ../src/engine/ControlSocket.cpp:343
+#: ../../locales/../src/engine/ControlSocket.cpp:340
 msgid "Interrupted by user"
 msgstr "Nutraukė vartotojas"
 
-#: ../src/interface/LocalListView.cpp:1109
-#: ../src/interface/LocalListView.cpp:1144
+#: ../../locales/../src/interface/LocalListView.cpp:1109
+#: ../../locales/../src/interface/LocalListView.cpp:1144
 msgid "Invalid filename"
 msgstr "Blogas bylos pavadinimas"
 
-#: ../src/engine/ControlSocket.cpp:140
+#: ../../locales/../src/engine/ControlSocket.cpp:137
 msgid "Invalid hostname or host not found"
 msgstr "Blogas mazgo pavadinimas arba mazgas nerastas"
 
-#: ../src/engine/server.cpp:83 ../src/engine/server.cpp:101
+#: ../../locales/../src/engine/server.cpp:83
+#: ../../locales/../src/engine/server.cpp:101
 msgid "Invalid port given. The port has to be a value from 1 to 65535."
 msgstr "Pateiktas netinkamas portas. Portas gali būti nuo 1 iki 65535."
 
-#: ../src/engine/server.cpp:29
-msgid "Invalid protocol specified. Only valid protocol is ftp:// at the moment."
-msgstr "Pateiktas netinkamas protokolas. Vienintelis tinkamas protokolas šiuo metu yra ftp://."
+#: ../../locales/../src/engine/server.cpp:29
+msgid ""
+"Invalid protocol specified. Only valid protocol is ftp:// at the moment."
+msgstr ""
+"Pateiktas netinkamas protokolas. Vienintelis tinkamas protokolas šiuo metu "
+"yra ftp://."
 
-#: ../src/engine/server.cpp:51
+#: ../../locales/../src/engine/server.cpp:51
 msgid "Invalid username given."
 msgstr "Netinkamas vartotojo vardas"
 
-#: resources.h:154
+#: resources.h:188
 msgid "L&owest"
 msgstr "&Mažiausias"
 
@@ -854,7 +975,7 @@ msgstr "&Mažiausias"
 msgid "L&owest available port:"
 msgstr "&Mažiausias galimas portas:"
 
-#: resources.h:111 ../src/interface/settingsdialog.cpp:76
+#: resources.h:111 ../../locales/../src/interface/settingsdialog.cpp:76
 msgid "Language"
 msgstr "Kalba"
 
@@ -862,7 +983,7 @@ msgstr "Kalba"
 msgid "Large icons"
 msgstr "Dideli ženkliukai"
 
-#: ../src/interface/LocalListView.cpp:61
+#: ../../locales/../src/interface/LocalListView.cpp:61
 msgid "Last modified"
 msgstr "Paskutinį kartą redaguotas"
 
@@ -870,28 +991,29 @@ msgstr "Paskutinį kartą redaguotas"
 msgid "Limit local ports"
 msgstr "Riboti lokalių portų naudojimą"
 
-#: ../src/interface/StatusView.cpp:84 ../src/interface/StatusView.cpp:120
+#: ../../locales/../src/interface/StatusView.cpp:84
+#: ../../locales/../src/interface/StatusView.cpp:120
 msgid "Listing:"
 msgstr "Sąrašas:"
 
-#: ../src/interface/viewheader.cpp:246
+#: ../../locales/../src/interface/viewheader.cpp:246
 msgid "Local site:"
 msgstr "Vietinis serveris:"
 
-#: ../src/interface/QueueView.cpp:714
+#: ../../locales/../src/interface/QueueView.cpp:714
 msgid "Low"
 msgstr "Mažas"
 
-#: ../src/interface/QueueView.cpp:712
+#: ../../locales/../src/interface/QueueView.cpp:712
 msgid "Lowest"
 msgstr "Mažiausias"
 
-#: ../src/interface/optionspage_passive.cpp:52
+#: ../../locales/../src/interface/optionspage_passive.cpp:52
 msgid "Lowest available port has to be a number between 1 and 65535."
 msgstr "Mažiausias galimas portas turi būti skaičius tarp 1 ir 65535."
 
-#: resources.h:46 ../src/interface/sitemanager.cpp:608
-#: ../src/interface/sitemanager.cpp:795
+#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:608
+#: ../../locales/../src/interface/sitemanager.cpp:795
 msgid "MVS"
 msgstr "MVS"
 
@@ -903,14 +1025,14 @@ msgstr "Vidutiniai ženkliukai"
 msgid "Minutes"
 msgstr "Minutės"
 
-#: ../src/interface/sitemanager.cpp:144
+#: ../../locales/../src/interface/sitemanager.cpp:144
 msgid "My Sites"
 msgstr "Mano serveriai"
 
-#: ../src/interface/optionspage_themes.cpp:58
-#: ../src/interface/optionspage_themes.cpp:60
-#: ../src/interface/optionspage_themes.cpp:201
-#: ../src/interface/optionspage_themes.cpp:203
+#: ../../locales/../src/interface/optionspage_themes.cpp:58
+#: ../../locales/../src/interface/optionspage_themes.cpp:60
+#: ../../locales/../src/interface/optionspage_themes.cpp:201
+#: ../../locales/../src/interface/optionspage_themes.cpp:203
 msgid "N/a"
 msgstr "Nėra"
 
@@ -922,47 +1044,51 @@ msgstr "Pavadinimas:"
 msgid "New &Folder"
 msgstr "Naujas &aplankas"
 
-#: ../src/interface/RemoteListView.cpp:757
-#: ../src/interface/sitemanager.cpp:346 ../src/interface/sitemanager.cpp:369
+#: ../../locales/../src/interface/RemoteListView.cpp:762
+#: ../../locales/../src/interface/sitemanager.cpp:346
+#: ../../locales/../src/interface/sitemanager.cpp:369
 msgid "New folder"
 msgstr "Naujas aplankas"
 
-#: ../src/interface/sitemanager.cpp:512 ../src/interface/sitemanager.cpp:535
+#: ../../locales/../src/interface/sitemanager.cpp:512
+#: ../../locales/../src/interface/sitemanager.cpp:535
 msgid "New site"
 msgstr "Naujas serveris"
 
-#: ../src/engine/server.cpp:14 ../src/engine/server.cpp:76
-#: ../src/engine/server.cpp:108
+#: ../../locales/../src/engine/server.cpp:14
+#: ../../locales/../src/engine/server.cpp:76
+#: ../../locales/../src/engine/server.cpp:108
 msgid "No host given, please enter a host."
 msgstr "Nenurodytas mazgas, prašau nurodyti mazgą."
 
-#: ../src/interface/optionspage_themes.cpp:166
+#: ../../locales/../src/interface/optionspage_themes.cpp:166
 msgid "No images available"
 msgstr "Nėra paveikslėlių"
 
-#: ../src/interface/themeprovider.cpp:77
+#: ../../locales/../src/interface/themeprovider.cpp:77
 msgid "No themes in themes.xml"
 msgstr "Byloje themes.xml nėra temų"
 
-#: resources.h:35 ../src/interface/sitemanager.cpp:560
-#: ../src/interface/sitemanager.cpp:588 ../src/interface/sitemanager.cpp:769
-#: ../src/interface/QueueView.cpp:717
+#: resources.h:35 ../../locales/../src/interface/QueueView.cpp:717
+#: ../../locales/../src/interface/sitemanager.cpp:560
+#: ../../locales/../src/interface/sitemanager.cpp:588
+#: ../../locales/../src/interface/sitemanager.cpp:769
 msgid "Normal"
 msgstr "Normalus"
 
-#: resources.h:19 resources.h:115
+#: resources.h:19 resources.h:115 resources.h:134 resources.h:145
 msgid "OK"
 msgstr "Gerai"
 
-#: resources.h:165 resources.h:166
+#: resources.h:199 resources.h:200
 msgid "Open the Site Manager"
 msgstr "Atidaryti serverių tvarkyklę"
 
-#: resources.h:124
+#: resources.h:153
 msgid "Open the settings dialog of FileZilla"
 msgstr "Atidaro FileZilla nuostatų dialogą"
 
-#: resources.h:119
+#: resources.h:148
 msgid "Opens the Site Manager"
 msgstr "Atidaro serverių tvarkyklę"
 
@@ -970,11 +1096,16 @@ msgstr "Atidaro serverių tvarkyklę"
 msgid "Overwrite &if newer"
 msgstr "Perrašyti je&i naujesnis"
 
-#: ../src/interface/RemoteListView.cpp:66
+#: ../../locales/../src/interface/RemoteListView.cpp:71
 msgid "Owner / Group"
 msgstr "Savininkas / Grupė"
 
-#: resources.h:39 resources.h:161
+#: resources.h:119
+#, fuzzy
+msgid "Owner permissions"
+msgstr "Teisės"
+
+#: resources.h:39 resources.h:195
 msgid "Pass&word:"
 msgstr "Slap&tažodis:"
 
@@ -982,15 +1113,25 @@ msgstr "Slap&tažodis:"
 msgid "Passive Mode"
 msgstr "Pasyvi veiksena"
 
-#: ../src/interface/RemoteListView.cpp:65
+#: ../../locales/../src/interface/RemoteListView.cpp:70
 msgid "Permissions"
 msgstr "Teisės"
+
+#: ../../locales/../src/interface/chmoddialog.cpp:40
+#, c-format
+msgid "Plase select the new attributes for the directory \"%s\"."
+msgstr ""
+
+#: ../../locales/../src/interface/chmoddialog.cpp:29
+#, c-format
+msgid "Plase select the new attributes for the file \"%s\"."
+msgstr ""
 
 #: resources.h:65
 msgid "Please enter a password for this server:"
 msgstr "Prašau įvesti šio serverio slaptažodį:"
 
-#: ../src/interface/Mainfrm.cpp:320
+#: ../../locales/../src/interface/Mainfrm.cpp:322
 msgid ""
 "Please enter raw FTP command.\n"
 "Using raw ftp commands will clear the directory cache."
@@ -998,7 +1139,7 @@ msgstr ""
 "Įveskite gryną FTP komandą.\n"
 "Grynų ftp komandų naudojamas išvalo aplankų talpyklą (cache)."
 
-#: ../src/interface/RemoteListView.cpp:743
+#: ../../locales/../src/interface/RemoteListView.cpp:748
 msgid "Please enter the name of the directory which should be created:"
 msgstr "Nurodykite kuriamo aplanko pavadinimą:"
 
@@ -1006,87 +1147,125 @@ msgstr "Nurodykite kuriamo aplanko pavadinimą:"
 msgid "Please select an action:"
 msgstr "Prašau nurodyti veiksmą:"
 
+#: ../../locales/../src/interface/chmoddialog.cpp:43
+msgid "Please select the new attributes for the selected directories."
+msgstr ""
+
+#: ../../locales/../src/interface/chmoddialog.cpp:46
+#, fuzzy
+msgid ""
+"Please select the new attributes for the selected files and directories."
+msgstr "Ar tikrai pašalinti visas pažymėtas bylas ir aplankus?"
+
+#: ../../locales/../src/interface/chmoddialog.cpp:32
+msgid "Please select the new attributes for the selected files."
+msgstr ""
+
 #: resources.h:107
 msgid "Preview"
 msgstr "Peržiūra"
 
-#: ../src/interface/QueueView.cpp:573
+#: ../../locales/../src/interface/QueueView.cpp:573
 msgid "Priority"
 msgstr "Prioritetas"
 
-#: resources.h:148
+#: resources.h:182
 msgid "Process &Queue"
 msgstr "Vykdyti &eilę"
 
-#: ../src/interface/QueueView.cpp:1312
+#: resources.h:127
+#, fuzzy
+msgid "Public permissions"
+msgstr "Teisės"
+
+#: ../../locales/../src/interface/QueueView.cpp:1312
 #, c-format
 msgid "Queue: %s%d KB"
 msgstr "Eilė: %s%d KB"
 
-#: ../src/interface/QueueView.cpp:1307
+#: ../../locales/../src/interface/QueueView.cpp:1307
 #, c-format
 msgid "Queue: %s%d MB"
 msgstr "Eilė: %s%d MB"
 
-#: ../src/interface/QueueView.cpp:1315
+#: ../../locales/../src/interface/QueueView.cpp:1315
 #, c-format
 msgid "Queue: %s%d bytes"
 msgstr "Eilė: %s%d baitų"
 
-#: ../src/interface/QueueView.cpp:1303
+#: ../../locales/../src/interface/QueueView.cpp:1303
 msgid "Queue: empty"
 msgstr "Eilė: tuščia"
+
+#: resources.h:124
+#, fuzzy
+msgid "Re&ad"
+msgstr "Pervadi&nti"
 
 #: resources.h:14
 msgid "Re&name"
 msgstr "Pervadi&nti"
 
-#: ../src/interface/Mainfrm.cpp:502
+#: resources.h:128
+msgid "Rea&d"
+msgstr ""
+
+#: ../../locales/../src/interface/Mainfrm.cpp:504
 msgid "Really cancel current operation?"
 msgstr "Tikrai atšaukti dabartinę operaciją?"
 
-#: ../src/interface/LocalListView.cpp:883
-#: ../src/interface/RemoteListView.cpp:804
+#: ../../locales/../src/interface/LocalListView.cpp:883
+#: ../../locales/../src/interface/RemoteListView.cpp:809
 msgid "Really delete all selected files and/or directories?"
 msgstr "Ar tikrai pašalinti visas pažymėtas bylas ir aplankus?"
 
-#: resources.h:183 resources.h:184
+#: resources.h:133
+msgid "Rec&urse into subdirectories"
+msgstr ""
+
+#: resources.h:217 resources.h:218
 msgid "Reconnects to the last used server"
 msgstr "Prisijungs prie paskutinio naudoto serverio"
 
-#: resources.h:175 resources.h:176
+#: resources.h:209 resources.h:210
 msgid "Refresh the file and folder lists"
 msgstr "Atnaujinti bylų ir katalogų sąrašą"
 
-#: ../src/interface/QueueView.cpp:571
+#: ../../locales/../src/interface/QueueView.cpp:571
 msgid "Remote file"
 msgstr "Nutolusi bylą"
 
-#: ../src/interface/viewheader.cpp:348
+#: ../../locales/../src/interface/viewheader.cpp:348
 msgid "Remote site:"
 msgstr "Nutolęs serveris:"
 
-#: ../src/interface/asyncrequestqueue.cpp:69
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:69
 msgid "Rename file"
 msgstr "Pervadinti bylą"
 
-#: resources.h:137 resources.h:147
+#: resources.h:169 resources.h:179
 msgid "Rename selected files and folders"
 msgstr "Pervadinti pažymėtas bylas ir aplankus"
 
-#: ../src/interface/StatusView.cpp:73 ../src/interface/StatusView.cpp:114
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2339
+#, c-format
+msgid "Renaming '%s' to '%s'"
+msgstr ""
+
+#: ../../locales/../src/interface/StatusView.cpp:73
+#: ../../locales/../src/interface/StatusView.cpp:114
 msgid "Response:"
 msgstr "Atsakymas:"
 
-#: ../src/engine/ftpcontrolsocket.cpp:423
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:429
 msgid "Retrieving directory listing..."
 msgstr "Gaunu aplankų sąrašą..."
 
-#: ../src/interface/QueueView.cpp:1370
+#: ../../locales/../src/interface/QueueView.cpp:1370
 msgid "Scanning for files to add to queue"
 msgstr "Ieškau bylų, kurios bus pridėtos į eilę"
 
-#: ../src/interface/QueueView.cpp:1372
+#: ../../locales/../src/interface/QueueView.cpp:1372
 msgid "Scanning for files to upload"
 msgstr "Ieškau bylų išsiuntimui"
 
@@ -1102,11 +1281,11 @@ msgstr "Nurodykite elementą:"
 msgid "Select Theme"
 msgstr "Nurodykite temą"
 
-#: resources.h:127
+#: resources.h:156
 msgid "Send custom command to the server otherwise not available"
 msgstr "Siųsti serveriui kitą komandą, priešingu atveju nėra"
 
-#: ../src/interface/QueueView.cpp:569
+#: ../../locales/../src/interface/QueueView.cpp:569
 msgid "Server / Local file"
 msgstr "Serverio/lokali byla"
 
@@ -1114,9 +1293,14 @@ msgstr "Serverio/lokali byla"
 msgid "Server&type:"
 msgstr "Serverio &tipas:"
 
-#: resources.h:149
+#: resources.h:183
 msgid "Set &Priority"
 msgstr "Nustatyti &prioritetą"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2453
+#, c-format
+msgid "Set permissions of '%s' to '%s'"
+msgstr ""
 
 #: resources.h:74
 msgid "Settings"
@@ -1126,28 +1310,29 @@ msgstr "Nuostatos"
 msgid "Site Manager"
 msgstr "Serverių tvarkyklė"
 
-#: ../src/interface/sitemanager.cpp:44
+#: ../../locales/../src/interface/sitemanager.cpp:44
 msgid "Site Manager already open"
 msgstr "Serverių tvarkyklė jau atidaryta"
 
-#: ../src/interface/QueueView.cpp:572
+#: ../../locales/../src/interface/QueueView.cpp:572
 msgid "Size"
 msgstr "Dydis"
 
-#: ../src/interface/fileexistsdlg.cpp:50 ../src/interface/fileexistsdlg.cpp:74
-#: ../src/interface/fileexistsdlg.cpp:106
-#: ../src/interface/fileexistsdlg.cpp:130
+#: ../../locales/../src/interface/fileexistsdlg.cpp:50
+#: ../../locales/../src/interface/fileexistsdlg.cpp:74
+#: ../../locales/../src/interface/fileexistsdlg.cpp:106
+#: ../../locales/../src/interface/fileexistsdlg.cpp:130
 msgid "Size unknown"
 msgstr "Dydis nežinomas"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1844
-#: ../src/engine/ftpcontrolsocket.cpp:1919
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1856
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1931
 #, c-format
 msgid "Skipping download of %s"
 msgstr "Praleidžiu bylos %s gavimą"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1848
-#: ../src/engine/ftpcontrolsocket.cpp:1923
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1860
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1935
 #, c-format
 msgid "Skipping upload of %s"
 msgstr "Praleidžiu bylos %s siuntimą"
@@ -1156,21 +1341,22 @@ msgstr "Praleidžiu bylos %s siuntimą"
 msgid "Small icons"
 msgstr "Maži ženkliukai"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1021
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1033
 #, c-format
 msgid "Starting download of %s"
 msgstr "Pradedu bylos %s gavimą"
 
-#: ../src/engine/ftpcontrolsocket.cpp:1025
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1037
 #, c-format
 msgid "Starting upload of %s"
 msgstr "Pradedu bylos %s siuntimą"
 
-#: ../src/interface/QueueView.cpp:574
+#: ../../locales/../src/interface/QueueView.cpp:574
 msgid "Status"
 msgstr "Būsena"
 
-#: ../src/interface/StatusView.cpp:88 ../src/interface/StatusView.cpp:123
+#: ../../locales/../src/interface/StatusView.cpp:88
+#: ../../locales/../src/interface/StatusView.cpp:123
 msgid "Status:"
 msgstr "Būsena:"
 
@@ -1178,22 +1364,28 @@ msgstr "Būsena:"
 msgid "Target file already exists"
 msgstr "Tikslo byla jau yra"
 
-#: ../src/interface/sitemanager.cpp:43
+#: ../../locales/../src/interface/RemoteListView.cpp:1151
+#, fuzzy
+msgid "Target filename already exists, really continue?"
+msgstr "Tikslo byla jau yra"
+
+#: ../../locales/../src/interface/sitemanager.cpp:43
 msgid ""
 "The Site Manager is opened in another instance of FileZilla 3.\n"
 "Do you want to continue? Any changes made in the Site Manager won't be saved "
 "then."
 msgstr ""
 "Serverių tvarkyklė jau atidaryta kitoje FileZilla instancijoje.\n"
-"Ar norite tęsti? Tokiu atveju bet kokie serverių tvarkyklės pakeitimai nebus išsaugoti"
+"Ar norite tęsti? Tokiu atveju bet kokie serverių tvarkyklės pakeitimai nebus "
+"išsaugoti"
 
-#: ../src/interface/optionspage_filetype.cpp:158
-#, c-format
-msgid "The extenstion '%s' does already exist in the list"
+#: ../../locales/../src/interface/optionspage_filetype.cpp:158
+#, fuzzy, c-format
+msgid "The extension '%s' does already exist in the list"
 msgstr "Plėtinys „%s“ jau yra sąraše"
 
-#: ../src/interface/asyncrequestqueue.cpp:59
-#: ../src/interface/asyncrequestqueue.cpp:66
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:59
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:66
 #, c-format
 msgid ""
 "The file %s already exists.\n"
@@ -1202,11 +1394,13 @@ msgstr ""
 "Byla %s jau yra.\n"
 "Prašau nurodyti kitą pavadinimą:"
 
-#: ../src/interface/optionspage_passive.cpp:70
+#: ../../locales/../src/interface/optionspage_passive.cpp:70
 msgid ""
 "The lowest available port has to be less or equal than the highest available "
 "port."
-msgstr "Mažiausias galimas portas turi būti mažesnis arba lygus didžiausiam galimam portui."
+msgstr ""
+"Mažiausias galimas portas turi būti mažesnis arba lygus didžiausiam galimam "
+"portui."
 
 #: resources.h:2
 msgid ""
@@ -1216,43 +1410,45 @@ msgstr ""
 "Tikslo byla jau yra.\n"
 "Ar norėtumėte perrašyti bylą"
 
-#: ../src/interface/themeprovider.cpp:58 ../src/interface/themeprovider.cpp:77
+#: ../../locales/../src/interface/themeprovider.cpp:58
+#: ../../locales/../src/interface/themeprovider.cpp:77
 msgid "Theme error"
 msgstr "Temos klaida"
 
-#: ../src/interface/settingsdialog.cpp:75
+#: ../../locales/../src/interface/settingsdialog.cpp:75
 msgid "Themes"
 msgstr "Temos"
 
-#: ../src/interface/RemoteListView.cpp:64
+#: ../../locales/../src/interface/RemoteListView.cpp:69
 msgid "Time"
 msgstr "Laikas"
 
-#: resources.h:177 resources.h:178
+#: resources.h:211 resources.h:212
 msgid "Toggles processing of the transfer queue"
 msgstr "Perjungia siuntimų eilės vykdymą"
 
-#: resources.h:169 resources.h:170
+#: resources.h:203 resources.h:204
 msgid "Toggles the display of the local directory tree"
 msgstr "Perjungia vietinio aplankų medžio rodymą"
 
-#: resources.h:167 resources.h:168
+#: resources.h:201 resources.h:202
 msgid "Toggles the display of the message log"
 msgstr "Perjungia pranešimų žurnalo rodymą"
 
-#: resources.h:171 resources.h:172
+#: resources.h:205 resources.h:206
 msgid "Toggles the display of the remote directory tree"
 msgstr "Perjungia nutolusio aplankų medžio rodymą"
 
-#: resources.h:173 resources.h:174
+#: resources.h:207 resources.h:208
 msgid "Toggles the display of the transfer queue"
 msgstr "Perjungia siuntimų sąrašo rodymą"
 
-#: ../src/interface/StatusView.cpp:80 ../src/interface/StatusView.cpp:117
+#: ../../locales/../src/interface/StatusView.cpp:80
+#: ../../locales/../src/interface/StatusView.cpp:117
 msgid "Trace:"
 msgstr "Pėdsakas:"
 
-#: ../src/interface/settingsdialog.cpp:73
+#: ../../locales/../src/interface/settingsdialog.cpp:73
 msgid "Transfer Mode"
 msgstr "Siuntimo būdas:"
 
@@ -1260,13 +1456,15 @@ msgstr "Siuntimo būdas:"
 msgid "Transfer settings"
 msgstr "Siuntimų nuostatos"
 
-#: ../src/interface/statuslinectrl.cpp:154 ../src/interface/QueueView.cpp:1136
+#: ../../locales/../src/interface/QueueView.cpp:1136
+#: ../../locales/../src/interface/statuslinectrl.cpp:154
 msgid "Transferring"
 msgstr "Siunčiama"
 
 #: resources.h:89
 msgid "Treat dotfiles (filenames starting with a dot) as Ascii files"
-msgstr "Bylas, kurių pavadinimas prasideda tašu, interpretuoti kaip Ascii bylas"
+msgstr ""
+"Bylas, kurių pavadinimas prasideda tašu, interpretuoti kaip Ascii bylas"
 
 #: resources.h:88
 msgid "Treat files &without extention as Ascii file"
@@ -1276,12 +1474,12 @@ msgstr "Bylas &be plėtinio interpretuoti kaip Ascii bylas"
 msgid "Treat the &following filetypes as Ascii files:"
 msgstr "Š&ias bylas interpretuoti kaip Ascii bylas:"
 
-#: resources.h:44 ../src/interface/sitemanager.cpp:602
-#: ../src/interface/sitemanager.cpp:789
+#: resources.h:44 ../../locales/../src/interface/sitemanager.cpp:602
+#: ../../locales/../src/interface/sitemanager.cpp:789
 msgid "Unix"
 msgstr "Unix"
 
-#: resources.h:129
+#: resources.h:161
 msgid "Upload selected files and folders"
 msgstr "Išsiųsti pažymėtas bylas ir aplankus"
 
@@ -1289,37 +1487,53 @@ msgstr "Išsiųsti pažymėtas bylas ir aplankus"
 msgid "User:"
 msgstr "Vartotojas:"
 
-#: resources.h:45 ../src/interface/sitemanager.cpp:606
-#: ../src/interface/sitemanager.cpp:798
+#: resources.h:45 ../../locales/../src/interface/sitemanager.cpp:606
+#: ../../locales/../src/interface/sitemanager.cpp:798
 msgid "VMS"
 msgstr "VMS"
 
-#: ../src/interface/QueueView.cpp:1335
+#: resources.h:125
+#, fuzzy
+msgid "W&rite"
+msgstr "&Perrašyti"
+
+#: ../../locales/../src/interface/QueueView.cpp:1335
 msgid "Waiting"
 msgstr "Laukiu"
 
-#: ../src/interface/statuslinectrl.cpp:148
+#: ../../locales/../src/interface/statuslinectrl.cpp:148
 msgid "Waiting for transfer to be canceled"
 msgstr "Laukiu kol siuntimas bus atšauktas"
 
-#: ../src/interface/asyncrequestqueue.cpp:81
+#: resources.h:129
+msgid "Wr&ite"
+msgstr ""
+
+#: resources.h:132
+msgid ""
+"You can use an x at any position to keep the permission the original files "
+"have."
+msgstr ""
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:81
 msgid "You did not enter a new name for the file. Overwrite the file instead?"
 msgstr "Jūs nenurodėte kitokio bylos pavadinimo. Perrašyti bylą?"
 
-#: ../src/interface/fileexistsdlg.cpp:48 ../src/interface/fileexistsdlg.cpp:72
-#: ../src/interface/fileexistsdlg.cpp:104
-#: ../src/interface/fileexistsdlg.cpp:128
+#: ../../locales/../src/interface/fileexistsdlg.cpp:48
+#: ../../locales/../src/interface/fileexistsdlg.cpp:72
+#: ../../locales/../src/interface/fileexistsdlg.cpp:104
+#: ../../locales/../src/interface/fileexistsdlg.cpp:128
 msgid "bytes"
 msgstr "baitai"
 
-#: ../src/interface/LocalListView.cpp:498
-#: ../src/interface/LocalListView.cpp:516
-#: ../src/interface/RemoteListView.cpp:515
-#: ../src/interface/RemoteListView.cpp:533
+#: ../../locales/../src/interface/LocalListView.cpp:498
+#: ../../locales/../src/interface/LocalListView.cpp:516
+#: ../../locales/../src/interface/RemoteListView.cpp:520
+#: ../../locales/../src/interface/RemoteListView.cpp:538
 msgid "file"
 msgstr "byla"
 
-#: ../src/interface/themeprovider.cpp:58
+#: ../../locales/../src/interface/themeprovider.cpp:58
 msgid "themes.xml missing, can not get theme data"
 msgstr "nėra bylos „themes.xls“, nepavyko gauti duomenų apie temas"
 
@@ -1327,3 +1541,9 @@ msgstr "nėra bylos „themes.xls“, nepavyko gauti duomenų apie temas"
 msgid "with the following file?"
 msgstr "su šia byla?"
 
+#~ msgid ""
+#~ "<description> is really long and longer and longest and hyperlong and "
+#~ "hyperlonger and hyperlongest"
+#~ msgstr ""
+#~ "<description> yra tikrai ilgas ir ilgesnis ir ilgiausias ir hyper ilgas "
+#~ "ir hyperilgesnis ir hyperilgiausias :)"
