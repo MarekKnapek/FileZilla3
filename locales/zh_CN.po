@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FZ 3\n"
-"POT-Creation-Date: 2005-05-09 23:12+0200\n"
-"PO-Revision-Date: 2005-05-09 15:22+0800\n"
+"POT-Creation-Date: 2005-05-12 21:08+0200\n"
+"PO-Revision-Date: 2005-05-11 11:30+0800\n"
 "Last-Translator: Emfox Zhou <emfox@zju.edu.cn>\n"
 "Language-Team: Emfox Zhou <emfox@zju.edu.cn>\n"
 "MIME-Version: 1.0\n"
@@ -48,7 +48,7 @@ msgstr "%s 字节 (%d.%d MB/s)"
 msgid "%s bytes (? B/s)"
 msgstr "%s 字节 (? B/s)"
 
-#: resources.h:158
+#: resources.h:160
 msgid "&About..."
 msgstr "关于(&A)..."
 
@@ -56,7 +56,7 @@ msgstr "关于(&A)..."
 msgid "&Active"
 msgstr "活动(&A)"
 
-#: resources.h:162 resources.h:172
+#: resources.h:164 resources.h:174
 msgid "&Add files to queue"
 msgstr "添加文件到队列"
 
@@ -84,11 +84,15 @@ msgstr "取消(&C)"
 msgid "&Connect"
 msgstr "连接(&C)"
 
-#: resources.h:190
+#: resources.h:192
 msgid "&Copy to clipboard"
 msgstr "复制到剪贴板(&C)"
 
-#: resources.h:164 resources.h:174
+#: resources.h:158
+msgid "&Crash"
+msgstr ""
+
+#: resources.h:166 resources.h:176
 msgid "&Create directory"
 msgstr "创建目录(&C)"
 
@@ -96,7 +100,7 @@ msgstr "创建目录(&C)"
 msgid "&Delete"
 msgstr "删除(&D)"
 
-#: resources.h:170
+#: resources.h:172
 msgid "&Download"
 msgstr "下载(&D)"
 
@@ -104,7 +108,7 @@ msgstr "下载(&D)"
 msgid "&Edit"
 msgstr "编辑(&E)"
 
-#: resources.h:189
+#: resources.h:191
 msgid "&Enter custom command..."
 msgstr "输入自定义命令(&E)"
 
@@ -120,7 +124,7 @@ msgstr "外部IP地址(&E):"
 msgid "&File"
 msgstr "文件(&F)"
 
-#: resources.h:180
+#: resources.h:182
 msgid "&File Attributes"
 msgstr "文件属性(&F)"
 
@@ -128,15 +132,15 @@ msgstr "文件属性(&F)"
 msgid "&Help"
 msgstr "帮助(&H)"
 
-#: resources.h:184
+#: resources.h:186
 msgid "&Highest"
 msgstr "最高(&H)"
 
 #: resources.h:97
 msgid "&Highest available port:"
-msgstr "最大可用端口(&H):"
+msgstr "最高可用端口(&H):"
 
-#: resources.h:29 resources.h:192
+#: resources.h:29 resources.h:194
 msgid "&Host:"
 msgstr "主机(&H):"
 
@@ -152,7 +156,7 @@ msgstr "限制同时使用连接数(&L)"
 msgid "&Logontype:"
 msgstr "登录类型(&L):"
 
-#: resources.h:187
+#: resources.h:189
 msgid "&Low"
 msgstr "低(&L)"
 
@@ -164,7 +168,7 @@ msgstr "最大连接数(&M):"
 msgid "&New Site"
 msgstr "新站点(&N)"
 
-#: resources.h:186
+#: resources.h:188
 msgid "&Normal"
 msgstr "普通(&N)"
 
@@ -188,11 +192,11 @@ msgstr "被动(&P)"
 msgid "&Password:"
 msgstr "密码(&P):"
 
-#: resources.h:30 resources.h:196
+#: resources.h:30 resources.h:198
 msgid "&Port:"
 msgstr "端口(&P):"
 
-#: resources.h:198
+#: resources.h:200
 msgid "&Quickconnect"
 msgstr "快速连接(&Q)"
 
@@ -208,7 +212,7 @@ msgstr "为本次会话记住密码(&R)"
 msgid "&Remove"
 msgstr "删除(&R)"
 
-#: resources.h:25 resources.h:168 resources.h:178
+#: resources.h:25 resources.h:170 resources.h:180
 msgid "&Rename"
 msgstr "改名(&R)"
 
@@ -244,7 +248,7 @@ msgstr "主题(&T):"
 msgid "&Transfer mode:"
 msgstr "传输模式(&T):"
 
-#: resources.h:160
+#: resources.h:162
 msgid "&Upload"
 msgstr "上传(&U)"
 
@@ -256,7 +260,7 @@ msgstr "使用被动模式(&U)"
 msgid "&User:"
 msgstr "用户(&U):"
 
-#: resources.h:194
+#: resources.h:196
 msgid "&Username:"
 msgstr "用户名(&U):"
 
@@ -293,7 +297,7 @@ msgstr "关于FileZilla"
 msgid "Active mode IP"
 msgstr "主动模式IP"
 
-#: resources.h:163 resources.h:173
+#: resources.h:165 resources.h:175
 msgid "Add selected files and folders to the transfer queue"
 msgstr "添加选中的文件和文件夹到传输队列"
 
@@ -328,8 +332,8 @@ msgstr "作者:"
 msgid "Automatic file type classification"
 msgstr "自动对文件进行分类"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:384
-#: ../../locales/../src/interface/Mainfrm.cpp:791
+#: ../../locales/../src/interface/Mainfrm.cpp:390
+#: ../../locales/../src/interface/Mainfrm.cpp:797
 msgid "Break current connection?"
 msgstr "中断当前连接？"
 
@@ -347,10 +351,11 @@ msgid ""
 "mode. If you want to limit FileZilla to use only a small range of ports,\n"
 "please enter the port range below."
 msgstr ""
-"默认情况下主动模式可以使用任何可用的本地端口来进行传输。 如果你想限制让\n"
-"FileZilla只使用一个小范围内的端口，那就在下面填入端口范围。"
+"默认情况下主动模式可以使用任何可用的本地端口来进行传输。如果\n"
+"你想限制让FileZilla只使用一个小范围内的端口，那就在下面填入端\n"
+"口范围。"
 
-#: resources.h:191
+#: resources.h:193
 msgid "C&lear all"
 msgstr "全部清除(&C)"
 
@@ -371,11 +376,11 @@ msgstr "无法写数据到文件。"
 msgid "Cancel"
 msgstr "取消(&C)"
 
-#: resources.h:213
+#: resources.h:215
 msgid "Cancel current operation"
 msgstr "取消当前操作"
 
-#: resources.h:214
+#: resources.h:216
 msgid "Cancels the current operation"
 msgstr "取消当前操作"
 
@@ -387,11 +392,11 @@ msgstr "无法从资源文件导入快速连接栏"
 msgid "Cannot load main menu from resource file"
 msgstr "无法从资源文件导入主菜单"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:471
+#: ../../locales/../src/interface/Mainfrm.cpp:477
 msgid "Cannot load toolbar from resource file"
 msgstr "无法从资源文件导入工具栏"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1136
+#: ../../locales/../src/interface/RemoteListView.cpp:1008
 msgid "Cannot rename file"
 msgstr "重命名文件失败"
 
@@ -403,10 +408,9 @@ msgstr "回应："
 msgid "Change file attributes"
 msgstr "改变文件属性"
 
-#: resources.h:181
-#, fuzzy
+#: resources.h:183
 msgid "Change the file permissions."
-msgstr "改变文件权限"
+msgstr "改变文件权限。"
 
 #: ../../locales/../src/interface/sitemanager.cpp:672
 msgid "Choose the default local directory"
@@ -433,12 +437,12 @@ msgstr "编译使用："
 msgid "Compiler flags:"
 msgstr "编译参数："
 
-#: ../../locales/../src/interface/LocalListView.cpp:883
-#: ../../locales/../src/interface/RemoteListView.cpp:809
+#: ../../locales/../src/interface/LocalListView.cpp:743
+#: ../../locales/../src/interface/RemoteListView.cpp:681
 msgid "Confirmation needed"
 msgstr "需要确认"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:296
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:298
 msgid "Connected"
 msgstr "已连接"
 
@@ -456,7 +460,7 @@ msgstr "连接到 %s"
 msgid "Connecting to %s:%d..."
 msgstr "连接到 %s:%d..."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:175
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:177
 msgid "Connection established, waiting for welcome message..."
 msgstr "连接建立，等待欢迎消息..."
 
@@ -468,15 +472,15 @@ msgstr "复制(&y)"
 msgid "Could not connect to server"
 msgstr "无法连接到服务器"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:552
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:554
 msgid "Could not establish connection to server"
 msgstr "无法建立到服务器的连接"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1598
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1614
 msgid "Could not establish passive connection to server"
 msgstr "无法建立到服务服务器的被动连接"
 
-#: ../../locales/../src/interface/FileZilla.cpp:175
+#: ../../locales/../src/interface/FileZilla.cpp:180
 msgid ""
 "Could not find the resource files for FileZilla, closing FileZilla.\n"
 "You can set the data directory of FileZilla using the '--datadir "
@@ -528,15 +532,15 @@ msgstr ""
 "无法导入“ %s” ，请确认文件有效并且有权访问。\n"
 "队列将不被保存。"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:359
+#: ../../locales/../src/interface/Mainfrm.cpp:365
 msgid "Could not parse server address:"
 msgstr "无法解析服务器地址："
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1328
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1340
 msgid "Could not seek to end of file"
 msgstr "无法找到文件尾"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1308
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1317
 #, c-format
 msgid "Could not seek to offset %s within file"
 msgstr "无法找到文件中偏移为%s"
@@ -545,8 +549,7 @@ msgstr "无法找到文件中偏移为%s"
 #, c-format
 msgid ""
 "Could not write \"%s\", any changes to the Site Manager could not be saved."
-msgstr ""
-"不能写入“ %s” ，任何对站点管理器的更改不能被保存。"
+msgstr "不能写入“ %s” ，任何对站点管理器的更改不能被保存。"
 
 #: ../../locales/../src/interface/QueueView.cpp:1463
 #: ../../locales/../src/interface/QueueView.cpp:1549
@@ -554,15 +557,19 @@ msgstr ""
 msgid "Could not write \"%s\", the queue could not be saved."
 msgstr "不能写入“ %s” ，队列不能被保存。"
 
-#: resources.h:165 resources.h:175
+#: resources.h:159
+msgid "Crashes FileZilla instantly. Only used to debug the exception handler"
+msgstr ""
+
+#: resources.h:167 resources.h:177
 msgid "Create a new subdirectory in the current directory"
 msgstr "在当前目录创建一个新的子目录"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:748
+#: ../../locales/../src/interface/RemoteListView.cpp:620
 msgid "Create directory"
 msgstr "创建目录"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2142
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2158
 #, c-format
 msgid "Creating directory '%s'..."
 msgstr "创建目录‘ %s’ ..."
@@ -575,7 +582,7 @@ msgstr "严重错误"
 msgid "D&efault"
 msgstr "默认 (&e)"
 
-#: resources.h:166 resources.h:176
+#: resources.h:168 resources.h:178
 msgid "D&elete"
 msgstr "删除 (&e)"
 
@@ -583,7 +590,7 @@ msgstr "删除 (&e)"
 msgid "D&iscard"
 msgstr "放弃 (&i)"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:68
+#: ../../locales/../src/interface/RemoteListView.cpp:48
 msgid "Date"
 msgstr "日期"
 
@@ -611,7 +618,7 @@ msgstr "默认远程目录 (&e):"
 msgid "Default transfer type:"
 msgstr "默认传输类型："
 
-#: resources.h:167 resources.h:177
+#: resources.h:169 resources.h:179
 msgid "Delete selected files and folders"
 msgstr "删除选定的文件和文件夹"
 
@@ -623,13 +630,13 @@ msgstr "方向"
 msgid "Directory listing successful"
 msgstr "列目录成功"
 
-#: resources.h:215
+#: resources.h:217
 msgid "Disconnect from server"
 msgstr "从服务器断开"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:102
 #: ../../locales/../src/engine/ControlSocket.cpp:154
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:97
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:99
 msgid "Disconnected from server"
 msgstr "已从服务器断开"
 
@@ -638,21 +645,20 @@ msgstr "已从服务器断开"
 msgid "Disconnecting from previous server"
 msgstr "正在从上一个服务器断开连接"
 
-#: resources.h:216
+#: resources.h:218
 msgid "Disconnects from the currently visible server"
 msgstr "断开当前可见的服务器"
 
-#: resources.h:159
-#, fuzzy
+#: resources.h:161
 msgid "Display about dialog"
-msgstr "显示关于FileZilla的对话框"
+msgstr "显示关于对话框"
 
 #: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:605
 #: ../../locales/../src/interface/sitemanager.cpp:793
 msgid "Dos"
 msgstr "Dos"
 
-#: resources.h:171
+#: resources.h:173
 msgid "Download selected files and folders"
 msgstr "下载选定的文件和文件夹"
 
@@ -680,7 +686,7 @@ msgstr "输入自定义命令"
 msgid "Enter password"
 msgstr "输入密码"
 
-#: resources.h:193
+#: resources.h:195
 msgid ""
 "Enter the address of the server.\n"
 "To specify the server protocol, prepend the host with the protocol "
@@ -695,7 +701,7 @@ msgstr ""
 "你也可以键入完整的URL，使用如下格式 protocol://user:pass@host:port ，这样其它"
 "的输入框的值会被覆盖。"
 
-#: resources.h:197
+#: resources.h:199
 msgid ""
 "Enter the port on which the server listens.\n"
 "The default for FTP is 21, the default for SFTP is 22."
@@ -737,29 +743,29 @@ msgstr "执行(&C)"
 msgid "FTP"
 msgstr "FTP"
 
-#: ../../locales/../src/interface/FileZilla.cpp:49
+#: ../../locales/../src/interface/FileZilla.cpp:54
 #: ../../locales/../src/interface/optionspage_language.cpp:64
 msgid "Failed to change language"
 msgstr "改变语言失败"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:532
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1559
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:534
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1571
 msgid ""
 "Failed to create listening socket for active mode transfer, trying passive "
 "mode"
 msgstr "为主动模式传输创建监听端口失败，尝试被动模式"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1268
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1277
 #, c-format
 msgid "Failed to open \"%s\" for appending / writing"
 msgstr "打开“%s”追加/写入失败"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1293
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1302
 #, c-format
 msgid "Failed to open \"%s\" for reading"
 msgstr "打开“%s”读取失败"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1279
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1288
 #, c-format
 msgid "Failed to open \"%s\" for writing"
 msgstr "打开“%s”写入失败"
@@ -768,7 +774,7 @@ msgstr "打开“%s”写入失败"
 msgid "Failed to retrieve directory listing"
 msgstr "读取目录列表失败"
 
-#: ../../locales/../src/interface/FileZilla.cpp:49
+#: ../../locales/../src/interface/FileZilla.cpp:54
 #: ../../locales/../src/interface/optionspage_language.cpp:64
 #, c-format
 msgid "Failed to set language to %s, using default system language"
@@ -778,12 +784,12 @@ msgstr "设置语言为 %s 失败，使用默认系统语言"
 msgid "Failed to validate settings"
 msgstr "校验设置失败"
 
-#: ../../locales/../src/interface/LocalListView.cpp:501
-#: ../../locales/../src/interface/LocalListView.cpp:519
-#: ../../locales/../src/interface/LocalListView.cpp:523
-#: ../../locales/../src/interface/RemoteListView.cpp:523
-#: ../../locales/../src/interface/RemoteListView.cpp:541
-#: ../../locales/../src/interface/RemoteListView.cpp:545
+#: ../../locales/../src/interface/LocalListView.cpp:361
+#: ../../locales/../src/interface/LocalListView.cpp:379
+#: ../../locales/../src/interface/LocalListView.cpp:383
+#: ../../locales/../src/interface/RemoteListView.cpp:395
+#: ../../locales/../src/interface/RemoteListView.cpp:413
+#: ../../locales/../src/interface/RemoteListView.cpp:417
 msgid "File"
 msgstr "文件"
 
@@ -791,26 +797,25 @@ msgstr "文件"
 msgid "File Types"
 msgstr "文件类型"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1151
-#, fuzzy
+#: ../../locales/../src/interface/RemoteListView.cpp:1023
 msgid "File exists"
-msgstr "文件类型"
+msgstr "文件已存在"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:232
 msgid "File transfer successful"
 msgstr "文件传输成功"
 
-#: ../../locales/../src/interface/FileZilla.cpp:176
-#: ../../locales/../src/interface/Mainfrm.cpp:362
+#: ../../locales/../src/interface/FileZilla.cpp:181
+#: ../../locales/../src/interface/Mainfrm.cpp:368
 msgid "FileZilla Error"
 msgstr "FileZilla错误"
 
-#: ../../locales/../src/interface/LocalListView.cpp:58
-#: ../../locales/../src/interface/RemoteListView.cpp:65
+#: ../../locales/../src/interface/LocalListView.cpp:33
+#: ../../locales/../src/interface/RemoteListView.cpp:45
 msgid "Filename"
 msgstr "文件名"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1136
+#: ../../locales/../src/interface/RemoteListView.cpp:1008
 msgid "Filename invalid"
 msgstr "文件名非法"
 
@@ -818,28 +823,28 @@ msgstr "文件名非法"
 msgid "Filename unchanged"
 msgstr "文件名没有改变"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1144
+#: ../../locales/../src/interface/LocalListView.cpp:1004
 msgid "Filenames may not contain any of the following characters: / * ? < > |"
 msgstr "文件名不能包含以下任何字符：/ * ? < > |"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1109
+#: ../../locales/../src/interface/LocalListView.cpp:969
 msgid ""
 "Filenames may not contain any of the following characters: / \\ : * ? \" < > "
 "|"
 msgstr "文件名不能包含以下任何字符：/ * ? < > |"
 
-#: ../../locales/../src/interface/LocalListView.cpp:59
-#: ../../locales/../src/interface/RemoteListView.cpp:66
+#: ../../locales/../src/interface/LocalListView.cpp:34
+#: ../../locales/../src/interface/RemoteListView.cpp:46
 msgid "Filesize"
 msgstr "文件大小"
 
-#: ../../locales/../src/interface/LocalListView.cpp:60
-#: ../../locales/../src/interface/RemoteListView.cpp:67
+#: ../../locales/../src/interface/LocalListView.cpp:35
+#: ../../locales/../src/interface/RemoteListView.cpp:47
 msgid "Filetype"
 msgstr "文件类型"
 
-#: ../../locales/../src/interface/LocalListView.cpp:523
-#: ../../locales/../src/interface/RemoteListView.cpp:545
+#: ../../locales/../src/interface/LocalListView.cpp:383
+#: ../../locales/../src/interface/RemoteListView.cpp:417
 msgid "Folder"
 msgstr "文件夹"
 
@@ -851,17 +856,17 @@ msgstr "通用"
 msgid "Group permissions"
 msgstr "组权限"
 
-#: resources.h:185
+#: resources.h:187
 msgid "H&igh"
-msgstr ""
+msgstr "高(&I)"
 
 #: ../../locales/../src/interface/QueueView.cpp:719
 msgid "High"
-msgstr ""
+msgstr "高"
 
 #: ../../locales/../src/interface/QueueView.cpp:721
 msgid "Highest"
-msgstr ""
+msgstr "最高"
 
 #: ../../locales/../src/interface/optionspage_passive.cpp:63
 msgid "Highest available port has to be a number between 1 and 65535."
@@ -887,9 +892,9 @@ msgid ""
 "enter\n"
 " the external IP address here."
 msgstr ""
-"如果您正在一个路由后面，FileZilla可能没法检测出您的外部IP以提供\n"
-"主动（非被动）传输。这种情况下，您需要在这里输入\n"
-"您的外部IP地址。"
+"如果您正在一个路由后面，FileZilla可能没法检测出您的外部IP以提\n"
+"供主动（非被动）传输。这种情况下，您需要在这里输入您的外部IP\n"
+"地址。"
 
 #: resources.h:113
 msgid "If you change the language, you should restart FileZilla."
@@ -902,28 +907,28 @@ msgid ""
 "when transferred."
 msgstr ""
 "如果您输入了错误的文件类型，\n"
-"这些文件可能会在传完后\n"
-"被损坏。"
+"这些文件可能会在传输完成后被\n"
+"损坏。"
 
 #: resources.h:92
 msgid ""
 "If you have problems to retrieve directory listings or to transfer files,\n"
 "try to toggle the passive mode setting."
 msgstr ""
-"如果您在取得目录列表或传输文件的时候碰到问题，\n"
-"请试着切换被动模式设置。"
+"如果您在取得目录列表或传输文件的时候碰到问题，请试着切换被动\n"
+"模式设置。"
 
 #: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:593
 #: ../../locales/../src/interface/sitemanager.cpp:776
 msgid "Interactive"
-msgstr ""
+msgstr "交互式"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:340
 msgid "Interrupted by user"
 msgstr "用户终止"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1109
-#: ../../locales/../src/interface/LocalListView.cpp:1144
+#: ../../locales/../src/interface/LocalListView.cpp:969
+#: ../../locales/../src/interface/LocalListView.cpp:1004
 msgid "Invalid filename"
 msgstr "非法的文件名"
 
@@ -945,13 +950,13 @@ msgstr "指定了非法的协议。目前只有 ftp:// 协议是合法的。"
 msgid "Invalid username given."
 msgstr "给定的用户名非法。"
 
-#: resources.h:188
+#: resources.h:190
 msgid "L&owest"
-msgstr ""
+msgstr "最低(&O)"
 
 #: resources.h:96
 msgid "L&owest available port:"
-msgstr ""
+msgstr "最低可用端口(&O)："
 
 #: resources.h:111 ../../locales/../src/interface/settingsdialog.cpp:76
 msgid "Language"
@@ -961,7 +966,7 @@ msgstr "语言"
 msgid "Large icons"
 msgstr "大图标"
 
-#: ../../locales/../src/interface/LocalListView.cpp:61
+#: ../../locales/../src/interface/LocalListView.cpp:36
 msgid "Last modified"
 msgstr "最近修改"
 
@@ -972,7 +977,7 @@ msgstr "限制本地端口"
 #: ../../locales/../src/interface/StatusView.cpp:84
 #: ../../locales/../src/interface/StatusView.cpp:120
 msgid "Listing:"
-msgstr ""
+msgstr "列表："
 
 #: ../../locales/../src/interface/viewheader.cpp:246
 msgid "Local site:"
@@ -980,11 +985,11 @@ msgstr "本地站点："
 
 #: ../../locales/../src/interface/QueueView.cpp:714
 msgid "Low"
-msgstr ""
+msgstr "低"
 
 #: ../../locales/../src/interface/QueueView.cpp:712
 msgid "Lowest"
-msgstr ""
+msgstr "最低"
 
 #: ../../locales/../src/interface/optionspage_passive.cpp:52
 msgid "Lowest available port has to be a number between 1 and 65535."
@@ -1022,7 +1027,7 @@ msgstr "名字："
 msgid "New &Folder"
 msgstr "新文件夹(&F)"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:762
+#: ../../locales/../src/interface/RemoteListView.cpp:634
 #: ../../locales/../src/interface/sitemanager.cpp:347
 #: ../../locales/../src/interface/sitemanager.cpp:370
 msgid "New folder"
@@ -1052,13 +1057,13 @@ msgstr "themes.xml里没有主题"
 #: ../../locales/../src/interface/sitemanager.cpp:589
 #: ../../locales/../src/interface/sitemanager.cpp:770
 msgid "Normal"
-msgstr ""
+msgstr "一般"
 
 #: resources.h:19 resources.h:115 resources.h:134 resources.h:145
 msgid "OK"
 msgstr "确定"
 
-#: resources.h:199 resources.h:200
+#: resources.h:201 resources.h:202
 msgid "Open the Site Manager"
 msgstr "打开站点管理器"
 
@@ -1074,7 +1079,7 @@ msgstr "打开站点管理器"
 msgid "Overwrite &if newer"
 msgstr "如果更新的就覆盖(&I)"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:71
+#: ../../locales/../src/interface/RemoteListView.cpp:51
 msgid "Owner / Group"
 msgstr "所有者/组"
 
@@ -1082,7 +1087,7 @@ msgstr "所有者/组"
 msgid "Owner permissions"
 msgstr "所有者权限"
 
-#: resources.h:39 resources.h:195
+#: resources.h:39 resources.h:197
 msgid "Pass&word:"
 msgstr "密码(&W)："
 
@@ -1090,7 +1095,7 @@ msgstr "密码(&W)："
 msgid "Passive Mode"
 msgstr "被动模式"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:70
+#: ../../locales/../src/interface/RemoteListView.cpp:50
 msgid "Permissions"
 msgstr "权限"
 
@@ -1116,7 +1121,7 @@ msgstr ""
 "请输入原始FTP命令。\n"
 "使用原始的ftp命令将会清空目录缓存。"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:748
+#: ../../locales/../src/interface/RemoteListView.cpp:620
 msgid "Please enter the name of the directory which should be created:"
 msgstr "请输入将要创建的目录的名字："
 
@@ -1143,9 +1148,9 @@ msgstr "预览"
 
 #: ../../locales/../src/interface/QueueView.cpp:573
 msgid "Priority"
-msgstr ""
+msgstr "优先级"
 
-#: resources.h:182
+#: resources.h:184
 msgid "Process &Queue"
 msgstr "处理队列(&Q)"
 
@@ -1184,12 +1189,12 @@ msgstr "重命名(&N)"
 msgid "Rea&d"
 msgstr "读取(&D)"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:504
+#: ../../locales/../src/interface/Mainfrm.cpp:510
 msgid "Really cancel current operation?"
 msgstr "真的要取消当前操作吗？"
 
-#: ../../locales/../src/interface/LocalListView.cpp:883
-#: ../../locales/../src/interface/RemoteListView.cpp:809
+#: ../../locales/../src/interface/LocalListView.cpp:743
+#: ../../locales/../src/interface/RemoteListView.cpp:681
 msgid "Really delete all selected files and/or directories?"
 msgstr "真的要删除所有选定的文件和/或目录吗？"
 
@@ -1197,11 +1202,11 @@ msgstr "真的要删除所有选定的文件和/或目录吗？"
 msgid "Rec&urse into subdirectories"
 msgstr "递归处理子目录"
 
-#: resources.h:217 resources.h:218
+#: resources.h:219 resources.h:220
 msgid "Reconnects to the last used server"
 msgstr "重新连接上一次使用过的服务器"
 
-#: resources.h:209 resources.h:210
+#: resources.h:211 resources.h:212
 msgid "Refresh the file and folder lists"
 msgstr "刷新文件和文件夹列表"
 
@@ -1217,11 +1222,11 @@ msgstr "远程站点："
 msgid "Rename file"
 msgstr "重命名文件"
 
-#: resources.h:169 resources.h:179
+#: resources.h:171 resources.h:181
 msgid "Rename selected files and folders"
 msgstr "重命令选定的文件和文件夹"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2339
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2355
 #, c-format
 msgid "Renaming '%s' to '%s'"
 msgstr "把‘%s’改名为‘%s’"
@@ -1231,7 +1236,7 @@ msgstr "把‘%s’改名为‘%s’"
 msgid "Response:"
 msgstr "返回："
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:429
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:431
 msgid "Retrieving directory listing..."
 msgstr "读取目录列表..."
 
@@ -1267,11 +1272,11 @@ msgstr "服务器/本地文件"
 msgid "Server&type:"
 msgstr "服务器类型(&T)："
 
-#: resources.h:183
+#: resources.h:185
 msgid "Set &Priority"
 msgstr "设定优先级(&P)："
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2453
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2469
 #, c-format
 msgid "Set permissions of '%s' to '%s'"
 msgstr "修改权限‘%s’为‘%s’"
@@ -1305,14 +1310,14 @@ msgstr "大小"
 msgid "Size unknown"
 msgstr "大小未知"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1856
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1931
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1872
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1947
 #, c-format
 msgid "Skipping download of %s"
 msgstr "跳过下载 %s"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1860
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1935
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1876
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1951
 #, c-format
 msgid "Skipping upload of %s"
 msgstr "跳过上传 %s"
@@ -1321,12 +1326,12 @@ msgstr "跳过上传 %s"
 msgid "Small icons"
 msgstr "小图标"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1033
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1035
 #, c-format
 msgid "Starting download of %s"
 msgstr "开始下载 %s"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1037
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1039
 #, c-format
 msgid "Starting upload of %s"
 msgstr "开始上传 %s"
@@ -1344,10 +1349,9 @@ msgstr "状态："
 msgid "Target file already exists"
 msgstr "目标文件已经存在"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1151
-#, fuzzy
+#: ../../locales/../src/interface/RemoteListView.cpp:1023
 msgid "Target filename already exists, really continue?"
-msgstr "目标文件已经存在"
+msgstr "目标文件名已经存在，是否继续？"
 
 #: ../../locales/../src/interface/sitemanager.cpp:44
 msgid ""
@@ -1359,9 +1363,9 @@ msgstr ""
 "您要继续吗？任何针对站点管理器的修改将不会被保存。"
 
 #: ../../locales/../src/interface/optionspage_filetype.cpp:158
-#, fuzzy, c-format
+#, c-format
 msgid "The extension '%s' does already exist in the list"
-msgstr "扩展名‘%s’在列表里不存在"
+msgstr "扩展名‘%s’已经在列表里了"
 
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:59
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:66
@@ -1396,34 +1400,34 @@ msgstr "主题错误"
 msgid "Themes"
 msgstr "主题"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:69
+#: ../../locales/../src/interface/RemoteListView.cpp:49
 msgid "Time"
 msgstr "时间"
 
-#: resources.h:211 resources.h:212
+#: resources.h:213 resources.h:214
 msgid "Toggles processing of the transfer queue"
 msgstr "切换处理传输队列"
 
-#: resources.h:203 resources.h:204
+#: resources.h:205 resources.h:206
 msgid "Toggles the display of the local directory tree"
 msgstr "切换本地目录树显示"
 
-#: resources.h:201 resources.h:202
+#: resources.h:203 resources.h:204
 msgid "Toggles the display of the message log"
 msgstr "切换消息记录显示"
 
-#: resources.h:205 resources.h:206
+#: resources.h:207 resources.h:208
 msgid "Toggles the display of the remote directory tree"
 msgstr "切换远程目录树显示"
 
-#: resources.h:207 resources.h:208
+#: resources.h:209 resources.h:210
 msgid "Toggles the display of the transfer queue"
 msgstr "切换传输队列显示"
 
 #: ../../locales/../src/interface/StatusView.cpp:80
 #: ../../locales/../src/interface/StatusView.cpp:117
 msgid "Trace:"
-msgstr ""
+msgstr "追踪："
 
 #: ../../locales/../src/interface/settingsdialog.cpp:73
 msgid "Transfer Mode"
@@ -1440,11 +1444,11 @@ msgstr "正在传输"
 
 #: resources.h:89
 msgid "Treat dotfiles (filenames starting with a dot) as Ascii files"
-msgstr "把点文件（以点号开头的文件）作为ASCII文件对待："
+msgstr "把点文件（以点号开头的文件）作为ASCII文件对待"
 
 #: resources.h:88
 msgid "Treat files &without extention as Ascii file"
-msgstr "把没有扩展名的文件作为ASCII文件对待(&W)："
+msgstr "把没有扩展名的文件作为ASCII文件对待(&W)"
 
 #: resources.h:84
 msgid "Treat the &following filetypes as Ascii files:"
@@ -1455,7 +1459,7 @@ msgstr "把以下的文件类型作为ASCII文件对待(&F)："
 msgid "Unix"
 msgstr "Unix"
 
-#: resources.h:161
+#: resources.h:163
 msgid "Upload selected files and folders"
 msgstr "上传选定的文件和文件夹"
 
@@ -1501,10 +1505,10 @@ msgstr "您没有输入该文件的新的名字。要覆盖这个文件吗？"
 msgid "bytes"
 msgstr "字节"
 
-#: ../../locales/../src/interface/LocalListView.cpp:498
-#: ../../locales/../src/interface/LocalListView.cpp:516
-#: ../../locales/../src/interface/RemoteListView.cpp:520
-#: ../../locales/../src/interface/RemoteListView.cpp:538
+#: ../../locales/../src/interface/LocalListView.cpp:358
+#: ../../locales/../src/interface/LocalListView.cpp:376
+#: ../../locales/../src/interface/RemoteListView.cpp:392
+#: ../../locales/../src/interface/RemoteListView.cpp:410
 msgid "file"
 msgstr "文件"
 
