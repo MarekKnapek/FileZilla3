@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2005-05-07 19:02+0200\n"
-"PO-Revision-Date: 2005-04-05 23:31+0100\n"
-"Last-Translator: Nathan Samson <nathansamson@gmail.com>\n"
+"POT-Creation-Date: 2005-05-31 19:56+0200\n"
+"PO-Revision-Date: 2005-05-26 18:35+0100\n"
+"Last-Translator: Age Bosma <age@hobba.nl>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -45,15 +45,15 @@ msgstr "%s bytes (%d.%d MB/s)"
 msgid "%s bytes (? B/s)"
 msgstr "%s bytes (? B/s)"
 
-#: resources.h:158
+#: resources.h:160
 msgid "&About..."
-msgstr ""
+msgstr "&Over..."
 
 #: resources.h:57
 msgid "&Active"
 msgstr "&Actief"
 
-#: resources.h:162 resources.h:172
+#: resources.h:164 resources.h:174
 msgid "&Add files to queue"
 msgstr "Voeg bestanden toe &aan overdrachtslijst"
 
@@ -81,11 +81,15 @@ msgstr "&Annuleren"
 msgid "&Connect"
 msgstr "&Verbinden"
 
-#: resources.h:190
+#: resources.h:192
 msgid "&Copy to clipboard"
 msgstr "&Kopieer naar het klembord"
 
-#: resources.h:164 resources.h:174
+#: resources.h:158
+msgid "&Crash"
+msgstr ""
+
+#: resources.h:166 resources.h:176
 msgid "&Create directory"
 msgstr "Map &aanmaken"
 
@@ -93,7 +97,7 @@ msgstr "Map &aanmaken"
 msgid "&Delete"
 msgstr "&Verwijderen"
 
-#: resources.h:170
+#: resources.h:172
 msgid "&Download"
 msgstr "&Download"
 
@@ -101,13 +105,13 @@ msgstr "&Download"
 msgid "&Edit"
 msgstr "Be&werken"
 
-#: resources.h:189
+#: resources.h:191
 msgid "&Enter custom command..."
 msgstr "Aangepaste &opdracht invoeren..."
 
 #: resources.h:122
 msgid "&Execute"
-msgstr ""
+msgstr "&Uitvoeren"
 
 #: resources.h:100
 msgid "&External IP address:"
@@ -117,15 +121,15 @@ msgstr "&Extern IP-adres:"
 msgid "&File"
 msgstr "&Bestand"
 
-#: resources.h:180
+#: resources.h:182
 msgid "&File Attributes"
-msgstr ""
+msgstr "&Bestandsattributen"
 
 #: resources.h:157
 msgid "&Help"
-msgstr ""
+msgstr "&Hulp"
 
-#: resources.h:184
+#: resources.h:186
 msgid "&Highest"
 msgstr "&Hoogste"
 
@@ -133,7 +137,7 @@ msgstr "&Hoogste"
 msgid "&Highest available port:"
 msgstr "&Hoogst mogelijke poort:"
 
-#: resources.h:29 resources.h:192
+#: resources.h:29 resources.h:194
 msgid "&Host:"
 msgstr "&Host:"
 
@@ -149,7 +153,7 @@ msgstr "&Limiteer het aantal gelijktijdige verbindingen"
 msgid "&Logontype:"
 msgstr "&Login type:"
 
-#: resources.h:187
+#: resources.h:189
 msgid "&Low"
 msgstr "&Laag"
 
@@ -161,13 +165,13 @@ msgstr "&Maximaal aantal verbindingen:"
 msgid "&New Site"
 msgstr "&Nieuwe site"
 
-#: resources.h:186
+#: resources.h:188
 msgid "&Normal"
 msgstr "&Normaal"
 
 #: resources.h:131
 msgid "&Numeric value:"
-msgstr ""
+msgstr "&Numerieke waarde:"
 
 #: resources.h:62 resources.h:72 resources.h:76
 msgid "&OK"
@@ -185,18 +189,17 @@ msgstr "&Passief"
 msgid "&Password:"
 msgstr "&Wachtwoord:"
 
-#: resources.h:30 resources.h:196
+#: resources.h:30 resources.h:198
 msgid "&Port:"
 msgstr "&Poort:"
 
-#: resources.h:198
+#: resources.h:200
 msgid "&Quickconnect"
 msgstr "&Snelverbinden"
 
 #: resources.h:120
-#, fuzzy
 msgid "&Read"
-msgstr "He&rnoem"
+msgstr "&Lezen"
 
 #: resources.h:71
 msgid "&Remember password for this session"
@@ -206,7 +209,7 @@ msgstr "Wachtwoo&rd onthouden voor deze sessie"
 msgid "&Remove"
 msgstr "Ve&rwijderen"
 
-#: resources.h:25 resources.h:168 resources.h:178
+#: resources.h:25 resources.h:170 resources.h:180
 msgid "&Rename"
 msgstr "He&rnoem"
 
@@ -242,7 +245,7 @@ msgstr "&Thema:"
 msgid "&Transfer mode:"
 msgstr "Overdrach&tsmodus:"
 
-#: resources.h:160
+#: resources.h:162
 msgid "&Upload"
 msgstr "&Uploaden"
 
@@ -254,14 +257,13 @@ msgstr "Passieve mod&us gebruiken"
 msgid "&User:"
 msgstr "Gebr&uiker:"
 
-#: resources.h:194
+#: resources.h:196
 msgid "&Username:"
 msgstr "Gebr&uikersnaam:"
 
 #: resources.h:121
-#, fuzzy
 msgid "&Write"
-msgstr "&Overschrijven"
+msgstr "&Schrijven"
 
 #: ../../locales/../src/interface/statuslinectrl.cpp:119
 #: ../../locales/../src/interface/statuslinectrl.cpp:124
@@ -285,15 +287,14 @@ msgid "A&scii"
 msgstr "A&scii"
 
 #: resources.h:136
-#, fuzzy
 msgid "About FileZilla"
-msgstr "Sluit FileZilla"
+msgstr "Over FileZilla"
 
 #: resources.h:98
 msgid "Active mode IP"
 msgstr "Aciteve modus IP"
 
-#: resources.h:163 resources.h:173
+#: resources.h:165 resources.h:175
 msgid "Add selected files and folders to the transfer queue"
 msgstr "Bestanden en mappen toevoegen aan de overdrachtslijst"
 
@@ -305,9 +306,9 @@ msgstr "Pas servertijdzone aan:"
 msgid "Advanced"
 msgstr "Uitgebreid"
 
-#: resources.h:34 ../../locales/../src/interface/sitemanager.cpp:559
-#: ../../locales/../src/interface/sitemanager.cpp:727
-#: ../../locales/../src/interface/sitemanager.cpp:778
+#: resources.h:34 ../../locales/../src/interface/sitemanager.cpp:560
+#: ../../locales/../src/interface/sitemanager.cpp:728
+#: ../../locales/../src/interface/sitemanager.cpp:779
 msgid "Anonymous"
 msgstr "Anoniem"
 
@@ -315,8 +316,8 @@ msgstr "Anoniem"
 msgid "Apply to &current queue only"
 msgstr "Voeg alleen in op de &huidige rij"
 
-#: resources.h:36 ../../locales/../src/interface/sitemanager.cpp:590
-#: ../../locales/../src/interface/sitemanager.cpp:772
+#: resources.h:36 ../../locales/../src/interface/sitemanager.cpp:591
+#: ../../locales/../src/interface/sitemanager.cpp:773
 msgid "Ask for password"
 msgstr "Vraag voor wachtwoord"
 
@@ -328,18 +329,18 @@ msgstr "Schrijver:"
 msgid "Automatic file type classification"
 msgstr "Automatische bestandstype classificatie"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:384
-#: ../../locales/../src/interface/Mainfrm.cpp:791
+#: ../../locales/../src/interface/Mainfrm.cpp:390
+#: ../../locales/../src/interface/Mainfrm.cpp:793
 msgid "Break current connection?"
 msgstr "Huidige verbinding verbreken?"
 
 #: resources.h:142
 msgid "Build date:"
-msgstr ""
+msgstr "Creatie datum:"
 
 #: resources.h:141
 msgid "Build information"
-msgstr ""
+msgstr "Creatie informatie"
 
 #: resources.h:95
 msgid ""
@@ -351,7 +352,7 @@ msgstr ""
 "brengen in actieve modus. Als u FileZilla wilt limiteren tot een beperkt\n"
 "poortbereik, voer dan het poortbereik hieronder in."
 
-#: resources.h:191
+#: resources.h:193
 msgid "C&lear all"
 msgstr "A&lles wissen"
 
@@ -369,15 +370,14 @@ msgid "Can't write data to file."
 msgstr "Kan niet schrijven naar bestand."
 
 #: resources.h:135
-#, fuzzy
 msgid "Cancel"
 msgstr "&Annuleren"
 
-#: resources.h:213
+#: resources.h:215
 msgid "Cancel current operation"
 msgstr "Huidige operatie annuleren"
 
-#: resources.h:214
+#: resources.h:216
 msgid "Cancels the current operation"
 msgstr "Onderbreekt de huidige operatie"
 
@@ -389,11 +389,11 @@ msgstr "Kan de snelverbindingsbalk niet laden van bronbestand"
 msgid "Cannot load main menu from resource file"
 msgstr "Kan hoofdmenu niet laden van bronbestand"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:471
+#: ../../locales/../src/interface/Mainfrm.cpp:477
 msgid "Cannot load toolbar from resource file"
 msgstr "Kan werkbalk niet laden van bronbestand"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1136
+#: ../../locales/../src/interface/RemoteListView.cpp:1051
 msgid "Cannot rename file"
 msgstr "Kan bestand niet hernoemen"
 
@@ -403,14 +403,13 @@ msgstr "Oproepen:"
 
 #: resources.h:117
 msgid "Change file attributes"
-msgstr ""
+msgstr "Verander de bestandsattributen"
 
-#: resources.h:181
-#, fuzzy
+#: resources.h:183
 msgid "Change the file permissions."
-msgstr "Rechten"
+msgstr "Verander de bestandsrechten"
 
-#: ../../locales/../src/interface/sitemanager.cpp:671
+#: ../../locales/../src/interface/sitemanager.cpp:672
 msgid "Choose the default local directory"
 msgstr "Kies de standaard lokale map"
 
@@ -418,30 +417,31 @@ msgstr "Kies de standaard lokale map"
 msgid "Close FileZilla"
 msgstr "Sluit FileZilla"
 
+# Commentaren of Opmerkingen?
 #: resources.h:40
 msgid "Co&mments:"
-msgstr "Co&mmentaren:"
+msgstr "Op&merkingen:"
 
 # Commando of opdracht?
 #: ../../locales/../src/interface/StatusView.cpp:69
 #: ../../locales/../src/interface/StatusView.cpp:111
 msgid "Command:"
-msgstr "Commando:"
+msgstr "Opdracht:"
 
 #: resources.h:143
 msgid "Compiled with:"
-msgstr ""
+msgstr "Gecompileerd met:"
 
 #: resources.h:144
 msgid "Compiler flags:"
-msgstr ""
+msgstr "Compilatievlaggen:"
 
-#: ../../locales/../src/interface/LocalListView.cpp:883
-#: ../../locales/../src/interface/RemoteListView.cpp:809
+#: ../../locales/../src/interface/LocalListView.cpp:776
+#: ../../locales/../src/interface/RemoteListView.cpp:677
 msgid "Confirmation needed"
 msgstr "Bevestiging is noodzakelijk"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:296
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:298
 msgid "Connected"
 msgstr "Verbonden"
 
@@ -459,7 +459,7 @@ msgstr "Verbinden met %s"
 msgid "Connecting to %s:%d..."
 msgstr "Verbinden met %s:%d..."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:175
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:177
 msgid "Connection established, waiting for welcome message..."
 msgstr "Verbinding wordt gemaakt, wachten op welkomstbericht..."
 
@@ -471,15 +471,15 @@ msgstr "&Kopiëren"
 msgid "Could not connect to server"
 msgstr "Kan niet verbinden met server"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:552
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:554
 msgid "Could not establish connection to server"
 msgstr "Kan geen verbindig maken met de server"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1598
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1614
 msgid "Could not establish passive connection to server"
 msgstr "Kan geen passieve verbinding maken met de server"
 
-#: ../../locales/../src/interface/FileZilla.cpp:175
+#: ../../locales/../src/interface/FileZilla.cpp:208
 msgid ""
 "Could not find the resource files for FileZilla, closing FileZilla.\n"
 "You can set the data directory of FileZilla using the '--datadir "
@@ -502,7 +502,7 @@ msgstr ""
 "Voor deze sessie, zullen de standaardinstellingen gebruikt worden, "
 "veranderingen in de instellingen worden niet opgeslagen."
 
-#: ../../locales/../src/interface/sitemanager.cpp:245
+#: ../../locales/../src/interface/sitemanager.cpp:246
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -512,7 +512,7 @@ msgstr ""
 "Kan \"%s\" niet laden, controleer of het bestand geldig is.\n"
 "Elke verandering in Sitebeheer kan niet opgeslagen worden"
 
-#: ../../locales/../src/interface/sitemanager.cpp:157
+#: ../../locales/../src/interface/sitemanager.cpp:158
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -522,8 +522,8 @@ msgstr ""
 "Kan \"%s\" niet laden, controleer of het bestand geldig is.\n"
 "Veranderingen in Sitebeheer zullen niet opgeslagen worden"
 
-#: ../../locales/../src/interface/QueueView.cpp:1444
-#: ../../locales/../src/interface/QueueView.cpp:1480
+#: ../../locales/../src/interface/QueueView.cpp:1446
+#: ../../locales/../src/interface/QueueView.cpp:1482
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -533,20 +533,20 @@ msgstr ""
 "Kan \"%s\" niet laden, controleer of heb bestand geldig is.\n"
 "De overdrachtslijst zal niet opgeslagen worden."
 
-#: ../../locales/../src/interface/Mainfrm.cpp:359
+#: ../../locales/../src/interface/Mainfrm.cpp:365
 msgid "Could not parse server address:"
 msgstr "Kan serveradres niet ontleden:"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1328
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1340
 msgid "Could not seek to end of file"
 msgstr "Kan einde van het bestand niet vinden"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1308
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1317
 #, c-format
 msgid "Could not seek to offset %s within file"
 msgstr "Kan niet vooruit springen naar punt %s binnen bestand"
 
-#: ../../locales/../src/interface/sitemanager.cpp:270
+#: ../../locales/../src/interface/sitemanager.cpp:271
 #, c-format
 msgid ""
 "Could not write \"%s\", any changes to the Site Manager could not be saved."
@@ -554,24 +554,28 @@ msgstr ""
 "Kan \"%s\"niet beschrijven, veranderingen in Sitebeheer kunnen niet "
 "opgeslagen worden."
 
-#: ../../locales/../src/interface/QueueView.cpp:1463
-#: ../../locales/../src/interface/QueueView.cpp:1549
+#: ../../locales/../src/interface/QueueView.cpp:1465
+#: ../../locales/../src/interface/QueueView.cpp:1551
 #, c-format
 msgid "Could not write \"%s\", the queue could not be saved."
 msgstr ""
 "Kan \"%s\" niet beschrijven, de overdrachtslijst kan niet opgeslagen worden."
 
+#: resources.h:159
+msgid "Crashes FileZilla instantly. Only used to debug the exception handler"
+msgstr ""
+
 # submap of map?
 # Nathan; het is logisch dat het over een submap gaat
-#: resources.h:165 resources.h:175
+#: resources.h:167 resources.h:177
 msgid "Create a new subdirectory in the current directory"
 msgstr "Nieuwe map aanmaken in de huidige map"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:748
+#: ../../locales/../src/interface/RemoteListView.cpp:616
 msgid "Create directory"
 msgstr "Map aanmaken"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2142
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2158
 #, c-format
 msgid "Creating directory '%s'..."
 msgstr "Maken van map '%s'..."
@@ -584,17 +588,18 @@ msgstr "Fatale fout"
 msgid "D&efault"
 msgstr "&Standaard"
 
-#: resources.h:166 resources.h:176
+#: resources.h:168 resources.h:178
 msgid "D&elete"
 msgstr "V&erwijderen"
 
 # Verwerpen, Ongedaan maken, Maak ongedaan?
 # Nathan: Ongedaan maken klinkt voor mij het best
+# Verwerpen wordt volgens mij algemeen gebruikt
 #: resources.h:63
 msgid "D&iscard"
-msgstr "&Nie opslaan"
+msgstr "&Verwerpen"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:68
+#: ../../locales/../src/interface/RemoteListView.cpp:48
 msgid "Date"
 msgstr "Datum"
 
@@ -605,8 +610,8 @@ msgstr "Datum"
 msgid "Date/time unknown"
 msgstr "Datum/tijd onbekend"
 
-#: resources.h:43 ../../locales/../src/interface/sitemanager.cpp:732
-#: ../../locales/../src/interface/sitemanager.cpp:801
+#: resources.h:43 ../../locales/../src/interface/sitemanager.cpp:733
+#: ../../locales/../src/interface/sitemanager.cpp:802
 msgid "Default"
 msgstr "Standaard"
 
@@ -622,7 +627,7 @@ msgstr "Standaard &externe map"
 msgid "Default transfer type:"
 msgstr "Standaard overdrachtstype:"
 
-#: resources.h:167 resources.h:177
+#: resources.h:169 resources.h:179
 msgid "Delete selected files and folders"
 msgstr "Verwijder de geselecteerde bestanden en mappen"
 
@@ -634,13 +639,13 @@ msgstr "Richting"
 msgid "Directory listing successful"
 msgstr "Mappenlijst succesvol ontvangen"
 
-#: resources.h:215
+#: resources.h:217
 msgid "Disconnect from server"
 msgstr "Verbreek verbinding met server"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:102
 #: ../../locales/../src/engine/ControlSocket.cpp:154
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:97
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:99
 msgid "Disconnected from server"
 msgstr "Verbinding verbroken met server"
 
@@ -649,27 +654,26 @@ msgstr "Verbinding verbroken met server"
 msgid "Disconnecting from previous server"
 msgstr "Verbinding verbreken met vorige server"
 
-#: resources.h:216
+#: resources.h:218
 msgid "Disconnects from the currently visible server"
 msgstr "Verbinding verbreken met huidige server"
 
-#: resources.h:159
+#: resources.h:161
 msgid "Display about dialog"
-msgstr ""
+msgstr "Over venster weergeven"
 
-#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:604
-#: ../../locales/../src/interface/sitemanager.cpp:792
+#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:605
+#: ../../locales/../src/interface/sitemanager.cpp:793
 msgid "Dos"
 msgstr "Dos"
 
-#: resources.h:171
+#: resources.h:173
 msgid "Download selected files and folders"
 msgstr "Download de geselecteerde bestanden en mappen"
 
 #: resources.h:126
-#, fuzzy
 msgid "E&xecute"
-msgstr "&Afsluiten"
+msgstr "&Uitvoeren"
 
 #: resources.h:149
 msgid "E&xit"
@@ -691,7 +695,7 @@ msgstr "Vul een aangepaste opdracht in"
 msgid "Enter password"
 msgstr "Vul wachtwoord in"
 
-#: resources.h:193
+#: resources.h:195
 msgid ""
 "Enter the address of the server.\n"
 "To specify the server protocol, prepend the host with the protocol "
@@ -707,7 +711,7 @@ msgstr ""
 "U kunt ook de volledige URL in het  veld schrijven protocol://user:pass@host:"
 "port , de waarden in andere velden zullen worden overschreven."
 
-#: resources.h:197
+#: resources.h:199
 msgid ""
 "Enter the port on which the server listens.\n"
 "The default for FTP is 21, the default for SFTP is 22."
@@ -721,16 +725,16 @@ msgid "Error %d writing to socket"
 msgstr "Fout %d tijdens schrijven naar socket"
 
 #: ../../locales/../src/interface/Options.cpp:57
-#: ../../locales/../src/interface/QueueView.cpp:1445
-#: ../../locales/../src/interface/QueueView.cpp:1481
-#: ../../locales/../src/interface/sitemanager.cpp:158
-#: ../../locales/../src/interface/sitemanager.cpp:246
+#: ../../locales/../src/interface/QueueView.cpp:1447
+#: ../../locales/../src/interface/QueueView.cpp:1483
+#: ../../locales/../src/interface/sitemanager.cpp:159
+#: ../../locales/../src/interface/sitemanager.cpp:247
 msgid "Error loading xml file"
 msgstr "Fout tijdens het laden van xml bestand"
 
-#: ../../locales/../src/interface/QueueView.cpp:1464
-#: ../../locales/../src/interface/QueueView.cpp:1550
-#: ../../locales/../src/interface/sitemanager.cpp:271
+#: ../../locales/../src/interface/QueueView.cpp:1466
+#: ../../locales/../src/interface/QueueView.cpp:1552
+#: ../../locales/../src/interface/sitemanager.cpp:272
 msgid "Error writing xml file"
 msgstr "Fout tijdens het schrijven van xml bestand"
 
@@ -741,21 +745,21 @@ msgstr "Fout:"
 
 #: resources.h:130
 msgid "Exe&cute"
-msgstr ""
+msgstr "Uit&voeren"
 
-#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:582
-#: ../../locales/../src/interface/sitemanager.cpp:726
-#: ../../locales/../src/interface/sitemanager.cpp:759
+#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:583
+#: ../../locales/../src/interface/sitemanager.cpp:727
+#: ../../locales/../src/interface/sitemanager.cpp:760
 msgid "FTP"
 msgstr "FTP"
 
-#: ../../locales/../src/interface/FileZilla.cpp:49
+#: ../../locales/../src/interface/FileZilla.cpp:54
 #: ../../locales/../src/interface/optionspage_language.cpp:64
 msgid "Failed to change language"
 msgstr "Niet geslaagd om de taal te wijzigen"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:532
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1559
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:534
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1571
 msgid ""
 "Failed to create listening socket for active mode transfer, trying passive "
 "mode"
@@ -763,17 +767,17 @@ msgstr ""
 "Fout bij het maken van bronlijsten voor actieve modus overdracht, probeer "
 "passieve modus"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1268
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1277
 #, c-format
 msgid "Failed to open \"%s\" for appending / writing"
 msgstr "Fout bij het openen \"%s\" voor bijvoegen / schrijven"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1293
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1302
 #, c-format
 msgid "Failed to open \"%s\" for reading"
 msgstr "Fout bij openen \"%s\" voor lezen"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1279
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1288
 #, c-format
 msgid "Failed to open \"%s\" for writing"
 msgstr "Fout bij het openen van \"%s\" voor schrijven"
@@ -782,7 +786,7 @@ msgstr "Fout bij het openen van \"%s\" voor schrijven"
 msgid "Failed to retrieve directory listing"
 msgstr "Er is een fout opgetreden bij het opvragen van de bestandslijst"
 
-#: ../../locales/../src/interface/FileZilla.cpp:49
+#: ../../locales/../src/interface/FileZilla.cpp:54
 #: ../../locales/../src/interface/optionspage_language.cpp:64
 #, c-format
 msgid "Failed to set language to %s, using default system language"
@@ -794,12 +798,12 @@ msgstr ""
 msgid "Failed to validate settings"
 msgstr "Instellingen niet gevalideerd."
 
-#: ../../locales/../src/interface/LocalListView.cpp:501
-#: ../../locales/../src/interface/LocalListView.cpp:519
-#: ../../locales/../src/interface/LocalListView.cpp:523
-#: ../../locales/../src/interface/RemoteListView.cpp:523
-#: ../../locales/../src/interface/RemoteListView.cpp:541
-#: ../../locales/../src/interface/RemoteListView.cpp:545
+#: ../../locales/../src/interface/LocalListView.cpp:364
+#: ../../locales/../src/interface/LocalListView.cpp:382
+#: ../../locales/../src/interface/LocalListView.cpp:386
+#: ../../locales/../src/interface/RemoteListView.cpp:391
+#: ../../locales/../src/interface/RemoteListView.cpp:409
+#: ../../locales/../src/interface/RemoteListView.cpp:413
 msgid "File"
 msgstr "Bestand"
 
@@ -807,26 +811,25 @@ msgstr "Bestand"
 msgid "File Types"
 msgstr "Bestandstypes"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1151
-#, fuzzy
+#: ../../locales/../src/interface/RemoteListView.cpp:1066
 msgid "File exists"
-msgstr "Bestandstypes"
+msgstr "Bestand bestaat"
 
 #: ../../locales/../src/engine/ControlSocket.cpp:232
 msgid "File transfer successful"
 msgstr "Bestandsoverdracht succesvol"
 
-#: ../../locales/../src/interface/FileZilla.cpp:176
-#: ../../locales/../src/interface/Mainfrm.cpp:362
+#: ../../locales/../src/interface/FileZilla.cpp:209
+#: ../../locales/../src/interface/Mainfrm.cpp:368
 msgid "FileZilla Error"
 msgstr "FileZilla fout"
 
-#: ../../locales/../src/interface/LocalListView.cpp:58
-#: ../../locales/../src/interface/RemoteListView.cpp:65
+#: ../../locales/../src/interface/LocalListView.cpp:33
+#: ../../locales/../src/interface/RemoteListView.cpp:45
 msgid "Filename"
 msgstr "Bestandsnaam"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1136
+#: ../../locales/../src/interface/RemoteListView.cpp:1051
 msgid "Filename invalid"
 msgstr "Bestandsnaam ongeldig"
 
@@ -834,29 +837,29 @@ msgstr "Bestandsnaam ongeldig"
 msgid "Filename unchanged"
 msgstr "Bestandsnaam ongewijzigd"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1144
+#: ../../locales/../src/interface/LocalListView.cpp:1050
 msgid "Filenames may not contain any of the following characters: / * ? < > |"
 msgstr "Bestandsnamen mogen geen van de volgende tekens bevatten: / * ? < > |"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1109
+#: ../../locales/../src/interface/LocalListView.cpp:1015
 msgid ""
 "Filenames may not contain any of the following characters: / \\ : * ? \" < > "
 "|"
 msgstr ""
 "Bestandsnamen mag geen van de volgende tekens bevatten: / \\ : * ? \" < > |"
 
-#: ../../locales/../src/interface/LocalListView.cpp:59
-#: ../../locales/../src/interface/RemoteListView.cpp:66
+#: ../../locales/../src/interface/LocalListView.cpp:34
+#: ../../locales/../src/interface/RemoteListView.cpp:46
 msgid "Filesize"
 msgstr "Bestandsgrootte"
 
-#: ../../locales/../src/interface/LocalListView.cpp:60
-#: ../../locales/../src/interface/RemoteListView.cpp:67
+#: ../../locales/../src/interface/LocalListView.cpp:35
+#: ../../locales/../src/interface/RemoteListView.cpp:47
 msgid "Filetype"
 msgstr "Bestandstype"
 
-#: ../../locales/../src/interface/LocalListView.cpp:523
-#: ../../locales/../src/interface/RemoteListView.cpp:545
+#: ../../locales/../src/interface/LocalListView.cpp:386
+#: ../../locales/../src/interface/RemoteListView.cpp:413
 msgid "Folder"
 msgstr "Map"
 
@@ -865,11 +868,10 @@ msgid "General"
 msgstr "Algemeen"
 
 #: resources.h:123
-#, fuzzy
 msgid "Group permissions"
-msgstr "Rechten"
+msgstr "Groepsrechten"
 
-#: resources.h:185
+#: resources.h:187
 msgid "H&igh"
 msgstr "&Hoog"
 
@@ -885,9 +887,10 @@ msgstr "Hoogst"
 msgid "Highest available port has to be a number between 1 and 65535."
 msgstr "Hoogst mogelijke poort moet tussen 1 en 65535 liggen."
 
+# Afhankelijk van de context: webpagina of hoofdpagina?
 #: resources.h:139
 msgid "Homepage:"
-msgstr ""
+msgstr "Hoofdpagina:"
 
 #: resources.h:67
 msgid "Host:"
@@ -905,9 +908,9 @@ msgid ""
 "enter\n"
 " the external IP address here."
 msgstr ""
-"Als u een router gebruikt is het mogelijk dat FileZilla uw externe IP adres "
-"voor actieve overdrachten niet detecteert. In dat geval moet u een extern IP "
-"adress hier invullen."
+"Als u een router gebruikt is het mogelijk dat FileZilla uw externe IP adres\n"
+"voor actieve overdrachten niet detecteert. In dat geval moet u een extern\n"
+"IP adress hier invullen."
 
 #: resources.h:113
 msgid "If you change the language, you should restart FileZilla."
@@ -919,19 +922,20 @@ msgid ""
 "those files may get corrupted\n"
 "when transferred."
 msgstr ""
-"Als u de verkeerde bestandstypes invult kan het zijn dat deze bestanden "
-"beschadigd worden tijdens de onverdracht."
+"Als u de verkeerde bestandstypes invult\n"
+"kan het zijn dat deze bestanden beschadigd\n"
+"worden tijdens de onverdracht."
 
 #: resources.h:92
 msgid ""
 "If you have problems to retrieve directory listings or to transfer files,\n"
 "try to toggle the passive mode setting."
 msgstr ""
-"Als u problemen hebt om bestandslijsten te ontvangen of om bestanden over te "
-"dragen, probeer dan de passieve modusinstelling."
+"Als u problemen hebt om bestandslijsten te ontvangen of om bestanden\n"
+"over te dragen, probeer dan de passieve modusinstelling."
 
-#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:592
-#: ../../locales/../src/interface/sitemanager.cpp:775
+#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:593
+#: ../../locales/../src/interface/sitemanager.cpp:776
 msgid "Interactive"
 msgstr "Interactief "
 
@@ -939,8 +943,8 @@ msgstr "Interactief "
 msgid "Interrupted by user"
 msgstr "Onderbroken door gebruiker"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1109
-#: ../../locales/../src/interface/LocalListView.cpp:1144
+#: ../../locales/../src/interface/LocalListView.cpp:1015
+#: ../../locales/../src/interface/LocalListView.cpp:1050
 msgid "Invalid filename"
 msgstr "Ongeldige bestandsnaam"
 
@@ -962,7 +966,7 @@ msgstr "Ongeldig protocol. Enkel ftp:// is een geldig protocol."
 msgid "Invalid username given."
 msgstr "Ongeldige gebruikersnaam ingevuld."
 
-#: resources.h:188
+#: resources.h:190
 msgid "L&owest"
 msgstr "&Laagst"
 
@@ -978,7 +982,7 @@ msgstr "Taal"
 msgid "Large icons"
 msgstr "Grote iconen"
 
-#: ../../locales/../src/interface/LocalListView.cpp:61
+#: ../../locales/../src/interface/LocalListView.cpp:36
 msgid "Last modified"
 msgstr "Laatst gewijzigd"
 
@@ -1007,8 +1011,8 @@ msgstr "Laagst"
 msgid "Lowest available port has to be a number between 1 and 65535."
 msgstr "De laagst mogelijke poort moet tussen 1 en 65535 liggen."
 
-#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:608
-#: ../../locales/../src/interface/sitemanager.cpp:795
+#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:609
+#: ../../locales/../src/interface/sitemanager.cpp:796
 msgid "MVS"
 msgstr "MVS"
 
@@ -1020,7 +1024,7 @@ msgstr "Middelgrote pictogrammen"
 msgid "Minutes"
 msgstr "Minuten"
 
-#: ../../locales/../src/interface/sitemanager.cpp:144
+#: ../../locales/../src/interface/sitemanager.cpp:145
 msgid "My Sites"
 msgstr "Mijn Sites"
 
@@ -1039,14 +1043,14 @@ msgstr "Naam:"
 msgid "New &Folder"
 msgstr "&Nieuwe map"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:762
-#: ../../locales/../src/interface/sitemanager.cpp:346
-#: ../../locales/../src/interface/sitemanager.cpp:369
+#: ../../locales/../src/interface/RemoteListView.cpp:630
+#: ../../locales/../src/interface/sitemanager.cpp:347
+#: ../../locales/../src/interface/sitemanager.cpp:370
 msgid "New folder"
 msgstr "Nieuwe map"
 
-#: ../../locales/../src/interface/sitemanager.cpp:512
-#: ../../locales/../src/interface/sitemanager.cpp:535
+#: ../../locales/../src/interface/sitemanager.cpp:513
+#: ../../locales/../src/interface/sitemanager.cpp:536
 msgid "New site"
 msgstr "Nieuwe site"
 
@@ -1065,9 +1069,9 @@ msgid "No themes in themes.xml"
 msgstr "Geen thema's in themes.xml"
 
 #: resources.h:35 ../../locales/../src/interface/QueueView.cpp:717
-#: ../../locales/../src/interface/sitemanager.cpp:560
-#: ../../locales/../src/interface/sitemanager.cpp:588
-#: ../../locales/../src/interface/sitemanager.cpp:769
+#: ../../locales/../src/interface/sitemanager.cpp:561
+#: ../../locales/../src/interface/sitemanager.cpp:589
+#: ../../locales/../src/interface/sitemanager.cpp:770
 msgid "Normal"
 msgstr "Normaal"
 
@@ -1075,14 +1079,15 @@ msgstr "Normaal"
 msgid "OK"
 msgstr "OK"
 
-#: resources.h:199 resources.h:200
+#: resources.h:201 resources.h:202
 msgid "Open the Site Manager"
 msgstr "Open Sitebeheer"
 
 # Optiesvenster of instellingenvenster?
+# Aangezien Settings vertaald is naar Instellingen zou ik gaan voor Instellingenvenster
 #: resources.h:153
 msgid "Open the settings dialog of FileZilla"
-msgstr "Open het optiesvenster van FileZilla"
+msgstr "Open het instellingenvenster van FileZilla"
 
 #: resources.h:148
 msgid "Opens the Site Manager"
@@ -1092,16 +1097,15 @@ msgstr "Opent Sitebeheer"
 msgid "Overwrite &if newer"
 msgstr "Overschrijven als het bestand nieuwer &is"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:71
+#: ../../locales/../src/interface/RemoteListView.cpp:51
 msgid "Owner / Group"
 msgstr "Eigenaar / Groep"
 
 #: resources.h:119
-#, fuzzy
 msgid "Owner permissions"
-msgstr "Rechten"
+msgstr "Eigenaarsrechten"
 
-#: resources.h:39 resources.h:195
+#: resources.h:39 resources.h:197
 msgid "Pass&word:"
 msgstr "Wacht&woord:"
 
@@ -1109,19 +1113,19 @@ msgstr "Wacht&woord:"
 msgid "Passive Mode"
 msgstr "Passieve modus"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:70
+#: ../../locales/../src/interface/RemoteListView.cpp:50
 msgid "Permissions"
 msgstr "Rechten"
 
 #: ../../locales/../src/interface/chmoddialog.cpp:40
 #, c-format
 msgid "Plase select the new attributes for the directory \"%s\"."
-msgstr ""
+msgstr "Selecteer a.u.b. de nieuwe attributen voor de map \"%s\"."
 
 #: ../../locales/../src/interface/chmoddialog.cpp:29
 #, c-format
 msgid "Plase select the new attributes for the file \"%s\"."
-msgstr ""
+msgstr "Selecteer a.u.b. de nieuwe attributen voor het bestand \"%s\"."
 
 #: resources.h:65
 msgid "Please enter a password for this server:"
@@ -1135,7 +1139,7 @@ msgstr ""
 "Vul een FTP commando in.\n"
 "Als u een FTP commando gebruikt wordt de cache leeg gemaakt."
 
-#: ../../locales/../src/interface/RemoteListView.cpp:748
+#: ../../locales/../src/interface/RemoteListView.cpp:616
 msgid "Please enter the name of the directory which should be created:"
 msgstr "Geef een naam voor de map die gemaakt moet worden:"
 
@@ -1145,18 +1149,18 @@ msgstr "Selecteer een actie:"
 
 #: ../../locales/../src/interface/chmoddialog.cpp:43
 msgid "Please select the new attributes for the selected directories."
-msgstr ""
+msgstr "Selecteer a.u.b. de nieuwe attributen voor de geselecteerde mappen."
 
 #: ../../locales/../src/interface/chmoddialog.cpp:46
-#, fuzzy
 msgid ""
 "Please select the new attributes for the selected files and directories."
 msgstr ""
-"Zeker weten dat u alle geselecteerde bestanden en/of mappen wilt verwijderen?"
+"Selecteer de nieuwe attributen voor de door u geselecteerde bestanden en "
+"mappen."
 
 #: ../../locales/../src/interface/chmoddialog.cpp:32
 msgid "Please select the new attributes for the selected files."
-msgstr ""
+msgstr "Selecteer a.u.b. de nieuwe attributen voor de geselecteerde bestanden."
 
 #: resources.h:107
 msgid "Preview"
@@ -1166,14 +1170,13 @@ msgstr "Bekijk"
 msgid "Priority"
 msgstr "Prioriteit"
 
-#: resources.h:182
+#: resources.h:184
 msgid "Process &Queue"
 msgstr "V&oortgang overdrachtslijst"
 
 #: resources.h:127
-#, fuzzy
 msgid "Public permissions"
-msgstr "Rechten"
+msgstr "Publiekerechten"
 
 #: ../../locales/../src/interface/QueueView.cpp:1312
 #, c-format
@@ -1195,9 +1198,8 @@ msgid "Queue: empty"
 msgstr "Overdrachtslijst: leeg"
 
 #: resources.h:124
-#, fuzzy
 msgid "Re&ad"
-msgstr "He&rnoemen"
+msgstr "L&ezen"
 
 #: resources.h:14
 msgid "Re&name"
@@ -1205,27 +1207,28 @@ msgstr "He&rnoemen"
 
 #: resources.h:128
 msgid "Rea&d"
-msgstr ""
+msgstr "Le&zen"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:504
+#: ../../locales/../src/interface/Mainfrm.cpp:510
 msgid "Really cancel current operation?"
 msgstr "Bent u zeker dat u de huidige operatie wilt onderbreken?"
 
-#: ../../locales/../src/interface/LocalListView.cpp:883
-#: ../../locales/../src/interface/RemoteListView.cpp:809
+#: ../../locales/../src/interface/LocalListView.cpp:776
+#: ../../locales/../src/interface/RemoteListView.cpp:677
 msgid "Really delete all selected files and/or directories?"
 msgstr ""
 "Zeker weten dat u alle geselecteerde bestanden en/of mappen wilt verwijderen?"
 
 #: resources.h:133
+#, fuzzy
 msgid "Rec&urse into subdirectories"
-msgstr ""
+msgstr "&Herhaal in submappen"
 
-#: resources.h:217 resources.h:218
+#: resources.h:219 resources.h:220
 msgid "Reconnects to the last used server"
 msgstr "Verbind met de laatst gebruikte server"
 
-#: resources.h:209 resources.h:210
+#: resources.h:211 resources.h:212
 msgid "Refresh the file and folder lists"
 msgstr "Vernieuw de bestands en mappenlijst"
 
@@ -1241,11 +1244,11 @@ msgstr "Externe site:"
 msgid "Rename file"
 msgstr "Hernoem bestand"
 
-#: resources.h:169 resources.h:179
+#: resources.h:171 resources.h:181
 msgid "Rename selected files and folders"
 msgstr "Hernoem de geselecteerde bestanden en mappen"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2339
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2355
 #, c-format
 msgid "Renaming '%s' to '%s'"
 msgstr "Hernoemen van '%s' naar '%s'"
@@ -1255,7 +1258,7 @@ msgstr "Hernoemen van '%s' naar '%s'"
 msgid "Response:"
 msgstr "Antwoord:"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:429
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:431
 msgid "Retrieving directory listing..."
 msgstr "Mappenlijst wordt nu ontvangen..."
 
@@ -1292,14 +1295,14 @@ msgstr "Server / Lokaal bestand"
 msgid "Server&type:"
 msgstr "Server&type"
 
-#: resources.h:183
+#: resources.h:185
 msgid "Set &Priority"
 msgstr "&Prioriteit instellen"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2453
-#, fuzzy, c-format
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2469
+#, c-format
 msgid "Set permissions of '%s' to '%s'"
-msgstr "Hernoemen van '%s' naar '%s'"
+msgstr "Zet rechten van '%s' naar '%s'"
 
 #: resources.h:74
 msgid "Settings"
@@ -1312,7 +1315,7 @@ msgstr "Instellingen"
 msgid "Site Manager"
 msgstr "Sitebeheer"
 
-#: ../../locales/../src/interface/sitemanager.cpp:44
+#: ../../locales/../src/interface/sitemanager.cpp:45
 msgid "Site Manager already open"
 msgstr "Sitebeheer is reeds geopend"
 
@@ -1327,14 +1330,14 @@ msgstr "Grootte"
 msgid "Size unknown"
 msgstr "Onbekende grootte"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1856
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1931
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1872
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1947
 #, c-format
 msgid "Skipping download of %s"
 msgstr "Download van %s overslaan"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1860
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1935
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1876
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1951
 #, c-format
 msgid "Skipping upload of %s"
 msgstr "Upload van %s overslaan"
@@ -1343,12 +1346,12 @@ msgstr "Upload van %s overslaan"
 msgid "Small icons"
 msgstr "Kleine pictogrammen"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1033
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1035
 #, c-format
 msgid "Starting download of %s"
 msgstr "Start download van %s"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1037
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1039
 #, c-format
 msgid "Starting upload of %s"
 msgstr "Start upload van %s"
@@ -1366,23 +1369,22 @@ msgstr "Status:"
 msgid "Target file already exists"
 msgstr "Doelbestand bestaat reeds."
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1151
-#, fuzzy
+#: ../../locales/../src/interface/RemoteListView.cpp:1066
 msgid "Target filename already exists, really continue?"
-msgstr "Doelbestand bestaat reeds."
+msgstr "Doelbestand bestaat reeds, weet u zeker of u door wilt gaan?"
 
-#: ../../locales/../src/interface/sitemanager.cpp:43
+#: ../../locales/../src/interface/sitemanager.cpp:44
 msgid ""
 "The Site Manager is opened in another instance of FileZilla 3.\n"
 "Do you want to continue? Any changes made in the Site Manager won't be saved "
 "then."
 msgstr ""
 "Sitebeheer is reeds geopend in een ander venster van FileZilla 3.\n"
-" Wilt u verdergaan? Alle veranderingen gemaakt in Sitebeheer zullen niet "
+"Wilt u verdergaan? Alle veranderingen gemaakt in Sitebeheer zullen niet "
 "opgeslagen worden"
 
 #: ../../locales/../src/interface/optionspage_filetype.cpp:158
-#, fuzzy, c-format
+#, c-format
 msgid "The extension '%s' does already exist in the list"
 msgstr "De extensie '%s' bestaat reeds in de lijst"
 
@@ -1421,27 +1423,27 @@ msgstr "Thema fout"
 msgid "Themes"
 msgstr "Thema's"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:69
+#: ../../locales/../src/interface/RemoteListView.cpp:49
 msgid "Time"
 msgstr "Tijd"
 
-#: resources.h:211 resources.h:212
+#: resources.h:213 resources.h:214
 msgid "Toggles processing of the transfer queue"
 msgstr "Zichtbaarheid van de overdrachtslijst omschakelen"
 
-#: resources.h:203 resources.h:204
+#: resources.h:205 resources.h:206
 msgid "Toggles the display of the local directory tree"
 msgstr "Zichtbaarheid  van de lokale mappenboom omschakelen"
 
-#: resources.h:201 resources.h:202
+#: resources.h:203 resources.h:204
 msgid "Toggles the display of the message log"
 msgstr "Zichtbaarheid van het berichtenlogboek omschakelen"
 
-#: resources.h:205 resources.h:206
+#: resources.h:207 resources.h:208
 msgid "Toggles the display of the remote directory tree"
 msgstr "Zichtbaarheid van de externe mappenboom omschakelen"
 
-#: resources.h:207 resources.h:208
+#: resources.h:209 resources.h:210
 msgid "Toggles the display of the transfer queue"
 msgstr "Zichtbaarheid van de overdrachtslijst omschakelen"
 
@@ -1477,12 +1479,12 @@ msgstr "Bestanden zonder e&xtensie behandelen als ASCII bestand"
 msgid "Treat the &following filetypes as Ascii files:"
 msgstr "Vol&gende bestandstypes als ASCII bestanden behandelen:"
 
-#: resources.h:44 ../../locales/../src/interface/sitemanager.cpp:602
-#: ../../locales/../src/interface/sitemanager.cpp:789
+#: resources.h:44 ../../locales/../src/interface/sitemanager.cpp:603
+#: ../../locales/../src/interface/sitemanager.cpp:790
 msgid "Unix"
 msgstr "Unix"
 
-#: resources.h:161
+#: resources.h:163
 msgid "Upload selected files and folders"
 msgstr "Upload de geselecteerde bestanden en mappen"
 
@@ -1490,15 +1492,14 @@ msgstr "Upload de geselecteerde bestanden en mappen"
 msgid "User:"
 msgstr "Gebruiker:"
 
-#: resources.h:45 ../../locales/../src/interface/sitemanager.cpp:606
-#: ../../locales/../src/interface/sitemanager.cpp:798
+#: resources.h:45 ../../locales/../src/interface/sitemanager.cpp:607
+#: ../../locales/../src/interface/sitemanager.cpp:799
 msgid "VMS"
 msgstr "VMS"
 
 #: resources.h:125
-#, fuzzy
 msgid "W&rite"
-msgstr "&Overschrijven"
+msgstr "Sch&rijven"
 
 #: ../../locales/../src/interface/QueueView.cpp:1335
 msgid "Waiting"
@@ -1510,13 +1511,15 @@ msgstr "Wachten op overdracht om geannuleerd te worden"
 
 #: resources.h:129
 msgid "Wr&ite"
-msgstr ""
+msgstr "Schrij&ven"
 
 #: resources.h:132
 msgid ""
 "You can use an x at any position to keep the permission the original files "
 "have."
 msgstr ""
+"U kunt een x op elke positie gebruiken om de rechten die de originele "
+"bestanden hebben te behouden."
 
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:81
 msgid "You did not enter a new name for the file. Overwrite the file instead?"
@@ -1529,10 +1532,10 @@ msgstr "U heeft geen nieuwe bestandsnaam ingevuld. Bestand overschrijven?"
 msgid "bytes"
 msgstr "bytes"
 
-#: ../../locales/../src/interface/LocalListView.cpp:498
-#: ../../locales/../src/interface/LocalListView.cpp:516
-#: ../../locales/../src/interface/RemoteListView.cpp:520
-#: ../../locales/../src/interface/RemoteListView.cpp:538
+#: ../../locales/../src/interface/LocalListView.cpp:361
+#: ../../locales/../src/interface/LocalListView.cpp:379
+#: ../../locales/../src/interface/RemoteListView.cpp:388
+#: ../../locales/../src/interface/RemoteListView.cpp:406
 msgid "file"
 msgstr "bestand"
 
