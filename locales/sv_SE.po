@@ -1,0 +1,1777 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FileZilla 3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-09-26 21:02+0200\n"
+"PO-Revision-Date: 2005-09-05 06:41+0100\n"
+"Last-Translator: Daniel Jonsson <daniel.jonsson@slackware.se>\n"
+"Language-Team: FileZilla\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: Swedish\n"
+"X-Poedit-Country: SWEDEN\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:44
+#: ../../locales/../src/interface/statuslinectrl.cpp:95
+msgid "%H:%M:%S elapsed"
+msgstr "%H:%M:%S utfört"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:48
+#: ../../locales/../src/interface/statuslinectrl.cpp:115
+msgid "%H:%M:%S left"
+msgstr "%H:%M:%S kvar"
+
+#: ../../locales/../src/interface/QueueView.cpp:114
+#, c-format
+msgid "%d files added to queue"
+msgstr "%d filer tillagda i kön"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:107
+#, c-format
+msgid "%s bytes (%d B/s)"
+msgstr "%s bytes (%d B/s)"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:105
+#, c-format
+msgid "%s bytes (%d.%d KB/s)"
+msgstr "%s bytes (%d.%d KB/s)"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:103
+#, c-format
+msgid "%s bytes (%d.%d MB/s)"
+msgstr "%s bytes (%d.%d MB/s)"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:125
+#, c-format
+msgid "%s bytes (? B/s)"
+msgstr "%s bytes (? B/s)"
+
+#: resources.h:216
+msgid "&About..."
+msgstr "&Om..."
+
+#: resources.h:58
+msgid "&Active"
+msgstr "&Aktiv"
+
+#: resources.h:220 resources.h:230
+msgid "&Add files to queue"
+msgstr "&Lägg till filer i kö"
+
+#: resources.h:155
+msgid "&Always trust this host, add this key to the cache"
+msgstr "&Lita alltid på denna värd, lägg till nyckel i cache"
+
+#: resources.h:16
+msgid "&Always use this action"
+msgstr "&Använd alltid denna åtgärd"
+
+#: resources.h:81
+msgid "&Auto"
+msgstr "&Auto"
+
+#: resources.h:83
+msgid "&Binary"
+msgstr "&Binär"
+
+#: resources.h:50
+msgid "&Browse..."
+msgstr "&Bläddra..."
+
+#: resources.h:20 resources.h:74 resources.h:78 resources.h:117
+#: resources.h:157 resources.h:169
+msgid "&Cancel"
+msgstr "&Avbryt"
+
+#: resources.h:62
+msgid "&Connect"
+msgstr "&Anslut"
+
+#: resources.h:190
+#, fuzzy
+msgid "&Copy"
+msgstr "Kopier&a"
+
+#: resources.h:248
+msgid "&Copy to clipboard"
+msgstr "&Kopiera"
+
+#: resources.h:214
+msgid "&Crash"
+msgstr "&Krascha"
+
+#: resources.h:222 resources.h:232
+msgid "&Create directory"
+msgstr "&Skapa katalog"
+
+#: resources.h:26 resources.h:188
+msgid "&Delete"
+msgstr "&Ta bort"
+
+#: resources.h:228
+msgid "&Download"
+msgstr "&Ladda ner"
+
+#: resources.h:207
+msgid "&Edit"
+msgstr "&Redigera"
+
+#: resources.h:247
+msgid "&Enter custom command..."
+msgstr "&Skriv specialkommando"
+
+#: resources.h:123
+msgid "&Execute"
+msgstr "&Kör"
+
+#: resources.h:101
+msgid "&External IP address:"
+msgstr "&Extern IP-adress:"
+
+#: resources.h:202
+msgid "&File"
+msgstr "&Arkiv"
+
+#: resources.h:238
+msgid "&File Attributes"
+msgstr "&Filattribut"
+
+#: resources.h:186
+#, fuzzy
+msgid "&Filters:"
+msgstr "&Arkiv"
+
+#: resources.h:213
+msgid "&Help"
+msgstr "&Hjälp"
+
+#: resources.h:242
+msgid "&Highest"
+msgstr "&Högst"
+
+#: resources.h:98
+msgid "&Highest available port:"
+msgstr "&Högst tillgängliga port:"
+
+#: resources.h:29 resources.h:250
+msgid "&Host:"
+msgstr "&Värd:"
+
+#: resources.h:95
+msgid "&Limit local ports used by FileZilla"
+msgstr "&Begränsa lokala portar använda av FileZilla"
+
+#: resources.h:60
+msgid "&Limit number of simultaneous connections"
+msgstr "&Begränsa antal samtida anslutningar"
+
+#: resources.h:34
+msgid "&Logontype:"
+msgstr "&Inloggningstyp:"
+
+#: resources.h:245
+msgid "&Low"
+msgstr "&Låg"
+
+#: resources.h:61
+msgid "&Maximum number of connections:"
+msgstr "&Maximalt antal anslutningar:"
+
+#: resources.h:187
+#, fuzzy
+msgid "&New"
+msgstr "&Ny site"
+
+#: resources.h:23
+msgid "&New Site"
+msgstr "&Ny site"
+
+#: resources.h:244
+msgid "&Normal"
+msgstr "&Normal"
+
+#: resources.h:132
+msgid "&Numeric value:"
+msgstr "&Numeriskt värde:"
+
+#: resources.h:63 resources.h:73 resources.h:77
+msgid "&OK"
+msgstr "&OK"
+
+#: resources.h:11
+msgid "&Overwrite"
+msgstr "&Skriv över"
+
+#: resources.h:59
+msgid "&Passive"
+msgstr "&Passiv"
+
+#: resources.h:71
+msgid "&Password:"
+msgstr "&Lösenord:"
+
+#: resources.h:30 resources.h:254
+msgid "&Port:"
+msgstr "&Port:"
+
+#: resources.h:256
+msgid "&Quickconnect"
+msgstr "&Snabbanslut"
+
+#: resources.h:121
+msgid "&Read"
+msgstr "&Läsa"
+
+#: resources.h:72
+msgid "&Remember password for this session"
+msgstr "&Kom ihåg lösenord för denna session"
+
+#: resources.h:87
+msgid "&Remove"
+msgstr "&Ta bort"
+
+#: resources.h:25 resources.h:189 resources.h:226 resources.h:236
+msgid "&Rename"
+msgstr "&Byt namn"
+
+#: resources.h:13
+msgid "&Resume"
+msgstr "&Fortsätt"
+
+#: resources.h:113
+msgid "&Select language:"
+msgstr "&Välj språk:"
+
+#: resources.h:210
+msgid "&Server"
+msgstr "&Server"
+
+#: resources.h:208
+msgid "&Settings"
+msgstr "&Inställningar"
+
+#: resources.h:203
+msgid "&Site Manager"
+msgstr "&Sitehanteraren"
+
+#: resources.h:15
+msgid "&Skip"
+msgstr "&Hoppa över"
+
+#: resources.h:103
+msgid "&Theme:"
+msgstr "&Tema:"
+
+#: resources.h:56
+msgid "&Transfer mode:"
+msgstr "&Överföringsläge:"
+
+#: resources.h:167
+msgid "&Update cached key for this host"
+msgstr "&Uppdatera cachelagrad nyckel för denna värd"
+
+#: resources.h:218
+msgid "&Upload"
+msgstr "&Ladda upp"
+
+#: resources.h:92
+msgid "&Use passive mode"
+msgstr "&Använd passivt läge"
+
+#: resources.h:39
+msgid "&User:"
+msgstr "&Användare:"
+
+#: resources.h:252
+msgid "&Username:"
+msgstr "&Användarnamn:"
+
+#: resources.h:122
+msgid "&Write"
+msgstr "&Skriva"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:119
+#: ../../locales/../src/interface/statuslinectrl.cpp:124
+msgid "--:--:-- left"
+msgstr "--:--:-- kvar"
+
+#: resources.h:86
+msgid "A&dd"
+msgstr "&Lägg till"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:90
+msgid "A&pply only to downloads"
+msgstr "&Verkställ endast på nerladdningar"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:146
+msgid "A&pply only to uploads"
+msgstr "&Verkställ endast på uppladdningar"
+
+#: resources.h:82
+msgid "A&scii"
+msgstr "A&scii"
+
+#: resources.h:137
+msgid "About FileZilla"
+msgstr "Om FileZilla"
+
+#: resources.h:99
+msgid "Active mode IP"
+msgstr "IP-adress för aktivt läge"
+
+#: resources.h:195
+msgid "Add &more"
+msgstr ""
+
+#: resources.h:221 resources.h:231
+msgid "Add selected files and folders to the transfer queue"
+msgstr "Lägg till markerade filer och kataloger till kö"
+
+#: resources.h:52
+msgid "Adjust server timezone offset:"
+msgstr "Justera servertidszonskillnad"
+
+#: resources.h:42
+msgid "Advanced"
+msgstr "Avancerat"
+
+#: resources.h:35 ../../locales/../src/interface/sitemanager.cpp:562
+#: ../../locales/../src/interface/sitemanager.cpp:732
+#: ../../locales/../src/interface/sitemanager.cpp:786
+msgid "Anonymous"
+msgstr "Anonym"
+
+#: resources.h:194
+#, fuzzy
+msgid "Any of the following"
+msgstr "med följande fil?"
+
+#: resources.h:184
+msgid "Apply"
+msgstr ""
+
+#: resources.h:17
+msgid "Apply to &current queue only"
+msgstr "&Verkställ endast på nuvarande kö"
+
+#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:595
+#: ../../locales/../src/interface/sitemanager.cpp:780
+msgid "Ask for password"
+msgstr "Fråga efter lösenord"
+
+#: resources.h:104
+msgid "Author:"
+msgstr "&Författare:"
+
+#: resources.h:84
+msgid "Automatic file type classification"
+msgstr "Automatisk filetypsklassifisering"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:394
+#: ../../locales/../src/interface/Mainfrm.cpp:797
+msgid "Break current connection?"
+msgstr "Avbryt nuvarande anslutning"
+
+#: resources.h:143
+msgid "Build date:"
+msgstr "Byggdatum:"
+
+#: resources.h:142
+msgid "Build information"
+msgstr "Bygginformation"
+
+#: resources.h:96
+msgid ""
+"By default uses any available local port to establish transfers in active\n"
+"mode. If you want to limit FileZilla to use only a small range of ports,\n"
+"please enter the port range below."
+msgstr ""
+"Använder som standard vilken som helst tillgänglig lokal port för att\n"
+" etablera överföringar i aktivt läge. Om du vill begränsa FileZilla att\n"
+" enbart använda ett mindre antal portar, vänligen ange dem nedan."
+
+#: resources.h:249
+msgid "C&lear all"
+msgstr "&Rensa allt"
+
+#: ../../locales/../src/engine/transfersocket.cpp:296
+msgid "Can't read from file"
+msgstr "Kan inte läsa fil"
+
+#: ../../locales/../src/engine/transfersocket.cpp:220
+msgid "Can't write data to file, disk is full."
+msgstr "Kan inte skriva till fil, icke tillräckligt med utrymme."
+
+#: ../../locales/../src/engine/transfersocket.cpp:222
+#: ../../locales/../src/engine/transfersocket.cpp:225
+msgid "Can't write data to file."
+msgstr "Kan inte skriva data till fil."
+
+#: resources.h:136 resources.h:183 resources.h:201
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: resources.h:271
+msgid "Cancel current operation"
+msgstr "Avbryt nuvarande operation"
+
+#: resources.h:272
+msgid "Cancels the current operation"
+msgstr "Avbryter nuvarande operation"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:299
+msgid "Cannot load Quickconnect bar from resource file"
+msgstr "Kan inte ladda QuickConnect-rad från resursfil"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:281
+msgid "Cannot load main menu from resource file"
+msgstr "Kan inte ladda huvudmeny från resursfil"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:481
+msgid "Cannot load toolbar from resource file"
+msgstr "Kan inte ladda verktygsfält från resursfil"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1056
+msgid "Cannot rename file"
+msgstr "Kan inte byta namn på fil"
+
+#: resources.h:70
+msgid "Challenge:"
+msgstr "Utmaning:"
+
+#: resources.h:118
+msgid "Change file attributes"
+msgstr "Ändra filattribut"
+
+#: resources.h:239
+msgid "Change the file permissions."
+msgstr "Ändra filrättigheter"
+
+#: ../../locales/../src/interface/sitemanager.cpp:676
+msgid "Choose the default local directory"
+msgstr "Välj den lokala standardkatalogen"
+
+#: resources.h:206
+msgid "Close FileZilla"
+msgstr "Avsluta FileZilla"
+
+#: resources.h:41
+msgid "Co&mments:"
+msgstr "Ko&mmentarer:"
+
+#: ../../locales/../src/interface/StatusView.cpp:69
+#: ../../locales/../src/interface/StatusView.cpp:111
+msgid "Command:"
+msgstr "Kommando:"
+
+#: resources.h:144
+msgid "Compiled with:"
+msgstr "Kompilerad med:"
+
+#: resources.h:145
+msgid "Compiler flags:"
+msgstr "Kompileringsflaggor:"
+
+#: ../../locales/../src/interface/LocalListView.cpp:776
+#: ../../locales/../src/interface/RemoteListView.cpp:683
+msgid "Confirmation needed"
+msgstr "Bekräftelse behövs"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:294
+msgid "Connected"
+msgstr "Ansluten"
+
+#: ../../locales/../src/interface/QueueView.cpp:1106
+msgid "Connecting"
+msgstr "Ansluter"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:151
+#, c-format
+msgid "Connecting to %s"
+msgstr "Ansluter till %s"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:109
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:245
+#, c-format
+msgid "Connecting to %s:%d..."
+msgstr "Ansluter till %s:%d..."
+
+#: ../../locales/../src/engine/ControlSocket.cpp:237
+msgid "Connection attempt interrupted by user"
+msgstr "Anslutningsförsök avbrutet av användare"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:172
+msgid "Connection established, waiting for welcome message..."
+msgstr "Anslutning etablerad, väntar på välkomstmeddelande..."
+
+#: resources.h:27
+msgid "Cop&y"
+msgstr "Kopier&a"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:239
+msgid "Could not connect to server"
+msgstr "Kunde inte ansluta till server"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:571
+msgid "Could not establish connection to server"
+msgstr "Kunde inte etablera anslutning till server"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1590
+msgid "Could not establish passive connection to server"
+msgstr "Kunde inte etablera pasiv anslutning till server"
+
+#: ../../locales/../src/interface/FileZilla.cpp:208
+msgid ""
+"Could not find the resource files for FileZilla, closing FileZilla.\n"
+"You can set the data directory of FileZilla using the '--datadir "
+"<custompath>' commandline option or by setting the FZ_DATADIR environment "
+"variable."
+msgstr ""
+"Kunde inte ladda resursfilerna för FileZilla, stänger FileZilla.\n"
+" Du kan specificera datakatalogen för FileZilla genom att använda \"--"
+"datadir <custompath>\"-switchen eller genom att specificera FZ_DATADIR-"
+"miljö-\n"
+" variabeln."
+
+#: ../../locales/../src/interface/Options.cpp:56
+#, c-format
+msgid ""
+"Could not load \"%s\", make sure the file is valid.\n"
+"For this session, default settings will be used and any changes to the "
+"settings are not persistent."
+msgstr ""
+"Kunde inte ladda \"%s\", kontrollera att filen är korrekt.\n"
+"Standardvärden kommer att användas för denna session och ändringar i\n"
+"inställningar är inte permanenta."
+
+#: ../../locales/../src/interface/sitemanager.cpp:248
+#, c-format
+msgid ""
+"Could not load \"%s\", please make sure the file is valid and can be "
+"accessed.\n"
+"Any changes made in the Site Manager could not be saved."
+msgstr ""
+"Kunde inte ladda \"%s\", kontrollera att filen är korrekt och är "
+"tillgänglig.\n"
+"Ändringar gjorda i Favoriter kan inte sparas."
+
+#: ../../locales/../src/interface/sitemanager.cpp:157
+#, c-format
+msgid ""
+"Could not load \"%s\", please make sure the file is valid and can be "
+"accessed.\n"
+"Any changes made in the Site Manager will not be saved."
+msgstr ""
+"Kunde inte ladda \"%s\", kontrollera att filen är korrekt och är "
+"tillgänglig.\n"
+"Ändringar gjorda i Favoriter kommer inte att sparas."
+
+#: ../../locales/../src/interface/QueueView.cpp:1441
+#: ../../locales/../src/interface/QueueView.cpp:1477
+#, c-format
+msgid ""
+"Could not load \"%s\", please make sure the file is valid and can be "
+"accessed.\n"
+"The queue will not be saved."
+msgstr ""
+"Kunde inte ladda \"%s\", kontrollera att filen är korrekt och är "
+"tillgänglig.\n"
+"Kön kommer inte att sparas."
+
+#: ../../locales/../src/interface/Mainfrm.cpp:367
+msgid "Could not parse server address:"
+msgstr "Kunde inte tolka serveraddress:"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1314
+msgid "Could not seek to end of file"
+msgstr "Kunde inte läsa hela filen"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1291
+#, c-format
+msgid "Could not seek to offset %s within file"
+msgstr "Kunde inte söka till %s-läget i fil."
+
+#: ../../locales/../src/interface/sitemanager.cpp:273
+#, c-format
+msgid ""
+"Could not write \"%s\", any changes to the Site Manager could not be saved."
+msgstr ""
+"Kunde inte skriva \"%s\", ändringar gjorda i Favoriter kunde inte sparas."
+
+#: ../../locales/../src/interface/QueueView.cpp:1460
+#: ../../locales/../src/interface/QueueView.cpp:1546
+#, c-format
+msgid "Could not write \"%s\", the queue could not be saved."
+msgstr "Kunde inte skriva \"%s\", kön kunde inte sparas."
+
+#: resources.h:215
+msgid "Crashes FileZilla instantly. Only used to debug the exception handler"
+msgstr ""
+"Kraschar FileZilla omedelbart. Används endast för att felsöka "
+"undantagshanteraren."
+
+#: resources.h:223 resources.h:233
+msgid "Create a new subdirectory in the current directory"
+msgstr "Skapa en ny underkatalog i nuvarande katalog"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:622
+msgid "Create directory"
+msgstr "Skapa katalog"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2044
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1397
+#, c-format
+msgid "Creating directory '%s'..."
+msgstr "Skapa katalog '%s'..."
+
+#: ../../locales/../src/engine/ControlSocket.cpp:231
+msgid "Critical error"
+msgstr "Kritiskt fel"
+
+#: resources.h:57
+msgid "D&efault"
+msgstr "&Standard"
+
+#: resources.h:224 resources.h:234
+msgid "D&elete"
+msgstr "&Ta bort"
+
+#: resources.h:64
+msgid "D&iscard"
+msgstr "&Avbryt"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:48
+msgid "Date"
+msgstr "Datum"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:59
+#: ../../locales/../src/interface/fileexistsdlg.cpp:83
+#: ../../locales/../src/interface/fileexistsdlg.cpp:115
+#: ../../locales/../src/interface/fileexistsdlg.cpp:139
+msgid "Date/time unknown"
+msgstr "Datum/Tid okänt"
+
+#: resources.h:44 ../../locales/../src/interface/sitemanager.cpp:737
+#: ../../locales/../src/interface/sitemanager.cpp:809
+msgid "Default"
+msgstr "Standard"
+
+#: resources.h:49
+msgid "Default &local directory:"
+msgstr "Standardkatalog (lokal):"
+
+#: resources.h:51
+msgid "Default r&emote directory:"
+msgstr "Standard katalog (fjärr):"
+
+#: resources.h:80
+msgid "Default transfer type:"
+msgstr "Standard filöverföringstyp:"
+
+#: resources.h:172
+#, fuzzy
+msgid "Delete"
+msgstr "&Ta bort"
+
+#: resources.h:225 resources.h:235
+msgid "Delete selected files and folders"
+msgstr "Ta bort markerade filer och kataloger"
+
+#: resources.h:149
+msgid "Details"
+msgstr "Detaljer"
+
+#: resources.h:161
+msgid "Details for new key:"
+msgstr "Detaljer för ny nyckel:"
+
+#: ../../locales/../src/interface/QueueView.cpp:565
+msgid "Direction"
+msgstr "Riktning"
+
+#: resources.h:199
+#, fuzzy
+msgid "Directories"
+msgstr "Riktning"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:243
+msgid "Directory listing aborted by user"
+msgstr "Kataloglistning avbruten av användare"
+
+#: resources.h:170
+#, fuzzy
+msgid "Directory listing filters"
+msgstr "Kataloglistning lyckad"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:260
+msgid "Directory listing successful"
+msgstr "Kataloglistning lyckad"
+
+#: resources.h:177 resources.h:180
+msgid "Disable all"
+msgstr ""
+
+#: resources.h:273
+msgid "Disconnect from server"
+msgstr "Koppla ner från server"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:103
+#: ../../locales/../src/engine/ControlSocket.cpp:153
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:94
+msgid "Disconnected from server"
+msgstr "Nerkopplad från server"
+
+#: ../../locales/../src/interface/QueueView.cpp:1095
+#: ../../locales/../src/interface/statuslinectrl.cpp:145
+msgid "Disconnecting from previous server"
+msgstr "Kopplar ner från föregående server"
+
+#: resources.h:274
+msgid "Disconnects from the currently visible server"
+msgstr "Kopplar ner från nuvarande synbar server"
+
+#: resources.h:217
+msgid "Display about dialog"
+msgstr "Visa Om-dialog"
+
+#: resources.h:48 ../../locales/../src/interface/sitemanager.cpp:609
+#: ../../locales/../src/interface/sitemanager.cpp:800
+msgid "Dos"
+msgstr "Dos"
+
+#: resources.h:229
+msgid "Download selected files and folders"
+msgstr "Ladda ner markerade filer och kataloger"
+
+#: resources.h:127
+msgid "E&xecute"
+msgstr "%Kör"
+
+#: resources.h:205
+msgid "E&xit"
+msgstr "&Avsluta"
+
+#: resources.h:185
+msgid "Edit filters"
+msgstr ""
+
+#: resources.h:174
+msgid "Edit filters..."
+msgstr ""
+
+#: resources.h:106
+msgid "Email:"
+msgstr "E-postadress:"
+
+#: resources.h:176 resources.h:179
+#, fuzzy
+msgid "Enable all"
+msgstr "&Rensa allt"
+
+#: resources.h:211
+msgid "Enter &custom command..."
+msgstr "Skriv specialkommando..."
+
+#: ../../locales/../src/interface/Mainfrm.cpp:324
+msgid "Enter custom command"
+msgstr "Skriv specialkommando"
+
+#: resources.h:65
+msgid "Enter password"
+msgstr "Skriv lösenord"
+
+#: resources.h:251
+msgid ""
+"Enter the address of the server.\n"
+"To specify the server protocol, prepend the host with the protocol "
+"identifier. If no protocol is specified, the default protocol (ftp://) will "
+"be used.\n"
+"You can also enter complete URLS in the form protocol://user:pass@host:port "
+"here, the values in the other fields will be overwritten then."
+msgstr ""
+"Skriv serveraddress.\n"
+"För att specificera serverprotokoll, föregå värden med protokoll-\n"
+"identifierare. Om inte något protokoll specificeras används \"ftp://\" som "
+"standard.\n"
+"Du kan även ange fullständiga URL:s i form av protocol://användare:"
+"lösenord@värd:port. Värdena i de andra fälten blir överskrivna."
+
+#: resources.h:255
+msgid ""
+"Enter the port on which the server listens.\n"
+"The default for FTP is 21, the default for SFTP is 22."
+msgstr ""
+"Skriv porten som server lyssnar på.\n"
+"Standardporten för FTP är 21 och 22 för SFTP."
+
+#: ../../locales/../src/engine/transfersocket.cpp:333
+#, c-format
+msgid "Error %d writing to socket"
+msgstr "Fel %d vid skrivning till socket"
+
+#: ../../locales/../src/interface/Options.cpp:57
+#: ../../locales/../src/interface/QueueView.cpp:1442
+#: ../../locales/../src/interface/QueueView.cpp:1478
+#: ../../locales/../src/interface/sitemanager.cpp:158
+#: ../../locales/../src/interface/sitemanager.cpp:249
+msgid "Error loading xml file"
+msgstr "Fel vid laddning av XML-fil"
+
+#: ../../locales/../src/interface/QueueView.cpp:1461
+#: ../../locales/../src/interface/QueueView.cpp:1547
+#: ../../locales/../src/interface/sitemanager.cpp:274
+msgid "Error writing xml file"
+msgstr "Fel vid skrivning av XML-fil"
+
+#: ../../locales/../src/interface/StatusView.cpp:65
+#: ../../locales/../src/interface/StatusView.cpp:109
+msgid "Error:"
+msgstr "Fel:"
+
+#: resources.h:131
+msgid "Exe&cute"
+msgstr "&Kör"
+
+#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:585
+#: ../../locales/../src/interface/sitemanager.cpp:731
+#: ../../locales/../src/interface/sitemanager.cpp:767
+msgid "FTP"
+msgstr "FTP"
+
+#: ../../locales/../src/interface/FileZilla.cpp:54
+#: ../../locales/../src/interface/optionspage_language.cpp:64
+msgid "Failed to change language"
+msgstr "Lyckades inte ändra språk"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:551
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1547
+msgid ""
+"Failed to create listening socket for active mode transfer, trying passive "
+"mode"
+msgstr ""
+"Lyckades inte skapa lyssnande socket för filöverföring i aktivt läge, "
+"försöker passivit läge."
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1251
+#, c-format
+msgid "Failed to open \"%s\" for appending / writing"
+msgstr "Lyckades inte öppna \"%s\" för skrivning"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1276
+#, c-format
+msgid "Failed to open \"%s\" for reading"
+msgstr "Lyckades inte öpnna \"%s\" för läsning"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1262
+#, c-format
+msgid "Failed to open \"%s\" for writing"
+msgstr "Lyckades inte öpnna \"%s\" för skrivning"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:245
+msgid "Failed to retrieve directory listing"
+msgstr "Lyckades inte öpnna \"%s\" för listning"
+
+#: ../../locales/../src/interface/FileZilla.cpp:54
+#: ../../locales/../src/interface/optionspage_language.cpp:64
+#, c-format
+msgid "Failed to set language to %s, using default system language"
+msgstr "Lyckades inte använda språk %s, använder systemets standardsråk"
+
+#: ../../locales/../src/interface/optionspage.cpp:6
+msgid "Failed to validate settings"
+msgstr "Lyckades inte bekräfta inställningar"
+
+#: ../../locales/../src/interface/LocalListView.cpp:364
+#: ../../locales/../src/interface/LocalListView.cpp:382
+#: ../../locales/../src/interface/LocalListView.cpp:386
+#: ../../locales/../src/interface/RemoteListView.cpp:397
+#: ../../locales/../src/interface/RemoteListView.cpp:415
+#: ../../locales/../src/interface/RemoteListView.cpp:419
+msgid "File"
+msgstr "Fil"
+
+#: ../../locales/../src/interface/settingsdialog.cpp:73
+msgid "File Types"
+msgstr "Filtyper"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1071
+msgid "File exists"
+msgstr "Fil existerar"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:263
+msgid "File transfer successful"
+msgstr "Filöverföring lyckad"
+
+#: ../../locales/../src/interface/FileZilla.cpp:209
+#: ../../locales/../src/interface/Mainfrm.cpp:370
+msgid "FileZilla Error"
+msgstr "FileZilla-fel"
+
+#: ../../locales/../src/interface/filteredit.cpp:5
+#: ../../locales/../src/interface/LocalListView.cpp:33
+#: ../../locales/../src/interface/RemoteListView.cpp:45
+msgid "Filename"
+msgstr "Filnamn"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1056
+msgid "Filename invalid"
+msgstr "Filnamn inkorrekt"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:88
+msgid "Filename unchanged"
+msgstr "Filnamn inte ändrat"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1050
+msgid "Filenames may not contain any of the following characters: / * ? < > |"
+msgstr "Filnamn får inte innehålla något av följande tecken: / * ? < > |"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1015
+msgid ""
+"Filenames may not contain any of the following characters: / \\ : * ? \" < > "
+"|"
+msgstr ""
+"Filnamn får inte innehålla något av följande tecken: / \\ : * ? \" < > |"
+
+#: resources.h:198
+#, fuzzy
+msgid "Files"
+msgstr "Fil"
+
+#: ../../locales/../src/interface/filteredit.cpp:5
+#: ../../locales/../src/interface/LocalListView.cpp:34
+#: ../../locales/../src/interface/RemoteListView.cpp:46
+msgid "Filesize"
+msgstr "Filstorlek"
+
+#: ../../locales/../src/interface/filteredit.cpp:5
+#: ../../locales/../src/interface/LocalListView.cpp:35
+#: ../../locales/../src/interface/RemoteListView.cpp:47
+msgid "Filetype"
+msgstr "Filtyp"
+
+#: resources.h:192
+msgid "Filter &out all files that:"
+msgstr ""
+
+#: resources.h:197
+msgid "Filter applies to:"
+msgstr ""
+
+#: resources.h:191
+#, fuzzy
+msgid "Filter name:"
+msgstr "Filnamn"
+
+#: resources.h:171
+#, fuzzy
+msgid "Filter sets:"
+msgstr "Fil existerar"
+
+#: resources.h:277 resources.h:278
+#, fuzzy
+msgid "Filter the directory listings"
+msgstr "Lyckades inte öpnna \"%s\" för listning"
+
+#: resources.h:152 resources.h:164
+msgid "Fingerprint:"
+msgstr "Avtryck:"
+
+#: ../../locales/../src/interface/LocalListView.cpp:386
+#: ../../locales/../src/interface/RemoteListView.cpp:419
+msgid "Folder"
+msgstr "Katalog"
+
+#: resources.h:28
+msgid "General"
+msgstr "Allmänt"
+
+#: resources.h:124
+msgid "Group permissions"
+msgstr "Grupprättigheter"
+
+#: resources.h:243
+msgid "H&igh"
+msgstr "H&ög"
+
+#: ../../locales/../src/interface/QueueView.cpp:714
+msgid "High"
+msgstr "Hög"
+
+#: ../../locales/../src/interface/QueueView.cpp:716
+msgid "Highest"
+msgstr "Högst"
+
+#: ../../locales/../src/interface/optionspage_passive.cpp:63
+msgid "Highest available port has to be a number between 1 and 65535."
+msgstr "Högsta tillgängliga port måste vara ett nummer mellan 1 och 65535."
+
+#: resources.h:181
+msgid ""
+"Hold the shift key to toggle the filter state on both sides simultanously."
+msgstr ""
+
+#: resources.h:140
+msgid "Homepage:"
+msgstr "Hemsida:"
+
+#: resources.h:158
+msgid "Host key mismatch"
+msgstr "Värdnyckel passar inte"
+
+#: resources.h:68 resources.h:150 resources.h:162
+msgid "Host:"
+msgstr "Värd:"
+
+#: resources.h:53
+msgid "Hours,"
+msgstr "Timmar,"
+
+#: resources.h:100
+msgid ""
+"If you are behind a router, FileZilla may not be able to detect your "
+"external\n"
+"IP address for active (non-passive) transfers. In this case you should "
+"enter\n"
+" the external IP address here."
+msgstr ""
+"Om du är bakom en router kan FileZilla eventuellt inte känna av din externa\n"
+" IP-adress för aktiva (icke passiva) överföringar. I sådana fall bör du "
+"ange\n"
+" den externa IP-adressen här."
+
+#: resources.h:114
+msgid "If you change the language, you should restart FileZilla."
+msgstr "Om du ändrar språk bör du starta om FileZilla"
+
+#: resources.h:88
+msgid ""
+"If you enter the wrong filetypes,\n"
+"those files may get corrupted\n"
+"when transferred."
+msgstr ""
+"Om du anger fel filtyper,\n"
+"kan de filerna bli korrupta\n"
+"vid överföring."
+
+#: resources.h:93
+msgid ""
+"If you have problems to retrieve directory listings or to transfer files,\n"
+"try to toggle the passive mode setting."
+msgstr ""
+"Om du har problem att göra kataloglistningar eller att överföra filer,\n"
+"testa att ändra passivt läge-inställningen."
+
+#: resources.h:38 ../../locales/../src/interface/sitemanager.cpp:597
+#: ../../locales/../src/interface/sitemanager.cpp:783
+msgid "Interactive"
+msgstr "Interaktiv"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:251
+msgid "Interrupted by user"
+msgstr "Avbruten av användare"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1015
+#: ../../locales/../src/interface/LocalListView.cpp:1050
+msgid "Invalid filename"
+msgstr "Inkorrekt filnamn"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:136
+msgid "Invalid hostname or host not found"
+msgstr "Inkorrekt värdnamn eller värd inte funnen"
+
+#: ../../locales/../src/engine/server.cpp:85
+#: ../../locales/../src/engine/server.cpp:109
+msgid "Invalid port given. The port has to be a value from 1 to 65535."
+msgstr ""
+"Inkorrekt port angiven. Porten måste vara ett värde mellan 1 och 65535."
+
+#: ../../locales/../src/engine/server.cpp:31
+msgid ""
+"Invalid protocol specified. Valid protocols are ftp and sftp:// at the "
+"moment."
+msgstr ""
+"Inkorrekt protokoll angivet. Godkända protokoll just nu är ftp och sftp://."
+
+#: ../../locales/../src/engine/server.cpp:53
+msgid "Invalid username given."
+msgstr "Inkorrekt användarnamn."
+
+#: resources.h:246
+msgid "L&owest"
+msgstr "&Lägst"
+
+#: resources.h:97
+msgid "L&owest available port:"
+msgstr "Lägst tillgängliga port:"
+
+#: resources.h:112 ../../locales/../src/interface/settingsdialog.cpp:75
+msgid "Language"
+msgstr "Språk"
+
+#: resources.h:111
+msgid "Large icons"
+msgstr "Stora ikoner"
+
+#: ../../locales/../src/interface/LocalListView.cpp:36
+msgid "Last modified"
+msgstr "Senast ändrad"
+
+#: resources.h:94
+msgid "Limit local ports"
+msgstr "Begränsa lokala portar"
+
+#: ../../locales/../src/interface/StatusView.cpp:84
+#: ../../locales/../src/interface/StatusView.cpp:120
+msgid "Listing:"
+msgstr "Listning:"
+
+#: resources.h:175
+#, fuzzy
+msgid "Local filters:"
+msgstr "Lokalt:"
+
+#: ../../locales/../src/interface/viewheader.cpp:246
+msgid "Local site:"
+msgstr "Lokalt:"
+
+#: ../../locales/../src/interface/QueueView.cpp:709
+msgid "Low"
+msgstr "Låg"
+
+#: ../../locales/../src/interface/QueueView.cpp:707
+msgid "Lowest"
+msgstr "Lägst"
+
+#: ../../locales/../src/interface/optionspage_passive.cpp:52
+msgid "Lowest available port has to be a number between 1 and 65535."
+msgstr "Lägst tillgängliga port måste vara ett nummer mellan 1 och 65535."
+
+#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:613
+#: ../../locales/../src/interface/sitemanager.cpp:803
+msgid "MVS"
+msgstr "MVS"
+
+#: resources.h:193
+#, fuzzy
+msgid "Match all of the following"
+msgstr "med följande fil?"
+
+#: resources.h:110
+msgid "Medium icons"
+msgstr "Normala ikoner"
+
+#: resources.h:54
+msgid "Minutes"
+msgstr "Minuter"
+
+#: ../../locales/../src/interface/sitemanager.cpp:144
+msgid "My Sites"
+msgstr "Mina siter"
+
+#: ../../locales/../src/interface/optionspage_themes.cpp:58
+#: ../../locales/../src/interface/optionspage_themes.cpp:60
+#: ../../locales/../src/interface/optionspage_themes.cpp:201
+#: ../../locales/../src/interface/optionspage_themes.cpp:203
+msgid "N/a"
+msgstr "Inte tillgänglig"
+
+#: resources.h:67
+msgid "Name:"
+msgstr "Namn:"
+
+#: resources.h:24
+msgid "New &Folder"
+msgstr "Ny &katalog"
+
+#: ../../locales/../src/interface/filteredit.cpp:263
+#, fuzzy
+msgid "New filter"
+msgstr "Ny katalog"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:636
+#: ../../locales/../src/interface/sitemanager.cpp:349
+#: ../../locales/../src/interface/sitemanager.cpp:372
+msgid "New folder"
+msgstr "Ny katalog"
+
+#: ../../locales/../src/interface/sitemanager.cpp:515
+#: ../../locales/../src/interface/sitemanager.cpp:538
+msgid "New site"
+msgstr "Ny site"
+
+#: ../../locales/../src/engine/server.cpp:14
+#: ../../locales/../src/engine/server.cpp:78
+#: ../../locales/../src/engine/server.cpp:116
+msgid "No host given, please enter a host."
+msgstr "Ingen värd angiven, var god ange värd."
+
+#: ../../locales/../src/interface/optionspage_themes.cpp:166
+msgid "No images available"
+msgstr "Inga bilder tillgängliga"
+
+#: ../../locales/../src/interface/themeprovider.cpp:77
+msgid "No themes in themes.xml"
+msgstr "Inga teman i themes.xml"
+
+#: resources.h:36 ../../locales/../src/interface/QueueView.cpp:712
+#: ../../locales/../src/interface/sitemanager.cpp:563
+#: ../../locales/../src/interface/sitemanager.cpp:593
+#: ../../locales/../src/interface/sitemanager.cpp:777
+msgid "Normal"
+msgstr "Normal"
+
+#: resources.h:19 resources.h:116 resources.h:135 resources.h:146
+#: resources.h:156 resources.h:168 resources.h:182 resources.h:200
+msgid "OK"
+msgstr "OK"
+
+#: resources.h:257 resources.h:258
+msgid "Open the Site Manager"
+msgstr "Öppna Sitehanteraren"
+
+#: resources.h:209
+msgid "Open the settings dialog of FileZilla"
+msgstr "Öppna Inställningsdialogen för FileZilla"
+
+#: resources.h:204
+msgid "Opens the Site Manager"
+msgstr "Öppnar Sitehanteraren"
+
+#: resources.h:12
+msgid "Overwrite &if newer"
+msgstr "Skriv över &om nyare"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:51
+msgid "Owner / Group"
+msgstr "Ägare / Grupp"
+
+#: resources.h:120
+msgid "Owner permissions"
+msgstr "Ägarrättigheter"
+
+#: resources.h:40 resources.h:253
+msgid "Pass&word:"
+msgstr "Lösen&ord:"
+
+#: resources.h:91
+msgid "Passive Mode"
+msgstr "Passivt läge"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:50
+msgid "Permissions"
+msgstr "Rättigheter"
+
+#: resources.h:66
+msgid "Please enter a password for this server:"
+msgstr "Var god ange ett lösenord för denna server:"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:324
+msgid ""
+"Please enter raw FTP command.\n"
+"Using raw ftp commands will clear the directory cache."
+msgstr ""
+"Var god ange FTP-kommando.\n"
+"Användande av råa FTP-kommando kommer rensa katalogcachen."
+
+#: ../../locales/../src/interface/RemoteListView.cpp:622
+msgid "Please enter the name of the directory which should be created:"
+msgstr "Var god ange namnet på katalogen som skall skapas:"
+
+#: resources.h:10
+msgid "Please select an action:"
+msgstr "Var god ange en åtgärd:"
+
+#: ../../locales/../src/interface/chmoddialog.cpp:37
+#, c-format
+msgid "Please select the new attributes for the directory \"%s\"."
+msgstr "Var god välj nya attribut för katalogen \"%s\"."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:26
+#, c-format
+msgid "Please select the new attributes for the file \"%s\"."
+msgstr "Var god välj nya attribut för filen \"%s\"."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:40
+msgid "Please select the new attributes for the selected directories."
+msgstr "Var god välj nya attribut för de markerade katalogerna."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:43
+msgid ""
+"Please select the new attributes for the selected files and directories."
+msgstr "Var god välj nya attribut för de markerade filerna och katalogerna."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:29
+msgid "Please select the new attributes for the selected files."
+msgstr "Var god välj nya attribut för de markerade filerna."
+
+#: resources.h:108
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+#: ../../locales/../src/interface/QueueView.cpp:568
+msgid "Priority"
+msgstr "Prioritet"
+
+#: resources.h:240
+msgid "Process &Queue"
+msgstr "Kör &Kö"
+
+#: resources.h:128
+msgid "Public permissions"
+msgstr "Publika rättigheter"
+
+#: ../../locales/../src/interface/QueueView.cpp:1307
+#, c-format
+msgid "Queue: %s%d KB"
+msgstr "Kö: %s%d KB"
+
+#: ../../locales/../src/interface/QueueView.cpp:1302
+#, c-format
+msgid "Queue: %s%d MB"
+msgstr "Kö: %s%d MB"
+
+#: ../../locales/../src/interface/QueueView.cpp:1310
+#, c-format
+msgid "Queue: %s%d bytes"
+msgstr "Kö: %s%d bytes"
+
+#: ../../locales/../src/interface/QueueView.cpp:1298
+msgid "Queue: empty"
+msgstr "Kö: tom"
+
+#: resources.h:125
+msgid "Re&ad"
+msgstr "&Läs"
+
+#: resources.h:14
+msgid "Re&name"
+msgstr "&Byt namn"
+
+#: resources.h:129
+msgid "Rea&d"
+msgstr "&Läs"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:514
+msgid "Really cancel current operation?"
+msgstr "Avbryt verkligen nuvarande operation?"
+
+#: ../../locales/../src/interface/LocalListView.cpp:776
+#: ../../locales/../src/interface/RemoteListView.cpp:683
+msgid "Really delete all selected files and/or directories?"
+msgstr "Ta verkligen bort alla markerade filer och/eller kataloger?"
+
+#: resources.h:134
+msgid "Rec&urse into subdirectories"
+msgstr "Re&kursivt i underkataloger"
+
+#: resources.h:275 resources.h:276
+msgid "Reconnects to the last used server"
+msgstr "Återanslut till senast använda server"
+
+#: resources.h:267 resources.h:268
+msgid "Refresh the file and folder lists"
+msgstr "Uppdatera fil- och kataloglistor"
+
+#: ../../locales/../src/interface/QueueView.cpp:566
+msgid "Remote file"
+msgstr "Fjärrfil"
+
+#: resources.h:178
+#, fuzzy
+msgid "Remote filters:"
+msgstr "Fjärrfil"
+
+#: ../../locales/../src/interface/viewheader.cpp:348
+msgid "Remote site:"
+msgstr "Fjärr:"
+
+#: resources.h:196
+#, fuzzy
+msgid "Remove &selected"
+msgstr "Fjärr:"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:76
+msgid "Rename file"
+msgstr "Byt namn på fil"
+
+#: resources.h:227 resources.h:237
+msgid "Rename selected files and folders"
+msgstr "Byt namn på markerade filer och kataloger"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2241
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1817
+#, c-format
+msgid "Renaming '%s' to '%s'"
+msgstr "Byter namn på '%s' till '%s'"
+
+#: ../../locales/../src/interface/StatusView.cpp:73
+#: ../../locales/../src/interface/StatusView.cpp:114
+msgid "Response:"
+msgstr "Svar:"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:430
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:612
+msgid "Retrieving directory listing..."
+msgstr "Tar emot kataloglistning..."
+
+#: resources.h:33 ../../locales/../src/interface/sitemanager.cpp:587
+#: ../../locales/../src/interface/sitemanager.cpp:763
+msgid "SFTP"
+msgstr "SFTP"
+
+#: resources.h:173
+msgid "Save as..."
+msgstr ""
+
+#: ../../locales/../src/interface/QueueView.cpp:1365
+msgid "Scanning for files to add to queue"
+msgstr "Söker filer att lägga till i kö"
+
+#: ../../locales/../src/interface/QueueView.cpp:1367
+msgid "Scanning for files to upload"
+msgstr "Söker filer att ladda up"
+
+#: resources.h:76
+msgid "Select &page:"
+msgstr "Välj &sida:"
+
+#: resources.h:22
+msgid "Select Entry:"
+msgstr "Välj post:"
+
+#: resources.h:102
+msgid "Select Theme"
+msgstr "Välj tema"
+
+#: resources.h:212
+msgid "Send custom command to the server otherwise not available"
+msgstr "Skicka specialkommando till servern"
+
+#: ../../locales/../src/interface/QueueView.cpp:564
+msgid "Server / Local file"
+msgstr "Server / Lokal fil"
+
+#: resources.h:31 resources.h:43
+msgid "Server&type:"
+msgstr "Server&typ:"
+
+#: resources.h:241
+msgid "Set &Priority"
+msgstr "Sätt &Prioritet"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2360
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1715
+#, c-format
+msgid "Set permissions of '%s' to '%s'"
+msgstr "Sätt rättigheter från '%s' till '%s'"
+
+#: resources.h:75
+msgid "Settings"
+msgstr "Inställningar"
+
+#: resources.h:21
+msgid "Site Manager"
+msgstr "Sitehanterare"
+
+#: ../../locales/../src/interface/sitemanager.cpp:44
+msgid "Site Manager already open"
+msgstr "Sitehanteraren är redan öppnad"
+
+#: ../../locales/../src/interface/QueueView.cpp:567
+msgid "Size"
+msgstr "Storlek"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:50
+#: ../../locales/../src/interface/fileexistsdlg.cpp:74
+#: ../../locales/../src/interface/fileexistsdlg.cpp:106
+#: ../../locales/../src/interface/fileexistsdlg.cpp:130
+msgid "Size unknown"
+msgstr "Storlek okänd"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1742
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1827
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:446
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:519
+#, c-format
+msgid "Skipping download of %s"
+msgstr "Hoppar över nerladdning av %s"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1746
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1831
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:450
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:523
+#, c-format
+msgid "Skipping upload of %s"
+msgstr "Hoppas över uppladdning av %s"
+
+#: resources.h:109
+msgid "Small icons"
+msgstr "Små ikoner"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:999
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1047
+#, c-format
+msgid "Starting download of %s"
+msgstr "Startar nerladdning av %s"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1003
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1051
+#, c-format
+msgid "Starting upload of %s"
+msgstr "Startar uppladdning av %s"
+
+#: ../../locales/../src/interface/QueueView.cpp:569
+msgid "Status"
+msgstr "Status"
+
+#: ../../locales/../src/interface/StatusView.cpp:88
+#: ../../locales/../src/interface/StatusView.cpp:123
+msgid "Status:"
+msgstr "Status:"
+
+#: resources.h:1
+msgid "Target file already exists"
+msgstr "Målfil finns redan"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1071
+msgid "Target filename already exists, really continue?"
+msgstr "Målfilnamn finns redan, fortsätt?"
+
+#: ../../locales/../src/interface/sitemanager.cpp:43
+msgid ""
+"The Site Manager is opened in another instance of FileZilla 3.\n"
+"Do you want to continue? Any changes made in the Site Manager won't be saved "
+"then."
+msgstr ""
+"Sitehanteraren är öppen i en annan instans av FileZilla 3.\n"
+"Vill du fortsätta? Ändringar gjorda i Sitehanteraren kommer inte att sparas."
+
+#: ../../locales/../src/interface/optionspage_filetype.cpp:158
+#, c-format
+msgid "The extension '%s' does already exist in the list"
+msgstr "Ändelsen '%s' finns redan i listan"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:66
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:73
+#, c-format
+msgid ""
+"The file %s already exists.\n"
+"Please enter a new name:"
+msgstr ""
+"Filen %s finns redan.\n"
+"Var god ange ett annat namn:"
+
+#: ../../locales/../src/interface/optionspage_passive.cpp:70
+msgid ""
+"The lowest available port has to be less or equal than the highest available "
+"port."
+msgstr ""
+"Den lägst tillgängliga porten måste vara mindre än eller lika med den högst "
+"tillgängliga porten."
+
+#: resources.h:160
+msgid ""
+"The server's host key does not match the key that has been cached. This "
+"means that either the administrator has changed the host key, or you are "
+"actually trying to connect to another computer pretending to be the server.\n"
+"If the host key change was not expected, please contact the server "
+"administrator."
+msgstr ""
+"Serverns värdnyckel matchar inte nyckeln som finns i cachen. Detta innebär "
+"att antingen administratören har ändra värdnyckeln eller försöker du ansluta "
+"till en annan dator som låtsas vara servern.\n"
+"Om värdnyckelbytet inte var väntat, var god kontakta serveradministratören."
+
+#: resources.h:148
+msgid ""
+"The server's host key is not cached in the registry. You have no guarantee "
+"that the server is the computer you think it is."
+msgstr ""
+"Servern värdnyckel är inte cachad i registret. Du har ingen garanti att "
+"servern är den dator du tror det är."
+
+#: resources.h:2
+msgid ""
+"The target file already exists.\n"
+"Would you like to replace the file"
+msgstr ""
+"Målfilen finns redan.\n"
+"Vill du ersätta filen?"
+
+#: ../../locales/../src/interface/themeprovider.cpp:58
+#: ../../locales/../src/interface/themeprovider.cpp:77
+msgid "Theme error"
+msgstr "Temafel"
+
+#: ../../locales/../src/interface/settingsdialog.cpp:74
+msgid "Themes"
+msgstr "Teman"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:49
+msgid "Time"
+msgstr "Tid"
+
+#: resources.h:269 resources.h:270
+msgid "Toggles processing of the transfer queue"
+msgstr "Ändrar köbehandling"
+
+#: resources.h:261 resources.h:262
+msgid "Toggles the display of the local directory tree"
+msgstr "Ändrar visning av lokal trädstruktur"
+
+#: resources.h:259 resources.h:260
+msgid "Toggles the display of the message log"
+msgstr "Ändrar visning av meddelandelogg"
+
+#: resources.h:263 resources.h:264
+msgid "Toggles the display of the remote directory tree"
+msgstr "Ändrar visning av fjärrträdstruktur"
+
+#: resources.h:265 resources.h:266
+msgid "Toggles the display of the transfer queue"
+msgstr "Ändrar visning av kön"
+
+#: ../../locales/../src/interface/StatusView.cpp:80
+#: ../../locales/../src/interface/StatusView.cpp:117
+msgid "Trace:"
+msgstr "Spår:"
+
+#: ../../locales/../src/interface/settingsdialog.cpp:72
+msgid "Transfer Mode"
+msgstr "Överföringsläge"
+
+#: resources.h:55
+msgid "Transfer settings"
+msgstr "Överföringsinställningar"
+
+#: ../../locales/../src/interface/QueueView.cpp:1131
+#: ../../locales/../src/interface/statuslinectrl.cpp:154
+msgid "Transferring"
+msgstr "Överför"
+
+#: resources.h:90
+msgid "Treat dotfiles (filenames starting with a dot) as Ascii files"
+msgstr "Behandla punktfiler (filnamn som startar med en punkt) som Ascii-filer"
+
+#: resources.h:89
+msgid "Treat files &without extention as Ascii file"
+msgstr "Behandla filer &utan filändelse som Ascii-filer"
+
+#: resources.h:85
+msgid "Treat the &following filetypes as Ascii files:"
+msgstr "Behandla &följande filtyper som Ascii-filer:"
+
+#: resources.h:166
+msgid "Trust the new key and carry on connecting?"
+msgstr "Lita på den nya nyckeln och fortsätt anslut?"
+
+#: resources.h:154
+msgid "Trust this host and carry on connecting?"
+msgstr "Lita på denna värd och fortsätt anslut?"
+
+#: resources.h:45 ../../locales/../src/interface/sitemanager.cpp:607
+#: ../../locales/../src/interface/sitemanager.cpp:797
+msgid "Unix"
+msgstr "Unix"
+
+#: resources.h:147
+msgid "Unknown host key"
+msgstr "Okänd värdnyckel"
+
+#: resources.h:219
+msgid "Upload selected files and folders"
+msgstr "Ladda upp markerade filer och kataloger"
+
+#: resources.h:69
+msgid "User:"
+msgstr "Användare:"
+
+#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:611
+#: ../../locales/../src/interface/sitemanager.cpp:806
+msgid "VMS"
+msgstr "VMS"
+
+#: resources.h:126
+msgid "W&rite"
+msgstr "S&kriv"
+
+#: ../../locales/../src/interface/QueueView.cpp:1330
+msgid "Waiting"
+msgstr "Väntar"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:148
+msgid "Waiting for transfer to be canceled"
+msgstr "Väntar på att överföring skall avbrytas"
+
+#: resources.h:159
+msgid "Warning: Potential security breach!"
+msgstr "Varing: Potentiell säkerhetsöverträdelse!"
+
+#: resources.h:130
+msgid "Wr&ite"
+msgstr "Sk&riv"
+
+#: resources.h:133
+msgid ""
+"You can use an x at any position to keep the permission the original files "
+"have."
+msgstr ""
+"Du kan använda ett x vid vilken som helst position för att behålla "
+"rättigheterna som orginalfilerna har."
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:88
+msgid "You did not enter a new name for the file. Overwrite the file instead?"
+msgstr "Du angav inte ett nytt namn för filen. Skriv över filen istället?"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:48
+#: ../../locales/../src/interface/fileexistsdlg.cpp:72
+#: ../../locales/../src/interface/fileexistsdlg.cpp:104
+#: ../../locales/../src/interface/fileexistsdlg.cpp:128
+msgid "bytes"
+msgstr "bytes"
+
+#: ../../locales/../src/interface/filteredit.cpp:6
+msgid "contains"
+msgstr ""
+
+#: ../../locales/../src/interface/filteredit.cpp:7
+#, fuzzy
+msgid "equals"
+msgstr "Detaljer"
+
+#: ../../locales/../src/interface/LocalListView.cpp:361
+#: ../../locales/../src/interface/LocalListView.cpp:379
+#: ../../locales/../src/interface/RemoteListView.cpp:394
+#: ../../locales/../src/interface/RemoteListView.cpp:412
+msgid "file"
+msgstr "file"
+
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:259
+msgid "fzsftp could not be started"
+msgstr "fzsftp kunde inte startas"
+
+#: ../../locales/../src/interface/filteredit.cpp:7
+msgid "greater than"
+msgstr ""
+
+#: ../../locales/../src/interface/filteredit.cpp:6
+msgid "is equal to"
+msgstr ""
+
+#: ../../locales/../src/interface/filteredit.cpp:7
+msgid "less than"
+msgstr ""
+
+#: ../../locales/../src/interface/filteredit.cpp:6
+msgid "matches regex"
+msgstr ""
+
+#: ../../locales/../src/interface/themeprovider.cpp:58
+msgid "themes.xml missing, can not get theme data"
+msgstr "themes.xml saknas, kan inte hämta temadata"
+
+#: resources.h:6
+msgid "with the following file?"
+msgstr "med följande fil?"
