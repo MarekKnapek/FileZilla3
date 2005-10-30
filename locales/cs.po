@@ -1,0 +1,1882 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-10-30 18:33+0100\n"
+"PO-Revision-Date: 2005-10-10 00:17+0100\n"
+"Last-Translator: Michal Molhanec <michal@molhanec.net>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: Czech\n"
+"X-Poedit-Country: CZECH REPUBLIC\n"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:44
+#: ../../locales/../src/interface/statuslinectrl.cpp:95
+msgid "%H:%M:%S elapsed"
+msgstr "%H:%M:%S uběhlo"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:48
+#: ../../locales/../src/interface/statuslinectrl.cpp:115
+msgid "%H:%M:%S left"
+msgstr "%H:%M:%S zbývá"
+
+#: ../../locales/../src/interface/QueueView.cpp:114
+#, c-format
+msgid "%d files added to queue"
+msgstr "%d souborů přidáno do fronty"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:107
+#, c-format
+msgid "%s bytes (%d B/s)"
+msgstr "%s bajtů (%d B/s)"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:105
+#, c-format
+msgid "%s bytes (%d.%d KB/s)"
+msgstr "%s bajtů (%d.%d KB/s)"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:103
+#, c-format
+msgid "%s bytes (%d.%d MB/s)"
+msgstr "%s bajtů (%d.%d MB/s)"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:125
+#, c-format
+msgid "%s bytes (? B/s)"
+msgstr "%s bajtů (? B/s)"
+
+#: resources.h:227
+msgid "&About..."
+msgstr "&O programu Filezilla"
+
+#: resources.h:42
+msgid "&Account:"
+msgstr ""
+
+#: resources.h:60
+msgid "&Active"
+msgstr "&Aktivní"
+
+#: resources.h:231 resources.h:241
+msgid "&Add files to queue"
+msgstr "Přidat &soubory do fronty"
+
+#: resources.h:165
+msgid "&Always trust this host, add this key to the cache"
+msgstr "&Vždy věřit tomuto hostiteli, přidat tento klíč do cache"
+
+#: resources.h:16
+msgid "&Always use this action"
+msgstr "&Vždy provést tuto akci"
+
+#: resources.h:91
+msgid "&Auto"
+msgstr "&Automatická detekce"
+
+#: resources.h:66
+msgid "&Autodetect"
+msgstr "&Automatická detekce"
+
+#: resources.h:93
+msgid "&Binary"
+msgstr "&Binární"
+
+#: resources.h:52
+msgid "&Browse..."
+msgstr "&Procházet..."
+
+#: resources.h:20 resources.h:84 resources.h:88 resources.h:127
+#: resources.h:167 resources.h:179
+msgid "&Cancel"
+msgstr "&Storno"
+
+#: resources.h:72
+msgid "&Connect"
+msgstr "Spo&jit"
+
+#: resources.h:200
+msgid "&Copy"
+msgstr "&Kopírovat"
+
+#: resources.h:259
+msgid "&Copy to clipboard"
+msgstr "Zkopírovat do &schránky"
+
+#: resources.h:225
+msgid "&Crash"
+msgstr "&Spadnout"
+
+#: resources.h:233 resources.h:243
+msgid "&Create directory"
+msgstr "&Vytvořit složku"
+
+#: resources.h:26 resources.h:198
+msgid "&Delete"
+msgstr "O&dstranit"
+
+#: resources.h:239
+msgid "&Download"
+msgstr "&Stáhnout"
+
+#: resources.h:218
+msgid "&Edit"
+msgstr "Úpr&avy"
+
+#: resources.h:70
+msgid "&Encoding:"
+msgstr "&Kódování:"
+
+#: resources.h:258
+msgid "&Enter custom command..."
+msgstr "&Zadat vlastní příkaz..."
+
+#: resources.h:133
+msgid "&Execute"
+msgstr "&Spouštění"
+
+#: resources.h:111
+msgid "&External IP address:"
+msgstr "&Externí IP adresa:"
+
+#: resources.h:213
+msgid "&File"
+msgstr "&Soubor"
+
+#: resources.h:249
+msgid "&File Attributes"
+msgstr "&Atributy souboru"
+
+#: resources.h:196
+msgid "&Filters:"
+msgstr "&Filtry:"
+
+#: resources.h:224
+msgid "&Help"
+msgstr "Nápo&věda"
+
+#: resources.h:253
+msgid "&Highest"
+msgstr "&Nejvyšší"
+
+#: resources.h:108
+msgid "&Highest available port:"
+msgstr "N&ejvyšší využitelný port:"
+
+#: resources.h:29 resources.h:261
+msgid "&Host:"
+msgstr "&Hostitel:"
+
+#: resources.h:105
+msgid "&Limit local ports used by FileZilla"
+msgstr "&Omezit lokální porty, které může FileZilla používat"
+
+#: resources.h:62
+msgid "&Limit number of simultaneous connections"
+msgstr "&Omezit počet současných spojení"
+
+#: resources.h:34
+msgid "&Logontype:"
+msgstr "Způsob &přihlašování:"
+
+#: resources.h:256
+msgid "&Low"
+msgstr "Ní&zká"
+
+#: resources.h:63
+msgid "&Maximum number of connections:"
+msgstr "&Maximální počet spojení:"
+
+#: resources.h:197
+msgid "&New"
+msgstr "&Nový"
+
+#: resources.h:23
+msgid "&New Site"
+msgstr "Nové &místo"
+
+#: resources.h:255
+msgid "&Normal"
+msgstr "No&rmální"
+
+#: resources.h:142
+msgid "&Numeric value:"
+msgstr "Číselná &hodnota:"
+
+#: resources.h:73 resources.h:83 resources.h:87
+msgid "&OK"
+msgstr "&OK"
+
+#: resources.h:11
+msgid "&Overwrite"
+msgstr "&Přepsat"
+
+#: resources.h:61
+msgid "&Passive"
+msgstr "&Pasívní"
+
+#: resources.h:81
+msgid "&Password:"
+msgstr "&Heslo:"
+
+#: resources.h:30 resources.h:265
+msgid "&Port:"
+msgstr "&Port:"
+
+#: resources.h:267
+msgid "&Quickconnect"
+msgstr "&Rychlé spojení"
+
+#: resources.h:131
+msgid "&Read"
+msgstr "Č&tení"
+
+#: resources.h:82
+msgid "&Remember password for this session"
+msgstr "&Zapamatovar si heslo pro toto sezení"
+
+#: resources.h:97
+msgid "&Remove"
+msgstr "&Odebrat"
+
+#: resources.h:25 resources.h:199 resources.h:237 resources.h:247
+msgid "&Rename"
+msgstr "&Přejmenovat"
+
+#: resources.h:13
+msgid "&Resume"
+msgstr "&Obnovit"
+
+#: resources.h:123
+msgid "&Select language:"
+msgstr "&Vyber jazyk:"
+
+#: resources.h:221
+msgid "&Server"
+msgstr "S&erver"
+
+#: resources.h:219
+msgid "&Settings"
+msgstr "&Nastavení"
+
+#: resources.h:214
+msgid "&Site Manager"
+msgstr "&Správce míst"
+
+#: resources.h:15
+msgid "&Skip"
+msgstr "Přes&kočit"
+
+#: resources.h:113
+msgid "&Theme:"
+msgstr "&Téma:"
+
+#: resources.h:58
+msgid "&Transfer mode:"
+msgstr "&Režim přenosu:"
+
+#: resources.h:177
+msgid "&Update cached key for this host"
+msgstr "&Aktualizovat klíč uložený v cache pro tohoto hostitele"
+
+#: resources.h:229
+msgid "&Upload"
+msgstr "&Nahrát na server"
+
+#: resources.h:102
+msgid "&Use passive mode"
+msgstr "&Použít pasívní režim"
+
+#: resources.h:40
+msgid "&User:"
+msgstr "&Uživatelské jméno:"
+
+#: resources.h:263
+msgid "&Username:"
+msgstr "&Uživatelské jméno:"
+
+#: resources.h:132
+msgid "&Write"
+msgstr "&Zápis"
+
+#: ../../locales/../src/interface/sitemanager.cpp:408
+msgid "'Account' logontype not supported by selected protocol"
+msgstr ""
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:119
+#: ../../locales/../src/interface/statuslinectrl.cpp:124
+msgid "--:--:-- left"
+msgstr "--:--:-- zbývá"
+
+#: ../../locales/../src/interface/FileZilla.cpp:347
+msgid ""
+"A local filename could not be decoded.\n"
+"Please make sure the LC_CTYPE (or LC_ALL) environment variable is set "
+"correctly.\n"
+"Unless you fix this problem, files might be missing in the file listings.\n"
+"No further warning will be displayed this session."
+msgstr ""
+"Název lokálního souboru nemůže být dekódován.\n"
+"Ubezpečte se, prosím, že proměnné prostředí LC_CTYPE (nebo LC_ALL) jsou "
+"nastaveny správně.\n"
+"Dokud tento problém nevyřešíte, ve výpisu souborů mohou chybět soubory.\n"
+"Žádná další varování nebudou již během tohoto sezení zobrazena."
+
+#: resources.h:96
+msgid "A&dd"
+msgstr "&Přidat"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:90
+msgid "A&pply only to downloads"
+msgstr "Platí jen při &stahování"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:146
+msgid "A&pply only to uploads"
+msgstr "Platí jen při nahrávání na &server"
+
+#: resources.h:92
+msgid "A&scii"
+msgstr "A&SCII"
+
+#: resources.h:147
+msgid "About FileZilla"
+msgstr "O programu Filezilla"
+
+#: resources.h:39 ../../locales/../src/interface/sitemanager.cpp:405
+#: ../../locales/../src/interface/sitemanager.cpp:586
+#: ../../locales/../src/interface/sitemanager.cpp:587
+#: ../../locales/../src/interface/sitemanager.cpp:623
+#: ../../locales/../src/interface/sitemanager.cpp:826
+msgid "Account"
+msgstr ""
+
+#: resources.h:109
+msgid "Active mode IP"
+msgstr "IP adresa pro aktivní režim"
+
+#: resources.h:205
+msgid "Add &more"
+msgstr "&Přidat další"
+
+#: resources.h:232 resources.h:242
+msgid "Add selected files and folders to the transfer queue"
+msgstr "Přidat vybrané soubory a složky do fronty přenosů"
+
+#: resources.h:54
+msgid "Adjust server timezone offset:"
+msgstr "Nastav posun časové zóny serveru:"
+
+#: resources.h:44
+msgid "Advanced"
+msgstr "Pokročilá"
+
+#: resources.h:35 ../../locales/../src/interface/sitemanager.cpp:585
+#: ../../locales/../src/interface/sitemanager.cpp:770
+#: ../../locales/../src/interface/sitemanager.cpp:829
+msgid "Anonymous"
+msgstr "Anonymní"
+
+#: resources.h:204
+msgid "Any of the following"
+msgstr "Splňují některou z následujících podmínek"
+
+#: resources.h:194
+msgid "Apply"
+msgstr "Použít"
+
+#: resources.h:17
+msgid "Apply to &current queue only"
+msgstr "Platí jen na &aktuální frontu"
+
+#: resources.h:37 ../../locales/../src/interface/sitemanager.cpp:619
+#: ../../locales/../src/interface/sitemanager.cpp:820
+msgid "Ask for password"
+msgstr "Zeptat se na heslo"
+
+#: ../../locales/../src/interface/filteredit.cpp:436
+msgid "At least one filter condition is incomplete"
+msgstr "Nejméně jedna podmínka filtru není kompletní"
+
+#: resources.h:114
+msgid "Author:"
+msgstr "Autor:"
+
+#: resources.h:94
+msgid "Automatic file type classification"
+msgstr "Automatické rozpoznávání typů souborů"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:394
+#: ../../locales/../src/interface/Mainfrm.cpp:797
+msgid "Break current connection?"
+msgstr "Přerušit současné spojení?"
+
+#: resources.h:153
+msgid "Build date:"
+msgstr "Datum sestavení:"
+
+#: resources.h:152
+msgid "Build information"
+msgstr "Informace o sestavení"
+
+#: resources.h:106
+msgid ""
+"By default uses any available local port to establish transfers in active\n"
+"mode. If you want to limit FileZilla to use only a small range of ports,\n"
+"please enter the port range below."
+msgstr ""
+"Standardně FileZilla používá kterýkoli dostupný lokální port k navázání "
+"spojení\n"
+"v aktivním režimu. Jestliže chcete toto omezit, zadejte rozsah portů, který\n"
+"se má používat:"
+
+#: resources.h:260
+msgid "C&lear all"
+msgstr "&Vymazat vše"
+
+#: ../../locales/../src/engine/transfersocket.cpp:296
+msgid "Can't read from file"
+msgstr "Nemohu číst ze souboru"
+
+#: ../../locales/../src/engine/transfersocket.cpp:220
+msgid "Can't write data to file, disk is full."
+msgstr "Nemohu zapsat data do souboru, disk je plný."
+
+#: ../../locales/../src/engine/transfersocket.cpp:222
+#: ../../locales/../src/engine/transfersocket.cpp:225
+msgid "Can't write data to file."
+msgstr "Nemohu zapsat data do souboru."
+
+#: resources.h:146 resources.h:193 resources.h:212
+msgid "Cancel"
+msgstr "Storno"
+
+#: resources.h:282
+msgid "Cancel current operation"
+msgstr "Stornuje aktuální operaci"
+
+#: resources.h:283
+msgid "Cancels the current operation"
+msgstr "Stornuje aktuální operaci"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:299
+msgid "Cannot load Quickconnect bar from resource file"
+msgstr "Nemohu načíst lištu rychlého spojení ze souboru prostředků"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:281
+msgid "Cannot load main menu from resource file"
+msgstr "Nemohu načíst hlavní menu ze souboru prostředků"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:481
+msgid "Cannot load toolbar from resource file"
+msgstr "Nemohu načíst nástrojovou lištu ze souboru prostředků"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1088
+msgid "Cannot rename file"
+msgstr "Nemohu přejmenovat soubor"
+
+#: resources.h:80
+msgid "Challenge:"
+msgstr "Výzva:"
+
+#: resources.h:128
+msgid "Change file attributes"
+msgstr "Změnit atributy souboru"
+
+#: resources.h:250
+msgid "Change the file permissions."
+msgstr "Změnit oprávnění souboru."
+
+#: ../../locales/../src/interface/FileZilla.cpp:347
+msgid "Character encoding issue"
+msgstr "Problém s kódováním znaku"
+
+#: resources.h:64
+msgid "Charset"
+msgstr "Znaková sada"
+
+#: ../../locales/../src/interface/sitemanager.cpp:714
+msgid "Choose the default local directory"
+msgstr "Vyberte výchozí lokální složku"
+
+#: resources.h:217
+msgid "Close FileZilla"
+msgstr "Ukončí program FileZilla"
+
+#: resources.h:43
+msgid "Co&mments:"
+msgstr "Po&známky:"
+
+#: ../../locales/../src/interface/StatusView.cpp:69
+#: ../../locales/../src/interface/StatusView.cpp:111
+msgid "Command:"
+msgstr "Příkaz:"
+
+#: resources.h:154
+msgid "Compiled with:"
+msgstr "Zkompilováno čím:"
+
+#: resources.h:155
+msgid "Compiler flags:"
+msgstr "Parametry kompilátoru:"
+
+#: resources.h:207
+msgid "Conditions are c&ase sensitive"
+msgstr ""
+
+#: ../../locales/../src/interface/LocalListView.cpp:805
+#: ../../locales/../src/interface/RemoteListView.cpp:715
+msgid "Confirmation needed"
+msgstr "Vyžadováno potvrzení"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:334
+msgid "Connected"
+msgstr "Připojen"
+
+#: ../../locales/../src/interface/QueueView.cpp:1106
+msgid "Connecting"
+msgstr "Připojuji se"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:151
+#, c-format
+msgid "Connecting to %s"
+msgstr "Připojuji %s"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:114
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:245
+#, c-format
+msgid "Connecting to %s:%d..."
+msgstr "Připojuji %s:%d..."
+
+#: ../../locales/../src/engine/ControlSocket.cpp:245
+msgid "Connection attempt interrupted by user"
+msgstr "Pokus o připojení přerušen uživatelem"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:204
+msgid "Connection established, waiting for welcome message..."
+msgstr "Spojení navázáno, čekám na uvítací zprávu..."
+
+#: resources.h:27
+msgid "Cop&y"
+msgstr "&Kopírovat"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:247
+msgid "Could not connect to server"
+msgstr "Nemohu se spojit se serverem"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:677
+msgid "Could not establish connection to server"
+msgstr "Nemohu navázat spojení se serverem"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1696
+msgid "Could not establish passive connection to server"
+msgstr "Nemohu navázat pasívní spojení se serverem"
+
+#: ../../locales/../src/interface/FileZilla.cpp:208
+msgid ""
+"Could not find the resource files for FileZilla, closing FileZilla.\n"
+"You can set the data directory of FileZilla using the '--datadir "
+"<custompath>' commandline option or by setting the FZ_DATADIR environment "
+"variable."
+msgstr ""
+"Nemohu nalézt soubory prostředků FileZilly, ukončuji FileZillu.\n"
+"Můžete nastavit složku s daty FileZilly pomocí parametru '--datadir "
+"<custompath>' z příkazového řádku nebo nastavením proměnné prostředí "
+"FZ_DATADIR."
+
+#: ../../locales/../src/interface/Options.cpp:58
+#, c-format
+msgid ""
+"Could not load \"%s\", make sure the file is valid.\n"
+"For this session, default settings will be used and any changes to the "
+"settings are not persistent."
+msgstr ""
+"Nemohu načíst \"%s\", ubezpečte se, že je soubor platný.\n"
+"Pro toto sezení budou použita výchozí nastavení a změny nastavení nebudou "
+"uloženy."
+
+#: ../../locales/../src/interface/filter.cpp:137
+#: ../../locales/../src/interface/filter.cpp:217
+#: ../../locales/../src/interface/sitemanager.cpp:252
+#, c-format
+msgid ""
+"Could not load \"%s\", please make sure the file is valid and can be "
+"accessed.\n"
+"Any changes made in the Site Manager could not be saved."
+msgstr ""
+"Nemohu načíst \"%s\", ubezpečte se prosím, že je soubor platný a že je k "
+"němu přístup.\n"
+"Změny provedené ve správci míst nemohou být uloženy."
+
+#: ../../locales/../src/interface/sitemanager.cpp:161
+#, c-format
+msgid ""
+"Could not load \"%s\", please make sure the file is valid and can be "
+"accessed.\n"
+"Any changes made in the Site Manager will not be saved."
+msgstr ""
+"Nemohu načíst \"%s\", ubezpečte se prosím, že je soubor platný a že je k "
+"němu přístup.\n"
+"Změny provedené ve správci míst nebudou uloženy."
+
+#: ../../locales/../src/interface/QueueView.cpp:1441
+#: ../../locales/../src/interface/QueueView.cpp:1477
+#, c-format
+msgid ""
+"Could not load \"%s\", please make sure the file is valid and can be "
+"accessed.\n"
+"The queue will not be saved."
+msgstr ""
+"Nemohu načíst \"%s\", ubezpečte se prosím, že je soubor platný a že je k "
+"němu přístup.\n"
+"Fronta nebude uložena."
+
+#: ../../locales/../src/interface/Mainfrm.cpp:367
+msgid "Could not parse server address:"
+msgstr "Nemohu přečíst adresu serveru:"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1420
+msgid "Could not seek to end of file"
+msgstr "Nemohu se přesunout na konec souboru"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1397
+#, c-format
+msgid "Could not seek to offset %s within file"
+msgstr "Nemohu se přesunou na ofset %s uvnitř souboru"
+
+#: ../../locales/../src/interface/sitemanager.cpp:278
+#, c-format
+msgid ""
+"Could not write \"%s\", any changes to the Site Manager could not be saved: %"
+"s"
+msgstr "Nemohu zapsat \"%s\", změny ve správci míst nemohou být uloženy: %s."
+
+#: ../../locales/../src/interface/QueueView.cpp:1460
+#: ../../locales/../src/interface/QueueView.cpp:1546
+#, c-format
+msgid "Could not write \"%s\", the queue could not be saved."
+msgstr "Nemohu zapsat \"%s\", fronta nemůže být uložena."
+
+#: resources.h:226
+msgid "Crashes FileZilla instantly. Only used to debug the exception handler"
+msgstr "Nechá FileZillu spadnout. Používá se k ladění obsluhy výjimek"
+
+#: resources.h:234 resources.h:244
+msgid "Create a new subdirectory in the current directory"
+msgstr "Vytvořit novou vnořenou složku v aktuální složce"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:654
+msgid "Create directory"
+msgstr "Vytvořit adresář"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2150
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1397
+#, c-format
+msgid "Creating directory '%s'..."
+msgstr "Vytvářím adresář '%s'..."
+
+#: ../../locales/../src/engine/ControlSocket.cpp:239
+msgid "Critical error"
+msgstr "Kritická chyba"
+
+#: resources.h:59
+msgid "D&efault"
+msgstr "&Výchozí"
+
+#: resources.h:235 resources.h:245
+msgid "D&elete"
+msgstr "&Odstranit"
+
+#: resources.h:74
+msgid "D&iscard"
+msgstr "Stor&no"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:50
+msgid "Date"
+msgstr "Datum"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:59
+#: ../../locales/../src/interface/fileexistsdlg.cpp:83
+#: ../../locales/../src/interface/fileexistsdlg.cpp:115
+#: ../../locales/../src/interface/fileexistsdlg.cpp:139
+msgid "Date/time unknown"
+msgstr "Neznámé datum a čas"
+
+#: resources.h:46 ../../locales/../src/interface/sitemanager.cpp:776
+#: ../../locales/../src/interface/sitemanager.cpp:853
+msgid "Default"
+msgstr "Výchozí"
+
+#: resources.h:51
+msgid "Default &local directory:"
+msgstr "Výchozí &místní složka:"
+
+#: resources.h:53
+msgid "Default r&emote directory:"
+msgstr "Výchozí &vzdálení složka:"
+
+#: resources.h:90
+msgid "Default transfer type:"
+msgstr "Výchozí typ spojení:"
+
+#: resources.h:182
+msgid "Delete"
+msgstr "Odstranit"
+
+#: resources.h:236 resources.h:246
+msgid "Delete selected files and folders"
+msgstr "Odstranit vybrané soubory a složky"
+
+#: resources.h:159
+msgid "Details"
+msgstr "Detaily"
+
+#: resources.h:171
+msgid "Details for new key:"
+msgstr "Detaily pro nový klíč:"
+
+#: resources.h:210
+#, fuzzy
+msgid "Dire&ctories"
+msgstr "Složky"
+
+#: ../../locales/../src/interface/QueueView.cpp:565
+msgid "Direction"
+msgstr "Směr"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:251
+msgid "Directory listing aborted by user"
+msgstr "Výpis složky přerušen uživatelem"
+
+#: resources.h:180
+msgid "Directory listing filters"
+msgstr "Filtry výpisu složky"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:268
+msgid "Directory listing successful"
+msgstr "Výpis složky proběhl úspěšně"
+
+#: resources.h:187 resources.h:190
+msgid "Disable all"
+msgstr "Zakázat všechny"
+
+#: resources.h:284
+msgid "Disconnect from server"
+msgstr "Odpojení od serveru"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:108
+#: ../../locales/../src/engine/ControlSocket.cpp:161
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:100
+msgid "Disconnected from server"
+msgstr "Odpojen od serveru"
+
+#: ../../locales/../src/interface/QueueView.cpp:1095
+#: ../../locales/../src/interface/statuslinectrl.cpp:145
+msgid "Disconnecting from previous server"
+msgstr "Odpojuji od předchozího serveru"
+
+#: resources.h:285
+msgid "Disconnects from the currently visible server"
+msgstr "Odpojení od momentálně zobrazeného serveru"
+
+#: resources.h:228
+msgid "Display about dialog"
+msgstr "Zobrazí dialog s informacemi o programu"
+
+#: resources.h:50 ../../locales/../src/interface/sitemanager.cpp:637
+#: ../../locales/../src/interface/sitemanager.cpp:844
+msgid "Dos"
+msgstr "DOS"
+
+#: resources.h:240
+msgid "Download selected files and folders"
+msgstr "Stáhnout vybrané soubory a složky"
+
+#: resources.h:137
+msgid "E&xecute"
+msgstr "Sp&ouštění"
+
+#: resources.h:216
+msgid "E&xit"
+msgstr "&Konec"
+
+#: ../../locales/../src/interface/filteredit.cpp:425
+msgid "Each filter needs at least one condition"
+msgstr "Každý filtr musí mít alespoň jednu podmínku"
+
+#: resources.h:195
+msgid "Edit filters"
+msgstr "Upravit filtry"
+
+#: resources.h:184
+msgid "Edit filters..."
+msgstr "Upravit filtry..."
+
+#: resources.h:116
+msgid "Email:"
+msgstr "Email:"
+
+#: resources.h:186 resources.h:189
+msgid "Enable all"
+msgstr "Povolit všechny"
+
+#: resources.h:222
+msgid "Enter &custom command..."
+msgstr "&Zadat vlastní příkaz..."
+
+#: ../../locales/../src/interface/Mainfrm.cpp:324
+msgid "Enter custom command"
+msgstr "Zadat vlastní příkaz"
+
+#: resources.h:75
+msgid "Enter password"
+msgstr "Zadejte heslo"
+
+#: resources.h:262
+msgid ""
+"Enter the address of the server.\n"
+"To specify the server protocol, prepend the host with the protocol "
+"identifier. If no protocol is specified, the default protocol (ftp://) will "
+"be used.\n"
+"You can also enter complete URLS in the form protocol://user:pass@host:port "
+"here, the values in the other fields will be overwritten then."
+msgstr ""
+"Zadejte adresu serveru.\n"
+"Pokud chcete zadat protokol, připojte jeho označení před jméno hostitele. "
+"Pokud žádný nezadáte použije se výchozí hodnota (ftp://).\n"
+"Do tohoto políčka můžete též zadat kompletní URL ve formátu protokol://jméno:"
+"heslo@hostitel:port, hodnoty v ostatních polích pak budou přepsány."
+
+#: resources.h:266
+msgid ""
+"Enter the port on which the server listens.\n"
+"The default for FTP is 21, the default for SFTP is 22."
+msgstr ""
+"Zadejte port, na kterém server naslouchá.\n"
+"Výchozím portem pro FTP je 21, pro SFTP 22."
+
+#: ../../locales/../src/engine/transfersocket.cpp:333
+#, c-format
+msgid "Error %d writing to socket"
+msgstr "Chyba %d zápisu do soketu"
+
+#: ../../locales/../src/interface/filter.cpp:138
+#: ../../locales/../src/interface/filter.cpp:218
+#: ../../locales/../src/interface/Options.cpp:59
+#: ../../locales/../src/interface/QueueView.cpp:1442
+#: ../../locales/../src/interface/QueueView.cpp:1478
+#: ../../locales/../src/interface/sitemanager.cpp:162
+#: ../../locales/../src/interface/sitemanager.cpp:253
+msgid "Error loading xml file"
+msgstr "Chyba při načítání XML souboru"
+
+#: ../../locales/../src/interface/QueueView.cpp:1461
+#: ../../locales/../src/interface/QueueView.cpp:1547
+#: ../../locales/../src/interface/sitemanager.cpp:279
+msgid "Error writing xml file"
+msgstr "Chyba při zápisu XML souboru"
+
+#: ../../locales/../src/interface/StatusView.cpp:65
+#: ../../locales/../src/interface/StatusView.cpp:109
+msgid "Error:"
+msgstr "Chyba:"
+
+#: resources.h:141
+msgid "Exe&cute"
+msgstr "Spo&uštění"
+
+#: resources.h:201
+#, fuzzy
+msgid "F&ilter name:"
+msgstr "Jméno filtru:"
+
+#: resources.h:32 ../../locales/../src/interface/sitemanager.cpp:609
+#: ../../locales/../src/interface/sitemanager.cpp:769
+#: ../../locales/../src/interface/sitemanager.cpp:806
+msgid "FTP"
+msgstr "FTP"
+
+#: ../../locales/../src/interface/FileZilla.cpp:54
+#: ../../locales/../src/interface/optionspage_language.cpp:64
+msgid "Failed to change language"
+msgstr "Nepodařilo se změnit jazyk"
+
+#: ../../locales/../src/interface/xmlfunctions.cpp:186
+msgid "Failed to create backup copy of xml file"
+msgstr "Nemohu vytvořit záložní kopii XML souboru"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:657
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1653
+msgid ""
+"Failed to create listening socket for active mode transfer, trying passive "
+"mode"
+msgstr ""
+"Nepodařilo se vytvořit naslouchající soket pro aktivní režim přenosu, "
+"zkouším použít pasívní režim"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1357
+#, c-format
+msgid "Failed to open \"%s\" for appending / writing"
+msgstr "Nemohu otevřít \"%s\" pro přidavání / zapisování"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1382
+#, c-format
+msgid "Failed to open \"%s\" for reading"
+msgstr "Nemohu otevřít \"%s\" pro čtení"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1368
+#, c-format
+msgid "Failed to open \"%s\" for writing"
+msgstr "Nemohu otevřít \"%s\" pro zapisování"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:253
+msgid "Failed to retrieve directory listing"
+msgstr "Nemohu získat výpis složky"
+
+#: ../../locales/../src/interface/FileZilla.cpp:54
+#: ../../locales/../src/interface/optionspage_language.cpp:64
+#, c-format
+msgid "Failed to set language to %s, using default system language"
+msgstr "Nepodařilo se nastavit jazyk na %s, používám výchozí jazyk systému"
+
+#: ../../locales/../src/interface/optionspage.cpp:6
+msgid "Failed to validate settings"
+msgstr "Chyba v nastavení"
+
+#: ../../locales/../src/interface/xmlfunctions.cpp:197
+msgid "Failed to write xml file"
+msgstr "Chyba při zápisu XML souboru"
+
+#: resources.h:209
+#, fuzzy
+msgid "Fil&es"
+msgstr "Soubory"
+
+#: ../../locales/../src/interface/LocalListView.cpp:394
+#: ../../locales/../src/interface/LocalListView.cpp:412
+#: ../../locales/../src/interface/LocalListView.cpp:416
+#: ../../locales/../src/interface/RemoteListView.cpp:429
+#: ../../locales/../src/interface/RemoteListView.cpp:447
+#: ../../locales/../src/interface/RemoteListView.cpp:451
+msgid "File"
+msgstr "Soubor"
+
+#: ../../locales/../src/interface/settingsdialog.cpp:73
+msgid "File Types"
+msgstr "Typy souborů"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1103
+msgid "File exists"
+msgstr "Soubor existuje"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:271
+msgid "File transfer successful"
+msgstr "Přenos souboru úspěšný"
+
+#: ../../locales/../src/interface/FileZilla.cpp:209
+#: ../../locales/../src/interface/Mainfrm.cpp:370
+msgid "FileZilla Error"
+msgstr "FileZilla hlásí chybu"
+
+#: ../../locales/../src/interface/filteredit.cpp:5
+#: ../../locales/../src/interface/LocalListView.cpp:34
+#: ../../locales/../src/interface/RemoteListView.cpp:47
+msgid "Filename"
+msgstr "Jméno souboru"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1088
+msgid "Filename invalid"
+msgstr "Neplatné jméno souboru"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:88
+msgid "Filename unchanged"
+msgstr "Jméno souboru nezměněno"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1084
+msgid "Filenames may not contain any of the following characters: / * ? < > |"
+msgstr "Jména souborů nesmí obsahovat žádný z těchto znaků: / * ? < > |"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1049
+msgid ""
+"Filenames may not contain any of the following characters: / \\ : * ? \" < > "
+"|"
+msgstr ""
+"Jména souborů nesmí obsahovat žádný z těchto znaků: / \\ : * ? \" < > |"
+
+#: ../../locales/../src/interface/filteredit.cpp:5
+#: ../../locales/../src/interface/LocalListView.cpp:35
+#: ../../locales/../src/interface/RemoteListView.cpp:48
+msgid "Filesize"
+msgstr "Velikost souboru"
+
+#: ../../locales/../src/interface/LocalListView.cpp:36
+#: ../../locales/../src/interface/RemoteListView.cpp:49
+msgid "Filetype"
+msgstr "Typ souboru"
+
+#: resources.h:202
+msgid "Filter &out all files that:"
+msgstr "&Odfiltrovat všechny soubory, které:"
+
+#: resources.h:208
+msgid "Filter applies to:"
+msgstr "Filtr platí pro:"
+
+#: ../../locales/../src/interface/filteredit.cpp:467
+#, fuzzy
+msgid "Filter name already exists"
+msgstr "Cílový soubor už existuje"
+
+#: resources.h:181
+msgid "Filter sets:"
+msgstr "Sady filtrů:"
+
+#: resources.h:288 resources.h:289
+msgid "Filter the directory listings"
+msgstr "Filtrovat výpisy složek"
+
+#: resources.h:162 resources.h:174
+msgid "Fingerprint:"
+msgstr "Fingerprint:"
+
+#: ../../locales/../src/interface/LocalListView.cpp:416
+#: ../../locales/../src/interface/RemoteListView.cpp:451
+msgid "Folder"
+msgstr "Složka"
+
+#: resources.h:68
+msgid "Force &UTF-8"
+msgstr "Vynutit &UTF-8"
+
+#: resources.h:28
+msgid "General"
+msgstr "Základní"
+
+#: resources.h:134
+msgid "Group permissions"
+msgstr "Oprávnění skupiny"
+
+#: resources.h:254
+msgid "H&igh"
+msgstr "&Vysoká"
+
+#: ../../locales/../src/interface/QueueView.cpp:714
+msgid "High"
+msgstr "Vysoká"
+
+#: ../../locales/../src/interface/QueueView.cpp:716
+msgid "Highest"
+msgstr "Nejvyšší"
+
+#: ../../locales/../src/interface/optionspage_passive.cpp:63
+msgid "Highest available port has to be a number between 1 and 65535."
+msgstr "Nejvyšší využitelný port musí být číslo mezi 1 a 65535."
+
+#: resources.h:191
+msgid ""
+"Hold the shift key to toggle the filter state on both sides simultanously."
+msgstr ""
+"Stiskněte klávesu shift, aby se stav filtrů na obou stranách přepínal "
+"současně."
+
+#: resources.h:150
+msgid "Homepage:"
+msgstr "Domácí stránka:"
+
+#: resources.h:168
+msgid "Host key mismatch"
+msgstr "Nesouhlasí hostitelský klíč"
+
+#: resources.h:78 resources.h:160 resources.h:172
+msgid "Host:"
+msgstr "Hostitel:"
+
+#: resources.h:55
+msgid "Hours,"
+msgstr "hodin,"
+
+#: resources.h:110
+msgid ""
+"If you are behind a router, FileZilla may not be able to detect your "
+"external\n"
+"IP address for active (non-passive) transfers. In this case you should "
+"enter\n"
+" the external IP address here."
+msgstr ""
+"Pokud jste za routerem, nemusí být FileZilla schopná zjistit vaši externí\n"
+"IP adresu pro aktivní (nepasívní) spojení. V takovém případě uveďte\n"
+"svoji externí IP adresu zde."
+
+#: resources.h:124
+msgid "If you change the language, you should restart FileZilla."
+msgstr "Po změně jazyka byste měli FileZillu ukončit a znovu spustit."
+
+#: resources.h:98
+msgid ""
+"If you enter the wrong filetypes,\n"
+"those files may get corrupted\n"
+"when transferred."
+msgstr ""
+"Pokud špatně zadáte typy souborů,\n"
+"mohou se pak při přenosu poškodit."
+
+#: resources.h:103
+msgid ""
+"If you have problems to retrieve directory listings or to transfer files,\n"
+"try to toggle the passive mode setting."
+msgstr ""
+"Máte-li problém získat výpis složky nebo přenést soubory,\n"
+"zkuste změnit toto nastavení."
+
+#: resources.h:38 ../../locales/../src/interface/sitemanager.cpp:621
+#: ../../locales/../src/interface/sitemanager.cpp:823
+msgid "Interactive"
+msgstr "Interaktivní"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:259
+msgid "Interrupted by user"
+msgstr "Přerušeno uživatelem"
+
+#: ../../locales/../src/interface/LocalListView.cpp:1049
+#: ../../locales/../src/interface/LocalListView.cpp:1084
+msgid "Invalid filename"
+msgstr "Neplatné jméno souboru"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:144
+msgid "Invalid hostname or host not found"
+msgstr "Neplatné jméno hostitele nebo hostitel nenalezen"
+
+#: ../../locales/../src/engine/server.cpp:85
+#: ../../locales/../src/engine/server.cpp:109
+msgid "Invalid port given. The port has to be a value from 1 to 65535."
+msgstr "Zadán neplatný port. Port musí mít hodnotu mezi 1 a 65535."
+
+#: ../../locales/../src/engine/server.cpp:31
+msgid ""
+"Invalid protocol specified. Valid protocols are ftp and sftp:// at the "
+"moment."
+msgstr ""
+"Uveden neplatný protokol. Platné protokoly jsou momentálně ftp a sftp://."
+
+#: ../../locales/../src/interface/filteredit.cpp:447
+msgid "Invalid size in condition"
+msgstr "Neplatná velikost v podmínce"
+
+#: ../../locales/../src/engine/server.cpp:53
+msgid "Invalid username given."
+msgstr "Neplatné uživatelské jméno."
+
+#: resources.h:257
+msgid "L&owest"
+msgstr "Ne&jnižší"
+
+#: resources.h:107
+msgid "L&owest available port:"
+msgstr "&Nejnižší využitelný port:"
+
+#: resources.h:122 ../../locales/../src/interface/settingsdialog.cpp:75
+msgid "Language"
+msgstr "Jazyk"
+
+#: resources.h:121
+msgid "Large icons"
+msgstr "Velké ikony"
+
+#: ../../locales/../src/interface/LocalListView.cpp:37
+msgid "Last modified"
+msgstr "Poslední změna"
+
+#: resources.h:104
+msgid "Limit local ports"
+msgstr "Omezit lokální porty"
+
+#: ../../locales/../src/interface/StatusView.cpp:84
+#: ../../locales/../src/interface/StatusView.cpp:120
+msgid "Listing:"
+msgstr "Výpis:"
+
+#: resources.h:185
+msgid "Local filters:"
+msgstr "Lokální filtry:"
+
+#: ../../locales/../src/interface/viewheader.cpp:252
+msgid "Local site:"
+msgstr "Lokální místo:"
+
+#: ../../locales/../src/interface/QueueView.cpp:709
+msgid "Low"
+msgstr "Nízká"
+
+#: ../../locales/../src/interface/QueueView.cpp:707
+msgid "Lowest"
+msgstr "Nejnižší"
+
+#: ../../locales/../src/interface/optionspage_passive.cpp:52
+msgid "Lowest available port has to be a number between 1 and 65535."
+msgstr "Nejnižší využitelný port musí být číslo mezi 1 a 65535."
+
+#: resources.h:49 ../../locales/../src/interface/sitemanager.cpp:641
+#: ../../locales/../src/interface/sitemanager.cpp:847
+msgid "MVS"
+msgstr "MVS"
+
+#: resources.h:203
+msgid "Match all of the following"
+msgstr "Splňují všechny následující podmínky"
+
+#: resources.h:120
+msgid "Medium icons"
+msgstr "Středně velké ikony"
+
+#: resources.h:56
+msgid "Minutes"
+msgstr "minut"
+
+#: ../../locales/../src/interface/sitemanager.cpp:148
+msgid "My Sites"
+msgstr "Moje místa"
+
+#: ../../locales/../src/interface/optionspage_themes.cpp:58
+#: ../../locales/../src/interface/optionspage_themes.cpp:60
+#: ../../locales/../src/interface/optionspage_themes.cpp:201
+#: ../../locales/../src/interface/optionspage_themes.cpp:203
+msgid "N/a"
+msgstr "Neznámý"
+
+#: resources.h:77
+msgid "Name:"
+msgstr "Název:"
+
+#: ../../locales/../src/interface/filteredit.cpp:458
+msgid "Need to enter filter name"
+msgstr ""
+
+#: ../../locales/../src/interface/sitemanager.cpp:417
+msgid "Need to specify a character encoding"
+msgstr "Musíte uvést znakovou sadu"
+
+#: resources.h:24
+msgid "New &Folder"
+msgstr "Nová &složka"
+
+#: ../../locales/../src/interface/filteredit.cpp:300
+msgid "New filter"
+msgstr "Nový filtr"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:668
+#: ../../locales/../src/interface/sitemanager.cpp:354
+#: ../../locales/../src/interface/sitemanager.cpp:377
+msgid "New folder"
+msgstr "Nová složka"
+
+#: ../../locales/../src/interface/sitemanager.cpp:538
+#: ../../locales/../src/interface/sitemanager.cpp:561
+msgid "New site"
+msgstr "Nové místo"
+
+#: ../../locales/../src/engine/server.cpp:14
+#: ../../locales/../src/engine/server.cpp:78
+#: ../../locales/../src/engine/server.cpp:116
+msgid "No host given, please enter a host."
+msgstr "Nezadán hostitel, zadejte ho prosím."
+
+#: ../../locales/../src/interface/optionspage_themes.cpp:166
+msgid "No images available"
+msgstr "Žádné obrázky nejsou dostupné"
+
+#: ../../locales/../src/interface/themeprovider.cpp:77
+msgid "No themes in themes.xml"
+msgstr "V themes.xml nejsou žádná témata"
+
+#: resources.h:36 ../../locales/../src/interface/QueueView.cpp:712
+#: ../../locales/../src/interface/sitemanager.cpp:586
+#: ../../locales/../src/interface/sitemanager.cpp:617
+#: ../../locales/../src/interface/sitemanager.cpp:817
+msgid "Normal"
+msgstr "Normální"
+
+#: resources.h:19 resources.h:126 resources.h:145 resources.h:156
+#: resources.h:166 resources.h:178 resources.h:192 resources.h:211
+msgid "OK"
+msgstr "OK"
+
+#: resources.h:268 resources.h:269
+msgid "Open the Site Manager"
+msgstr "Otevřít správce míst"
+
+#: resources.h:220
+msgid "Open the settings dialog of FileZilla"
+msgstr "Otevře dialog s nastavením FileZilly"
+
+#: resources.h:215
+msgid "Opens the Site Manager"
+msgstr "Otevře správce míst"
+
+#: resources.h:12
+msgid "Overwrite &if newer"
+msgstr "Přepsat, pokud je &novější"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:53
+msgid "Owner / Group"
+msgstr "Vlastník / skupina"
+
+#: resources.h:130
+msgid "Owner permissions"
+msgstr "Oprávnění vlastníka"
+
+#: resources.h:41 resources.h:264
+msgid "Pass&word:"
+msgstr "Hes&lo:"
+
+#: resources.h:101
+msgid "Passive Mode"
+msgstr "Pasívní režim"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:52
+msgid "Permissions"
+msgstr "Oprávnění"
+
+#: resources.h:76
+msgid "Please enter a password for this server:"
+msgstr "Prosím zadejte heslo pro tento server:"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:324
+msgid ""
+"Please enter raw FTP command.\n"
+"Using raw ftp commands will clear the directory cache."
+msgstr ""
+"Prosím zadejte přímý FTP příkaz.\n"
+"Použití přímého FTP příkazu vymaže cache složek."
+
+#: ../../locales/../src/interface/RemoteListView.cpp:654
+msgid "Please enter the name of the directory which should be created:"
+msgstr "Zadejte prosím jméno složky, která má být vytvořena:"
+
+#: resources.h:10
+msgid "Please select an action:"
+msgstr "Prosím vyberte akci:"
+
+#: ../../locales/../src/interface/chmoddialog.cpp:37
+#, c-format
+msgid "Please select the new attributes for the directory \"%s\"."
+msgstr "Prosím vyberte nové atributy složky \"%s\"."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:26
+#, c-format
+msgid "Please select the new attributes for the file \"%s\"."
+msgstr "Prosím vyberte nové atributy souboru \"%s\"."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:40
+msgid "Please select the new attributes for the selected directories."
+msgstr "Prosím vyberte nové atributy pro vybrané složky."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:43
+msgid ""
+"Please select the new attributes for the selected files and directories."
+msgstr "Prosím vyberte nové atributy pro vybrané soubory a složky."
+
+#: ../../locales/../src/interface/chmoddialog.cpp:29
+msgid "Please select the new attributes for the selected files."
+msgstr "Prosím vyberte nové atributy pro vybrané soubory."
+
+#: resources.h:118
+msgid "Preview"
+msgstr "Náhled"
+
+#: ../../locales/../src/interface/QueueView.cpp:568
+msgid "Priority"
+msgstr "Priorita"
+
+#: resources.h:251
+msgid "Process &Queue"
+msgstr "&Fronta procesů"
+
+#: resources.h:138
+msgid "Public permissions"
+msgstr "Oprávnění ostatních"
+
+#: ../../locales/../src/interface/QueueView.cpp:1307
+#, c-format
+msgid "Queue: %s%d KB"
+msgstr "Fronta: %s%d KB"
+
+#: ../../locales/../src/interface/QueueView.cpp:1302
+#, c-format
+msgid "Queue: %s%d MB"
+msgstr "Fronta: %s%d MB"
+
+#: ../../locales/../src/interface/QueueView.cpp:1310
+#, c-format
+msgid "Queue: %s%d bytes"
+msgstr "Fronta: %s%d bajtů"
+
+#: ../../locales/../src/interface/QueueView.cpp:1298
+msgid "Queue: empty"
+msgstr "Fronta: prázdná"
+
+#: resources.h:135
+msgid "Re&ad"
+msgstr "Čt&ení"
+
+#: resources.h:14
+msgid "Re&name"
+msgstr "Pře&jmenovat"
+
+#: resources.h:139
+msgid "Rea&d"
+msgstr "Čte&ní"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:514
+msgid "Really cancel current operation?"
+msgstr "Opravdu si přejete přerušit aktuální operaci?"
+
+#: ../../locales/../src/interface/LocalListView.cpp:805
+#: ../../locales/../src/interface/RemoteListView.cpp:715
+msgid "Really delete all selected files and/or directories?"
+msgstr "Chcete opravdu odstranit všechny vybrané soubory a/nebo složky?"
+
+#: resources.h:144
+msgid "Rec&urse into subdirectories"
+msgstr "&Rekurzivně aplikovat na vnořené složky"
+
+#: resources.h:286 resources.h:287
+msgid "Reconnects to the last used server"
+msgstr "Znovu se připojí k naposledy použitému serveru"
+
+#: resources.h:278 resources.h:279
+msgid "Refresh the file and folder lists"
+msgstr "Obnovit seznam souborů a složek"
+
+#: ../../locales/../src/interface/QueueView.cpp:566
+msgid "Remote file"
+msgstr "Vzdálený soubor"
+
+#: resources.h:188
+msgid "Remote filters:"
+msgstr "Vzdálené filtry:"
+
+#: ../../locales/../src/interface/viewheader.cpp:354
+msgid "Remote site:"
+msgstr "Vzdálené místo:"
+
+#: resources.h:206
+msgid "Remove &selected"
+msgstr "O&debrat vybrané"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:76
+msgid "Rename file"
+msgstr "Přejmenovat soubor"
+
+#: resources.h:238 resources.h:248
+msgid "Rename selected files and folders"
+msgstr "Přejmenovat vybrané soubory a složky"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2347
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1817
+#, c-format
+msgid "Renaming '%s' to '%s'"
+msgstr "Přejmenovávám '%s' na '%s'"
+
+#: ../../locales/../src/interface/StatusView.cpp:73
+#: ../../locales/../src/interface/StatusView.cpp:114
+msgid "Response:"
+msgstr "Odpověď:"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:536
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:612
+msgid "Retrieving directory listing..."
+msgstr "Přijímám výpis složky..."
+
+#: resources.h:33 ../../locales/../src/interface/sitemanager.cpp:404
+#: ../../locales/../src/interface/sitemanager.cpp:611
+#: ../../locales/../src/interface/sitemanager.cpp:802
+msgid "SFTP"
+msgstr "SFTP"
+
+#: resources.h:183
+msgid "Save as..."
+msgstr "Uložit jako..."
+
+#: ../../locales/../src/interface/QueueView.cpp:1365
+msgid "Scanning for files to add to queue"
+msgstr "Hledám soubory pro přidání do fronty"
+
+#: ../../locales/../src/interface/QueueView.cpp:1367
+msgid "Scanning for files to upload"
+msgstr "Hledám soubory pro nahrátí na server"
+
+#: resources.h:86
+msgid "Select &page:"
+msgstr "&Vyber stránku:"
+
+#: resources.h:22
+msgid "Select Entry:"
+msgstr "Vyber položku:"
+
+#: resources.h:112
+msgid "Select Theme"
+msgstr "Vyber téma"
+
+#: resources.h:223
+msgid "Send custom command to the server otherwise not available"
+msgstr "Pošle uživatelem zadaný, jinými způsoby nedostupný, příkaz serveru"
+
+#: ../../locales/../src/interface/QueueView.cpp:564
+msgid "Server / Local file"
+msgstr "Server / lokální soubor"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:430
+msgid ""
+"Server requires an account. Please specify an account using the Site Manager"
+msgstr ""
+
+#: resources.h:31 resources.h:45
+msgid "Server&type:"
+msgstr "&Typ serveru:"
+
+#: resources.h:252
+msgid "Set &Priority"
+msgstr "Nastav priorit&u"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2466
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1715
+#, c-format
+msgid "Set permissions of '%s' to '%s'"
+msgstr "Nastav oprávnění '%s' na '%s'"
+
+#: resources.h:85
+msgid "Settings"
+msgstr "Nastavení"
+
+#: resources.h:21
+msgid "Site Manager"
+msgstr "Správce míst"
+
+#: ../../locales/../src/interface/sitemanager.cpp:48
+msgid "Site Manager already open"
+msgstr "Správce míst již otevřen"
+
+#: ../../locales/../src/interface/QueueView.cpp:567
+msgid "Size"
+msgstr "Velikost"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:50
+#: ../../locales/../src/interface/fileexistsdlg.cpp:74
+#: ../../locales/../src/interface/fileexistsdlg.cpp:106
+#: ../../locales/../src/interface/fileexistsdlg.cpp:130
+msgid "Size unknown"
+msgstr "Neznámá velikost"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1848
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1933
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:446
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:519
+#, c-format
+msgid "Skipping download of %s"
+msgstr "Přeskakuji stahování %s"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1852
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1937
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:450
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:523
+#, c-format
+msgid "Skipping upload of %s"
+msgstr "Přeskakuji nahrávání %s na server"
+
+#: resources.h:119
+msgid "Small icons"
+msgstr "Malé ikony"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1105
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1047
+#, c-format
+msgid "Starting download of %s"
+msgstr "Začínám stahovat %s"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1109
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1051
+#, c-format
+msgid "Starting upload of %s"
+msgstr "Začínám %s nahrávat na server"
+
+#: ../../locales/../src/interface/QueueView.cpp:569
+msgid "Status"
+msgstr "Stav"
+
+#: ../../locales/../src/interface/StatusView.cpp:88
+#: ../../locales/../src/interface/StatusView.cpp:123
+msgid "Status:"
+msgstr "Stav:"
+
+#: resources.h:1
+msgid "Target file already exists"
+msgstr "Cílový soubor už existuje"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1103
+msgid "Target filename already exists, really continue?"
+msgstr "Cílové jméno souboru už existuje, chcete opravdu pokračovat?"
+
+#: ../../locales/../src/interface/sitemanager.cpp:47
+msgid ""
+"The Site Manager is opened in another instance of FileZilla 3.\n"
+"Do you want to continue? Any changes made in the Site Manager won't be saved "
+"then."
+msgstr ""
+"Správce míst je otevřen v jiné instanci FileZilly 3.\n"
+"Chcete pokračovat? Změny, které provedete ve správci míst nebudou uloženy."
+
+#: ../../locales/../src/interface/optionspage_filetype.cpp:158
+#, c-format
+msgid "The extension '%s' does already exist in the list"
+msgstr "Přípona '%s' již v seznamu existuje"
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:66
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:73
+#, c-format
+msgid ""
+"The file %s already exists.\n"
+"Please enter a new name:"
+msgstr ""
+"Soubor %s už existuje.\n"
+"Prosím zadejte nové jméno:"
+
+#: ../../locales/../src/interface/optionspage_passive.cpp:70
+msgid ""
+"The lowest available port has to be less or equal than the highest available "
+"port."
+msgstr ""
+"Nejnižší využitelný port musí být nižší nebo roven nejvyššímu využitelnému "
+"portu."
+
+#: resources.h:65
+msgid ""
+"The server uses following charset encoding for\n"
+"filenames:"
+msgstr ""
+"Server používá následující kódování znakové\n"
+"sady pro jména souborů:"
+
+#: resources.h:170
+msgid ""
+"The server's host key does not match the key that has been cached. This "
+"means that either the administrator has changed the host key, or you are "
+"actually trying to connect to another computer pretending to be the server.\n"
+"If the host key change was not expected, please contact the server "
+"administrator."
+msgstr ""
+"Hostitelský klíč serveru se neshoduje s klíčem, který je uložen v cache. To "
+"znamená, že buď administrátor hostitelský klíč změnil nebo že se ve "
+"skutečnosti pokoušíte připojit k jinému počítači, který předstírá, že je "
+"daným serverem.\n"
+"Pokud změna hostitelského klíče není očekávána, kontaktujte prosím "
+"administrátora serveru."
+
+#: resources.h:158
+msgid ""
+"The server's host key is not cached in the registry. You have no guarantee "
+"that the server is the computer you think it is."
+msgstr ""
+"Hostitelský klíč serveru není uložen v cache v registru. Nemáte žádnou "
+"záruku, že daný server je tím počítačem, kterým si myslíte, že je."
+
+#: resources.h:2
+msgid ""
+"The target file already exists.\n"
+"Would you like to replace the file"
+msgstr ""
+"Cílový soubor už existuje.\n"
+"Chcete nahradit soubor"
+
+#: ../../locales/../src/interface/themeprovider.cpp:58
+#: ../../locales/../src/interface/themeprovider.cpp:77
+msgid "Theme error"
+msgstr "Chyba témat"
+
+#: ../../locales/../src/interface/settingsdialog.cpp:74
+msgid "Themes"
+msgstr "Témata"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:51
+msgid "Time"
+msgstr "Čas"
+
+#: resources.h:280 resources.h:281
+msgid "Toggles processing of the transfer queue"
+msgstr "Přepíná zpracování fronty přenosů"
+
+#: resources.h:272 resources.h:273
+msgid "Toggles the display of the local directory tree"
+msgstr "Přepíná zobrazení lokálního stromu složek"
+
+#: resources.h:270 resources.h:271
+msgid "Toggles the display of the message log"
+msgstr "Přepíná zobrazení logu zpráv"
+
+#: resources.h:274 resources.h:275
+msgid "Toggles the display of the remote directory tree"
+msgstr "Přepíná zobrazení vzdáleného stromu složek"
+
+#: resources.h:276 resources.h:277
+msgid "Toggles the display of the transfer queue"
+msgstr "Přepíná zobrazení fronty přenosů"
+
+#: ../../locales/../src/interface/StatusView.cpp:80
+#: ../../locales/../src/interface/StatusView.cpp:117
+msgid "Trace:"
+msgstr "Trace:"
+
+#: ../../locales/../src/interface/settingsdialog.cpp:72
+msgid "Transfer Mode"
+msgstr "Režim přenosu"
+
+#: resources.h:57
+msgid "Transfer settings"
+msgstr "Nastavení přenosu"
+
+#: ../../locales/../src/interface/QueueView.cpp:1131
+#: ../../locales/../src/interface/statuslinectrl.cpp:154
+msgid "Transferring"
+msgstr "Přenáším"
+
+#: resources.h:100
+msgid "Treat dotfiles (filenames starting with a dot) as Ascii files"
+msgstr "Rozpoznávat soubory začínající tečkou jako ASCII soubory"
+
+#: resources.h:99
+msgid "Treat files &without extention as Ascii file"
+msgstr "Rozpoznávat soubory bez přípony jako ASCII soubory"
+
+#: resources.h:95
+msgid "Treat the &following filetypes as Ascii files:"
+msgstr "&Rozpoznávat následující typy souborů jako ASCII soubory:"
+
+#: resources.h:176
+msgid "Trust the new key and carry on connecting?"
+msgstr "Věřit novému klíči a pokračovat ve spojování?"
+
+#: resources.h:164
+msgid "Trust this host and carry on connecting?"
+msgstr "Věřit tomuto hostiteli a pokračovat ve spojování?"
+
+#: resources.h:47 ../../locales/../src/interface/sitemanager.cpp:635
+#: ../../locales/../src/interface/sitemanager.cpp:841
+msgid "Unix"
+msgstr "Unix"
+
+#: resources.h:157
+msgid "Unknown host key"
+msgstr "Neznámý hostitelský klíč"
+
+#: resources.h:230
+msgid "Upload selected files and folders"
+msgstr "Nahrát na server vybrané soubory a složky"
+
+#: resources.h:69
+msgid "Use &custom charset"
+msgstr "Použít &vlastní znakovou sadu"
+
+#: resources.h:79
+msgid "User:"
+msgstr "Uživatelské jméno:"
+
+#: resources.h:67
+msgid ""
+"Uses UTF-8 if the server supports it, else use\n"
+"local charset."
+msgstr ""
+"Použije UTF-8 pokud ho server podporuje, jinak\n"
+"lokální znakovou sadu."
+
+#: resources.h:71
+msgid ""
+"Using the wrong charset can result in filenames not\n"
+"displaying properly."
+msgstr ""
+"Nastavení nesprávné znakové sady může vést\n"
+"k nekorektnímu zobrazení jmen souborů."
+
+#: resources.h:48 ../../locales/../src/interface/sitemanager.cpp:639
+#: ../../locales/../src/interface/sitemanager.cpp:850
+msgid "VMS"
+msgstr "VMS"
+
+#: resources.h:136
+msgid "W&rite"
+msgstr "Zá&pis"
+
+#: ../../locales/../src/interface/QueueView.cpp:1330
+msgid "Waiting"
+msgstr "Čekám"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:148
+msgid "Waiting for transfer to be canceled"
+msgstr "Čekám na stornování přenosu"
+
+#: resources.h:169
+msgid "Warning: Potential security breach!"
+msgstr "Varování: možné narušení bezpečnosti!"
+
+#: resources.h:140
+msgid "Wr&ite"
+msgstr "Záp&is"
+
+#: resources.h:143
+msgid ""
+"You can use an x at any position to keep the permission the original files "
+"have."
+msgstr "Na libovolné pozici můžete použít x pro zachování původního oprávnění."
+
+#: ../../locales/../src/interface/asyncrequestqueue.cpp:88
+msgid "You did not enter a new name for the file. Overwrite the file instead?"
+msgstr ""
+"Nezadal jste nový název pro soubor. Chcete ho raději místo toho přepsat?"
+
+#: ../../locales/../src/interface/fileexistsdlg.cpp:48
+#: ../../locales/../src/interface/fileexistsdlg.cpp:72
+#: ../../locales/../src/interface/fileexistsdlg.cpp:104
+#: ../../locales/../src/interface/fileexistsdlg.cpp:128
+msgid "bytes"
+msgstr "bajtů"
+
+#: ../../locales/../src/interface/filteredit.cpp:6
+msgid "contains"
+msgstr "obsahuje"
+
+#: ../../locales/../src/interface/filteredit.cpp:7
+msgid "equals"
+msgstr "je rovna"
+
+#: ../../locales/../src/interface/LocalListView.cpp:391
+#: ../../locales/../src/interface/LocalListView.cpp:409
+#: ../../locales/../src/interface/RemoteListView.cpp:426
+#: ../../locales/../src/interface/RemoteListView.cpp:444
+msgid "file"
+msgstr "soubor"
+
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:259
+msgid "fzsftp could not be started"
+msgstr "Nemohu spustit fzsftp"
+
+#: ../../locales/../src/interface/filteredit.cpp:7
+msgid "greater than"
+msgstr "je větší než"
+
+#: ../../locales/../src/interface/filteredit.cpp:6
+msgid "is equal to"
+msgstr "je"
+
+#: ../../locales/../src/interface/filteredit.cpp:7
+msgid "less than"
+msgstr "je menší než"
+
+#: ../../locales/../src/interface/filteredit.cpp:6
+msgid "matches regex"
+msgstr "vyhovuje regulárnímu výrazu"
+
+#: ../../locales/../src/interface/themeprovider.cpp:58
+msgid "themes.xml missing, can not get theme data"
+msgstr "themes.xml chybí, nemohu získat informace o tématech"
+
+#: resources.h:6
+msgid "with the following file?"
+msgstr "následujícím souborem?"
