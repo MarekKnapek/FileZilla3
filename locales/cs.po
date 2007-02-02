@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FileZilla 3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-01-20 16:50+0100\n"
-"PO-Revision-Date: 2007-01-17 09:58+0100\n"
+"POT-Creation-Date: 2007-02-02 01:35+0100\n"
+"PO-Revision-Date: 2007-01-29 00:30+0100\n"
 "Last-Translator: Michal Molhanec <michal@molhanec.net>\n"
 "Language-Team: Michal Molhanec <michal@molhanec.net>\n"
 "MIME-Version: 1.0\n"
@@ -792,7 +792,7 @@ msgstr "Nemohu načíst hlavní menu ze souboru prostředků"
 msgid "Cannot load toolbar from resource file"
 msgstr "Nemohu načíst nástrojovou lištu ze souboru prostředků"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1610
+#: ../../locales/../src/interface/RemoteListView.cpp:1622
 msgid "Cannot rename file"
 msgstr "Nemohu přejmenovat soubor"
 
@@ -923,7 +923,7 @@ msgid "Configure port range"
 msgstr "Nastavení rozsahu portů"
 
 #: ../../locales/../src/interface/LocalListView.cpp:1125
-#: ../../locales/../src/interface/RemoteListView.cpp:1199
+#: ../../locales/../src/interface/RemoteListView.cpp:1211
 msgid "Confirmation needed"
 msgstr "Vyžadováno potvrzení"
 
@@ -1020,7 +1020,7 @@ msgstr "Kopie %s"
 msgid "Could not connect to server"
 msgstr "Nemohu se spojit se serverem"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:2124
+#: ../../locales/../src/interface/RemoteListView.cpp:2136
 msgid ""
 "Could not determine the target of the Drag&Drop operation.\n"
 "Either the shell extension is not installed properly or you didn't drop the "
@@ -1150,7 +1150,7 @@ msgid "Create a new subdirectory in the current directory"
 msgstr "Vytvořit novou vnořenou složku v aktuální složce"
 
 #: ../../locales/../src/interface/LocalListView.cpp:1024
-#: ../../locales/../src/interface/RemoteListView.cpp:1144
+#: ../../locales/../src/interface/RemoteListView.cpp:1156
 msgid "Create directory"
 msgstr "Vytvořit složku"
 
@@ -1275,7 +1275,7 @@ msgstr "Směr"
 msgid "Directory listing aborted by user"
 msgstr "Výpis složky přerušen uživatelem"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:544
+#: ../../locales/../src/interface/RemoteListView.cpp:556
 msgid "Directory listing failed"
 msgstr "Výpis složky selhal"
 
@@ -1381,7 +1381,7 @@ msgstr "Upravit filtry"
 msgid "Email:"
 msgstr "Email:"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:546
+#: ../../locales/../src/interface/RemoteListView.cpp:558
 msgid "Empty directory listing"
 msgstr "Prázdný výpis složky"
 
@@ -1646,9 +1646,9 @@ msgstr "Sou&bory"
 #: ../../locales/../src/interface/LocalListView.cpp:599
 #: ../../locales/../src/interface/LocalListView.cpp:617
 #: ../../locales/../src/interface/LocalListView.cpp:621
-#: ../../locales/../src/interface/RemoteListView.cpp:950
-#: ../../locales/../src/interface/RemoteListView.cpp:968
-#: ../../locales/../src/interface/RemoteListView.cpp:972
+#: ../../locales/../src/interface/RemoteListView.cpp:962
+#: ../../locales/../src/interface/RemoteListView.cpp:980
+#: ../../locales/../src/interface/RemoteListView.cpp:984
 msgid "File"
 msgstr "Soubor"
 
@@ -1656,7 +1656,7 @@ msgstr "Soubor"
 msgid "File Types"
 msgstr "Typy souborů"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1625
+#: ../../locales/../src/interface/RemoteListView.cpp:1637
 msgid "File exists"
 msgstr "Soubor existuje"
 
@@ -1687,11 +1687,11 @@ msgstr ""
 
 #: ../../locales/../src/interface/filteredit.cpp:52
 #: ../../locales/../src/interface/LocalListView.cpp:184
-#: ../../locales/../src/interface/RemoteListView.cpp:215
+#: ../../locales/../src/interface/RemoteListView.cpp:227
 msgid "Filename"
 msgstr "Jméno souboru"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1610
+#: ../../locales/../src/interface/RemoteListView.cpp:1622
 msgid "Filename invalid"
 msgstr "Neplatné jméno souboru"
 
@@ -1712,12 +1712,12 @@ msgstr ""
 
 #: ../../locales/../src/interface/filteredit.cpp:53
 #: ../../locales/../src/interface/LocalListView.cpp:185
-#: ../../locales/../src/interface/RemoteListView.cpp:216
+#: ../../locales/../src/interface/RemoteListView.cpp:228
 msgid "Filesize"
 msgstr "Velikost souboru"
 
 #: ../../locales/../src/interface/LocalListView.cpp:186
-#: ../../locales/../src/interface/RemoteListView.cpp:217
+#: ../../locales/../src/interface/RemoteListView.cpp:229
 msgid "Filetype"
 msgstr "Typ souboru"
 
@@ -1766,7 +1766,7 @@ msgid "Firewall and router configuration wizard"
 msgstr "Průvodce nastavením firewallu a routeru"
 
 #: ../../locales/../src/interface/LocalListView.cpp:621
-#: ../../locales/../src/interface/RemoteListView.cpp:972
+#: ../../locales/../src/interface/RemoteListView.cpp:984
 msgid "Folder"
 msgstr "Složka"
 
@@ -2116,7 +2116,7 @@ msgid "Large icons"
 msgstr "Velké ikony"
 
 #: ../../locales/../src/interface/LocalListView.cpp:187
-#: ../../locales/../src/interface/RemoteListView.cpp:218
+#: ../../locales/../src/interface/RemoteListView.cpp:230
 msgid "Last modified"
 msgstr "Poslední změna"
 
@@ -2247,7 +2247,7 @@ msgstr "Nová &složka"
 msgid "New filter"
 msgstr "Nový filtr"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1158
+#: ../../locales/../src/interface/RemoteListView.cpp:1170
 #: ../../locales/../src/interface/sitemanager.cpp:368
 #: ../../locales/../src/interface/sitemanager.cpp:391
 msgid "New folder"
@@ -2296,7 +2296,7 @@ msgstr "Nesplňují žádnou"
 msgid "Normal"
 msgstr "Normální"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:572
+#: ../../locales/../src/interface/RemoteListView.cpp:584
 msgid "Not connected to any server"
 msgstr "Nepřipojen k žádnému serveru"
 
@@ -2370,7 +2370,7 @@ msgstr "Přehled"
 msgid "Overwrite &if newer"
 msgstr "Přepsat, pokud je &novější"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:220
+#: ../../locales/../src/interface/RemoteListView.cpp:232
 msgid "Owner / Group"
 msgstr "Vlastník / skupina"
 
@@ -2408,7 +2408,7 @@ msgstr "Pasivní režim"
 msgid "Passive mode has been set as default transfer mode."
 msgstr "Pasivní režim byl nastaven jako výchozí přenosový režim."
 
-#: ../../locales/../src/interface/RemoteListView.cpp:219
+#: ../../locales/../src/interface/RemoteListView.cpp:231
 msgid "Permissions"
 msgstr "Oprávnění"
 
@@ -2532,7 +2532,7 @@ msgstr ""
 "Použití přímého FTP příkazu vymaže cache složek."
 
 #: ../../locales/../src/interface/LocalListView.cpp:1024
-#: ../../locales/../src/interface/RemoteListView.cpp:1144
+#: ../../locales/../src/interface/RemoteListView.cpp:1156
 msgid "Please enter the name of the directory which should be created:"
 msgstr "Zadejte prosím jméno složky, která má být vytvořena:"
 
@@ -2733,7 +2733,7 @@ msgid "Really cancel current operation?"
 msgstr "Opravdu si přejete přerušit aktuální operaci?"
 
 #: ../../locales/../src/interface/LocalListView.cpp:1125
-#: ../../locales/../src/interface/RemoteListView.cpp:1199
+#: ../../locales/../src/interface/RemoteListView.cpp:1211
 msgid "Really delete all selected files and/or directories?"
 msgstr "Chcete opravdu odstranit všechny vybrané soubory a/nebo složky?"
 
@@ -3103,7 +3103,7 @@ msgstr "TLS/SSL spojení navázáno."
 msgid "Target file already exists"
 msgstr "Cílový soubor už existuje"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1625
+#: ../../locales/../src/interface/RemoteListView.cpp:1637
 msgid "Target filename already exists, really continue?"
 msgstr "Cílové jméno souboru už existuje, chcete opravdu pokračovat?"
 
@@ -3615,8 +3615,8 @@ msgstr "je rovna"
 
 #: ../../locales/../src/interface/LocalListView.cpp:596
 #: ../../locales/../src/interface/LocalListView.cpp:614
-#: ../../locales/../src/interface/RemoteListView.cpp:947
-#: ../../locales/../src/interface/RemoteListView.cpp:965
+#: ../../locales/../src/interface/RemoteListView.cpp:959
+#: ../../locales/../src/interface/RemoteListView.cpp:977
 msgid "file"
 msgstr "soubor"
 
@@ -3647,3 +3647,18 @@ msgstr "themes.xml chybí, nemohu získat informace o tématech"
 #: resources.h:40
 msgid "with the following file?"
 msgstr "následujícím souborem?"
+
+#~ msgid "A directory cannot be dragged into one if it's subdirectories."
+#~ msgstr "Složku nelze přetáhnout do složky, která je v ní vnořena."
+
+#~ msgid ""
+#~ "Drag&drop between different instances of FileZilla has not been "
+#~ "implemented yet."
+#~ msgstr ""
+#~ "Přetahování mezi různými instancemi FileZilly zatím nebylo implementováno."
+
+#~ msgid "Drag&drop between different servers has not been implemented yet."
+#~ msgstr "Přetahování mezi různými servery zatím nebylo implementováno."
+
+#~ msgid "Source and target of the drop operation are identical"
+#~ msgstr "Zdroj a cíl přetahování se shodují"
