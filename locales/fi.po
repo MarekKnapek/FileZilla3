@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: filezilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-05-30 14:47+0200\n"
+"POT-Creation-Date: 2007-10-27 22:30+0200\n"
 "PO-Revision-Date: 2007-05-29 00:41+0200\n"
 "Last-Translator: Jeremi Roivas <jeroi@hotmail.com>\n"
 "Language-Team: finnish <fi@li.org>\n"
@@ -16,17 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.11.4\n"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:48
-#: ../../locales/../src/interface/statuslinectrl.cpp:97
+#: ../../locales/../src/interface/statuslinectrl.cpp:53
+#: ../../locales/../src/interface/statuslinectrl.cpp:136
 msgid "%H:%M:%S elapsed"
 msgstr "%H.%M.%S kulunut"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:52
-#: ../../locales/../src/interface/statuslinectrl.cpp:121
+#: ../../locales/../src/interface/statuslinectrl.cpp:57
+#: ../../locales/../src/interface/statuslinectrl.cpp:161
 msgid "%H:%M:%S left"
 msgstr "%H.%M.%S jäljellä"
 
-#: ../../locales/../src/interface/QueueView.cpp:2736
+#: ../../locales/../src/interface/QueueView.cpp:2206
 #, c-format
 msgid "%d files added to queue"
 msgstr ""
@@ -46,30 +46,30 @@ msgstr ""
 msgid "%s bytes"
 msgstr "%s tavua"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:113
+#: ../../locales/../src/interface/statuslinectrl.cpp:153
 #: ../../locales/../src/interface/updatewizard.cpp:651
 #, c-format
 msgid "%s bytes (%d B/s)"
 msgstr "%s tavua (%d B/s)"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:111
+#: ../../locales/../src/interface/statuslinectrl.cpp:151
 #: ../../locales/../src/interface/updatewizard.cpp:649
 #, c-format
 msgid "%s bytes (%d.%d KB/s)"
 msgstr "%s tavua (%d.%d KB/s)"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:109
+#: ../../locales/../src/interface/statuslinectrl.cpp:149
 #: ../../locales/../src/interface/updatewizard.cpp:647
 #, c-format
 msgid "%s bytes (%d.%d MB/s)"
 msgstr "%s tavua (%d.%d MB/s)"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:131
+#: ../../locales/../src/interface/statuslinectrl.cpp:171
 #, c-format
 msgid "%s bytes (? B/s)"
 msgstr "%s tavua (? B/s)"
 
-#: ../../locales/../src/interface/FileZilla.cpp:639
+#: ../../locales/../src/interface/FileZilla.cpp:731
 #, c-format
 msgid ""
 "%s could not be found. Without this component of FileZilla, SFTP will not "
@@ -85,7 +85,7 @@ msgstr ""
 msgid "%s with %d bits"
 msgstr ""
 
-#: resources.h:386
+#: resources.h:453
 msgid "&About..."
 msgstr ""
 
@@ -93,11 +93,11 @@ msgstr ""
 msgid "&Account:"
 msgstr ""
 
-#: resources.h:97 resources.h:155 resources.h:435
+#: resources.h:97 resources.h:154 resources.h:531
 msgid "&Active"
 msgstr "&Aktiivinen"
 
-#: resources.h:390 resources.h:400
+#: resources.h:457 resources.h:467 resources.h:512
 msgid "&Add files to queue"
 msgstr ""
 
@@ -105,19 +105,24 @@ msgstr ""
 msgid "&Always trust certificate in future sessions."
 msgstr ""
 
-#: resources.h:237
+#: resources.h:265
 msgid "&Always trust this host, add this key to the cache"
 msgstr ""
+
+#: resources.h:214
+#, fuzzy
+msgid "&Always use default editor"
+msgstr "&Käytä aina tätä toimintoa"
 
 #: resources.h:59
 msgid "&Always use this action"
 msgstr "&Käytä aina tätä toimintoa"
 
-#: resources.h:321 resources.h:340
+#: resources.h:349 resources.h:368
 msgid "&Ask for action"
 msgstr "Kysy mitä tehdään?"
 
-#: resources.h:128
+#: resources.h:127 resources.h:440
 msgid "&Auto"
 msgstr ""
 
@@ -125,11 +130,19 @@ msgstr ""
 msgid "&Autodetect"
 msgstr ""
 
-#: resources.h:130
+#: resources.h:509
+msgid "&Automatically remove successful transfers"
+msgstr ""
+
+#: resources.h:129 resources.h:442
 msgid "&Binary"
 msgstr ""
 
-#: resources.h:89
+#: resources.h:196
+msgid "&Binary prefixes using SI symbols. (e.g. 1 KB = 1024 bytes.)"
+msgstr ""
+
+#: resources.h:89 resources.h:211
 msgid "&Browse..."
 msgstr "&Selaa..."
 
@@ -137,76 +150,99 @@ msgstr "&Selaa..."
 msgid "&Burst tolerance:"
 msgstr ""
 
-#: resources.h:63 resources.h:121 resources.h:125 resources.h:195
-#: resources.h:239 resources.h:251
+#: resources.h:63 resources.h:121 resources.h:125 resources.h:223
+#: resources.h:267 resources.h:279
 msgid "&Cancel"
 msgstr "&Keskeytä"
 
-#: resources.h:303
+#: resources.h:331
 msgid "&Check for beta versions of FileZilla"
 msgstr ""
 
-#: resources.h:374
+#: resources.h:436
 msgid "&Clear private data..."
 msgstr ""
+
+#: resources.h:489
+#, fuzzy
+msgid "&Close FileZilla"
+msgstr "Sulje FileZilla"
 
 #: resources.h:109
 msgid "&Connect"
 msgstr "&Yhdistä"
 
-#: resources.h:272
+#: resources.h:300
 msgid "&Copy"
 msgstr "Kopio&i"
 
-#: resources.h:421
+#: resources.h:498
 msgid "&Copy to clipboard"
 msgstr ""
 
-#: resources.h:424
+#: resources.h:501
 msgid "&Crash"
 msgstr ""
 
-#: resources.h:392 resources.h:402
+#: resources.h:459 resources.h:470 resources.h:514
 msgid "&Create directory"
 msgstr "Luo ti&edostokansio"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:393
+#: ../../locales/../src/interface/Mainfrm.cpp:517
 msgid "&Debug"
 msgstr ""
 
-#: resources.h:184
+#: resources.h:201
 msgid "&Debug information in message log:"
 msgstr ""
 
-#: resources.h:376 resources.h:413
+#: resources.h:197
+msgid "&Decimal prefixes using SI symbols (e.g. 1 KB = 1000 bytes)"
+msgstr ""
+
+#: resources.h:210
+#, fuzzy
+msgid "&Default editor:"
+msgstr "Oletus&etäkansio:"
+
+#: resources.h:438 resources.h:481
 msgid "&Default file exists action..."
 msgstr ""
 
-#: resources.h:69 resources.h:254 resources.h:270
+#: resources.h:69 resources.h:282 resources.h:298
 msgid "&Delete"
 msgstr "&Poista"
 
-#: resources.h:379
+#: resources.h:446
 msgid "&Disconnect"
 msgstr "Sulj&e yhteys"
 
-#: ../../locales/../src/interface/conditionaldialog.cpp:22
+#: resources.h:490
+#, fuzzy
+msgid "&Disconnect from server"
+msgstr "Katkaise yhteys palvelimeen"
+
+#: resources.h:194
+msgid "&Display size in bytes"
+msgstr ""
+
+#: ../../locales/../src/interface/conditionaldialog.cpp:25
 msgid "&Don't show this dialog again."
 msgstr ""
 
-#: resources.h:398
+#: resources.h:465 resources.h:510
 msgid "&Download"
 msgstr ""
 
-#: resources.h:370
+#: resources.h:429
 msgid "&Edit"
 msgstr "&Muokkaa"
 
-#: resources.h:256
+#: resources.h:284
 msgid "&Edit filters..."
 msgstr ""
 
-#: resources.h:178
+#: resources.h:177
 msgid "&Enable automatic update check"
 msgstr ""
 
@@ -214,51 +250,80 @@ msgstr ""
 msgid "&Encoding:"
 msgstr ""
 
-#: resources.h:420
+#: resources.h:497
 msgid "&Enter custom command..."
 msgstr ""
 
-#: resources.h:201
+#: resources.h:229
 msgid "&Execute"
+msgstr ""
+
+#: resources.h:395
+#, fuzzy
+msgid "&Export Site Manager entries"
+msgstr "&Poista palvelimenhallinnan palvelintiedot "
+
+#: resources.h:434
+msgid "&Export..."
 msgstr ""
 
 #: resources.h:4
 msgid "&Fall back to active mode"
 msgstr ""
 
-#: resources.h:365
+#: resources.h:423
 msgid "&File"
 msgstr "&Tiedosto"
 
-#: resources.h:408
-msgid "&File Attributes"
+#: resources.h:476 resources.h:520
+msgid "&File Attributes..."
 msgstr ""
 
-#: resources.h:253
+#: resources.h:281
 msgid "&Filter sets:"
 msgstr ""
 
-#: resources.h:268
+#: resources.h:296
 msgid "&Filters:"
 msgstr "&Filterit:"
 
-#: resources.h:383
+#: resources.h:412
+msgid "&Finish editing and delete local file"
+msgstr ""
+
+#: resources.h:450
 msgid "&Help"
 msgstr ""
 
-#: resources.h:415
+#: resources.h:483
 msgid "&Highest"
 msgstr ""
 
-#: resources.h:290
+#: resources.h:318
 msgid "&Highest available port:"
 msgstr ""
 
-#: resources.h:72 resources.h:473
+#: resources.h:72 resources.h:569
 msgid "&Host:"
 msgstr "&Palvelin:"
 
-#: resources.h:287
+#: resources.h:195
+msgid "&IEC binary prefixes (e.g. 1 KiB = 1024 bytes)"
+msgstr ""
+
+#: resources.h:183
+msgid "&ISO 8601 (example: 2007-09-15)"
+msgstr ""
+
+#: resources.h:435
+msgid "&Import..."
+msgstr ""
+
+#: resources.h:216
+msgid "&Inherit system's filetype associations"
+msgstr ""
+
+#: resources.h:315
 msgid "&Limit local ports used by FileZilla"
 msgstr ""
 
@@ -270,7 +335,7 @@ msgstr ""
 msgid "&Logontype:"
 msgstr "&Kirjautumistyyppi:"
 
-#: resources.h:418
+#: resources.h:486
 msgid "&Low"
 msgstr ""
 
@@ -278,11 +343,11 @@ msgstr ""
 msgid "&Maximum number of connections:"
 msgstr ""
 
-#: resources.h:373
+#: resources.h:432
 msgid "&Network configuration wizard..."
 msgstr ""
 
-#: resources.h:269
+#: resources.h:297
 msgid "&New"
 msgstr "&Uusi"
 
@@ -294,11 +359,16 @@ msgstr "&Uusi palvelin"
 msgid "&New version available!"
 msgstr ""
 
-#: resources.h:417
+#: resources.h:414
+#, fuzzy
+msgid "&No"
+msgstr "&Normaali"
+
+#: resources.h:485
 msgid "&Normal"
 msgstr "&Normaali"
 
-#: resources.h:210
+#: resources.h:238
 msgid "&Numeric value:"
 msgstr ""
 
@@ -306,7 +376,7 @@ msgstr ""
 msgid "&OK"
 msgstr "&OK"
 
-#: resources.h:54 resources.h:322 resources.h:341
+#: resources.h:54 resources.h:350 resources.h:369
 msgid "&Overwrite"
 msgstr "&Korvaa"
 
@@ -318,19 +388,32 @@ msgstr "&Passiivinen"
 msgid "&Password:"
 msgstr "&Salasana:"
 
-#: resources.h:73 resources.h:477
+#: resources.h:493
+msgid "&Play sound"
+msgstr ""
+
+#: resources.h:73 resources.h:573
 msgid "&Port:"
 msgstr "&Portti:"
 
-#: resources.h:479
+#: resources.h:443
+msgid "&Preserve timestamps of transferred files"
+msgstr ""
+
+#: resources.h:404
+#, fuzzy
+msgid "&Queue"
+msgstr "&Jatka"
+
+#: resources.h:575
 msgid "&Quickconnect"
 msgstr "&Pikayhdistys"
 
-#: resources.h:199
+#: resources.h:227
 msgid "&Read"
 msgstr "&Lue"
 
-#: resources.h:378
+#: resources.h:445
 msgid "&Reconnect"
 msgstr "&Yhdistä uudelleen"
 
@@ -338,55 +421,69 @@ msgstr "&Yhdistä uudelleen"
 msgid "&Remember password for this session"
 msgstr "&Muista salasana tälle istunnolle"
 
-#: resources.h:134
+#: resources.h:133
 msgid "&Remove"
 msgstr "&Poista"
 
-#: resources.h:412
+#: resources.h:480
 msgid "&Remove selected"
 msgstr ""
 
-#: resources.h:68 resources.h:271 resources.h:396 resources.h:406
+#: resources.h:68 resources.h:299 resources.h:463 resources.h:474
+#: resources.h:518
 msgid "&Rename"
 msgstr "&Nimeä uudelleen"
 
-#: resources.h:472
+#: resources.h:568
 msgid "&Restart Wizard"
 msgstr ""
 
-#: resources.h:56 resources.h:324 resources.h:343
+#: resources.h:56 resources.h:352 resources.h:371
 msgid "&Resume"
 msgstr "&Jatka"
 
-#: resources.h:152
+#: resources.h:491
+msgid "&Run command..."
+msgstr ""
+
+#: resources.h:151
 msgid "&Run configuration wizard now..."
 msgstr ""
 
-#: resources.h:181
+#: resources.h:180
 msgid "&Run update check now..."
 msgstr ""
 
-#: resources.h:255
+#: resources.h:283
 msgid "&Save as..."
 msgstr ""
 
-#: resources.h:175
+#: resources.h:174
 msgid "&Select language:"
 msgstr "Valit&se kieli:"
 
-#: resources.h:377
+#: resources.h:444
 msgid "&Server"
 msgstr "Palvelin:"
 
-#: resources.h:371
+#: resources.h:403
+#, fuzzy
+msgid "&Settings"
+msgstr "Asetukset"
+
+#: resources.h:430
 msgid "&Settings..."
 msgstr "&Asetukset"
 
-#: resources.h:183
+#: resources.h:200
 msgid "&Show debug menu"
 msgstr ""
 
-#: resources.h:366
+#: resources.h:492
+msgid "&Show message"
+msgstr ""
+
+#: resources.h:424
 msgid "&Site Manager..."
 msgstr "&Palvelimien hallinta"
 
@@ -394,7 +491,7 @@ msgstr "&Palvelimien hallinta"
 msgid "&Skip"
 msgstr "&Ohita"
 
-#: resources.h:144
+#: resources.h:143
 msgid "&Swap local and remote panes"
 msgstr ""
 
@@ -402,11 +499,11 @@ msgstr ""
 msgid "&Test"
 msgstr ""
 
-#: resources.h:165
+#: resources.h:164
 msgid "&Theme:"
 msgstr ""
 
-#: resources.h:375
+#: resources.h:437
 msgid "&Transfer"
 msgstr "S&iirrä"
 
@@ -414,15 +511,20 @@ msgstr "S&iirrä"
 msgid "&Transfer mode:"
 msgstr "Siirto&tapa:"
 
-#: resources.h:137
+#: resources.h:136
 msgid "&Treat dotfiles (filenames starting with a dot) as Ascii files"
 msgstr ""
 
-#: resources.h:249
+#: resources.h:418
+#, fuzzy
+msgid "&Unedit"
+msgstr "Yksikkö:"
+
+#: resources.h:277
 msgid "&Update cached key for this host"
 msgstr ""
 
-#: resources.h:388
+#: resources.h:455
 msgid "&Upload"
 msgstr ""
 
@@ -430,11 +532,15 @@ msgstr ""
 msgid "&Use the server's external IP address instead"
 msgstr ""
 
+#: resources.h:198
+msgid "&Use thousands separator"
+msgstr ""
+
 #: resources.h:81
 msgid "&User:"
 msgstr "&Käyttäjä:"
 
-#: resources.h:475
+#: resources.h:571
 msgid "&Username:"
 msgstr "&Käyttäjänimi:"
 
@@ -443,20 +549,29 @@ msgstr "&Käyttäjänimi:"
 msgid "&Version %s"
 msgstr "&Versio %s"
 
-#: resources.h:200
+#: resources.h:469
+msgid "&View / Edit"
+msgstr ""
+
+#: resources.h:228
 msgid "&Write"
 msgstr "&Kirjoita"
 
-#: ../../locales/../src/interface/state.cpp:98
+#: resources.h:413
+#, fuzzy
+msgid "&Yes"
+msgstr "Ti&edostot"
+
+#: ../../locales/../src/interface/state.cpp:103
 #, c-format
 msgid "'%s' does not exist or cannot be accessed."
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:513
+#: ../../locales/../src/interface/sitemanager.cpp:530
 msgid "'Account' logontype not supported by selected protocol"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:446
+#: ../../locales/../src/interface/Mainfrm.cpp:570
 msgid ""
 "'quote' is usually a local command used by commandline clients to send the "
 "arguments following 'quote' to the server. You might want to enter the raw "
@@ -467,11 +582,11 @@ msgstr ""
 msgid "(0 for no limit)"
 msgstr ""
 
-#: resources.h:160
+#: resources.h:159
 msgid "(0-99)"
 msgstr ""
 
-#: resources.h:162
+#: resources.h:161
 msgid "(0-999 seconds)"
 msgstr ""
 
@@ -483,8 +598,16 @@ msgstr ""
 msgid "(5-9999, 0 to disable)"
 msgstr ""
 
-#: resources.h:180
+#: resources.h:179
 msgid "(At least 7 days)"
+msgstr ""
+
+#: resources.h:191
+msgid "(example: %H:%M)"
+msgstr ""
+
+#: resources.h:185
+msgid "(example: %Y-%m-%d)"
 msgstr ""
 
 #: resources.h:37 resources.h:39
@@ -499,48 +622,71 @@ msgstr ", %H.%M.%S jäljellä"
 msgid ", --:--:-- left"
 msgstr ", --:--:-- jäljellä"
 
-#: resources.h:460
+#: resources.h:556
 msgid "-"
 msgstr ""
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:125
-#: ../../locales/../src/interface/statuslinectrl.cpp:130
+#: ../../locales/../src/interface/statuslinectrl.cpp:165
+#: ../../locales/../src/interface/statuslinectrl.cpp:170
 msgid "--:--:-- left"
 msgstr "--:--:-- jäljellä"
 
-#: resources.h:185
+#: resources.h:202
 msgid "0 - None"
 msgstr ""
 
-#: resources.h:186
+#: resources.h:203
 msgid "1 - Warning"
 msgstr ""
 
-#: resources.h:187
+#: resources.h:204
 msgid "2 - Info"
 msgstr ""
 
-#: resources.h:188
+#: resources.h:205
 msgid "3 - Verbose"
 msgstr ""
 
-#: resources.h:189
+#: resources.h:206
 msgid "4 - Debug"
 msgstr ""
 
-#: ../../locales/../src/interface/RemoteListView.cpp:138
-#: ../../locales/../src/interface/RemoteTreeView.cpp:103
+#: ../../locales/../src/interface/optionspage_edit.cpp:109
+msgid "A default editor needs to be set."
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:140
+#: ../../locales/../src/interface/RemoteTreeView.cpp:106
 msgid "A directory cannot be dragged into one if its subdirectories."
 msgstr ""
 
-#: resources.h:432
+#: resources.h:528
 msgid ""
 "A few servers don't allow passive mode or are misconfigured. In such cases "
 "you would have to use active mode. In active mode, FileZilla opens a port "
 "and asks the server to connect to it."
 msgstr ""
 
-#: ../../locales/../src/interface/FileZilla.cpp:531
+#: resources.h:409
+msgid "A file previously opened has been changed:"
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2434
+msgid ""
+"A file with that name is already being edited. Discard old file and download "
+"the new file?"
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2423
+msgid "A file with that name is already being transferred."
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2428
+msgid ""
+"A file with that name is still being edited. Please close it and try again."
+msgstr ""
+
+#: ../../locales/../src/interface/FileZilla.cpp:623
 msgid ""
 "A local filename could not be decoded.\n"
 "Please make sure the LC_CTYPE (or LC_ALL) environment variable is set "
@@ -549,15 +695,19 @@ msgid ""
 "No further warning will be displayed this session."
 msgstr ""
 
-#: resources.h:305
+#: resources.h:333
 msgid "A newer version of FileZilla is available:"
 msgstr ""
 
-#: resources.h:133
+#: resources.h:441
+msgid "A&SCII"
+msgstr ""
+
+#: resources.h:132
 msgid "A&dd"
 msgstr ""
 
-#: resources.h:354
+#: resources.h:382
 msgid "A&llow resume of ascii files"
 msgstr ""
 
@@ -569,32 +719,40 @@ msgstr "&Suorita ainoastaan latauksiin"
 msgid "A&pply only to uploads"
 msgstr "&Suorita ainoastaan lähetyksiin"
 
-#: resources.h:213
+#: resources.h:241
 msgid "A&pply to all files and directories"
 msgstr ""
 
-#: resources.h:129
+#: resources.h:128
 msgid "A&scii"
 msgstr ""
 
-#: resources.h:329 resources.h:347
+#: resources.h:357 resources.h:375
 msgid "A&sk for action"
 msgstr "Ky&sy toimintoa"
 
-#: resources.h:218
+#: resources.h:246
 msgid "About FileZilla"
 msgstr "Tietoja FileZillasta"
 
-#: resources.h:80 ../../locales/../src/interface/sitemanager.cpp:510
-#: ../../locales/../src/interface/sitemanager.cpp:560
-#: ../../locales/../src/interface/sitemanager.cpp:737
-#: ../../locales/../src/interface/sitemanager.cpp:738
-#: ../../locales/../src/interface/sitemanager.cpp:776
-#: ../../locales/../src/interface/sitemanager.cpp:992
+#: resources.h:80 ../../locales/../src/interface/sitemanager.cpp:527
+#: ../../locales/../src/interface/sitemanager.cpp:577
+#: ../../locales/../src/interface/sitemanager.cpp:778
+#: ../../locales/../src/interface/sitemanager.cpp:779
+#: ../../locales/../src/interface/sitemanager.cpp:817
+#: ../../locales/../src/interface/sitemanager.cpp:1049
 msgid "Account"
 msgstr ""
 
-#: ../../locales/../src/interface/settingsdialog.cpp:97
+#: resources.h:488
+msgid "Action after queue &completion"
+msgstr ""
+
+#: resources.h:417
+msgid "Action on selected file:"
+msgstr ""
+
+#: ../../locales/../src/interface/settingsdialog.cpp:103
 msgid "Active mode"
 msgstr "&Aktiivinen"
 
@@ -616,15 +774,19 @@ msgid ""
 "address, but your router has misleadingly modified the sent address."
 msgstr ""
 
-#: resources.h:298
+#: resources.h:326
 msgid "Active mode IP"
 msgstr ""
 
-#: resources.h:278
+#: resources.h:306
 msgid "Add &more"
 msgstr ""
 
-#: resources.h:391 resources.h:401
+#: resources.h:513
+msgid "Add selected directory to the transfer queue"
+msgstr ""
+
+#: resources.h:458 resources.h:468
 msgid "Add selected files and folders to the transfer queue"
 msgstr ""
 
@@ -636,23 +798,23 @@ msgstr "Aseta palvelimen aikavyöhyke-ero:"
 msgid "Advanced"
 msgstr "Lisäasetukset"
 
-#: resources.h:302
+#: resources.h:330
 msgid "Advanced options:"
 msgstr "Lisäasetukset:"
 
-#: resources.h:461
+#: resources.h:557
 msgid "All ports in the given range have to be between 1024 and 65535."
 msgstr ""
 
-#: resources.h:156
+#: resources.h:155
 msgid "Allow fall back to other transfer mode on failure"
 msgstr ""
 
-#: resources.h:436
+#: resources.h:532
 msgid "Allow fallback to other transfer mode on failure"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:502
+#: ../../locales/../src/interface/Mainfrm.cpp:626
 msgid ""
 "Also, not all servers support this feature and may return incorrect listings "
 "if 'View hidden files' is enabled. Although FileZilla performs some tests to "
@@ -665,22 +827,22 @@ msgid ""
 "recent version."
 msgstr ""
 
-#: resources.h:76 ../../locales/../src/interface/sitemanager.cpp:551
-#: ../../locales/../src/interface/sitemanager.cpp:736
-#: ../../locales/../src/interface/sitemanager.cpp:929
-#: ../../locales/../src/interface/sitemanager.cpp:995
+#: resources.h:76 ../../locales/../src/interface/sitemanager.cpp:568
+#: ../../locales/../src/interface/sitemanager.cpp:777
+#: ../../locales/../src/interface/sitemanager.cpp:986
+#: ../../locales/../src/interface/sitemanager.cpp:1052
 msgid "Anonymous"
 msgstr "Anonyymi"
 
-#: resources.h:276
+#: resources.h:304
 msgid "Any of the following"
 msgstr "Mikä tahansa seuraavista"
 
-#: resources.h:215
+#: resources.h:243
 msgid "App&ly to directories only"
 msgstr "Suorita vai&n kansioihin"
 
-#: resources.h:266
+#: resources.h:294
 msgid "Apply"
 msgstr ""
 
@@ -688,7 +850,7 @@ msgstr ""
 msgid "Apply to &current queue only"
 msgstr "Lisää vain &nykyiseen jonoon"
 
-#: resources.h:214
+#: resources.h:242
 msgid "Apply to &files only"
 msgstr "Suorita vai&n tiedostoihin"
 
@@ -696,125 +858,168 @@ msgstr "Suorita vai&n tiedostoihin"
 msgid "Archive"
 msgstr "K&ansio"
 
-#: resources.h:78 ../../locales/../src/interface/sitemanager.cpp:772
-#: ../../locales/../src/interface/sitemanager.cpp:986
+#: resources.h:78 ../../locales/../src/interface/sitemanager.cpp:813
+#: ../../locales/../src/interface/sitemanager.cpp:1043
 msgid "Ask for password"
 msgstr "Kysy salasanaa"
 
-#: resources.h:457
+#: resources.h:553
 msgid "Ask operating system for a port."
 msgstr ""
 
-#: resources.h:292 resources.h:447
+#: resources.h:320 resources.h:543
 msgid "Ask your operating system for the external IP address"
+msgstr ""
+
+#: ../../locales/../src/interface/optionspage_edit.cpp:138
+msgid "Associated program not found:"
 msgstr ""
 
 #: ../../locales/../src/interface/filteredit.cpp:547
 msgid "At least one filter condition is incomplete"
 msgstr ""
 
-#: resources.h:466
+#: resources.h:562
 msgid "At this point, all required information has been gathered."
 msgstr ""
 
-#: resources.h:166
+#: resources.h:165
 msgid "Author:"
 msgstr ""
 
-#: resources.h:131
+#: resources.h:130
 msgid "Automatic file type classification"
 msgstr ""
 
-#: resources.h:177
+#: resources.h:176
 msgid "Automatic update check"
 msgstr ""
 
-#: resources.h:143
+#: ../../locales/../src/interface/edithandler.cpp:672
+msgid "Being edited"
+msgstr ""
+
+#: resources.h:142
 msgid "Blackboard"
 msgstr ""
 
-#: ../../locales/../src/interface/state.cpp:233
+#: ../../locales/../src/interface/state.cpp:273
 msgid "Break current connection?"
 msgstr "Katkaistaanko nykyinen yhteys?"
 
-#: resources.h:225
+#: resources.h:253
 msgid "Build date:"
 msgstr ""
 
-#: resources.h:223
+#: resources.h:251
 msgid "Build information"
 msgstr ""
 
-#: resources.h:288
+#: resources.h:316
 msgid ""
 "By default uses any available local port to establish transfers in active "
 "mode. If you want to limit FileZilla to use only a small range of ports, "
 "please enter the port range below."
 msgstr ""
 
-#: resources.h:304
+#: resources.h:332
 msgid "C&heck for nightly builds of FileZilla"
 msgstr ""
 
-#: resources.h:422
+#: resources.h:499
 msgid "C&lear all"
 msgstr ""
 
-#: ../../locales/../src/engine/transfersocket.cpp:579
+#: resources.h:184
+msgid "C&ustom"
+msgstr ""
+
+#: resources.h:217
+msgid "C&ustom filetype associations:"
+msgstr ""
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1266
+msgid "Calculating timezone offset of server..."
+msgstr ""
+
+#: ../../locales/../src/engine/transfersocket.cpp:603
 msgid "Can't read from file"
 msgstr "Ei voida lukea tiedostosta"
 
-#: ../../locales/../src/engine/transfersocket.cpp:553
+#: ../../locales/../src/engine/transfersocket.cpp:577
 msgid "Can't write data to file, disk is full."
 msgstr "Ei voida kirjoittaa tietoa tiedostoon, koska levy on täynnä."
 
-#: ../../locales/../src/engine/transfersocket.cpp:555
-#: ../../locales/../src/engine/transfersocket.cpp:558
-#: ../../locales/../src/engine/transfersocket.cpp:623
+#: ../../locales/../src/engine/transfersocket.cpp:579
+#: ../../locales/../src/engine/transfersocket.cpp:582
+#: ../../locales/../src/engine/transfersocket.cpp:647
 msgid "Can't write data to file."
 msgstr "Ei voida kirjoittaa tietoa tiedostoon."
 
-#: resources.h:23 resources.h:217 resources.h:265 resources.h:285
-#: resources.h:337 resources.h:364
+#: resources.h:23 resources.h:245 resources.h:293 resources.h:313
+#: resources.h:365 resources.h:392 resources.h:399 resources.h:407
 msgid "Cancel"
 msgstr "Keskeytä"
 
-#: resources.h:494
+#: resources.h:590
 msgid "Cancel current operation"
 msgstr "Keskeytä nykyinen toiminto"
 
-#: resources.h:495
+#: resources.h:591
 msgid "Cancels the current operation"
 msgstr "Keskeyttää nykyisen toiminnon"
 
-#: ../../locales/../src/interface/state.cpp:110
+#: ../../locales/../src/interface/state.cpp:115
 #, c-format
 msgid "Cannot access '%s', no media inserted or drive not ready."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:246
+#: ../../locales/../src/interface/RemoteListView.cpp:2397
+#: ../../locales/../src/interface/RemoteListView.cpp:2404
+#, fuzzy
+msgid "Cannot edit file"
+msgstr "Ei voi nimetä uudelleen tiedostoa"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:322
 msgid ""
 "Cannot establish FTP connection to an SFTP server. Please select proper "
 "protocol."
 msgstr ""
 
-#: ../../locales/../src/interface/quickconnectbar.cpp:29
+#: ../../locales/../src/interface/quickconnectbar.cpp:30
 msgid "Cannot load Quickconnect bar from resource file"
 msgstr "Ei voitu ladata pikayhteyspalkkia resurssitiedostosta"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:379
+#: ../../locales/../src/interface/import.cpp:36
+msgid "Cannot load file, not a valid XML file."
+msgstr ""
+
+#: ../../locales/../src/interface/Mainfrm.cpp:503
 msgid "Cannot load main menu from resource file"
 msgstr "Ei voitu ladata päävalikkoa resurssitiedostosta"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:613
+#: ../../locales/../src/interface/Mainfrm.cpp:821
 msgid "Cannot load toolbar from resource file"
 msgstr "Ei voitu ladata työkalupalkkia resurssitiedostosta"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1812
+#: ../../locales/../src/interface/sitemanager.cpp:654
+#, fuzzy
+msgid "Cannot rename entry"
+msgstr "Ei voi nimetä uudelleen tiedostoa"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1775
 msgid "Cannot rename file"
 msgstr "Ei voi nimetä uudelleen tiedostoa"
 
-#: resources.h:358
+#: ../../locales/../src/interface/edithandler.cpp:638
+msgid "Cannot show dialog"
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2423
+msgid "Cannot view / edit selected file"
+msgstr ""
+
+#: resources.h:386
 msgid "Categories"
 msgstr ""
 
@@ -826,15 +1031,15 @@ msgstr ""
 msgid "Challenge:"
 msgstr "Haaste:"
 
-#: resources.h:196
+#: resources.h:224
 msgid "Change file attributes"
 msgstr ""
 
-#: resources.h:409
+#: resources.h:477 resources.h:521
 msgid "Change the file permissions."
 msgstr ""
 
-#: ../../locales/../src/interface/FileZilla.cpp:531
+#: ../../locales/../src/interface/FileZilla.cpp:623
 msgid "Character encoding issue"
 msgstr ""
 
@@ -842,11 +1047,11 @@ msgstr ""
 msgid "Charset"
 msgstr ""
 
-#: resources.h:384
+#: resources.h:451
 msgid "Check for &updates..."
 msgstr ""
 
-#: resources.h:385
+#: resources.h:452
 msgid "Check for newer versions of FileZilla"
 msgstr ""
 
@@ -858,47 +1063,47 @@ msgstr ""
 msgid "Checking for correct external IP address"
 msgstr ""
 
-#: resources.h:300
+#: resources.h:328
 msgid "Checking for updates"
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:869
+#: ../../locales/../src/interface/sitemanager.cpp:926
 msgid "Choose the default local directory"
 msgstr "Valitse paikallinen oletuskansio"
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:809
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:814
 msgid "Chunk data improperly terminated"
 msgstr ""
 
-#: resources.h:140
+#: resources.h:139
 msgid "Classic"
 msgstr ""
 
-#: resources.h:361
+#: resources.h:389
 msgid "Clear &Site Manager entries"
 msgstr "&Poista palvelimenhallinnan palvelintiedot "
 
-#: resources.h:423
+#: resources.h:500
 msgid "Clear &layout cache"
 msgstr ""
 
-#: resources.h:359
+#: resources.h:387
 msgid "Clear &quickconnect history"
 msgstr "&Poista pikayhdistämisten historia"
 
-#: resources.h:360
+#: resources.h:388
 msgid "Clear &reconnect information"
 msgstr "Poista &Uudelleen yhdistämisten tiedot"
 
-#: resources.h:362
+#: resources.h:390
 msgid "Clear &transfer queue"
 msgstr "T&yhjennä tiedoston siirtojono"
 
-#: ../../locales/../src/interface/quickconnectbar.cpp:118
+#: ../../locales/../src/interface/quickconnectbar.cpp:123
 msgid "Clear history"
 msgstr ""
 
-#: resources.h:356 ../../locales/../src/interface/clearprivatedata.cpp:34
+#: resources.h:384 ../../locales/../src/interface/clearprivatedata.cpp:34
 #: ../../locales/../src/interface/clearprivatedata.cpp:40
 #: ../../locales/../src/interface/clearprivatedata.cpp:46
 #: ../../locales/../src/interface/clearprivatedata.cpp:68
@@ -906,7 +1111,7 @@ msgstr ""
 msgid "Clear private data"
 msgstr "Poista yksityistiedot"
 
-#: ../../locales/../src/interface/quickconnectbar.cpp:117
+#: ../../locales/../src/interface/quickconnectbar.cpp:122
 msgid "Clear quickconnect bar"
 msgstr "Poista pikayhdistämispalkki"
 
@@ -918,7 +1123,8 @@ msgstr ""
 msgid "Click on next to download the new version."
 msgstr ""
 
-#: resources.h:369
+#: resources.h:428 ../../locales/../src/interface/Mainfrm.cpp:935
+#: ../../locales/../src/interface/Mainfrm.cpp:954
 msgid "Close FileZilla"
 msgstr "Sulje FileZilla"
 
@@ -926,16 +1132,20 @@ msgstr "Sulje FileZilla"
 msgid "Co&mments:"
 msgstr "Ko&mmentit:"
 
+#: resources.h:212
+msgid "Command and its arguments should be properly quoted."
+msgstr ""
+
 #: ../../locales/../src/engine/engineprivate.cpp:217
 msgid "Command not supported by this protocol"
 msgstr ""
 
-#: ../../locales/../src/interface/StatusView.cpp:151
-#: ../../locales/../src/interface/StatusView.cpp:186
+#: ../../locales/../src/interface/StatusView.cpp:198
+#: ../../locales/../src/interface/StatusView.cpp:233
 msgid "Command:"
 msgstr "Komento:"
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:119
+#: ../../locales/../src/interface/verifycertdialog.cpp:120
 msgid "Common name:"
 msgstr "Yleinen nimi:"
 
@@ -944,11 +1154,11 @@ msgstr "Yleinen nimi:"
 msgid "Communication tainted by router"
 msgstr ""
 
-#: resources.h:226
+#: resources.h:254
 msgid "Compiled with:"
 msgstr ""
 
-#: resources.h:227
+#: resources.h:255
 msgid "Compiler flags:"
 msgstr ""
 
@@ -956,24 +1166,25 @@ msgstr ""
 msgid "Concurrent transfers"
 msgstr ""
 
-#: resources.h:280
+#: resources.h:308
 msgid "Conditions are c&ase sensitive"
 msgstr ""
 
-#: resources.h:465
+#: resources.h:561
 msgid "Configuration test"
 msgstr ""
 
-#: resources.h:439
+#: resources.h:535
 msgid "Configure passive mode"
 msgstr ""
 
-#: resources.h:455
+#: resources.h:551
 msgid "Configure port range"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:1211
-#: ../../locales/../src/interface/RemoteListView.cpp:1383
+#: ../../locales/../src/interface/LocalListView.cpp:1533
+#: ../../locales/../src/interface/RemoteListView.cpp:1490
+#: ../../locales/../src/interface/RemoteTreeView.cpp:1040
 msgid "Confirmation needed"
 msgstr ""
 
@@ -981,23 +1192,23 @@ msgstr ""
 msgid "Congratulations, your configuration seems to be working."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:599
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:712
 msgid "Connected"
 msgstr "Yhdistetty"
 
-#: ../../locales/../src/interface/QueueView.cpp:1858
+#: ../../locales/../src/interface/QueueView.cpp:1235
 msgid "Connecting"
 msgstr "&Yhdistää"
 
 #: ../../locales/../src/interface/netconfwizard.cpp:202
-#: ../../locales/../src/interface/statuslinectrl.cpp:155
+#: ../../locales/../src/interface/statuslinectrl.cpp:195
 #, c-format
 msgid "Connecting to %s"
 msgstr "Yhdistää %s"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:942
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:487
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:324
+#: ../../locales/../src/engine/ControlSocket.cpp:977
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:492
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:344
 #, c-format
 msgid "Connecting to %s:%d..."
 msgstr "Yhdistää kohteeseen %s:%d..."
@@ -1007,12 +1218,17 @@ msgstr "Yhdistää kohteeseen %s:%d..."
 msgid "Connecting to server"
 msgstr "Yhdistää palvelimeen"
 
-#: ../../locales/../src/interface/settingsdialog.cpp:96
+#: ../../locales/../src/interface/settingsdialog.cpp:102
 msgid "Connection"
 msgstr "&Yhteys"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:120
-#: ../../locales/../src/engine/engineprivate.cpp:366
+#: ../../locales/../src/interface/QueueView.cpp:929
+#, fuzzy
+msgid "Connection attempt failed"
+msgstr "Käyttäjä on keskeyttänyt yhteyden"
+
+#: ../../locales/../src/engine/ControlSocket.cpp:123
+#: ../../locales/../src/engine/engineprivate.cpp:363
 msgid "Connection attempt interrupted by user"
 msgstr "Käyttäjä on keskeyttänyt yhteyden"
 
@@ -1020,15 +1236,15 @@ msgstr "Käyttäjä on keskeyttänyt yhteyden"
 msgid "Connection closed"
 msgstr "Yhteys suljettu"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:292
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:396
 msgid "Connection established, initializing TLS..."
 msgstr "Yhteys aloitettu, pohjustaa TLS yhteyttä..."
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:314
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:319
 msgid "Connection established, sending HTTP request"
 msgstr "Yhteys aloitettu, lähetetään HTTP pyyntö..."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:321
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:425
 msgid "Connection established, waiting for welcome message..."
 msgstr "Yhteys luotu. Odotetaan tervetuliaisviestiä..."
 
@@ -1036,7 +1252,7 @@ msgstr "Yhteys luotu. Odotetaan tervetuliaisviestiä..."
 msgid "Connection lost"
 msgstr "Yhteys menetettiin"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:586
+#: ../../locales/../src/engine/ControlSocket.cpp:598
 msgid "Connection timed out"
 msgstr "Yhteys aikakatkaistiin"
 
@@ -1052,33 +1268,33 @@ msgstr "Yhteys testipalvelimeen epäonnistui."
 msgid "Cop&y"
 msgstr "Kopio&i"
 
-#: ../../locales/../src/interface/sitemanager.cpp:1143
+#: ../../locales/../src/interface/sitemanager.cpp:1205
 #, c-format
 msgid "Copy (%d) of %s"
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:1120
+#: ../../locales/../src/interface/sitemanager.cpp:1182
 #, c-format
 msgid "Copy of %s"
 msgstr ""
 
-#: ../../locales/../src/engine/ControlSocket.cpp:122
+#: ../../locales/../src/engine/ControlSocket.cpp:125
 msgid "Could not connect to server"
 msgstr "Ei voitu yhdistää palvelimelle"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:2331
-#: ../../locales/../src/interface/RemoteTreeView.cpp:802
+#: ../../locales/../src/interface/RemoteListView.cpp:2294
+#: ../../locales/../src/interface/RemoteTreeView.cpp:829
 msgid ""
 "Could not determine the target of the Drag&Drop operation.\n"
 "Either the shell extension is not installed properly or you didn't drop the "
 "files into an Explorer window."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3335
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3717
 msgid "Could not establish connection to server"
 msgstr "Yhteyttä ei voitu luoda palvelimelle"
 
-#: ../../locales/../src/interface/FileZilla.cpp:359
+#: ../../locales/../src/interface/FileZilla.cpp:358
 msgid ""
 "Could not find the resource files for FileZilla, closing FileZilla.\n"
 "You can set the data directory of FileZilla using the '--datadir "
@@ -1089,7 +1305,11 @@ msgstr ""
 "Voit asettaa FileZillan tietojen kansion käyttämällä '--datadir <omapolku>' -"
 "argumenttia komennossa tai asettamalla ympäristömuuttujan FZ_DATADIR."
 
-#: ../../locales/../src/interface/Options.cpp:96
+#: ../../locales/../src/interface/RemoteListView.cpp:2397
+msgid "Could not get temporary directory to download file into."
+msgstr ""
+
+#: ../../locales/../src/interface/Options.cpp:114
 #, c-format
 msgid ""
 "Could not load \"%s\", make sure the file is valid.\n"
@@ -1100,7 +1320,7 @@ msgstr ""
 "Tässä istunnossa käytetään oletusasetuksia ja mikään asetusmuutos ei tule "
 "voimaan."
 
-#: ../../locales/../src/interface/wrapengine.cpp:808
+#: ../../locales/../src/interface/wrapengine.cpp:820
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -1109,7 +1329,7 @@ msgstr ""
 
 #: ../../locales/../src/interface/filter.cpp:167
 #: ../../locales/../src/interface/filter.cpp:252
-#: ../../locales/../src/interface/sitemanager.cpp:347
+#: ../../locales/../src/interface/sitemanager.cpp:364
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -1120,8 +1340,10 @@ msgstr ""
 "voidaan käyttää.\n"
 "Mitään muutosta palvelimien hallinnassa ei voitu tallentaa."
 
-#: ../../locales/../src/interface/sitemanager.cpp:246
-#: ../../locales/../src/interface/sitemanager.cpp:1275
+#: ../../locales/../src/interface/import.cpp:110
+#: ../../locales/../src/interface/import.cpp:293
+#: ../../locales/../src/interface/sitemanager.cpp:261
+#: ../../locales/../src/interface/sitemanager.cpp:1337
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -1132,8 +1354,8 @@ msgstr ""
 "voidaan käyttää.\n"
 "Mitään muutosta palvelimien hallinnassa ei voitu tallentaa."
 
-#: ../../locales/../src/interface/QueueView.cpp:2289
-#: ../../locales/../src/interface/QueueView.cpp:2325
+#: ../../locales/../src/interface/QueueView.cpp:1675
+#: ../../locales/../src/interface/QueueView.cpp:1702
 #, c-format
 msgid ""
 "Could not load \"%s\", please make sure the file is valid and can be "
@@ -1141,72 +1363,83 @@ msgid ""
 "The queue will not be saved."
 msgstr ""
 
-#: ../../locales/../src/interface/quickconnectbar.cpp:69
+#: ../../locales/../src/interface/quickconnectbar.cpp:70
 msgid "Could not parse server address:"
 msgstr "Ei voitu jäsentää palvelimen osoitetta:"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1970
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2301
 #, c-format
 msgid "Could not seek to offset %s within file"
 msgstr "Ei voitu löytää siirtymää %s tässä tiedostossa"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1902
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2232
 msgid "Could not seek to the end of the file"
 msgstr "Ei löydetty tiedoston loppua."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1990
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2321
 #, fuzzy
 msgid "Could not spawn IO thread"
 msgstr "Ei voitu jäsentää palvelimen osoitetta:"
 
-#: ../../locales/../src/interface/sitemanager.cpp:373
+#: ../../locales/../src/interface/QueueView.cpp:955
+#: ../../locales/../src/interface/QueueView.cpp:960
+#, fuzzy
+msgid "Could not start transfer"
+msgstr "Ei voitu jäsentää palvelimen osoitetta:"
+
+#: ../../locales/../src/interface/sitemanager.cpp:390
 #, c-format
 msgid ""
 "Could not write \"%s\", any changes to the Site Manager could not be saved: %"
 "s"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:2308
-#: ../../locales/../src/interface/QueueView.cpp:2445
+#: ../../locales/../src/interface/QueueView.cpp:1685
+#: ../../locales/../src/interface/QueueView.cpp:1721
 #, c-format
 msgid "Could not write \"%s\", the queue could not be saved."
 msgstr ""
 
-#: ../../locales/../src/interface/wrapengine.cpp:976
+#: ../../locales/../src/interface/wrapengine.cpp:988
 #, c-format
 msgid "Could not write \"%s\": %s"
 msgstr ""
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:123
+#: ../../locales/../src/interface/verifycertdialog.cpp:124
 msgid "Country:"
 msgstr ""
 
-#: resources.h:425
+#: resources.h:502
 msgid "Crashes FileZilla instantly. Only used to debug the exception handler"
 msgstr ""
 
-#: resources.h:393 resources.h:403
+#: resources.h:460 resources.h:471 resources.h:515
 msgid "Create a new subdirectory in the current directory"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:1110
-#: ../../locales/../src/interface/RemoteListView.cpp:1328
+#: ../../locales/../src/interface/LocalListView.cpp:1432
+#: ../../locales/../src/interface/RemoteListView.cpp:1435
+#: ../../locales/../src/interface/RemoteTreeView.cpp:1195
 msgid "Create directory"
 msgstr "Luo kansio"
 
-#: ../../locales/../src/interface/QueueView.cpp:1920
+#: ../../locales/../src/interface/QueueView.cpp:1308
 msgid "Creating directory"
 msgstr "Luodaan kansiota"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2531
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1609
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2885
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1672
 #, c-format
 msgid "Creating directory '%s'..."
 msgstr "Luodaan kansiota '%s'..."
 
-#: ../../locales/../src/engine/ControlSocket.cpp:109
+#: ../../locales/../src/engine/ControlSocket.cpp:112
 msgid "Critical error"
 msgstr "Kriittinen virhe"
+
+#: resources.h:190
+msgid "Cus&tom"
+msgstr ""
 
 #: ../../locales/../src/interface/filter.cpp:116
 msgid "Custom filter set"
@@ -1216,11 +1449,11 @@ msgstr ""
 msgid "D&efault"
 msgstr "Ol&etus"
 
-#: resources.h:394 resources.h:404
+#: resources.h:461 resources.h:472 resources.h:516
 msgid "D&elete"
 msgstr "&Poista"
 
-#: resources.h:259
+#: resources.h:287
 msgid "D&isable all"
 msgstr ""
 
@@ -1228,10 +1461,23 @@ msgstr ""
 msgid "D&iscard"
 msgstr "&Hylkää"
 
+#: ../../locales/../src/interface/RemoteListView.cpp:2409
+msgid "Dangerous filetype"
+msgstr ""
+
 #: ../../locales/../src/interface/netconfwizard.cpp:963
 #: ../../locales/../src/interface/netconfwizard.cpp:1029
 msgid "Data socket closed too early."
 msgstr ""
+
+#: resources.h:181
+msgid "Date formatting"
+msgstr ""
+
+#: ../../locales/../src/interface/settingsdialog.cpp:110
+#, fuzzy
+msgid "Date/time format"
+msgstr "Päivä/aika tuntematon"
 
 #: ../../locales/../src/interface/fileexistsdlg.cpp:68
 #: ../../locales/../src/interface/fileexistsdlg.cpp:92
@@ -1240,16 +1486,16 @@ msgstr ""
 msgid "Date/time unknown"
 msgstr "Päivä/aika tuntematon"
 
-#: ../../locales/../src/interface/settingsdialog.cpp:108
+#: ../../locales/../src/interface/settingsdialog.cpp:117
 msgid "Debug"
 msgstr ""
 
-#: resources.h:182
+#: resources.h:199
 msgid "Debugging settings"
 msgstr ""
 
-#: resources.h:87 ../../locales/../src/interface/sitemanager.cpp:935
-#: ../../locales/../src/interface/sitemanager.cpp:1024
+#: resources.h:87 ../../locales/../src/interface/sitemanager.cpp:992
+#: ../../locales/../src/interface/sitemanager.cpp:1081
 msgid "Default"
 msgstr "Oletus"
 
@@ -1257,7 +1503,11 @@ msgstr "Oletus"
 msgid "Default &local directory:"
 msgstr "Paikallinen o&letuskansio:"
 
-#: resources.h:317
+#: ../../locales/../src/interface/optionspage_edit.cpp:99
+msgid "Default editor not properly quoted."
+msgstr ""
+
+#: resources.h:345
 msgid "Default file exists action"
 msgstr ""
 
@@ -1265,104 +1515,129 @@ msgstr ""
 msgid "Default r&emote directory:"
 msgstr "Oletus&etäkansio:"
 
-#: resources.h:433
+#: resources.h:529
 msgid "Default transfer mode:"
 msgstr "Oletus siirtotapa:"
 
-#: resources.h:127
+#: resources.h:126
 msgid "Default transfer type:"
 msgstr ""
 
-#: resources.h:296 resources.h:452
+#: resources.h:324 resources.h:548
 msgid "Default: http://ip.filezilla-project.org/ip.php"
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_connection.cpp:57
+#: ../../locales/../src/interface/optionspage_connection.cpp:49
 msgid ""
 "Delay between failed connection attempts has to be between 1 and 999 seconds."
 msgstr ""
 
-#: resources.h:161
+#: resources.h:160
 msgid "Delay between failed login attempts:"
 msgstr ""
 
-#: ../../locales/../src/engine/engineprivate.cpp:659
+#: ../../locales/../src/engine/engineprivate.cpp:657
 msgid "Delaying connection due to previously failed connection attempt..."
 msgstr ""
 
-#: resources.h:395 resources.h:405
+#: ../../locales/../src/interface/sitemanager.cpp:687
+#, fuzzy
+msgid "Delete Site Manager entry"
+msgstr "&Poista palvelimenhallinnan palvelintiedot "
+
+#: resources.h:517
+#, fuzzy
+msgid "Delete selected directory"
+msgstr "Oletus&etäkansio:"
+
+#: resources.h:462 resources.h:473
 msgid "Delete selected files and folders"
 msgstr "Poista valitut tiedostot ja kansiot"
 
-#: resources.h:7 resources.h:231
+#: ../../locales/../src/interface/LocalTreeView.cpp:913
+msgid "Desktop"
+msgstr ""
+
+#: resources.h:7 resources.h:259
 msgid "Details"
 msgstr ""
 
-#: resources.h:243
+#: resources.h:271
 msgid "Details for new key:"
 msgstr ""
 
-#: resources.h:283
+#: resources.h:311
 msgid "Dire&ctories"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:950
+#: ../../locales/../src/interface/queue.cpp:1133
 msgid "Direction"
 msgstr ""
 
-#: ../../locales/../src/engine/ControlSocket.cpp:126
+#: ../../locales/../src/engine/ControlSocket.cpp:129
 msgid "Directory listing aborted by user"
 msgstr "Käyttäjä keskeytti kansion listauksen "
 
-#: ../../locales/../src/interface/RemoteListView.cpp:646
+#: ../../locales/../src/interface/RemoteListView.cpp:670
 msgid "Directory listing failed"
 msgstr "Kansion listaus epäonnistui"
 
-#: resources.h:252
+#: resources.h:280
 msgid "Directory listing filters"
 msgstr "Kansion listausfiltterit"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:130
+#: ../../locales/../src/engine/ControlSocket.cpp:133
 msgid "Directory listing successful"
 msgstr "Kansion listaus onnistui"
 
-#: resources.h:262
+#: resources.h:290
 msgid "Disa&ble all"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:503
+#: ../../locales/../src/interface/Mainfrm.cpp:627
 msgid "Disable this option if you cannot see your files anymore."
 msgstr ""
 
-#: resources.h:496
+#: resources.h:592
 msgid "Disconnect from server"
 msgstr "Katkaise yhteys palvelimeen"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:64
-#: ../../locales/../src/engine/ControlSocket.cpp:890
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:155
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:888
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:890
+#: ../../locales/../src/engine/ControlSocket.cpp:67
+#: ../../locales/../src/engine/ControlSocket.cpp:925
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:227
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:894
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:896
+#: ../../locales/../src/interface/QueueView.cpp:927
+#: ../../locales/../src/interface/QueueView.cpp:952
 msgid "Disconnected from server"
 msgstr "Katkaistu yhteys palvelimelta"
 
-#: ../../locales/../src/interface/QueueView.cpp:1836
-#: ../../locales/../src/interface/statuslinectrl.cpp:149
+#: ../../locales/../src/interface/QueueView.cpp:1210
+#: ../../locales/../src/interface/statuslinectrl.cpp:189
 msgid "Disconnecting from previous server"
 msgstr "Katkaistaan yhteys edellisestä palvelimesta"
 
-#: resources.h:497
+#: resources.h:593
 msgid "Disconnects from the currently visible server"
 msgstr "Katkaisee yhteyden tällä hetkellä näkyvään palvelimeen"
 
-#: resources.h:387
+#: resources.h:454
 msgid "Display about dialog"
+msgstr ""
+
+#: resources.h:496
+msgid "Do &nothing"
 msgstr ""
 
 #: ../../locales/../src/interface/updatewizard.cpp:137
 msgid ""
 "Do you really want to check for beta versions?\n"
 "Unless you want to test new features, keep using stable versions."
+msgstr ""
+
+#: ../../locales/../src/interface/Mainfrm.cpp:938
+#: ../../locales/../src/interface/Mainfrm.cpp:958
+msgid "Do you really want to close FileZilla?"
 msgstr ""
 
 #: ../../locales/../src/interface/clearprivatedata.cpp:34
@@ -1374,16 +1649,20 @@ msgstr ""
 msgid "Do you really want to delete all Site Manager entries?"
 msgstr ""
 
+#: ../../locales/../src/interface/sitemanager.cpp:689
+msgid "Do you really want to delete selected entry?"
+msgstr ""
+
 #: ../../locales/../src/interface/clearprivatedata.cpp:40
 msgid "Do you really want to delete the transfer queue?"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:447
+#: ../../locales/../src/interface/Mainfrm.cpp:571
 #, c-format
 msgid "Do you really want to send '%s' to the server?"
 msgstr ""
 
-#: resources.h:297 resources.h:454
+#: resources.h:325 resources.h:550
 msgid "Don't use external IP address on &local connections."
 msgstr ""
 
@@ -1391,35 +1670,44 @@ msgstr ""
 msgid "Download &limit:"
 msgstr ""
 
-#: resources.h:399
+#: resources.h:511
+#, fuzzy
+msgid "Download selected directory"
+msgstr "Lataa valitut tiedostot ja kansiot"
+
+#: resources.h:466
 msgid "Download selected files and folders"
 msgstr "Lataa valitut tiedostot ja kansiot"
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:331
+#: ../../locales/../src/interface/edithandler.cpp:660
+msgid "Downloading"
+msgstr ""
+
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:336
 #: ../../locales/../src/interface/updatewizard.cpp:224
 #, c-format
 msgid "Downloading %s"
 msgstr ""
 
-#: resources.h:319 resources.h:339
+#: resources.h:347 resources.h:367
 msgid "Downloads"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:81
-#: ../../locales/../src/interface/LocalTreeView.cpp:87
-#: ../../locales/../src/interface/QueueView.cpp:63
-#: ../../locales/../src/interface/RemoteListView.cpp:85
-#: ../../locales/../src/interface/RemoteTreeView.cpp:76
+#: ../../locales/../src/interface/LocalListView.cpp:90
+#: ../../locales/../src/interface/LocalTreeView.cpp:88
+#: ../../locales/../src/interface/QueueView.cpp:71
+#: ../../locales/../src/interface/RemoteListView.cpp:87
+#: ../../locales/../src/interface/RemoteTreeView.cpp:79
 msgid ""
 "Drag&drop between different instances of FileZilla has not been implemented "
 "yet."
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:87
-#: ../../locales/../src/interface/LocalTreeView.cpp:93
-#: ../../locales/../src/interface/QueueView.cpp:74
-#: ../../locales/../src/interface/RemoteListView.cpp:91
-#: ../../locales/../src/interface/RemoteTreeView.cpp:82
+#: ../../locales/../src/interface/LocalListView.cpp:96
+#: ../../locales/../src/interface/LocalTreeView.cpp:94
+#: ../../locales/../src/interface/QueueView.cpp:82
+#: ../../locales/../src/interface/RemoteListView.cpp:93
+#: ../../locales/../src/interface/RemoteTreeView.cpp:85
 msgid "Drag&drop between different servers has not been implemented yet."
 msgstr ""
 
@@ -1429,19 +1717,19 @@ msgstr ""
 msgid "Duplicate filter name"
 msgstr ""
 
-#: resources.h:258
+#: resources.h:286
 msgid "E&nable all"
 msgstr ""
 
-#: resources.h:205
+#: resources.h:233
 msgid "E&xecute"
 msgstr "&Suorita"
 
-#: resources.h:368
+#: resources.h:427
 msgid "E&xit"
 msgstr "Pois&tu"
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:127
+#: ../../locales/../src/interface/verifycertdialog.cpp:128
 msgid "E-Mail:"
 msgstr ""
 
@@ -1449,17 +1737,29 @@ msgstr ""
 msgid "Each filter needs at least one condition."
 msgstr ""
 
-#: resources.h:267
+#: resources.h:295
 msgid "Edit filters"
 msgstr ""
 
-#: resources.h:168
+#: resources.h:167
 msgid "Email:"
 msgstr ""
 
-#: ../../locales/../src/interface/RemoteListView.cpp:648
+#: ../../locales/../src/interface/QueueView.cpp:1996
+msgid "Empty command"
+msgstr ""
+
+#: ../../locales/../src/interface/optionspage_edit.cpp:134
+msgid "Empty command."
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:672
 msgid "Empty directory listing"
 msgstr "Tyhjä kansiolistaus"
+
+#: ../../locales/../src/interface/optionspage_edit.cpp:127
+msgid "Empty file extension."
+msgstr ""
 
 #: ../../locales/../src/interface/filteredit.cpp:388
 #: ../../locales/../src/interface/filteredit.cpp:431
@@ -1471,15 +1771,24 @@ msgstr ""
 msgid "Empty name"
 msgstr ""
 
-#: resources.h:261
+#: ../../locales/../src/interface/optionspage_edit.cpp:102
+#, fuzzy
+msgid "Empty quoted string."
+msgstr "Tyhjä kansiolistaus"
+
+#: resources.h:289
 msgid "En&able all"
 msgstr ""
 
-#: resources.h:380
+#: resources.h:447
 msgid "Enter &custom command..."
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:435
+#: ../../locales/../src/interface/QueueView.cpp:1985
+msgid "Enter command"
+msgstr ""
+
+#: ../../locales/../src/interface/Mainfrm.cpp:559
 msgid "Enter custom command"
 msgstr ""
 
@@ -1497,7 +1806,7 @@ msgstr ""
 msgid "Enter password"
 msgstr "Anna salasana"
 
-#: resources.h:474
+#: resources.h:570
 msgid ""
 "Enter the address of the server.\n"
 "To specify the server protocol, prepend the host with the protocol "
@@ -1514,7 +1823,7 @@ msgstr ""
 "salasana@palvelin:portti  tässä ja muiden kenttien asetukset korvataan "
 "näillä."
 
-#: resources.h:478
+#: resources.h:574
 msgid ""
 "Enter the port on which the server listens.\n"
 "The default for FTP is 21, the default for SFTP is 22."
@@ -1522,36 +1831,54 @@ msgstr ""
 "Anna portti, jota palvelin kuuntelee.\n"
 "Oletuksena FTP on 21 ja SFTP on 22."
 
-#: ../../locales/../src/engine/transfersocket.cpp:328
+#: ../../locales/../src/engine/transfersocket.cpp:349
 #, c-format
 msgid "Error %d writing to socket"
 msgstr "Virhe %d sockettiin kirjoituksessa"
 
+#: ../../locales/../src/interface/export.cpp:26
+#, fuzzy
+msgid "Error exporting settings"
+msgstr "Virhe %d sockettiin kirjoituksessa"
+
+#: ../../locales/../src/interface/import.cpp:28
+#: ../../locales/../src/interface/import.cpp:36
+#: ../../locales/../src/interface/import.cpp:99
+msgid "Error importing"
+msgstr ""
+
 #: ../../locales/../src/interface/filter.cpp:168
 #: ../../locales/../src/interface/filter.cpp:253
-#: ../../locales/../src/interface/Options.cpp:97
-#: ../../locales/../src/interface/QueueView.cpp:2290
-#: ../../locales/../src/interface/QueueView.cpp:2326
-#: ../../locales/../src/interface/sitemanager.cpp:247
-#: ../../locales/../src/interface/sitemanager.cpp:348
-#: ../../locales/../src/interface/sitemanager.cpp:1276
-#: ../../locales/../src/interface/wrapengine.cpp:809
+#: ../../locales/../src/interface/import.cpp:111
+#: ../../locales/../src/interface/import.cpp:294
+#: ../../locales/../src/interface/Options.cpp:115
+#: ../../locales/../src/interface/QueueView.cpp:1676
+#: ../../locales/../src/interface/QueueView.cpp:1703
+#: ../../locales/../src/interface/sitemanager.cpp:262
+#: ../../locales/../src/interface/sitemanager.cpp:365
+#: ../../locales/../src/interface/sitemanager.cpp:1338
+#: ../../locales/../src/interface/wrapengine.cpp:821
 msgid "Error loading xml file"
 msgstr "Virhe XML-tiedoston latauksessa."
 
-#: ../../locales/../src/interface/QueueView.cpp:2309
-#: ../../locales/../src/interface/QueueView.cpp:2446
-#: ../../locales/../src/interface/sitemanager.cpp:374
-#: ../../locales/../src/interface/wrapengine.cpp:977
+#: ../../locales/../src/interface/QueueView.cpp:1686
+#: ../../locales/../src/interface/QueueView.cpp:1722
+#: ../../locales/../src/interface/sitemanager.cpp:391
+#: ../../locales/../src/interface/wrapengine.cpp:989
 msgid "Error writing xml file"
 msgstr "Virhe XML-tiedoston kirjoituksessa"
 
-#: ../../locales/../src/interface/StatusView.cpp:149
-#: ../../locales/../src/interface/StatusView.cpp:182
+#: ../../locales/../src/interface/StatusView.cpp:196
+#: ../../locales/../src/interface/StatusView.cpp:229
 msgid "Error:"
 msgstr "Virhe:"
 
-#: resources.h:209
+#: resources.h:219
+#, fuzzy
+msgid "Example:"
+msgstr "Nimi:"
+
+#: resources.h:237
 msgid "Exe&cute"
 msgstr ""
 
@@ -1559,47 +1886,62 @@ msgstr ""
 msgid "Executable"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:1167
+#: ../../locales/../src/interface/Mainfrm.cpp:1422
 msgid "Executable contains no version info, cannot check for updates."
 msgstr ""
 
-#: resources.h:141
+#: resources.h:140
 msgid "Explorer"
 msgstr ""
 
-#: resources.h:273
+#: resources.h:397
+msgid "Export &Queue"
+msgstr ""
+
+#: resources.h:396
+#, fuzzy
+msgid "Export &Settings"
+msgstr "Asetukset"
+
+#: resources.h:393
+#, fuzzy
+msgid "Export settings"
+msgstr "Siirtoasetukset"
+
+#: resources.h:301
 msgid "F&ilter name:"
 msgstr "F&iltterin nimi:"
 
-#: ../../locales/../src/interface/sitemanager.cpp:928
+#: ../../locales/../src/interface/sitemanager.cpp:985
 msgid "FTP"
 msgstr "FTP"
 
-#: ../../locales/../src/interface/quickconnectbar.cpp:49
+#: ../../locales/../src/interface/quickconnectbar.cpp:50
 msgid "FTP Engine not initialized, can't connect"
 msgstr ""
 
-#: resources.h:430
+#: resources.h:526
 msgid ""
 "FTP uses secondary connections for data transfers. These additional "
 "connections can be established in two ways."
 msgstr ""
 
-#: ../../locales/../src/engine/server.cpp:14
+#: ../../locales/../src/engine/server.cpp:17
 msgid "FTPES - FTP over explicit TLS/SSL"
 msgstr ""
 
-#: ../../locales/../src/engine/server.cpp:13
+#: ../../locales/../src/engine/server.cpp:16
 msgid "FTPS - FTP over implicit TLS/SSL"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:500
-#: ../../locales/../src/interface/LocalTreeView.cpp:778
-#: ../../locales/../src/interface/viewheader.cpp:439
+#: ../../locales/../src/interface/LocalListView.cpp:636
+#: ../../locales/../src/interface/LocalListView.cpp:1653
+#: ../../locales/../src/interface/LocalTreeView.cpp:790
+#: ../../locales/../src/interface/viewheader.cpp:484
 msgid "Failed to change directory"
 msgstr "Kansioon siirtyminen epäonnistui"
 
-#: ../../locales/../src/interface/FileZilla.cpp:155
+#: ../../locales/../src/interface/FileZilla.cpp:158
 #: ../../locales/../src/interface/optionspage_language.cpp:65
 msgid "Failed to change language"
 msgstr ""
@@ -1608,7 +1950,7 @@ msgstr ""
 msgid "Failed to check for newer version of FileZilla."
 msgstr ""
 
-#: ../../locales/../src/interface/xmlfunctions.cpp:333
+#: ../../locales/../src/interface/xmlfunctions.cpp:377
 msgid "Failed to create backup copy of xml file"
 msgstr ""
 
@@ -1616,8 +1958,8 @@ msgstr ""
 msgid "Failed to create listen socket, aborting"
 msgstr "Epäonnistuttiin kuuntelevan socketin luomisessa, keskeytetään"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3314
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3318
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3696
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3700
 msgid "Failed to create listening socket for active mode transfer"
 msgstr "Epäonnistuttiin kuuntelevan socketin luomisessa aktiiviselle siirrolle"
 
@@ -1625,40 +1967,49 @@ msgstr "Epäonnistuttiin kuuntelevan socketin luomisessa aktiiviselle siirrolle"
 msgid "Failed to download the latest version of FileZilla."
 msgstr ""
 
+#: ../../locales/../src/interface/LocalTreeView.cpp:568
+msgid "Failed to get 'My Documents' path"
+msgstr ""
+
 #: ../../locales/../src/interface/netconfwizard.cpp:936
 msgid "Failed to get data peer address, connection closed."
 msgstr ""
+
+#: ../../locales/../src/interface/LocalTreeView.cpp:554
+#, fuzzy
+msgid "Failed to get desktop path"
+msgstr "Kansioon siirtyminen epäonnistui"
 
 #: ../../locales/../src/interface/netconfwizard.cpp:928
 msgid "Failed to get peer address, connection closed."
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:163
+#: ../../locales/../src/interface/Mainfrm.cpp:188
 msgid "Failed to initialize FTP engine"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:301
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:468
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:405
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:572
 msgid "Failed to initialize TLS."
 msgstr ""
 
-#: ../../locales/../src/interface/settingsdialog.cpp:133
+#: ../../locales/../src/interface/settingsdialog.cpp:142
 msgid "Failed to load panels, invalid resource files?"
 msgstr "Paneelin lataaminen epäonnistui, onko epäaitoja tiedostoja?"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1893
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2221
 #, c-format
 msgid "Failed to open \"%s\" for appending / writing"
 msgstr "Tiedoston \"%s\" avaus epäonnistui lisäämiselle tai kirjoittamiselle"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1954
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2285
 #, c-format
 msgid "Failed to open \"%s\" for reading"
 msgstr "Tiedoston \"%s\" avaus epäonnistui lukemista varten"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1934
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:371
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:416
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2264
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:376
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:421
 #, c-format
 msgid "Failed to open \"%s\" for writing"
 msgstr "Tiedoston \"%s\" avaus epäonnistui kirjoittamista varten"
@@ -1667,7 +2018,7 @@ msgstr "Tiedoston \"%s\" avaus epäonnistui kirjoittamista varten"
 msgid "Failed to receive data"
 msgstr "Epäonnistuttiin tietojen saamisessa"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:128
+#: ../../locales/../src/engine/ControlSocket.cpp:131
 msgid "Failed to retrieve directory listing"
 msgstr "Kansion sisältöluettelon haku epäonnistui."
 
@@ -1675,11 +2026,11 @@ msgstr "Kansion sisältöluettelon haku epäonnistui."
 msgid "Failed to retrieve external ip address, aborting"
 msgstr "Ei saatu etäosoitetta, keskeytetään"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3041
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3423
 msgid "Failed to retrieve external ip address, using local address"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3062
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3444
 msgid "Failed to retrieve local ip address."
 msgstr "Ei saatu paikallista ip-osoitetta.U"
 
@@ -1695,84 +2046,116 @@ msgstr "Ei saatu etä ip-osoitetta."
 msgid "Failed to send command."
 msgstr ""
 
-#: ../../locales/../src/interface/FileZilla.cpp:155
+#: ../../locales/../src/interface/FileZilla.cpp:158
 #: ../../locales/../src/interface/optionspage_language.cpp:65
 #, c-format
 msgid "Failed to set language to %s, using default system language"
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage.cpp:6
+#: ../../locales/../src/interface/optionspage.cpp:185
 msgid "Failed to validate settings"
 msgstr "Epäonnistuttiin tarkistamaan asetusten aitous"
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:544
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:549
 #, c-format
 msgid "Failed to write to file %s"
 msgstr "Epäonnistuminen kirjoittaa tiedostoon %s"
 
-#: ../../locales/../src/interface/xmlfunctions.cpp:347
+#: ../../locales/../src/interface/xmlfunctions.cpp:391
 msgid "Failed to write xml file"
 msgstr ""
 
-#: resources.h:445
+#: ../../locales/../src/interface/queueview_failed.cpp:14
+#, fuzzy
+msgid "Failed transfers"
+msgstr "Tiedoston siirto onnistui"
+
+#: resources.h:541
 msgid "Fall back to active mode"
 msgstr ""
 
-#: resources.h:282
+#: resources.h:310
 msgid "Fil&es"
 msgstr "Ti&edostot"
 
-#: ../../locales/../src/interface/LocalListView.cpp:629
-#: ../../locales/../src/interface/LocalListView.cpp:647
-#: ../../locales/../src/interface/LocalListView.cpp:651
-#: ../../locales/../src/interface/RemoteListView.cpp:1108
-#: ../../locales/../src/interface/RemoteListView.cpp:1126
-#: ../../locales/../src/interface/RemoteListView.cpp:1130
+#: ../../locales/../src/interface/LocalListView.cpp:808
+#: ../../locales/../src/interface/LocalListView.cpp:826
+#: ../../locales/../src/interface/LocalListView.cpp:836
+#: ../../locales/../src/interface/LocalListView.cpp:858
+#: ../../locales/../src/interface/RemoteListView.cpp:1178
+#: ../../locales/../src/interface/RemoteListView.cpp:1196
+#: ../../locales/../src/interface/RemoteListView.cpp:1207
+#: ../../locales/../src/interface/RemoteListView.cpp:1229
 msgid "File"
 msgstr "Tiedosto"
 
-#: ../../locales/../src/interface/settingsdialog.cpp:100
+#: ../../locales/../src/interface/settingsdialog.cpp:106
 msgid "File Types"
 msgstr "Tiedostotyypit"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1827
+#: ../../locales/../src/interface/import.cpp:99
+msgid "File does not contain any importable data."
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1790
 msgid "File exists"
 msgstr ""
 
-#: ../../locales/../src/interface/settingsdialog.cpp:101
+#: ../../locales/../src/interface/settingsdialog.cpp:107
 msgid "File exists action"
 msgstr ""
 
-#: ../../locales/../src/interface/FileZilla.cpp:640
+#: resources.h:408
+#, fuzzy
+msgid "File has changed"
+msgstr "Tiedostonnimeä ei muutettu"
+
+#: ../../locales/../src/interface/FileZilla.cpp:732
+#: ../../locales/../src/interface/optionspage_edit.cpp:168
 msgid "File not found"
 msgstr ""
 
-#: ../../locales/../src/engine/ControlSocket.cpp:150
+#: ../../locales/../src/engine/ControlSocket.cpp:154
 msgid "File transfer successful"
 msgstr "Tiedoston siirto onnistui"
 
-#: ../../locales/../src/interface/FileZilla.cpp:360
-#: ../../locales/../src/interface/quickconnectbar.cpp:49
+#: ../../locales/../src/interface/Mainfrm.cpp:937
+#, fuzzy
+msgid "File transfers still in progress."
+msgstr "Tiedoston siirto onnistui"
+
+#: ../../locales/../src/interface/FileZilla.cpp:359
+#: ../../locales/../src/interface/quickconnectbar.cpp:50
 msgid "FileZilla Error"
 msgstr "FileZilla-virhe"
 
-#: resources.h:467
+#: resources.h:563
 msgid ""
 "FileZilla can now test your configuration to ensure everything is configured "
 "properly."
 msgstr ""
 
-#: resources.h:145
+#: ../../locales/../src/interface/quickconnectbar.cpp:107
+msgid "FileZilla does not support the HTTP protocol"
+msgstr ""
+
+#: resources.h:144
 msgid "Filelists"
 msgstr "Tiedostolistat"
 
+#: ../../locales/../src/interface/edithandler.cpp:649
 #: ../../locales/../src/interface/filteredit.cpp:52
-#: ../../locales/../src/interface/LocalListView.cpp:212
-#: ../../locales/../src/interface/RemoteListView.cpp:301
+#: ../../locales/../src/interface/LocalListView.cpp:231
+#: ../../locales/../src/interface/RemoteListView.cpp:307
 msgid "Filename"
 msgstr "Tiedostonnimi"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1812
+#: resources.h:433
+#, fuzzy
+msgid "Filename &filters..."
+msgstr "Nimeä tiedosto uudelleen"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:1775
 msgid "Filename invalid"
 msgstr "Tiedostonimi epäaito"
 
@@ -1780,32 +2163,46 @@ msgstr "Tiedostonimi epäaito"
 msgid "Filename unchanged"
 msgstr "Tiedostonnimeä ei muutettu"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1505
+#: ../../locales/../src/interface/LocalListView.cpp:1837
 msgid "Filenames may not contain any of the following characters: / * ? < > |"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:1470
+#: ../../locales/../src/interface/LocalListView.cpp:1802
 msgid ""
 "Filenames may not contain any of the following characters: / \\ : * ? \" < > "
 "|"
 msgstr ""
 
+#: resources.h:415
+#, fuzzy
+msgid "Files currently being edited"
+msgstr "Kohdetiedosto on jo olemassa"
+
 #: ../../locales/../src/interface/filteredit.cpp:53
-#: ../../locales/../src/interface/LocalListView.cpp:213
-#: ../../locales/../src/interface/RemoteListView.cpp:302
+#: ../../locales/../src/interface/LocalListView.cpp:232
+#: ../../locales/../src/interface/RemoteListView.cpp:308
 msgid "Filesize"
 msgstr "Tiedoston koko"
 
-#: ../../locales/../src/interface/LocalListView.cpp:214
-#: ../../locales/../src/interface/RemoteListView.cpp:303
+#: ../../locales/../src/interface/settingsdialog.cpp:111
+#, fuzzy
+msgid "Filesize format"
+msgstr "Tiedoston koko"
+
+#: ../../locales/../src/interface/LocalListView.cpp:233
+#: ../../locales/../src/interface/RemoteListView.cpp:309
 msgid "Filetype"
 msgstr "Tiedoston tyyppi"
 
-#: resources.h:274
+#: resources.h:215
+msgid "Filetype asociations"
+msgstr ""
+
+#: resources.h:302
 msgid "Filter &out all files that:"
 msgstr ""
 
-#: resources.h:281
+#: resources.h:309
 msgid "Filter applies to:"
 msgstr ""
 
@@ -1817,7 +2214,7 @@ msgstr "Filterin nimi on jo olemassa"
 msgid "Filter set already exists"
 msgstr "Filteri setti on jo olemassa"
 
-#: resources.h:500 resources.h:501
+#: resources.h:596 resources.h:597
 msgid "Filter the directory listings"
 msgstr "Filtteröi kansiolistaukset"
 
@@ -1837,7 +2234,7 @@ msgstr ""
 msgid "Fingerprint (SHA-1):"
 msgstr ""
 
-#: resources.h:234 resources.h:246
+#: resources.h:262 resources.h:274
 msgid "Fingerprint:"
 msgstr ""
 
@@ -1845,18 +2242,18 @@ msgstr ""
 msgid "Firewall and router configuration wizard"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:651
-#: ../../locales/../src/interface/RemoteListView.cpp:1130
+#: ../../locales/../src/interface/LocalListView.cpp:831
+#: ../../locales/../src/interface/RemoteListView.cpp:1202
 msgid "Folder"
 msgstr "Kansio"
 
-#: resources.h:151
+#: resources.h:150
 msgid ""
 "For more detailed information about what these options do, please run the "
 "network configuration wizard."
 msgstr ""
 
-#: resources.h:462
+#: resources.h:558
 msgid "For reliability you should specify a range of at least 10 ports."
 msgstr ""
 
@@ -1864,11 +2261,15 @@ msgstr ""
 msgid "Force &UTF-8"
 msgstr ""
 
+#: resources.h:218
+msgid "Format: Extension followed by properly quoted command and arguments."
+msgstr ""
+
 #: resources.h:71
 msgid "General"
 msgstr "Yleinen"
 
-#: resources.h:295 resources.h:451
+#: resources.h:323 resources.h:547
 msgid "Get external IP address from the following URL:"
 msgstr ""
 
@@ -1876,43 +2277,43 @@ msgstr ""
 msgid "Given filterset name already exists, overwrite filter set?"
 msgstr ""
 
-#: resources.h:202
+#: resources.h:230
 msgid "Group permissions"
 msgstr "Ryhmä oikeudet"
 
-#: resources.h:416
+#: resources.h:484
 msgid "H&igh"
 msgstr ""
 
-#: resources.h:42 ../../locales/../src/interface/QueueView.cpp:1208
-#: ../../locales/../src/interface/QueueView.cpp:1289
+#: resources.h:42 ../../locales/../src/interface/queue.cpp:851
+#: ../../locales/../src/interface/queue.cpp:932
 msgid "High"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:1210
-#: ../../locales/../src/interface/QueueView.cpp:1291
+#: ../../locales/../src/interface/queue.cpp:853
+#: ../../locales/../src/interface/queue.cpp:934
 msgid "Highest"
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_connection_active.cpp:82
+#: ../../locales/../src/interface/optionspage_connection_active.cpp:74
 msgid "Highest available port has to be a number between 1024 and 65535."
 msgstr ""
 
-#: resources.h:263
+#: resources.h:291
 msgid ""
 "Hold the shift key to toggle the filter state on both sides simultanously."
 msgstr ""
 
-#: resources.h:221
+#: resources.h:249
 msgid "Homepage:"
 msgstr ""
 
-#: resources.h:240
+#: resources.h:268
 msgid "Host key mismatch"
 msgstr ""
 
-#: resources.h:8 resources.h:115 resources.h:224 resources.h:232
-#: resources.h:244
+#: resources.h:8 resources.h:115 resources.h:252 resources.h:260
+#: resources.h:272
 msgid "Host:"
 msgstr "Palvelin:"
 
@@ -1920,17 +2321,21 @@ msgstr "Palvelin:"
 msgid "Hours,"
 msgstr "Tuntia,"
 
+#: resources.h:189
+msgid "I&SO 8601 (example: 15:47)"
+msgstr ""
+
 #: resources.h:34
 msgid ""
 "If no data can be sent or received during this time, the connection will be "
 "closed and FileZilla will try to reconnect."
 msgstr ""
 
-#: resources.h:191
+#: resources.h:208
 msgid "If reporting bugs, please provide logs with \"Verbose\" logging level."
 msgstr ""
 
-#: resources.h:442
+#: resources.h:538
 msgid ""
 "If the automatic test at the end of this wizard succeeds, but you cannot "
 "transfer files to a particular server, the server might be misconfigured and "
@@ -1938,7 +2343,7 @@ msgid ""
 "basis in the Site Manager."
 msgstr ""
 
-#: resources.h:437
+#: resources.h:533
 msgid ""
 "If the fallback option is enabled, you will be able to connect to "
 "misconfigured servers which reject the selected transfer mode."
@@ -1954,34 +2359,38 @@ msgstr ""
 msgid "If this problem stays, please contact your router manufacturer."
 msgstr ""
 
-#: resources.h:335 resources.h:353
+#: resources.h:363 resources.h:381
 msgid ""
 "If using 'overwrite if newer', your system time has to be synchronized with "
 "the server. If the time differs (e.g. different timezone), specify a "
 "timezone offset in the site manager."
 msgstr ""
 
-#: resources.h:176
+#: resources.h:175
 msgid "If you change the language, you should restart FileZilla."
 msgstr ""
 
-#: resources.h:468
+#: resources.h:564
 msgid ""
 "If you click on test, FileZilla will connect to probe.filezilla-project.org "
 "and will perform some simple tests."
 msgstr ""
 
-#: resources.h:135
+#: ../../locales/../src/interface/Mainfrm.cpp:957
+msgid "If you close FileZilla, your changes will be lost."
+msgstr ""
+
+#: resources.h:134
 msgid ""
 "If you enter the wrong filetypes, those files may get corrupted when "
 "transferred."
 msgstr ""
 
-#: resources.h:469
+#: resources.h:565
 msgid "If you get any errors, your configuration is not correct."
 msgstr ""
 
-#: resources.h:157
+#: resources.h:156
 msgid ""
 "If you have problems to retrieve directory listings or to transfer files, "
 "try to change the default transfer mode."
@@ -1994,19 +2403,19 @@ msgid ""
 "mode and contact the server administrator for help."
 msgstr ""
 
-#: resources.h:428
+#: resources.h:524
 msgid ""
 "If you sucessfully complete the wizard and the final test succeeds, any "
 "firewalls and routers you have should be configured properly."
 msgstr ""
 
-#: resources.h:464
+#: resources.h:560
 msgid ""
 "If you use a firewall, make sure FileZilla is allowed to accept connection "
 "on all given ports."
 msgstr ""
 
-#: resources.h:463
+#: resources.h:559
 msgid ""
 "If you use a router, make sure all these ports are forwarded to the machine "
 "you're running FileZilla on."
@@ -2018,70 +2427,97 @@ msgid ""
 "manufacturer."
 msgstr ""
 
-#: resources.h:456
+#: ../../locales/../src/interface/import.cpp:90
+msgid "Import data from older version"
+msgstr ""
+
+#: resources.h:400
+#, fuzzy
+msgid "Import settings"
+msgstr "Siirtoasetukset"
+
+#: ../../locales/../src/interface/import.cpp:76
+#: ../../locales/../src/interface/import.cpp:79
+#, fuzzy
+msgid "Import successful"
+msgstr "Kansion listaus onnistui"
+
+#: ../../locales/../src/interface/optionspage_edit.cpp:124
+#: ../../locales/../src/interface/optionspage_edit.cpp:131
+msgid "Improperly quoted association."
+msgstr ""
+
+#: resources.h:552
 msgid ""
 "In active mode, FileZilla has to listen on a port for data transfers. You "
 "have to specify which ports FileZilla will use."
 msgstr ""
 
-#: resources.h:458
+#: resources.h:554
 msgid ""
 "In case you have a router, you will have to forward all available ports, as "
 "FileZilla has no influence on the ports your system chooses."
 msgstr ""
 
-#: resources.h:316
+#: resources.h:344
 msgid ""
 "In case you prefer automatic updates, you can enable automatic update checks "
 "in the settings dialog."
 msgstr ""
 
-#: resources.h:291 resources.h:446
+#: resources.h:319 resources.h:542
 msgid ""
 "In order to use active mode, FileZilla needs to know your external IP "
 "address."
 msgstr ""
 
-#: resources.h:431
+#: resources.h:527
 msgid ""
 "In passive mode, which is recommended for most users, FileZilla asks the "
 "server for a port and connects to the given port. Not much configuration has "
 "to be done for this."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:458
+#: ../../locales/../src/interface/QueueView.cpp:923
+#, fuzzy
+msgid "Incorrect password"
+msgstr "Anna salasana"
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:562
 msgid "Initializing TLS..."
 msgstr ""
 
-#: resources.h:79 ../../locales/../src/interface/sitemanager.cpp:774
-#: ../../locales/../src/interface/sitemanager.cpp:989
+#: resources.h:79 ../../locales/../src/interface/sitemanager.cpp:815
+#: ../../locales/../src/interface/sitemanager.cpp:1046
 msgid "Interactive"
 msgstr "Interaktiivinen"
 
-#: ../../locales/../src/interface/settingsdialog.cpp:102
+#: ../../locales/../src/interface/settingsdialog.cpp:108
 msgid "Interface"
 msgstr "Ulkonäkö"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:155
+#: ../../locales/../src/engine/ControlSocket.cpp:159
+#: ../../locales/../src/interface/QueueView.cpp:888
+#: ../../locales/../src/interface/QueueView.cpp:1363
 msgid "Interrupted by user"
 msgstr "Käyttäjä on keskeyttänyt"
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:727
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:732
 msgid "Invalid Content-Length"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:601
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:606
 msgid "Invalid HTTP Response"
 msgstr ""
 
-#: ../../locales/../src/engine/ControlSocket.cpp:452
-#: ../../locales/../src/engine/ControlSocket.cpp:512
+#: ../../locales/../src/engine/ControlSocket.cpp:464
+#: ../../locales/../src/engine/ControlSocket.cpp:524
 msgid ""
 "Invalid character sequence received, disabling UTF-8. Select UTF-8 option in "
 "site manager to force UTF-8."
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:851
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:856
 msgid "Invalid chunk size"
 msgstr "Epäaito roska koko"
 
@@ -2096,22 +2532,22 @@ msgstr ""
 msgid "Invalid date"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:1470
-#: ../../locales/../src/interface/LocalListView.cpp:1505
+#: ../../locales/../src/interface/LocalListView.cpp:1802
+#: ../../locales/../src/interface/LocalListView.cpp:1837
 msgid "Invalid filename"
 msgstr "Epäaito tiedoston nimi"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:937
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:142
+#: ../../locales/../src/engine/ControlSocket.cpp:972
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:147
 msgid "Invalid hostname or host not found"
 msgstr "Epäkelpo palvelimen nimi tai palvelinta ei löytynyt"
 
-#: ../../locales/../src/engine/server.cpp:124
-#: ../../locales/../src/engine/server.cpp:137
+#: ../../locales/../src/engine/server.cpp:128
+#: ../../locales/../src/engine/server.cpp:141
 msgid "Invalid port given. The port has to be a value from 1 to 65535."
 msgstr "Epäkelpo portti annettu. Portin tulee olla välillä 1 - 65535."
 
-#: ../../locales/../src/engine/server.cpp:51
+#: ../../locales/../src/engine/server.cpp:47
 msgid ""
 "Invalid protocol specified. Valid protocols are:\n"
 "ftp:// for normal FTP,\n"
@@ -2120,7 +2556,7 @@ msgid ""
 "ftpes:// for FTP over SSL (explicit)."
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:611
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:616
 msgid "Invalid response code"
 msgstr ""
 
@@ -2132,36 +2568,36 @@ msgstr ""
 msgid "Invalid username given."
 msgstr "Epäkelpo käyttäjänimi annettu."
 
-#: resources.h:148
+#: resources.h:147
 msgid "Keep directories on top"
 msgstr "Pidä kansiot ylimpänä"
 
-#: resources.h:419
+#: resources.h:487
 msgid "L&owest"
 msgstr "A&lin"
 
-#: resources.h:289
+#: resources.h:317
 msgid "L&owest available port:"
 msgstr ""
 
-#: resources.h:174 ../../locales/../src/interface/settingsdialog.cpp:104
+#: resources.h:173 ../../locales/../src/interface/settingsdialog.cpp:112
 msgid "Language"
 msgstr ""
 
-#: resources.h:173
+#: resources.h:172
 msgid "Large icons"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:215
-#: ../../locales/../src/interface/RemoteListView.cpp:304
+#: ../../locales/../src/interface/LocalListView.cpp:234
+#: ../../locales/../src/interface/RemoteListView.cpp:310
 msgid "Last modified"
 msgstr "Muutettu viimeiksi"
 
-#: resources.h:138
+#: resources.h:137
 msgid "Layout"
 msgstr ""
 
-#: resources.h:139
+#: resources.h:138
 msgid "Layout of file and directory panes:"
 msgstr ""
 
@@ -2173,11 +2609,11 @@ msgstr ""
 msgid "Limit for concurrent &uploads:"
 msgstr ""
 
-#: resources.h:286
+#: resources.h:314
 msgid "Limit local ports"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:794
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:799
 msgid "Line length exceeded"
 msgstr ""
 
@@ -2185,65 +2621,65 @@ msgstr ""
 msgid "Listen socket closed"
 msgstr ""
 
-#: ../../locales/../src/interface/StatusView.cpp:160
-#: ../../locales/../src/interface/StatusView.cpp:201
+#: ../../locales/../src/interface/StatusView.cpp:207
+#: ../../locales/../src/interface/StatusView.cpp:248
 msgid "Listing:"
 msgstr "Luettelo:"
 
-#: resources.h:257
+#: resources.h:285
 msgid "Local filters:"
 msgstr ""
 
-#: ../../locales/../src/interface/viewheader.cpp:276
+#: ../../locales/../src/interface/viewheader.cpp:321
 msgid "Local site:"
 msgstr ""
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:125
+#: ../../locales/../src/interface/verifycertdialog.cpp:126
 msgid "Locality:"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:500
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:607
 msgid ""
 "Login data contains non-ascii characters and server might not be UTF-8 "
 "aware. Trying local charset."
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:1203
-#: ../../locales/../src/interface/QueueView.cpp:1284
+#: ../../locales/../src/interface/queue.cpp:846
+#: ../../locales/../src/interface/queue.cpp:927
 msgid "Low"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:1201
-#: ../../locales/../src/interface/QueueView.cpp:1282
+#: ../../locales/../src/interface/queue.cpp:844
+#: ../../locales/../src/interface/queue.cpp:925
 msgid "Lowest"
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_connection_active.cpp:71
+#: ../../locales/../src/interface/optionspage_connection_active.cpp:68
 msgid "Lowest available port has to be a number between 1024 and 65535."
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:782
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:794
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:809
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:851
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:787
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:799
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:814
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:856
 #, c-format
 msgid "Malformed chunk data: %s"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:727
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:732
 #, c-format
 msgid "Malformed header: %s"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:571
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:576
 msgid "Malformed reply, server not sending proper lineendings"
 msgstr ""
 
-#: resources.h:275
+#: resources.h:303
 msgid "Match all of the following"
 msgstr "Etsi kaikki vastaavat"
 
-#: resources.h:159
+#: resources.h:158
 msgid "Maximum number of retries:"
 msgstr ""
 
@@ -2251,7 +2687,7 @@ msgstr ""
 msgid "Maximum simultaneous &transfers:"
 msgstr ""
 
-#: resources.h:172
+#: resources.h:171
 msgid "Medium icons"
 msgstr ""
 
@@ -2259,9 +2695,17 @@ msgstr ""
 msgid "Minutes"
 msgstr "Minuuttia"
 
-#: ../../locales/../src/interface/sitemanager.cpp:233
-#: ../../locales/../src/interface/sitemanager.cpp:235
-#: ../../locales/../src/interface/sitemanager.cpp:1316
+#: ../../locales/../src/interface/LocalTreeView.cpp:932
+msgid "My Computer"
+msgstr ""
+
+#: ../../locales/../src/interface/LocalTreeView.cpp:922
+msgid "My Documents"
+msgstr ""
+
+#: ../../locales/../src/interface/sitemanager.cpp:248
+#: ../../locales/../src/interface/sitemanager.cpp:250
+#: ../../locales/../src/interface/sitemanager.cpp:1378
 msgid "My Sites"
 msgstr "Palvelimeni"
 
@@ -2272,6 +2716,11 @@ msgstr "Palvelimeni"
 msgid "N/a"
 msgstr ""
 
+#: ../../locales/../src/interface/sitemanager.cpp:654
+#, fuzzy
+msgid "Name already exists"
+msgstr "Filterin nimi on jo olemassa"
+
 #: resources.h:114
 msgid "Name:"
 msgstr "Nimi:"
@@ -2280,7 +2729,7 @@ msgstr "Nimi:"
 msgid "Need to enter filter name"
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:545
+#: ../../locales/../src/interface/sitemanager.cpp:562
 msgid "Need to specify a character encoding"
 msgstr ""
 
@@ -2292,28 +2741,37 @@ msgstr "Uusi &kansio"
 msgid "New filter"
 msgstr "Uusi filteri"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1342
-#: ../../locales/../src/interface/sitemanager.cpp:449
-#: ../../locales/../src/interface/sitemanager.cpp:472
+#: ../../locales/../src/interface/RemoteListView.cpp:1449
+#: ../../locales/../src/interface/RemoteTreeView.cpp:1209
+#: ../../locales/../src/interface/sitemanager.cpp:466
+#: ../../locales/../src/interface/sitemanager.cpp:489
 msgid "New folder"
 msgstr "Uusi kansio"
 
-#: ../../locales/../src/interface/sitemanager.cpp:689
-#: ../../locales/../src/interface/sitemanager.cpp:712
+#: ../../locales/../src/interface/sitemanager.cpp:730
+#: ../../locales/../src/interface/sitemanager.cpp:753
 msgid "New site"
 msgstr "Uusi palvelin"
 
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:728
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:776
 msgid "No"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3008
+#: ../../locales/../src/interface/export.cpp:26
+msgid "No category to export selected"
+msgstr ""
+
+#: ../../locales/../src/interface/QueueView.cpp:1996
+msgid "No command given, aborting."
+msgstr ""
+
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3390
 msgid "No external IP address set, trying default."
 msgstr ""
 
-#: ../../locales/../src/engine/server.cpp:29
-#: ../../locales/../src/engine/server.cpp:117
-#: ../../locales/../src/engine/server.cpp:147
+#: ../../locales/../src/engine/server.cpp:32
+#: ../../locales/../src/engine/server.cpp:121
+#: ../../locales/../src/engine/server.cpp:151
 msgid "No host given, please enter a host."
 msgstr "Palvelinta ei ole määritelty. Anna palvelin."
 
@@ -2321,13 +2779,18 @@ msgstr "Palvelinta ei ole määritelty. Anna palvelin."
 msgid "No images available"
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:1282
-#: ../../locales/../src/interface/sitemanager.cpp:1294
-#: ../../locales/../src/interface/sitemanager.cpp:1325
+#: ../../locales/../src/interface/edithandler.cpp:638
+#, fuzzy
+msgid "No remote files are currently being edited"
+msgstr "Kohdetiedosto on jo olemassa"
+
+#: ../../locales/../src/interface/sitemanager.cpp:1344
+#: ../../locales/../src/interface/sitemanager.cpp:1356
+#: ../../locales/../src/interface/sitemanager.cpp:1387
 msgid "No sites available"
 msgstr ""
 
-#: ../../locales/../src/interface/themeprovider.cpp:76
+#: ../../locales/../src/interface/themeprovider.cpp:77
 msgid "No themes in themes.xml"
 msgstr ""
 
@@ -2335,68 +2798,73 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: resources.h:277
+#: resources.h:305
 msgid "None of the following"
 msgstr "Ei yksikään näistä"
 
-#: resources.h:41 resources.h:77
-#: ../../locales/../src/interface/QueueView.cpp:1206
-#: ../../locales/../src/interface/QueueView.cpp:1287
-#: ../../locales/../src/interface/sitemanager.cpp:737
-#: ../../locales/../src/interface/sitemanager.cpp:770
-#: ../../locales/../src/interface/sitemanager.cpp:983
+#: resources.h:41 resources.h:77 ../../locales/../src/interface/queue.cpp:849
+#: ../../locales/../src/interface/queue.cpp:930
+#: ../../locales/../src/interface/sitemanager.cpp:778
+#: ../../locales/../src/interface/sitemanager.cpp:811
+#: ../../locales/../src/interface/sitemanager.cpp:1040
 msgid "Normal"
 msgstr "Normaali"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:674
+#: ../../locales/../src/interface/queueview_failed.cpp:241
+msgid "Not all items could be requeued for viewing / editing."
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:697
 msgid "Not connected to any server"
 msgstr "Ei yhteydessä yhteenkään palvelimeen"
 
-#: ../../locales/../src/interface/Mainfrm.cpp:501
+#: ../../locales/../src/interface/Mainfrm.cpp:625
 msgid "Note that this feature is only supported using the FTP protocol."
 msgstr ""
 
-#: resources.h:179
+#: resources.h:178
 msgid "Number of days between update checks:"
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_connection.cpp:46
+#: ../../locales/../src/interface/optionspage_connection.cpp:43
 msgid "Number of retries has to be between 0 and 99."
 msgstr ""
 
-#: resources.h:330 resources.h:348
+#: resources.h:421
+#, fuzzy
+msgid "O&pen file"
+msgstr "Nimeä tiedosto uudelleen"
+
+#: resources.h:358 resources.h:376
 msgid "O&verwrite"
 msgstr "&Korvaa"
 
-#: resources.h:22 resources.h:62 resources.h:194 resources.h:216
-#: resources.h:228 resources.h:238 resources.h:250 resources.h:264
-#: resources.h:284 resources.h:363
+#: resources.h:22 resources.h:62 resources.h:222 resources.h:244
+#: resources.h:256 resources.h:266 resources.h:278 resources.h:292
+#: resources.h:312 resources.h:364 resources.h:391 resources.h:398
+#: resources.h:406 resources.h:422
 msgid "OK"
 msgstr "OK"
 
-#: resources.h:336
-msgid "Ok"
-msgstr ""
-
-#: resources.h:438
+#: resources.h:534
 msgid ""
 "On the following pages, the selected transfer mode will be configured, as "
 "well as the fallback mode if enabled."
 msgstr ""
 
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:738
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:786
 msgid "Once"
 msgstr ""
 
-#: resources.h:480 resources.h:481
+#: resources.h:576 resources.h:577
 msgid "Open the Site Manager"
 msgstr "Avaa palvelimenhallinta"
 
-#: resources.h:372
+#: resources.h:431
 msgid "Open the settings dialog of FileZilla"
 msgstr "Avaa FileZillan asetusikkuna"
 
-#: resources.h:367
+#: resources.h:425
 msgid "Opens the Site Manager"
 msgstr "Avaa palvelimenhallintan"
 
@@ -2404,23 +2872,23 @@ msgstr "Avaa palvelimenhallintan"
 msgid "Operating system problem detected"
 msgstr ""
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:120
+#: ../../locales/../src/interface/verifycertdialog.cpp:121
 msgid "Organization:"
 msgstr ""
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:135
+#: ../../locales/../src/interface/verifycertdialog.cpp:136
 msgid "Other:"
 msgstr ""
 
-#: resources.h:323 resources.h:342
+#: resources.h:351 resources.h:370
 msgid "Ov&erwrite if newer"
 msgstr "Korvaa, &jos uudempi"
 
-#: resources.h:331 resources.h:349
+#: resources.h:359 resources.h:377
 msgid "Over&write if newer"
 msgstr "Korvaa, &jos uudempi"
 
-#: resources.h:150
+#: resources.h:149
 msgid "Overview"
 msgstr "Yleiskatsaus"
 
@@ -2428,11 +2896,11 @@ msgstr "Yleiskatsaus"
 msgid "Overwrite &if newer"
 msgstr "Korvaa, &jos uudempi"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:306
+#: ../../locales/../src/interface/RemoteListView.cpp:312
 msgid "Owner / Group"
 msgstr "Omistaja / ryhmä"
 
-#: resources.h:198
+#: resources.h:226
 msgid "Owner permissions"
 msgstr "Omistajan oikeudet"
 
@@ -2440,7 +2908,7 @@ msgstr "Omistajan oikeudet"
 msgid "PORT command tainted by router."
 msgstr ""
 
-#: resources.h:154
+#: resources.h:153
 msgid "Pa&ssive (recommended)"
 msgstr ""
 
@@ -2448,15 +2916,15 @@ msgstr ""
 msgid "Package"
 msgstr ""
 
-#: resources.h:82 resources.h:476
+#: resources.h:82 resources.h:572
 msgid "Pass&word:"
 msgstr "Sala&sana:"
 
-#: resources.h:434
+#: resources.h:530
 msgid "Passive (recommended)"
 msgstr ""
 
-#: resources.h:1 ../../locales/../src/interface/settingsdialog.cpp:98
+#: resources.h:1 ../../locales/../src/interface/settingsdialog.cpp:104
 msgid "Passive mode"
 msgstr "&Passiivinen"
 
@@ -2466,7 +2934,13 @@ msgstr "&Passiivinen"
 msgid "Passive mode has been set as default transfer mode."
 msgstr ""
 
-#: ../../locales/../src/interface/RemoteListView.cpp:305
+#: ../../locales/../src/interface/edithandler.cpp:669
+#: ../../locales/../src/interface/edithandler.cpp:753
+#: ../../locales/../src/interface/edithandler.cpp:859
+msgid "Pending removal"
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:311
 msgid "Permissions"
 msgstr "Oikeudet"
 
@@ -2476,7 +2950,7 @@ msgid ""
 "make sure you typed the address of the address resolver correctly."
 msgstr ""
 
-#: resources.h:313
+#: resources.h:341
 msgid ""
 "Please check http://filezilla-project.org for the most recent version of "
 "FileZilla."
@@ -2494,7 +2968,7 @@ msgid ""
 "visit http://filezilla-project.org to download the source code of FileZilla."
 msgstr ""
 
-#: resources.h:440
+#: resources.h:536
 msgid ""
 "Please configure any firewalls and routers so that FileZilla can establish "
 "outgoing connection to arbitrary ports."
@@ -2510,7 +2984,17 @@ msgid ""
 "filezilla-project.org/probe.php that the server is running."
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_transfer.cpp:75
+#: ../../locales/../src/interface/optionspage_dateformatting.cpp:70
+#, fuzzy
+msgid "Please enter a custom date format."
+msgstr "Anna uusi nimi filtterille"
+
+#: ../../locales/../src/interface/optionspage_dateformatting.cpp:73
+#, fuzzy
+msgid "Please enter a custom time format."
+msgstr "Anna uusi nimi filtterille"
+
+#: ../../locales/../src/interface/optionspage_transfer.cpp:57
 msgid "Please enter a download speedlimit greater or equal to 0 KB/s."
 msgstr ""
 
@@ -2526,18 +3010,18 @@ msgstr "Anna uusi nimi kopioidulle filtterille."
 msgid "Please enter a new name for the filter."
 msgstr "Anna uusi nimi filtterille"
 
-#: ../../locales/../src/interface/optionspage_transfer.cpp:51
+#: ../../locales/../src/interface/optionspage_transfer.cpp:45
 msgid ""
 "Please enter a number between 0 and 10 for the number of concurrent "
 "downloads."
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_transfer.cpp:59
+#: ../../locales/../src/interface/optionspage_transfer.cpp:49
 msgid ""
 "Please enter a number between 0 and 10 for the number of concurrent uploads."
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_transfer.cpp:43
+#: ../../locales/../src/interface/optionspage_transfer.cpp:41
 msgid ""
 "Please enter a number between 1 and 10 for the number of concurrent "
 "transfers."
@@ -2547,7 +3031,14 @@ msgstr ""
 msgid "Please enter a password for this server:"
 msgstr "Anna salasana tälle palvelimelle:"
 
-#: ../../locales/../src/interface/optionspage_transfer.cpp:67
+#: ../../locales/../src/interface/QueueView.cpp:1985
+msgid ""
+"Please enter a path and executable to run.\n"
+"E.g. c:\\somePath\\file.exe under MS Windows or /somePath/file under Unix.\n"
+"You can also optionally specify program arguments."
+msgstr ""
+
+#: ../../locales/../src/interface/optionspage_transfer.cpp:53
 msgid ""
 "Please enter a timeout between 5 and 9999 seconds or 0 to disable timeouts."
 msgstr ""
@@ -2568,18 +3059,19 @@ msgstr ""
 msgid "Please enter an update interval of at least 7 days"
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_transfer.cpp:83
+#: ../../locales/../src/interface/optionspage_transfer.cpp:61
 msgid "Please enter an upload speedlimit greater or equal to 0 KB/s."
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:435
+#: ../../locales/../src/interface/Mainfrm.cpp:559
 msgid ""
 "Please enter raw FTP command.\n"
 "Using raw ftp commands will clear the directory cache."
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:1110
-#: ../../locales/../src/interface/RemoteListView.cpp:1328
+#: ../../locales/../src/interface/LocalListView.cpp:1432
+#: ../../locales/../src/interface/RemoteListView.cpp:1435
+#: ../../locales/../src/interface/RemoteTreeView.cpp:1195
 msgid "Please enter the name of the directory which should be created:"
 msgstr ""
 
@@ -2595,7 +3087,7 @@ msgid ""
 "address, use the external resolver option."
 msgstr ""
 
-#: resources.h:427
+#: resources.h:523
 msgid ""
 "Please follow the instructions carefully, as wrong configuration will "
 "prevent successful FTP connections."
@@ -2623,7 +3115,7 @@ msgid ""
 "'game mode'."
 msgstr ""
 
-#: resources.h:441
+#: resources.h:537
 msgid ""
 "Please note that FileZilla has no influence on the port the server chooses. "
 "So the server might choose a port which your firewall thinks is only used by "
@@ -2631,10 +3123,22 @@ msgid ""
 "discard."
 msgstr ""
 
-#: resources.h:163
+#: ../../locales/../src/interface/Mainfrm.cpp:669
+msgid ""
+"Please note that preserving timestamps on uploads only works on FTP, FTPS "
+"and FTPES servers (but not SFTP) supporting the MFMT command."
+msgstr ""
+
+#: resources.h:162
 msgid ""
 "Please note that some servers might ban you if you try to reconnect too "
 "often or in too short intervals."
+msgstr ""
+
+#: resources.h:186 resources.h:192
+msgid ""
+"Please read http://filezilla-project.org/wiki/index.php/"
+"Date_and_Time_formatting for details"
 msgstr ""
 
 #: ../../locales/../src/interface/netconfwizard.cpp:559
@@ -2648,7 +3152,11 @@ msgstr ""
 msgid "Please select an action:"
 msgstr "Valitse toiminto:"
 
-#: resources.h:429
+#: resources.h:405
+msgid "Please select the categories you would like to import."
+msgstr ""
+
+#: resources.h:525
 msgid "Please select the default transfer mode you would like to use."
 msgstr ""
 
@@ -2675,7 +3183,7 @@ msgstr ""
 msgid "Please select the new attributes for the selected files."
 msgstr ""
 
-#: resources.h:315
+#: resources.h:343
 msgid ""
 "Please visit http://filezilla-project.org for more information about "
 "FileZilla."
@@ -2688,28 +3196,32 @@ msgid ""
 "version."
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:1180
-#: ../../locales/../src/interface/sitemanager.cpp:1315
+#: ../../locales/../src/interface/sitemanager.cpp:1242
+#: ../../locales/../src/interface/sitemanager.cpp:1377
 msgid "Predefined Sites"
 msgstr ""
 
-#: resources.h:170
+#: ../../locales/../src/interface/Mainfrm.cpp:668
+msgid "Preserving file timestamps"
+msgstr ""
+
+#: resources.h:169
 msgid "Preview"
 msgstr ""
 
-#: ../../locales/../src/engine/tlssocket.cpp:750
+#: ../../locales/../src/engine/tlssocket.cpp:792
 msgid "Primary connection and data connection certificates don't match."
 msgstr ""
 
-#: resources.h:147
+#: resources.h:146
 msgid "Prioritize directories (default)"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:953
+#: ../../locales/../src/interface/queue.cpp:1136
 msgid "Priority"
 msgstr ""
 
-#: resources.h:410
+#: resources.h:478
 msgid "Process &Queue"
 msgstr ""
 
@@ -2717,55 +3229,71 @@ msgstr ""
 msgid "Public key algorithm:"
 msgstr ""
 
-#: resources.h:206
+#: resources.h:234
 msgid "Public permissions"
 msgstr "Julkiset oikeudet"
 
-#: ../../locales/../src/interface/QueueView.cpp:2127
+#: ../../locales/../src/interface/QueueView.cpp:1544
 #, c-format
 msgid "Queue: %s%d KB"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:2122
+#: ../../locales/../src/interface/QueueView.cpp:1539
 #, c-format
 msgid "Queue: %s%d MB"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:2130
+#: ../../locales/../src/interface/QueueView.cpp:1547
 #, c-format
 msgid "Queue: %s%d bytes"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:2118
+#: ../../locales/../src/interface/QueueView.cpp:1535
 msgid "Queue: empty"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:444
+#: ../../locales/../src/interface/QueueView.cpp:408
+#, fuzzy
+msgid "Queued files"
+msgstr "Etätiedosto"
+
+#: resources.h:494
+#, fuzzy
+msgid "R&eboot system"
+msgstr "Etäpalvelin:"
+
+#: ../../locales/../src/interface/Mainfrm.cpp:568
 msgid "Raw FTP command"
 msgstr ""
 
-#: resources.h:203
+#: resources.h:231
 msgid "Re&ad"
 msgstr "L%ue"
 
-#: resources.h:57 resources.h:325 resources.h:344
+#: resources.h:57 resources.h:353 resources.h:372
 msgid "Re&name"
 msgstr "&Nimeä uudelleen"
 
-#: resources.h:207
+#: resources.h:235
 msgid "Rea&d"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:668
+#: ../../locales/../src/interface/Mainfrm.cpp:883
 msgid "Really cancel current operation?"
 msgstr "Keskeytetäänkö nykyinen toiminto?"
 
-#: ../../locales/../src/interface/LocalListView.cpp:1211
-#: ../../locales/../src/interface/RemoteListView.cpp:1383
+#: ../../locales/../src/interface/LocalListView.cpp:1533
+#: ../../locales/../src/interface/RemoteListView.cpp:1490
+#: ../../locales/../src/interface/RemoteTreeView.cpp:1040
 msgid "Really delete all selected files and/or directories?"
 msgstr ""
 
-#: resources.h:212
+#: ../../locales/../src/interface/queueview_failed.cpp:16
+#, fuzzy
+msgid "Reason"
+msgstr "Vastaus:"
+
+#: resources.h:240
 msgid "Rec&urse into subdirectories"
 msgstr ""
 
@@ -2781,43 +3309,53 @@ msgid ""
 "If you continue, your connection will be disconnected."
 msgstr ""
 
-#: resources.h:158
+#: resources.h:157
 msgid "Reconnection settings"
 msgstr ""
 
-#: resources.h:498 resources.h:499
+#: resources.h:594 resources.h:595
 msgid "Reconnects to the last used server"
 msgstr "Yhdistä uudelleen viimeiksikäytetylle palvelimelle"
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:676
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:681
 msgid "Redirection to invalid address"
 msgstr ""
 
-#: resources.h:490 resources.h:491
+#: resources.h:586 resources.h:587
 msgid "Refresh the file and folder lists"
 msgstr "Päivitä tiedosto- ja kansioluettelot"
 
-#: ../../locales/../src/engine/tlssocket.cpp:702
+#: ../../locales/../src/engine/tlssocket.cpp:744
 msgid "Remote certificate not trusted."
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:951
+#: ../../locales/../src/interface/queue.cpp:1134
 msgid "Remote file"
 msgstr "Etätiedosto"
 
-#: resources.h:260
+#: ../../locales/../src/interface/settingsdialog.cpp:113
+#, fuzzy
+msgid "Remote file editing"
+msgstr "Etätiedosto"
+
+#: resources.h:288
 msgid "Remote filters:"
 msgstr "Etäfiltterit:"
 
-#: ../../locales/../src/interface/viewheader.cpp:468
+#: ../../locales/../src/interface/viewheader.cpp:512
 msgid "Remote site:"
 msgstr "Etäpalvelin:"
 
-#: resources.h:279
+#: resources.h:503 resources.h:506
+#, fuzzy
+msgid "Remove &all"
+msgstr "&Poista"
+
+#: resources.h:307 resources.h:504 resources.h:507
 msgid "Remove &selected"
 msgstr ""
 
-#: resources.h:333 resources.h:351
+#: resources.h:361 resources.h:379
 msgid "Rena&me"
 msgstr "&Nimeä uudelleen"
 
@@ -2825,22 +3363,31 @@ msgstr "&Nimeä uudelleen"
 msgid "Rename file"
 msgstr "Nimeä tiedosto uudelleen"
 
-#: resources.h:397 resources.h:407
+#: resources.h:519
+#, fuzzy
+msgid "Rename selected directory"
+msgstr "Nimeä uudelleen tiedostot ja kansiot"
+
+#: resources.h:464 resources.h:475
 msgid "Rename selected files and folders"
 msgstr "Nimeä uudelleen tiedostot ja kansiot"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2726
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:2049
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3095
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:2145
 #, c-format
 msgid "Renaming '%s' to '%s'"
 msgstr ""
 
-#: resources.h:332 resources.h:350
+#: resources.h:360 resources.h:378
 msgid "Res&ume"
 msgstr "&Jatka"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:908
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:462
+#: resources.h:505 resources.h:508
+msgid "Reset and requeue selected files"
+msgstr ""
+
+#: ../../locales/../src/engine/ControlSocket.cpp:943
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:467
 #, c-format
 msgid "Resolving IP-Address for %s"
 msgstr ""
@@ -2850,29 +3397,38 @@ msgid "Resolving hostname"
 msgstr ""
 
 #: ../../locales/../src/interface/netconfwizard.cpp:387
-#: ../../locales/../src/interface/StatusView.cpp:154
-#: ../../locales/../src/interface/StatusView.cpp:190
+#: ../../locales/../src/interface/StatusView.cpp:201
+#: ../../locales/../src/interface/StatusView.cpp:237
 msgid "Response:"
 msgstr "Vastaus:"
 
-#: resources.h:355
+#: resources.h:383
 msgid ""
 "Resuming ascii files can cause problems if server uses a different line "
 "ending format than the client."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:840
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:799
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:962
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:847
 msgid "Retrieving directory listing..."
 msgstr "Haetaan kansiolistausta..."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3026
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3408
 #: ../../locales/../src/interface/netconfwizard.cpp:690
 #, c-format
 msgid "Retrieving external IP address from %s"
 msgstr ""
 
-#: resources.h:326 resources.h:345
+#: resources.h:426
+#, fuzzy
+msgid "S&how files currently being edited..."
+msgstr "Kohdetiedosto on jo olemassa"
+
+#: resources.h:495
+msgid "S&hutdown system"
+msgstr ""
+
+#: resources.h:354 resources.h:373
 msgid "S&kip"
 msgstr "&Ohita"
 
@@ -2880,11 +3436,11 @@ msgstr "&Ohita"
 msgid "Save settings?"
 msgstr "Tallenna asetukset?"
 
-#: ../../locales/../src/interface/QueueView.cpp:2199
+#: ../../locales/../src/interface/QueueView.cpp:1599
 msgid "Scanning for files to add to queue"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:2201
+#: ../../locales/../src/interface/QueueView.cpp:1601
 msgid "Scanning for files to upload"
 msgstr ""
 
@@ -2896,14 +3452,19 @@ msgstr "Valitse &sivu:"
 msgid "Select Entry:"
 msgstr "Valitse:"
 
-#: resources.h:164
+#: resources.h:163
 msgid "Select Theme"
 msgstr ""
 
-#: resources.h:338
+#: resources.h:366
 msgid ""
 "Select default action to perform if target file of a transfer already exists."
 msgstr ""
+
+#: ../../locales/../src/interface/optionspage_edit.cpp:150
+#, fuzzy
+msgid "Select default editor"
+msgstr "&Käytä aina tätä toimintoa"
 
 #: ../../locales/../src/interface/defaultfileexistsdlg.cpp:18
 msgid ""
@@ -2921,11 +3482,57 @@ msgstr ""
 msgid "Select download location for package"
 msgstr ""
 
-#: resources.h:357
+#: ../../locales/../src/interface/export.cpp:30
+msgid "Select file for exported settings"
+msgstr ""
+
+#: ../../locales/../src/interface/import.cpp:16
+msgid "Select file to import settings from"
+msgstr ""
+
+#: resources.h:394
+msgid "Select the categories to export:"
+msgstr ""
+
+#: resources.h:385
 msgid "Select the private data you would like to delete."
 msgstr ""
 
-#: resources.h:381
+#: ../../locales/../src/interface/optionspage_edit.cpp:168
+msgid "Selected editor does not exist"
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2434
+#, fuzzy
+msgid "Selected file already being edited"
+msgstr "Kohdetiedosto on jo olemassa"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2428
+#, fuzzy
+msgid "Selected file already still opened."
+msgstr "Palvelimenhallinta on jo auki"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2404
+msgid ""
+"Selected file cannot be opened.\n"
+"No default editor has been set or filetype association is missing or "
+"incorrect."
+msgstr ""
+
+#: ../../locales/../src/interface/optionspage_edit.cpp:105
+#, fuzzy
+msgid "Selected file does not exist."
+msgstr "Kohdetiedosto on jo olemassa"
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2442
+msgid "Selected file still being edited"
+msgstr ""
+
+#: ../../locales/../src/engine/engineprivate.cpp:324
+msgid "Selected port usually in use by a different protocol."
+msgstr ""
+
+#: resources.h:448
 msgid "Send custom command to the server otherwise not available"
 msgstr ""
 
@@ -2933,38 +3540,38 @@ msgstr ""
 msgid "Serial number:"
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:949
+#: ../../locales/../src/interface/queue.cpp:1132
 msgid "Server / Local file"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3393
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3775
 #, c-format
 msgid "Server does not support resume of files > %d GB."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3389
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3771
 #, c-format
 msgid ""
 "Server does not support resume of files > %d GB. End transfer since "
 "filesizes match."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1842
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2166
 msgid "Server does not support resume of files > 2GB."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1837
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2161
 msgid "Server does not support resume of files > 4GB."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3404
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3786
 #, c-format
 msgid ""
 "Server may not support resume of files > %d GB. End transfer since filesizes "
 "match."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:706
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:824
 msgid ""
 "Server requires an account. Please specify an account using the Site Manager"
 msgstr ""
@@ -2981,7 +3588,7 @@ msgstr ""
 msgid "Server sent invalid reply."
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2977
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3359
 msgid ""
 "Server sent passive reply with unroutable address. Using server address "
 "instead."
@@ -2991,12 +3598,12 @@ msgstr ""
 msgid "Server&type:"
 msgstr "Palvelimen &tyyppi:"
 
-#: resources.h:414
+#: resources.h:482
 msgid "Set &Priority"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2854
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1944
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3236
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:2040
 #, c-format
 msgid "Set permissions of '%s' to '%s'"
 msgstr ""
@@ -3005,21 +3612,31 @@ msgstr ""
 msgid "Settings"
 msgstr "Asetukset"
 
-#: resources.h:192
+#: resources.h:209
 msgid "Show &raw directory listing"
 msgstr "Näytä &raaka tiedostolistaus"
+
+#: resources.h:402
+#, fuzzy
+msgid "Site &Manager entries"
+msgstr "&Poista palvelimenhallinnan palvelintiedot "
 
 #: resources.h:64
 msgid "Site Manager"
 msgstr "Palvelimenhallinta"
 
-#: ../../locales/../src/interface/sitemanager.cpp:51
+#: ../../locales/../src/interface/sitemanager.cpp:60
 msgid "Site Manager already open"
 msgstr "Palvelimenhallinta on jo auki"
 
-#: ../../locales/../src/interface/QueueView.cpp:952
+#: ../../locales/../src/interface/queue.cpp:1135
 msgid "Size"
 msgstr ""
+
+#: resources.h:193
+#, fuzzy
+msgid "Size formatting"
+msgstr "Asetukset"
 
 #: ../../locales/../src/interface/fileexistsdlg.cpp:59
 #: ../../locales/../src/interface/fileexistsdlg.cpp:83
@@ -3028,54 +3645,58 @@ msgstr ""
 msgid "Size unknown"
 msgstr "Koko tuntematon"
 
-#: resources.h:334 resources.h:352
+#: resources.h:362 resources.h:380
 msgid "Sk&ip"
 msgstr "&Ohita"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2115
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2200
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:201
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:241
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:622
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:695
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2444
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2529
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:206
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:246
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:670
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:743
 #, c-format
 msgid "Skipping download of %s"
 msgstr "Ohita tiedosto tai kansio %s noudettavista"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2119
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2204
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:205
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:245
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:626
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:699
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2448
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:2533
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:210
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:250
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:674
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:747
 #, c-format
 msgid "Skipping upload of %s"
 msgstr "Ohita tiedoston tai kansion %s vienti"
 
-#: resources.h:171
+#: resources.h:170
 msgid "Small icons"
 msgstr ""
 
-#: resources.h:2 resources.h:443
+#: resources.h:2 resources.h:539
 msgid ""
 "Some misconfigured remote servers which are behind a router, may reply with "
 "their local ip address."
 msgstr ""
 
-#: resources.h:149
+#: ../../locales/../src/interface/Mainfrm.cpp:956
+msgid "Some remote files are still being edited or need to be uploaded."
+msgstr ""
+
+#: resources.h:148
 #, fuzzy
 msgid "Sort directories inline"
 msgstr "Järjestä kansiot"
 
-#: resources.h:146
+#: resources.h:145
 msgid "Sorting mode:"
 msgstr ""
 
-#: ../../locales/../src/interface/RemoteTreeView.cpp:89
+#: ../../locales/../src/interface/RemoteTreeView.cpp:92
 msgid "Source and path of the drop operation are identical"
 msgstr ""
 
-#: ../../locales/../src/interface/RemoteListView.cpp:124
+#: ../../locales/../src/interface/RemoteListView.cpp:126
 msgid "Source and target of the drop operation are identical"
 msgstr ""
 
@@ -3083,36 +3704,37 @@ msgstr ""
 msgid "Speed limits"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1557
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1321
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1820
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1384
 #, c-format
 msgid "Starting download of %s"
 msgstr "Aloittaa tiedoston %s noudon"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1561
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1325
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1824
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1388
 #, c-format
 msgid "Starting upload of %s"
 msgstr "Aloittaa tiedoston %s viemisen"
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:124
+#: ../../locales/../src/interface/verifycertdialog.cpp:125
 msgid "State:"
 msgstr "Tila:"
 
-#: ../../locales/../src/interface/QueueView.cpp:954
+#: ../../locales/../src/interface/edithandler.cpp:650
+#: ../../locales/../src/interface/QueueView.cpp:434
 msgid "Status"
 msgstr "Tila"
 
-#: ../../locales/../src/interface/StatusView.cpp:163
-#: ../../locales/../src/interface/StatusView.cpp:205
+#: ../../locales/../src/interface/StatusView.cpp:210
+#: ../../locales/../src/interface/StatusView.cpp:252
 msgid "Status:"
 msgstr "Tila:"
 
-#: resources.h:411
+#: resources.h:479
 msgid "Stop and remove &all"
 msgstr ""
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:126
+#: ../../locales/../src/interface/verifycertdialog.cpp:127
 msgid "Street:"
 msgstr ""
 
@@ -3126,19 +3748,25 @@ msgid ""
 "FileZilla."
 msgstr ""
 
-#: resources.h:471
+#: ../../locales/../src/interface/queueview_successful.cpp:11
+#, fuzzy
+msgid "Successful transfers"
+msgstr "Oletus siirtotapa:"
+
+#: resources.h:567
 msgid "Summary of test results:"
 msgstr ""
 
-#: ../../locales/../src/interface/quickconnectbar.cpp:72
+#: ../../locales/../src/interface/quickconnectbar.cpp:73
+#: ../../locales/../src/interface/quickconnectbar.cpp:107
 msgid "Syntax error"
 msgstr "Syntaksi virhe"
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:313
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:417
 msgid "TLS/SSL connection established, waiting for welcome message..."
 msgstr "TLS/SSL Yhteys luotu. Odotetaan tervetuliaisviestiä..."
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:317
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:421
 msgid "TLS/SSL connection established."
 msgstr ""
 
@@ -3146,19 +3774,19 @@ msgstr ""
 msgid "Target file already exists"
 msgstr "Kohdetiedosto on jo olemassa"
 
-#: ../../locales/../src/interface/RemoteListView.cpp:1827
+#: ../../locales/../src/interface/RemoteListView.cpp:1790
 msgid "Target filename already exists, really continue?"
 msgstr "Kohdetiedosto on jo olemassa, jatketaanko?"
 
-#: resources.h:470
+#: resources.h:566
 msgid "Test results"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3410
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:3792
 msgid "Testing resume capabilities of server"
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:50
+#: ../../locales/../src/interface/sitemanager.cpp:59
 msgid ""
 "The Site Manager is opened in another instance of FileZilla 3.\n"
 "Do you want to continue? Any changes made in the Site Manager won't be saved "
@@ -3182,7 +3810,7 @@ msgstr ""
 msgid "The entered filter name already exists."
 msgstr "Annettu filterin nimi on jo olemassa"
 
-#: ../../locales/../src/interface/optionspage_filetype.cpp:159
+#: ../../locales/../src/interface/optionspage_filetype.cpp:160
 #, c-format
 msgid "The extension '%s' does already exist in the list"
 msgstr ""
@@ -3197,14 +3825,28 @@ msgstr ""
 "Tiedosto %s on jo olemassa.\n"
 "Anna uusi nimi:"
 
-#: resources.h:190
+#: ../../locales/../src/interface/import.cpp:89
+msgid ""
+"The file you have selected contains site manager data from a previous "
+"version of FileZilla.\n"
+"Due to differences in the storage format, only host, port, username and "
+"password will be imported.\n"
+"Continue with the import?"
+msgstr ""
+
+#: resources.h:416
+#, fuzzy
+msgid "The following files are currently being edited:"
+msgstr "Kohdetiedosto on jo olemassa"
+
+#: resources.h:207
 msgid ""
 "The higher the debug level, the more information will be displayed in the "
 "message log. Displaying debug information has a negative impact on "
 "performance."
 msgstr ""
 
-#: ../../locales/../src/interface/optionspage_connection_active.cpp:89
+#: ../../locales/../src/interface/optionspage_connection_active.cpp:77
 msgid ""
 "The lowest available port has to be less or equal than the highest available "
 "port."
@@ -3222,6 +3864,27 @@ msgid ""
 "install this version."
 msgstr ""
 
+#: ../../locales/../src/interface/import.cpp:79
+msgid "The selected categories have been imported."
+msgstr ""
+
+#: resources.h:401
+msgid ""
+"The selected file contains importable data for the following categories:"
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2442
+msgid ""
+"The selected file is still opened in some other program, please close it."
+msgstr ""
+
+#: ../../locales/../src/interface/RemoteListView.cpp:2409
+msgid ""
+"The selected file would be executed directly.\n"
+"This can be dangerous and damage your system.\n"
+"Do you really want to continue?"
+msgstr ""
+
 #: ../../locales/../src/interface/netconfwizard.cpp:563
 msgid "The server sent an unrecognized reply."
 msgstr ""
@@ -3236,7 +3899,7 @@ msgid ""
 "certificate to make sure the server can be trusted."
 msgstr ""
 
-#: resources.h:242
+#: resources.h:270
 msgid ""
 "The server's host key does not match the key that has been cached. This "
 "means that either the administrator has changed the host key, or you are "
@@ -3245,10 +3908,16 @@ msgid ""
 "administrator."
 msgstr ""
 
-#: resources.h:230
+#: resources.h:258
 msgid ""
 "The server's host key is not cached in the registry. You have no guarantee "
 "that the server is the computer you think it is."
+msgstr ""
+
+#: ../../locales/../src/interface/import.cpp:76
+msgid ""
+"The settings have been imported. You have to restart FileZilla for all "
+"settings to have effect."
 msgstr ""
 
 #: resources.h:45
@@ -3263,12 +3932,12 @@ msgstr ""
 msgid "The test did not succeed. Do you really want to save the settings?"
 msgstr ""
 
-#: ../../locales/../src/interface/themeprovider.cpp:57
-#: ../../locales/../src/interface/themeprovider.cpp:76
+#: ../../locales/../src/interface/themeprovider.cpp:58
+#: ../../locales/../src/interface/themeprovider.cpp:77
 msgid "Theme error"
 msgstr ""
 
-#: ../../locales/../src/interface/settingsdialog.cpp:103
+#: ../../locales/../src/interface/settingsdialog.cpp:109
 msgid "Themes"
 msgstr "Teemat"
 
@@ -3276,68 +3945,85 @@ msgstr "Teemat"
 msgid "This filter set cannot be removed"
 msgstr ""
 
-#: resources.h:448
+#: resources.h:544
 msgid ""
 "This only works if you are not behind a router, else your system would just "
 "return your internal address."
 msgstr ""
 
-#: resources.h:426
+#: resources.h:522
 msgid ""
 "This wizard will help you to properly configure any routers and firewalls "
 "you have and tests your configuration."
+msgstr ""
+
+#: resources.h:187
+msgid "Time formatting"
 msgstr ""
 
 #: resources.h:32
 msgid "Time&out in seconds:"
 msgstr ""
 
-#: resources.h:31
+#: resources.h:31 ../../locales/../src/interface/QueueView.cpp:925
+#: ../../locales/../src/interface/QueueView.cpp:950
 msgid "Timeout"
 msgstr "Aikakatkaisu"
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:122
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1321
+#, c-format
+msgid ""
+"Timezone offsets: Server: %d seconds. Local: %d seconds. Difference: %d "
+"seconds."
+msgstr ""
+
+#: ../../locales/../src/interface/verifycertdialog.cpp:123
 msgid "Title:"
 msgstr "Otsikko:"
 
-#: resources.h:492 resources.h:493
+#: resources.h:588 resources.h:589
 msgid "Toggles processing of the transfer queue"
 msgstr ""
 
-#: resources.h:484 resources.h:485
+#: resources.h:580 resources.h:581
 msgid "Toggles the display of the local directory tree"
 msgstr "Muuttaa paikallisen tiedostopuun näköä"
 
-#: resources.h:482 resources.h:483
+#: resources.h:578 resources.h:579
 msgid "Toggles the display of the message log"
 msgstr ""
 
-#: resources.h:486 resources.h:487
+#: resources.h:582 resources.h:583
 msgid "Toggles the display of the remote directory tree"
 msgstr ""
 
-#: resources.h:488 resources.h:489
+#: resources.h:584 resources.h:585
 msgid "Toggles the display of the transfer queue"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:583
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:588
 msgid "Too long header line"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:644
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:649
 msgid "Too many redirects"
 msgstr ""
 
-#: ../../locales/../src/interface/StatusView.cpp:157
-#: ../../locales/../src/interface/StatusView.cpp:197
+#: ../../locales/../src/interface/StatusView.cpp:204
+#: ../../locales/../src/interface/StatusView.cpp:244
 msgid "Trace:"
 msgstr "Jäljitys:"
 
-#: resources.h:153
+#: resources.h:439
+#, fuzzy
+msgid "Transfer &type"
+msgstr "Siirtotapa"
+
+#: resources.h:152
 msgid "Transfer Mode"
 msgstr "Siirtotapa"
 
-#: ../../locales/../src/engine/ControlSocket.cpp:148
+#: ../../locales/../src/engine/ControlSocket.cpp:152
 msgid "Transfer aborted by user"
 msgstr "Käyttäjä on keskeyttänyt siirron"
 
@@ -3349,32 +4035,32 @@ msgstr "Siirtoasetukset"
 msgid "Transferred data got tainted."
 msgstr ""
 
-#: ../../locales/../src/interface/QueueView.cpp:1892
-#: ../../locales/../src/interface/statuslinectrl.cpp:158
+#: ../../locales/../src/interface/QueueView.cpp:1272
+#: ../../locales/../src/interface/statuslinectrl.cpp:198
 msgid "Transferring"
 msgstr "Siirtää"
 
-#: ../../locales/../src/interface/settingsdialog.cpp:99
+#: ../../locales/../src/interface/settingsdialog.cpp:105
 msgid "Transfers"
 msgstr "Siirrot"
 
-#: resources.h:136
+#: resources.h:135
 msgid "Treat files &without extention as Ascii file"
 msgstr ""
 
-#: resources.h:132
+#: resources.h:131
 msgid "Treat the &following filetypes as Ascii files:"
 msgstr ""
 
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:725
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:773
 msgid "Trust changed Hostkey: "
 msgstr ""
 
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:723
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:771
 msgid "Trust new Hostkey: "
 msgstr ""
 
-#: resources.h:248
+#: resources.h:276
 msgid "Trust the new key and carry on connecting?"
 msgstr ""
 
@@ -3382,23 +4068,41 @@ msgstr ""
 msgid "Trust this certificate and carry on connecting"
 msgstr ""
 
-#: resources.h:236
+#: resources.h:264
 msgid "Trust this host and carry on connecting?"
+msgstr ""
+
+#: resources.h:419
+msgid "U&pload"
 msgstr ""
 
 #: resources.h:38
 msgid "U&pload limit:"
 msgstr ""
 
-#: ../../locales/../src/interface/verifycertdialog.cpp:121
+#: resources.h:213
+msgid "U&se filetype associations if available"
+msgstr ""
+
+#: resources.h:188
+#, fuzzy
+msgid "U&se system defaults"
+msgstr "Käytä ol&etuksena"
+
+#: ../../locales/../src/interface/verifycertdialog.cpp:122
 msgid "Unit:"
 msgstr "Yksikkö:"
+
+#: ../../locales/../src/interface/edithandler.cpp:675
+#, fuzzy
+msgid "Unknown"
+msgstr "Koko tuntematon"
 
 #: resources.h:5
 msgid "Unknown certificate"
 msgstr ""
 
-#: resources.h:229
+#: resources.h:257
 msgid "Unknown host key"
 msgstr ""
 
@@ -3415,11 +4119,15 @@ msgid ""
 "mode has to be used."
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:628
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:633
 msgid "Unsuppored redirect"
 msgstr ""
 
-#: ../../locales/../src/interface/settingsdialog.cpp:106
+#: resources.h:420
+msgid "Up&load and unedit"
+msgstr ""
+
+#: ../../locales/../src/interface/settingsdialog.cpp:115
 msgid "Update Check"
 msgstr ""
 
@@ -3428,15 +4136,29 @@ msgstr ""
 msgid "Update wizard"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:1167
+#: ../../locales/../src/interface/Mainfrm.cpp:1422
 msgid "Updatecheck failed"
 msgstr ""
 
-#: resources.h:389
+#: resources.h:456
 msgid "Upload selected files and folders"
 msgstr "Lähetä valitut tiedostot ja kansiot "
 
-#: resources.h:327 resources.h:346
+#: resources.h:411
+msgid "Upload this file back to the server?"
+msgstr ""
+
+#: ../../locales/../src/interface/edithandler.cpp:663
+#: ../../locales/../src/interface/edithandler.cpp:787
+msgid "Uploading"
+msgstr ""
+
+#: ../../locales/../src/interface/edithandler.cpp:666
+#: ../../locales/../src/interface/edithandler.cpp:821
+msgid "Uploading and pending removal"
+msgstr ""
+
+#: resources.h:355 resources.h:374
 msgid "Uploads"
 msgstr ""
 
@@ -3444,32 +4166,37 @@ msgstr ""
 msgid "Use &custom charset"
 msgstr ""
 
-#: resources.h:320
+#: resources.h:348
 msgid "Use &default"
 msgstr "Käytä ol&etuksena"
 
-#: resources.h:328
+#: resources.h:356
 msgid "Use d&efault"
 msgstr "Käytä ol&etuksena"
 
-#: resources.h:293 resources.h:449
+#: resources.h:182
+#, fuzzy
+msgid "Use system &defaults"
+msgstr "Käytä ol&etuksena"
+
+#: resources.h:321 resources.h:545
 msgid "Use the following IP address:"
 msgstr "Käytä seuraavaa IP-osoitetta:"
 
-#: resources.h:459
+#: resources.h:555
 msgid "Use the following port range:"
 msgstr "Käytä seuraavaa porttivalikoimaa:"
 
-#: resources.h:444
+#: resources.h:540
 msgid "Use the server's external IP address instead"
 msgstr ""
 
-#: resources.h:294 resources.h:450
+#: resources.h:322 resources.h:546
 msgid ""
 "Use this if you're behind a router and have a static external IP address."
 msgstr ""
 
-#: resources.h:453
+#: resources.h:549
 msgid ""
 "Use this option if you have a dynamic IP address. FileZilla will contact the "
 "above server once each session as soon as you use active mode for the first "
@@ -3489,7 +4216,7 @@ msgid ""
 "Using the wrong charset can result in filenames not displaying properly."
 msgstr ""
 
-#: resources.h:299
+#: resources.h:327
 msgid "Using this wizard you can check for available updates to FileZilla."
 msgstr ""
 
@@ -3501,7 +4228,7 @@ msgstr ""
 msgid "Valid to:"
 msgstr ""
 
-#: ../../locales/../src/engine/tlssocket.cpp:880
+#: ../../locales/../src/engine/tlssocket.cpp:922
 msgid "Verifying certificate..."
 msgstr ""
 
@@ -3509,28 +4236,37 @@ msgstr ""
 msgid "Very high"
 msgstr ""
 
-#: resources.h:382
+#: resources.h:449
 msgid "View &hidden files"
 msgstr ""
 
-#: ../../locales/../src/interface/Mainfrm.cpp:499
+#: ../../locales/../src/interface/Mainfrm.cpp:623
 msgid "View hidden files"
 msgstr ""
 
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:909
-#: ../../locales/../src/engine/ftpcontrolsocket.cpp:994
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1032
+#: ../../locales/../src/engine/ftpcontrolsocket.cpp:1118
 msgid "View hidden option set, but unsupported by server"
 msgstr ""
 
-#: resources.h:204
+#: resources.h:232
 msgid "W&rite"
 msgstr "&Kirjoita"
 
-#: ../../locales/../src/interface/QueueView.cpp:2153
+#: ../../locales/../src/interface/QueueView.cpp:1558
 msgid "Waiting"
 msgstr "Odottaa"
 
-#: ../../locales/../src/interface/statuslinectrl.cpp:152
+#: ../../locales/../src/interface/QueueView.cpp:1201
+msgid "Waiting for browsing connection"
+msgstr ""
+
+#: ../../locales/../src/interface/QueueView.cpp:1222
+#, fuzzy
+msgid "Waiting for password"
+msgstr "Kysy salasanaa"
+
+#: ../../locales/../src/interface/statuslinectrl.cpp:192
 msgid "Waiting for transfer to be canceled"
 msgstr ""
 
@@ -3568,19 +4304,15 @@ msgid ""
 "Do you really want to check for nightly builds?"
 msgstr ""
 
-#: resources.h:241
+#: resources.h:269
 msgid "Warning: Potential security breach!"
 msgstr ""
 
-#: ../../locales/../src/engine/engineprivate.cpp:328
-msgid "Warning: Selected port usually in use by a different protocol."
-msgstr ""
-
-#: resources.h:142
+#: resources.h:141
 msgid "Widescreen"
 msgstr ""
 
-#: resources.h:208
+#: resources.h:236
 msgid "Wr&ite"
 msgstr ""
 
@@ -3589,44 +4321,48 @@ msgstr ""
 msgid "Wrong external IP address"
 msgstr ""
 
-#: ../../locales/../src/engine/httpcontrolsocket.cpp:782
+#: ../../locales/../src/engine/httpcontrolsocket.cpp:787
 msgid "Wrong lineendings"
 msgstr ""
 
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:736
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:784
 msgid "Yes"
 msgstr ""
 
-#: resources.h:314
+#: resources.h:342
 msgid ""
 "You are already using the most recent version of FileZilla. Please check "
 "again in future."
 msgstr ""
 
-#: resources.h:211
+#: resources.h:239
 msgid ""
 "You can use an x at any position to keep the permission the original files "
 "have."
+msgstr ""
+
+#: ../../locales/../src/interface/import.cpp:28
+msgid "You cannot import settings from FileZilla's own settings directory."
 msgstr ""
 
 #: ../../locales/../src/interface/asyncrequestqueue.cpp:226
 msgid "You did not enter a new name for the file. Overwrite the file instead?"
 msgstr "Et antanut uutta nimeä tiedostolle. Korvataanko tiedosto?"
 
-#: ../../locales/../src/interface/sitemanager.cpp:503
+#: ../../locales/../src/interface/sitemanager.cpp:520
 msgid "You have to enter a hostname."
 msgstr "Palvelinta ei ole määritelty. Anna palvelin."
 
 #: ../../locales/../src/interface/netconfwizard.cpp:144
-#: ../../locales/../src/interface/optionspage_connection_active.cpp:106
+#: ../../locales/../src/interface/optionspage_connection_active.cpp:90
 msgid "You have to enter a valid IP address."
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:564
+#: ../../locales/../src/interface/sitemanager.cpp:581
 msgid "You have to enter an account name"
 msgstr ""
 
-#: ../../locales/../src/interface/sitemanager.cpp:555
+#: ../../locales/../src/interface/sitemanager.cpp:572
 msgid "You have to specify a user name"
 msgstr ""
 
@@ -3665,14 +4401,18 @@ msgstr ""
 msgid "equals"
 msgstr ""
 
-#: ../../locales/../src/interface/LocalListView.cpp:626
-#: ../../locales/../src/interface/LocalListView.cpp:644
-#: ../../locales/../src/interface/RemoteListView.cpp:1105
-#: ../../locales/../src/interface/RemoteListView.cpp:1123
+#: ../../locales/../src/interface/LocalListView.cpp:805
+#: ../../locales/../src/interface/LocalListView.cpp:823
+#: ../../locales/../src/interface/RemoteListView.cpp:1175
+#: ../../locales/../src/interface/RemoteListView.cpp:1193
 msgid "file"
 msgstr "tiedosto"
 
-#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1260
+#: ../../locales/../src/interface/edithandler.cpp:80
+msgid "fz3temp-lockfile"
+msgstr ""
+
+#: ../../locales/../src/engine/sftpcontrolsocket.cpp:1317
 msgid "fzsftp could not be started"
 msgstr ""
 
@@ -3684,6 +4424,13 @@ msgstr ""
 msgid "is equal to"
 msgstr ""
 
+#: ../../locales/../src/interface/edithandler.cpp:748
+#: ../../locales/../src/interface/edithandler.cpp:784
+#: ../../locales/../src/interface/edithandler.cpp:818
+#: ../../locales/../src/interface/edithandler.cpp:852
+msgid "item not found"
+msgstr ""
+
 #: ../../locales/../src/interface/filteredit.cpp:63
 msgid "less than"
 msgstr ""
@@ -3692,7 +4439,11 @@ msgstr ""
 msgid "matches regex"
 msgstr ""
 
-#: ../../locales/../src/interface/themeprovider.cpp:57
+#: resources.h:220
+msgid "png \"c:\\program files\\viewer\\viewer.exe\" -open"
+msgstr ""
+
+#: ../../locales/../src/interface/themeprovider.cpp:58
 msgid "themes.xml missing, can not get theme data"
 msgstr ""
 
