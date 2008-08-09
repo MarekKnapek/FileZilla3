@@ -1,8 +1,6 @@
 .TH fzsftp 1 "January 2008" "" "FileZilla Manual"
 .SH NAME
 fzsftp \- SFTP connection handler of FileZilla
-.SH SYNOPSIS
-.B filezilla
 .SH DESCRIPTION
 .B fzsftp
 is part of FileZilla. It is used to handle SFTP (SSH File Transfer Protocol) connections. It usually gets called by FileZilla and is not intended to be used directly.
