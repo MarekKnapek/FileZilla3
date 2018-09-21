@@ -1,17 +1,17 @@
-#ifndef __OPTIONSPAGE_TRANSFER_H__
-#define __OPTIONSPAGE_TRANSFER_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_TRANSFER_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_TRANSFER_HEADER
 
-class COptionsPageTransfer : public COptionsPage
+class COptionsPageTransfer final : public COptionsPage
 {
 public:
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_TRANSFER"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
-	virtual bool Validate();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_TRANSFER"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
+	virtual bool Validate() override;
 
 protected:
 	DECLARE_EVENT_TABLE()
 	void OnToggleSpeedLimitEnable(wxCommandEvent& event);
 };
 
-#endif //__OPTIONSPAGE_TRANSFER_H__
+#endif

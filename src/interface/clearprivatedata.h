@@ -1,12 +1,12 @@
-#ifndef __CLEARPRIVATEDATA_H__
-#define __CLEARPRIVATEDATA_H__
+#ifndef FILEZILLA_INTERFACE_CLEARPRIVATEDATA_HEADER
+#define FILEZILLA_INTERFACE_CLEARPRIVATEDATA_HEADER
 
 #include "dialogex.h"
 
 #include <wx/timer.h>
 
 class CMainFrame;
-class CClearPrivateDataDialog : public wxDialogEx
+class CClearPrivateDataDialog final : public wxDialogEx
 {
 public:
 
@@ -17,7 +17,7 @@ public:
 
 protected:
 	CClearPrivateDataDialog(CMainFrame* pMainFrame);
-	~CClearPrivateDataDialog() {}
+	virtual ~CClearPrivateDataDialog() = default;
 
 	bool ClearReconnect();
 
@@ -31,5 +31,4 @@ protected:
 	void OnTimer(wxTimerEvent& event);
 };
 
-#endif //__CLEARPRIVATEDATA_H__
-
+#endif

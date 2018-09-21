@@ -14,9 +14,12 @@
 #include "remote_recursive_operation.h"
 #include "themeprovider.h"
 
+#include <libfilezilla/uri.hpp>
+
 #include <wx/clipbrd.h>
 
 #include <algorithm>
+
 
 class CItemData : public wxTreeItemData
 {
@@ -25,7 +28,7 @@ public:
 	CServerPath m_path;
 };
 
-class CRemoteTreeViewDropTarget : public CScrollableDropTarget<wxTreeCtrlEx>
+class CRemoteTreeViewDropTarget final : public CScrollableDropTarget<wxTreeCtrlEx>
 {
 public:
 	CRemoteTreeViewDropTarget(CRemoteTreeView* pRemoteTreeView)
@@ -54,8 +57,9 @@ public:
 		int flags = 0;
 		wxTreeItemId hit = m_pRemoteTreeView->HitTest(point, flags);
 
-		if (flags & (wxTREE_HITTEST_ABOVE | wxTREE_HITTEST_BELOW | wxTREE_HITTEST_NOWHERE | wxTREE_HITTEST_TOLEFT | wxTREE_HITTEST_TORIGHT))
+		if (flags & (wxTREE_HITTEST_ABOVE | wxTREE_HITTEST_BELOW | wxTREE_HITTEST_NOWHERE | wxTREE_HITTEST_TOLEFT | wxTREE_HITTEST_TORIGHT)) {
 			return wxTreeItemId();
+		}
 
 		return hit;
 	}
@@ -68,32 +72,34 @@ public:
 			return def;
 
 		wxTreeItemId hit = GetHit(wxPoint(x, y));
-		if (!hit)
+		if (!hit) {
 			return wxDragNone;
+		}
 
 		CServerPath path = m_pRemoteTreeView->GetPathFromItem(hit);
-		if (path.empty())
+		if (path.empty()) {
 			return wxDragNone;
+		}
 
-		if (!GetData())
+		if (!GetData()) {
 			return wxDragError;
+		}
 
 		CDragDropManager* pDragDropManager = CDragDropManager::Get();
-		if (pDragDropManager)
+		if (pDragDropManager) {
 			pDragDropManager->pDropTarget = m_pRemoteTreeView;
+		}
 
-		if (m_pDataObject->GetReceivedFormat() == m_pFileDataObject->GetFormat())
+		if (m_pDataObject->GetReceivedFormat() == m_pFileDataObject->GetFormat()) {
 			m_pRemoteTreeView->m_state.UploadDroppedFiles(m_pFileDataObject, path, false);
-		else
-		{
-			if (m_pRemoteDataObject->GetProcessId() != (int)wxGetProcessId())
-			{
+		}
+		else {
+			if (m_pRemoteDataObject->GetProcessId() != (int)wxGetProcessId()) {
 				wxMessageBoxEx(_("Drag&drop between different instances of FileZilla has not been implemented yet."));
 				return wxDragNone;
 			}
 
-			if (!m_pRemoteTreeView->m_state.GetServer() || !m_pRemoteDataObject->GetServer().EqualsNoPass(*m_pRemoteTreeView->m_state.GetServer()))
-			{
+			if (!m_pRemoteTreeView->m_state.GetServer() || m_pRemoteDataObject->GetServer().server != m_pRemoteTreeView->m_state.GetServer().server) {
 				wxMessageBoxEx(_("Drag&drop between different servers has not been implemented yet."));
 				return wxDragNone;
 			}
@@ -105,27 +111,22 @@ public:
 				return wxDragNone;
 			}
 
-			const std::list<CRemoteDataObject::t_fileInfo>& files = m_pRemoteDataObject->GetFiles();
-			for (std::list<CRemoteDataObject::t_fileInfo>::const_iterator iter = files.begin(); iter != files.end(); ++iter)
-			{
-				const CRemoteDataObject::t_fileInfo& info = *iter;
-				if (info.dir)
-				{
+			std::vector<CRemoteDataObject::t_fileInfo> const& files = m_pRemoteDataObject->GetFiles();
+			for (auto const& info : files) {
+				if (info.dir) {
 					CServerPath dir = m_pRemoteDataObject->GetServerPath();
 					dir.AddSegment(info.name);
-					if (dir == path)
+					if (dir == path) {
 						return wxDragNone;
-					else if (dir.IsParentOf(path, false))
-					{
+					}
+					else if (dir.IsParentOf(path, false)) {
 						wxMessageBoxEx(_("A directory cannot be dragged into one of its subdirectories."));
 						return wxDragNone;
 					}
 				}
 			}
 
-			for (std::list<CRemoteDataObject::t_fileInfo>::const_iterator iter = files.begin(); iter != files.end(); ++iter)
-			{
-				const CRemoteDataObject::t_fileInfo& info = *iter;
+			for (auto const& info : files) {
 				m_pRemoteTreeView->m_state.m_pCommandQueue->ProcessCommand(
 					new CRenameCommand(m_pRemoteDataObject->GetServerPath(), info.name, path, info.name)
 					);
@@ -221,8 +222,6 @@ protected:
 	wxDataObjectComposite* m_pDataObject;
 };
 
-IMPLEMENT_CLASS(CRemoteTreeView, wxTreeCtrlEx)
-
 BEGIN_EVENT_TABLE(CRemoteTreeView, wxTreeCtrlEx)
 EVT_TREE_ITEM_EXPANDING(wxID_ANY, CRemoteTreeView::OnItemExpanding)
 EVT_TREE_SEL_CHANGED(wxID_ANY, CRemoteTreeView::OnSelectionChanged)
@@ -244,7 +243,7 @@ END_EVENT_TABLE()
 
 CRemoteTreeView::CRemoteTreeView(wxWindow* parent, wxWindowID id, CState& state, CQueueView* pQueue)
 	: wxTreeCtrlEx(parent, id, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL | wxTR_EDIT_LABELS | wxTR_LINES_AT_ROOT | wxTR_HAS_BUTTONS | wxNO_BORDER | wxTR_HIDE_ROOT),
-	CSystemImageList(16),
+	CSystemImageList(CThemeProvider::GetIconSize(iconSizeSmall).x),
 	CStateEventHandler(state)
 {
 #ifdef __WXMAC__
@@ -260,7 +259,6 @@ CRemoteTreeView::CRemoteTreeView(wxWindow* parent, wxWindowID id, CState& state,
 	UpdateSortMode();
 	RegisterOption(OPTION_FILELIST_NAMESORT);
 
-	m_busy = false;
 	m_pQueue = pQueue;
 	AddRoot(_T(""));
 	m_ExpandAfterList = wxTreeItemId();
@@ -281,7 +279,7 @@ CRemoteTreeView::~CRemoteTreeView()
 void CRemoteTreeView::OnStateChange(t_statechange_notifications notification, const wxString&, const void* data2)
 {
 	if (notification == STATECHANGE_REMOTE_DIR) {
-		SetDirectoryListing(m_state.GetRemoteDir(), data2 ? *reinterpret_cast<bool const*>(data2) : false);
+		SetDirectoryListing(m_state.GetRemoteDir(), data2 ? *reinterpret_cast<bool const*>(data2) : true);
 	}
 	else if (notification == STATECHANGE_APPLYFILTER) {
 		ApplyFilters(false);
@@ -291,14 +289,14 @@ void CRemoteTreeView::OnStateChange(t_statechange_notifications notification, co
 	}
 }
 
-void CRemoteTreeView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> const& pListing, bool modified)
+void CRemoteTreeView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> const& pListing, bool primary)
 {
 	m_busy = true;
 
 	if (!pListing) {
 		m_ExpandAfterList = wxTreeItemId();
 		DeleteAllItems();
-		AddRoot(_T(""));
+		AddRoot(wxString());
 		m_busy = false;
 		if (FindFocus() == this) {
 			wxNavigationKeyEvent *evt = new wxNavigationKeyEvent();
@@ -322,12 +320,13 @@ void CRemoteTreeView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 		return;
 	}
 
+	bool const wasEmpty = GetChildrenCount(GetRootItem()) == 0;
+
 #ifndef __WXMSW__
 	Freeze();
 #endif
-	wxTreeItemId parent = MakeParent(pListing->path, !modified);
-	if (!parent)
-	{
+	wxTreeItemId parent = MakeParent(pListing->path, primary);
+	if (!parent) {
 		m_busy = false;
 #ifndef __WXMSW__
 		Thaw();
@@ -335,19 +334,21 @@ void CRemoteTreeView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 		return;
 	}
 
-	if (!IsExpanded(parent) && parent != m_ExpandAfterList)
-	{
+	if (wasEmpty && GetItemParent(parent) == GetRootItem() && !m_ExpandAfterList) {
+		m_ExpandAfterList = parent;
+	}
+
+	if (!IsExpanded(parent) && parent != m_ExpandAfterList) {
 		DeleteChildren(parent);
 		CFilterManager filter;
-		if (HasSubdirs(*pListing, filter))
-			AppendItem(parent, _T(""), -1, -1);
+		if (HasSubdirs(*pListing, filter)) {
+			AppendItem(parent, wxString(), -1, -1);
+		}
 	}
-	else
-	{
-		RefreshItem(parent, *pListing, !modified);
+	else {
+		RefreshItem(parent, *pListing, primary);
 
-		if (m_ExpandAfterList == parent)
-		{
+		if (m_ExpandAfterList == parent) {
 #ifndef __WXMSW__
 			// Prevent CalculatePositions from being called
 			wxGenericTreeItem *anchor = m_anchor;
@@ -366,11 +367,13 @@ void CRemoteTreeView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 #ifndef __WXMSW__
 	Thaw();
 #endif
-	if (!modified)
+	if (primary) {
 		SafeSelectItem(parent);
+	}
 #ifndef __WXMSW__
-	else
+	else {
 		Refresh();
+	}
 #endif
 
 	m_busy = false;
@@ -378,11 +381,11 @@ void CRemoteTreeView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 
 wxTreeItemId CRemoteTreeView::MakeParent(CServerPath path, bool select)
 {
-	std::vector<wxString> pieces;
+	std::vector<std::wstring> pieces;
 	pieces.reserve(path.SegmentCount() + 1);
 	while (path.HasParent()) {
 		pieces.push_back(path.GetLastSegment());
-		path = path.GetParent();
+		path.MakeParent();
 	}
 	wxASSERT(!path.GetPath().empty());
 	pieces.push_back(path.GetPath());
@@ -390,22 +393,25 @@ wxTreeItemId CRemoteTreeView::MakeParent(CServerPath path, bool select)
 	const wxTreeItemId root = GetRootItem();
 	wxTreeItemId parent = root;
 
-	for (std::vector<wxString>::const_reverse_iterator iter = pieces.rbegin(); iter != pieces.rend(); ++iter) {
-		if (iter != pieces.rbegin())
+	for (auto iter = pieces.crbegin(); iter != pieces.crend(); ++iter) {
+		if (iter != pieces.rbegin()) {
 			path.AddSegment(*iter);
+		}
 
 		wxTreeItemIdValue cookie;
 		wxTreeItemId child = GetFirstChild(parent, cookie);
 		if (child && GetItemText(child).empty()) {
 			Delete(child);
 			child = wxTreeItemId();
-			if (parent != root)
+			if (parent != root) {
 				ListExpand(parent);
+			}
 		}
 		for (child = GetFirstChild(parent, cookie); child; child = GetNextSibling(child)) {
 			const wxString& text = GetItemText(child);
-			if (text == *iter)
+			if (text == *iter) {
 				break;
+			}
 		}
 		if (!child) {
 			CDirectoryListing listing;
@@ -422,8 +428,9 @@ wxTreeItemId CRemoteTreeView::MakeParent(CServerPath path, bool select)
 
 			auto nextIter = iter;
 			++nextIter;
-			if (nextIter != pieces.rend())
+			if (nextIter != pieces.rend()) {
 				DisplayItem(child, listing);
+			}
 		}
 		if (select && iter != pieces.rbegin()) {
 #ifndef __WXMSW__
@@ -443,52 +450,46 @@ wxTreeItemId CRemoteTreeView::MakeParent(CServerPath path, bool select)
 	return parent;
 }
 
-wxBitmap CRemoteTreeView::CreateIcon(int index, const wxString& overlay /*=_T("")*/)
+wxBitmap CRemoteTreeView::CreateIcon(int index, const wxString& overlay)
 {
-	// Create memory DC
-	wxSize s = CThemeProvider::GetIconSize(iconSizeSmall);
+	auto * imageList = GetSystemImageList();
 #ifdef __WXMSW__
-	wxBitmap bmp(s.x, s.y, 32);
+	// Need to use wxImageList::GetIcon, wxImageList::GetBitmap kills the alpha channel on MSW...
+	wxBitmap bmp = imageList ? imageList->GetIcon(index) : wxBitmap();
 #else
-	wxBitmap bmp(s.x, s.y, 24);
+	wxBitmap bmp = imageList ? imageList->GetBitmap(index) : wxBitmap();
 #endif
-	wxMemoryDC dc;
-	dc.SelectObject(bmp);
-
-	// Make sure the background is set correctly
-	dc.SetBrush(wxBrush(GetBackgroundColour()));
-	dc.SetPen(wxPen(GetBackgroundColour()));
-	dc.DrawRectangle(0, 0, s.x, s.y);
-
-	// Draw item from system image list
-	GetSystemImageList()->Draw(index, dc, 0, 0, wxIMAGELIST_DRAW_TRANSPARENT);
-
-	// Load overlay
 	if (!overlay.empty()) {
-		wxImage unknownIcon = wxArtProvider::GetBitmap(overlay, wxART_OTHER, CThemeProvider::GetIconSize(iconSizeSmall)).ConvertToImage();
-
-		// Convert mask into alpha channel
-		if (unknownIcon.IsOk() && !unknownIcon.HasAlpha()) {
-			wxASSERT(unknownIcon.HasMask());
-			unknownIcon.InitAlpha();
-		}
-
-		// Draw overlay
-		dc.DrawBitmap(unknownIcon, 0, 0, true);
+		wxBitmap unknown = CThemeProvider::Get()->CreateBitmap(overlay, wxART_OTHER, bmp.GetScaledSize());
+		Overlay(bmp, unknown);
 	}
 
-	dc.SelectObject(wxNullBitmap);
+	if (!bmp.IsOk()) {
+		bmp.Create(CThemeProvider::GetIconSize(iconSizeSmall));
+	}
+
 	return bmp;
 }
 
 void CRemoteTreeView::CreateImageList()
 {
-	wxSize s = CThemeProvider::GetIconSize(iconSizeSmall);
-	m_pImageList = new wxImageList(s.x, s.y, true, 4);
+	if (!GetSystemImageList()) {
+		return;
+	}
 
 	// Normal directory
 	int index = GetIconIndex(iconType::dir, _T("{78013B9C-3532-4fe1-A418-5CD1955127CC}"), false);
-	m_pImageList->Add(CreateIcon(index));
+	wxBitmap dirIcon = CreateIcon(index);
+
+	wxSize s = dirIcon.GetScaledSize();
+
+	// Must create image list only after we know actual icon size,
+	// wxSystemSettings cannot return the correct size due to a bug in
+	// Windows. On Vista and possibly 7, the documentation does not
+	// match Windows' actual behavior.
+	m_pImageList = new wxImageList(s.x, s.y, true, 4);
+
+	m_pImageList->Add(dirIcon);
 	m_pImageList->Add(CreateIcon(index, _T("ART_UNKNOWN")));
 
 	// Opened directory
@@ -501,20 +502,23 @@ void CRemoteTreeView::CreateImageList()
 
 bool CRemoteTreeView::HasSubdirs(const CDirectoryListing& listing, const CFilterManager& filter)
 {
-	if (!listing.has_dirs())
+	if (!listing.has_dirs()) {
 		return false;
+	}
 
-	if (!filter.HasActiveFilters())
+	if (!filter.HasActiveFilters()) {
 		return true;
+	}
 
 	const wxString path = listing.path.GetPath();
-	for (unsigned int i = 0; i < listing.GetCount(); i++)
-	{
-		if (!listing[i].is_dir())
+	for (unsigned int i = 0; i < listing.GetCount(); ++i) {
+		if (!listing[i].is_dir()) {
 			continue;
+		}
 
-		if (filter.FilenameFiltered(listing[i].name, path, true, -1, false, 0, listing[i].time))
+		if (filter.FilenameFiltered(listing[i].name, path, true, -1, false, 0, listing[i].time)) {
 			continue;
+		}
 
 		return true;
 	}
@@ -530,13 +534,15 @@ void CRemoteTreeView::DisplayItem(wxTreeItemId parent, const CDirectoryListing& 
 
 	CFilterDialog filter;
 	for (unsigned int i = 0; i < listing.GetCount(); ++i) {
-		if (!listing[i].is_dir())
+		if (!listing[i].is_dir()) {
 			continue;
+		}
 
-		if (filter.FilenameFiltered(listing[i].name, path, true, -1, false, 0, listing[i].time))
+		if (filter.FilenameFiltered(listing[i].name, path, true, -1, false, 0, listing[i].time)) {
 			continue;
+		}
 
-		const wxString& name = listing[i].name;
+		std::wstring const& name = listing[i].name;
 		CServerPath subdir = listing.path;
 		subdir.AddSegment(name);
 
@@ -546,8 +552,9 @@ void CRemoteTreeView::DisplayItem(wxTreeItemId parent, const CDirectoryListing& 
 			wxTreeItemId child = AppendItem(parent, name, 0, 2, 0);
 			SetItemImages(child, false);
 
-			if (HasSubdirs(subListing, filter))
+			if (HasSubdirs(subListing, filter)) {
 				AppendItem(child, _T(""), -1, -1);
+			}
 		}
 		else {
 			wxTreeItemId child = AppendItem(parent, name, 1, 3, 0);
@@ -572,13 +579,15 @@ void CRemoteTreeView::RefreshItem(wxTreeItemId parent, const CDirectoryListing& 
 
 	wxString const path = listing.path.GetPath();
 
-	std::vector<wxString> dirs;
+	std::vector<std::wstring> dirs;
 	for (unsigned int i = 0; i < listing.GetCount(); ++i) {
-		if (!listing[i].is_dir())
+		if (!listing[i].is_dir()) {
 			continue;
+		}
 
-		if (!filter.FilenameFiltered(listing[i].name, path, true, -1, false, 0, listing[i].time))
+		if (!filter.FilenameFiltered(listing[i].name, path, true, -1, false, 0, listing[i].time)) {
 			dirs.push_back(listing[i].name);
+		}
 	}
 
 	auto const& sortFunc = CFileListCtrlSortBase::GetCmpFunction(m_nameSortMode);
@@ -588,7 +597,7 @@ void CRemoteTreeView::RefreshItem(wxTreeItemId parent, const CDirectoryListing& 
 	child = GetLastChild(parent);
 	auto iter = dirs.rbegin();
 	while (child && iter != dirs.rend()) {
-		int cmp = sortFunc(GetItemText(child), *iter);
+		int cmp = sortFunc(GetItemText(child).ToStdWstring(), *iter);
 
 		if (!cmp) {
 			CServerPath childPath = listing.path;
@@ -596,12 +605,14 @@ void CRemoteTreeView::RefreshItem(wxTreeItemId parent, const CDirectoryListing& 
 
 			CDirectoryListing subListing;
 			if (m_state.m_pEngine->CacheLookup(childPath, subListing) == FZ_REPLY_OK) {
-				if (!GetLastChild(child) && HasSubdirs(subListing, filter))
+				if (!GetLastChild(child) && HasSubdirs(subListing, filter)) {
 					AppendItem(child, _T(""), -1, -1);
+				}
 				SetItemImages(child, false);
 			}
-			else
+			else {
 				SetItemImages(child, true);
+			}
 
 			child = GetPrevSibling(child);
 			++iter;
@@ -685,15 +696,16 @@ void CRemoteTreeView::RefreshItem(wxTreeItemId parent, const CDirectoryListing& 
 
 void CRemoteTreeView::OnItemExpanding(wxTreeEvent& event)
 {
-	if (m_busy)
+	if (m_busy) {
 		return;
+	}
 
 	wxTreeItemId item = event.GetItem();
-	if (!item)
+	if (!item) {
 		return;
+	}
 
-	if (!ListExpand(item))
-	{
+	if (!ListExpand(item)) {
 		event.Veto();
 		return;
 	}
@@ -726,10 +738,12 @@ void CRemoteTreeView::SetItemImages(wxTreeItemId item, bool unknown)
 
 void CRemoteTreeView::OnSelectionChanged(wxTreeEvent& event)
 {
-	if (event.GetItem() != m_ExpandAfterList)
+	if (event.GetItem() != m_ExpandAfterList) {
 		m_ExpandAfterList = wxTreeItemId();
-	if (m_busy)
+	}
+	if (m_busy) {
 		return;
+	}
 
 	if (!m_state.IsRemoteIdle(true)) {
 		wxBell();
@@ -737,13 +751,15 @@ void CRemoteTreeView::OnSelectionChanged(wxTreeEvent& event)
 	}
 
 	wxTreeItemId item = event.GetItem();
-	if (!item)
+	if (!item) {
 		return;
+	}
 
 	const CServerPath path = GetPathFromItem(item);
 	wxASSERT(!path.empty());
-	if (path.empty())
+	if (path.empty()) {
 		return;
+	}
 
 	m_state.ChangeRemoteDir(path);
 }
@@ -759,16 +775,14 @@ CServerPath CRemoteTreeView::GetPathFromItem(const wxTreeItemId& item) const
 	std::list<wxString> segments;
 
 	wxTreeItemId i = item;
-	while (i != GetRootItem())
-	{
+	while (i != GetRootItem()) {
 		const CItemData* const pData = (const CItemData*)GetItemData(i);
-		if (pData)
-		{
+		if (pData) {
 			CServerPath path = pData->m_path;
-			for (std::list<wxString>::const_iterator iter = segments.begin(); iter != segments.end(); ++iter)
-			{
-				if (!path.AddSegment(*iter))
+			for (std::list<wxString>::const_iterator iter = segments.begin(); iter != segments.end(); ++iter) {
+				if (!path.AddSegment(iter->ToStdWstring())) {
 					return CServerPath();
+				}
 			}
 			return path;
 		}
@@ -793,27 +807,29 @@ void CRemoteTreeView::OnBeginDrag(wxTreeEvent& event)
 	}
 
 	const wxTreeItemId& item = event.GetItem();
-	if (!item)
+	if (!item) {
 		return;
+	}
 
 	CServerPath path = GetPathFromItem(item);
-	if (path.empty() || !path.HasParent())
+	if (path.empty() || !path.HasParent()) {
 		return;
+	}
 
 	const CServerPath& parent = path.GetParent();
 	const wxString& lastSegment = path.GetLastSegment();
-	if (lastSegment.empty())
+	if (lastSegment.empty()) {
 		return;
+	}
 
 	wxDataObjectComposite object;
 
-	CServer const* pServer = m_state.GetServer();
-	if (!pServer)
+	ServerWithCredentials server = m_state.GetServer(); // Make a copy as DoDragDrop later runs the event loop
+	if (!server) {
 		return;
-	CServer const server = *pServer;
+	}
 
-
-	CRemoteDataObject *pRemoteDataObject = new CRemoteDataObject(*pServer, parent);
+	CRemoteDataObject *pRemoteDataObject = new CRemoteDataObject(server, parent);
 	pRemoteDataObject->AddFile(lastSegment, true, -1, false);
 
 	pRemoteDataObject->Finalize();
@@ -836,7 +852,7 @@ void CRemoteTreeView::OnBeginDrag(wxTreeEvent& event)
 
 	CDragDropManager* pDragDropManager = CDragDropManager::Init();
 	pDragDropManager->pDragSource = this;
-	pDragDropManager->server = *pServer;
+	pDragDropManager->server = server;
 	pDragDropManager->remoteParent = parent;
 
 	wxDropSource source(this);
@@ -853,13 +869,13 @@ void CRemoteTreeView::OnBeginDrag(wxTreeEvent& event)
 #if FZ3_USESHELLEXT
 	if (ext) {
 		if (!pRemoteDataObject->DidSendData()) {
-			pServer = m_state.GetServer();
-			if (!pServer || !m_state.IsRemoteIdle() || *pServer != server) {
+			server = m_state.GetServer();
+			if (!server || !m_state.IsRemoteIdle() || server != server) {
 				wxBell();
 				return;
 			}
 
-			CLocalPath target(ext->GetTarget());
+			CLocalPath target(ext->GetTarget().ToStdWstring());
 			if (target.empty()) {
 				ext.reset(); // Release extension before the modal message box
 				wxMessageBoxEx(_("Could not determine the target of the Drag&Drop operation.\nEither the shell extension is not installed properly or you didn't drop the files into an Explorer window."));
@@ -875,53 +891,72 @@ void CRemoteTreeView::OnBeginDrag(wxTreeEvent& event)
 void CRemoteTreeView::OnContextMenu(wxTreeEvent& event)
 {
 	m_contextMenuItem = event.GetItem();
-	wxMenu* pMenu = wxXmlResource::Get()->LoadMenu(_T("ID_MENU_REMOTETREE"));
-	if (!pMenu)
-		return;
+
+	wxMenu menu;
+	auto item = new wxMenuItem(&menu, XRCID("ID_DOWNLOAD"), _("&Download"), _("Download selected directory"));
+	item->SetBitmap(wxArtProvider::GetBitmap(_T("ART_DOWNLOAD"), wxART_MENU));
+	menu.Append(item);
+    item = new wxMenuItem(&menu, XRCID("ID_ADDTOQUEUE"), _("&Add to queue"), _("Add selected directory to the transfer queue"));
+	item->SetBitmap(wxArtProvider::GetBitmap(_T("ART_DOWNLOADADD"), wxART_MENU));
+	menu.Append(item);
+
+    menu.AppendSeparator();
+    menu.Append(XRCID("ID_MKDIR"), _("&Create directory"), _("Create a new subdirectory in the current directory"));
+    menu.Append(XRCID("ID_MKDIR_CHGDIR"), _("Create director&y and enter it"), _("Create a new subdirectory in the current directory and change into it"));
+
+    menu.AppendSeparator();
+    menu.Append(XRCID("ID_DELETE"), _("D&elete"), _("Delete selected directory"));
+    menu.Append(XRCID("ID_RENAME"), _("&Rename"), _("Rename selected directory"));
+    menu.Append(XRCID("ID_GETURL"), _("C&opy URL(s) to clipboard"), _("Copy the URLs of the selected items to clipboard."));
+    menu.Append(XRCID("ID_GETURL_PASSWORD"), _("C&opy URL(s) with password to clipboard"), _("Copy the URLs of the selected items to clipboard, including password."));
+    menu.Append(XRCID("ID_CHMOD"), _("&File Attributes..."), _("Change the file permissions."));
 
 	const CServerPath& path = m_contextMenuItem ? GetPathFromItem(m_contextMenuItem) : CServerPath();
 	if (!m_state.IsRemoteIdle() || path.empty()) {
-		pMenu->Enable(XRCID("ID_DOWNLOAD"), false);
-		pMenu->Enable(XRCID("ID_ADDTOQUEUE"), false);
-		pMenu->Enable(XRCID("ID_MKDIR"), false);
-		pMenu->Enable(XRCID("ID_MKDIR_CHGDIR"), false);
-		pMenu->Enable(XRCID("ID_DELETE"), false);
-		pMenu->Enable(XRCID("ID_CHMOD"), false);
-		pMenu->Enable(XRCID("ID_RENAME"), false);
-		pMenu->Enable(XRCID("ID_GETURL"), false);
+		menu.Enable(XRCID("ID_DOWNLOAD"), false);
+		menu.Enable(XRCID("ID_ADDTOQUEUE"), false);
+		menu.Enable(XRCID("ID_MKDIR"), false);
+		menu.Enable(XRCID("ID_MKDIR_CHGDIR"), false);
+		menu.Enable(XRCID("ID_DELETE"), false);
+		menu.Enable(XRCID("ID_CHMOD"), false);
+		menu.Enable(XRCID("ID_RENAME"), false);
+		menu.Enable(XRCID("ID_GETURL"), false);
 	}
-	else if (!path.HasParent())
-		pMenu->Enable(XRCID("ID_RENAME"), false);
+	else if (!path.HasParent()) {
+		menu.Enable(XRCID("ID_RENAME"), false);
+	}
 
 	if (!m_state.GetLocalDir().IsWriteable()) {
-		pMenu->Enable(XRCID("ID_DOWNLOAD"), false);
-		pMenu->Enable(XRCID("ID_ADDTOQUEUE"), false);
+		menu.Enable(XRCID("ID_DOWNLOAD"), false);
+		menu.Enable(XRCID("ID_ADDTOQUEUE"), false);
 	}
 
-	pMenu->Delete(XRCID(wxGetKeyState(WXK_SHIFT) ? "ID_GETURL" : "ID_GETURL_PASSWORD"));
+	menu.Delete(XRCID(wxGetKeyState(WXK_SHIFT) ? "ID_GETURL" : "ID_GETURL_PASSWORD"));
 
-	PopupMenu(pMenu);
-	delete pMenu;
+	PopupMenu(&menu);
 }
 
 void CRemoteTreeView::OnMenuChmod(wxCommandEvent&)
 {
-	if (!m_state.IsRemoteIdle())
+	if (!m_state.IsRemoteIdle()) {
 		return;
+	}
 
-	if (!m_contextMenuItem)
+	if (!m_contextMenuItem) {
 		return;
+	}
 
 	const CServerPath& path = GetPathFromItem(m_contextMenuItem);
-	if (path.empty())
+	if (path.empty()) {
 		return;
+	}
 
 	const bool hasParent = path.HasParent();
 
 	CChmodDialog* pChmodDlg = new CChmodDialog;
 
 	// Get current permissions of directory
-	const wxString& name = GetItemText(m_contextMenuItem);
+	std::wstring const name = GetItemText(m_contextMenuItem).ToStdWstring();
 	char permissions[9] = {0};
 	bool cached = false;
 
@@ -934,8 +969,9 @@ void CRemoteTreeView::OnMenuChmod(wxCommandEvent&)
 		cached = m_state.m_pEngine->CacheLookup(parentPath, listing) == FZ_REPLY_OK;
 		if (cached) {
 			for (unsigned int i = 0; i < listing.GetCount(); ++i) {
-				if (listing[i].name != name)
+				if (listing[i].name != name) {
 					continue;
+				}
 
 				pChmodDlg->ConvertPermissions(*listing[i].permissions, permissions);
 			}
@@ -967,20 +1003,23 @@ void CRemoteTreeView::OnMenuChmod(wxCommandEvent&)
 	if (cached) { // Implies hasParent
 		// Change directory permissions
 		if (!applyType || applyType == 2) {
-			wxString newPerms = pChmodDlg->GetPermissions(permissions, true);
+			std::wstring const newPerms = pChmodDlg->GetPermissions(permissions, true).ToStdWstring();
 
 			m_state.m_pCommandQueue->ProcessCommand(new CChmodCommand(path.GetParent(), name, newPerms));
 		}
 
-		if (pChmodDlg->Recursive())
+		if (pChmodDlg->Recursive()) {
 			// Start recursion
-			root.add_dir_to_visit(path, _T(""), CLocalPath());
+			root.add_dir_to_visit(path, std::wstring(), CLocalPath());
+		}
 	}
 	else {
-		if (hasParent)
+		if (hasParent) {
 			root.add_dir_to_visit_restricted(path.GetParent(), name, pChmodDlg->Recursive());
-		else
-			root.add_dir_to_visit_restricted(path, _T(""), pChmodDlg->Recursive());
+		}
+		else {
+			root.add_dir_to_visit_restricted(path, std::wstring(), pChmodDlg->Recursive());
+		}
 	}
 
 	if (!cached || pChmodDlg->Recursive()) {
@@ -1013,29 +1052,33 @@ void CRemoteTreeView::OnMenuDownload(wxCommandEvent& event)
 		return;
 	}
 
-	if (!m_state.IsRemoteIdle())
+	if (!m_state.IsRemoteIdle()) {
 		return;
+	}
 
-	if (!m_contextMenuItem)
+	if (!m_contextMenuItem) {
 		return;
+	}
 
 	const CServerPath& path = GetPathFromItem(m_contextMenuItem);
-	if (path.empty())
+	if (path.empty()) {
 		return;
+	}
 
-	const wxString& name = GetItemText(m_contextMenuItem);
+	std::wstring const name = GetItemText(m_contextMenuItem).ToStdWstring();
 
 	localDir.AddSegment(CQueueView::ReplaceInvalidCharacters(name));
 
 	recursion_root root(path, true);
-	root.add_dir_to_visit(path, _T(""), localDir);
+	root.add_dir_to_visit(path, std::wstring(), localDir);
 	CRemoteRecursiveOperation* pRecursiveOperation = m_state.GetRemoteRecursiveOperation();
 	pRecursiveOperation->AddRecursionRoot(std::move(root));
 
 	CServerPath currentPath;
 	const wxTreeItemId selected = GetSelection();
-	if (selected)
+	if (selected) {
 		currentPath = GetPathFromItem(selected);
+	}
 
 	const bool addOnly = event.GetId() == XRCID("ID_ADDTOQUEUE");
 	CFilterManager filter;
@@ -1044,49 +1087,66 @@ void CRemoteTreeView::OnMenuDownload(wxCommandEvent& event)
 
 void CRemoteTreeView::OnMenuDelete(wxCommandEvent&)
 {
-	if (!m_state.IsRemoteIdle())
+	if (!m_state.IsRemoteIdle()) {
 		return;
+	}
 
-	if (!m_contextMenuItem)
+	if (!m_contextMenuItem) {
 		return;
+	}
 
 	CServerPath const& pathToDelete = GetPathFromItem(m_contextMenuItem);
-	if (pathToDelete.empty())
+	if (pathToDelete.empty()) {
 		return;
+	}
 
-	if (wxMessageBoxEx(_("Really delete all selected files and/or directories from the server?"), _("Confirmation needed"), wxICON_QUESTION | wxYES_NO, this) != wxYES)
+	if (wxMessageBoxEx(_("Really delete all selected files and/or directories from the server?"), _("Confirmation needed"), wxICON_QUESTION | wxYES_NO, this) != wxYES) {
 		return;
-
-	const bool hasParent = pathToDelete.HasParent();
-
-	CRemoteRecursiveOperation* pRecursiveOperation = m_state.GetRemoteRecursiveOperation();
-
-	recursion_root root;
-	CServerPath startDir;
-	if (hasParent) {
-		const wxString& name = GetItemText(m_contextMenuItem);
-		startDir = pathToDelete.GetParent();
-		root = recursion_root(startDir, !hasParent);
-		root.add_dir_to_visit(startDir, name);
 	}
-	else {
-		startDir = pathToDelete;
-		root = recursion_root(startDir, !hasParent);
-		root.add_dir_to_visit(startDir, _T(""));
-	}
-	pRecursiveOperation->AddRecursionRoot(std::move(root));
 
-	CServerPath currentPath;
-	const wxTreeItemId selected = GetSelection();
-	if (selected)
-		currentPath = GetPathFromItem(selected);
-	if (!currentPath.empty() && (pathToDelete == currentPath || pathToDelete.IsParentOf(currentPath, false))) {
-		currentPath = startDir;
-		m_state.ChangeRemoteDir(startDir);
-	}
+	bool const hasParent = pathToDelete.HasParent();
 
 	CFilterManager filter;
-	pRecursiveOperation->StartRecursiveOperation(CRecursiveOperation::recursive_delete, filter.GetActiveFilters(), currentPath);
+	if (CServer::ProtocolHasFeature(m_state.GetServer().server.GetProtocol(), ProtocolFeature::RecursiveDelete) && !filter.HasActiveRemoteFilters()) {
+		if (hasParent) {
+			std::wstring const name = GetItemText(m_contextMenuItem).ToStdWstring();
+			m_state.m_pCommandQueue->ProcessCommand(new CRemoveDirCommand(pathToDelete.GetParent(), name));
+		}
+		else {
+			m_state.m_pCommandQueue->ProcessCommand(new CRemoveDirCommand(pathToDelete, std::wstring()));
+		}
+	}
+	else {
+
+		CRemoteRecursiveOperation* pRecursiveOperation = m_state.GetRemoteRecursiveOperation();
+
+		recursion_root root;
+		CServerPath startDir;
+		if (hasParent) {
+			std::wstring const name = GetItemText(m_contextMenuItem).ToStdWstring();
+			startDir = pathToDelete.GetParent();
+			root = recursion_root(startDir, !hasParent);
+			root.add_dir_to_visit(startDir, name);
+		}
+		else {
+			startDir = pathToDelete;
+			root = recursion_root(startDir, !hasParent);
+			root.add_dir_to_visit(startDir, std::wstring());
+		}
+		pRecursiveOperation->AddRecursionRoot(std::move(root));
+
+		CServerPath currentPath;
+		const wxTreeItemId selected = GetSelection();
+		if (selected) {
+			currentPath = GetPathFromItem(selected);
+		}
+		if (!currentPath.empty() && (pathToDelete == currentPath || pathToDelete.IsParentOf(currentPath, false))) {
+			currentPath = startDir;
+			m_state.ChangeRemoteDir(startDir);
+		}
+
+		pRecursiveOperation->StartRecursiveOperation(CRecursiveOperation::recursive_delete, filter.GetActiveFilters(), currentPath);
+	}
 }
 
 void CRemoteTreeView::OnMenuRename(wxCommandEvent&)
@@ -1147,8 +1207,8 @@ void CRemoteTreeView::OnEndLabelEdit(wxTreeEvent& event)
 	CServerPath old_path = GetPathFromItem(event.GetItem());
 	CServerPath parent = old_path.GetParent();
 
-	const wxString& oldName = GetItemText(event.GetItem());
-	const wxString& newName = event.GetLabel();
+	std::wstring const oldName = GetItemText(event.GetItem()).ToStdWstring();
+	std::wstring const newName = event.GetLabel().ToStdWstring();
 	if (oldName == newName) {
 		event.Veto();
 		return;
@@ -1159,10 +1219,12 @@ void CRemoteTreeView::OnEndLabelEdit(wxTreeEvent& event)
 
 	CServerPath currentPath;
 	const wxTreeItemId selected = GetSelection();
-	if (selected)
+	if (selected) {
 		currentPath = GetPathFromItem(selected);
-	if (currentPath.empty())
+	}
+	if (currentPath.empty()) {
 		return;
+	}
 
 	if (currentPath == old_path || currentPath.IsSubdirOf(old_path, false)) {
 		// Previously selected path was below renamed one, list the new one
@@ -1178,12 +1240,14 @@ void CRemoteTreeView::OnEndLabelEdit(wxTreeEvent& event)
 		}
 		currentPath = parent;
 		currentPath.AddSegment(newName);
-		for (std::list<wxString>::const_iterator iter = subdirs.begin(); iter != subdirs.end(); ++iter)
-			currentPath.AddSegment(*iter);
+		for (std::list<wxString>::const_iterator iter = subdirs.begin(); iter != subdirs.end(); ++iter) {
+			currentPath.AddSegment(iter->ToStdWstring());
+		}
 		m_state.ChangeRemoteDir(currentPath);
 	}
-	else if (currentPath != parent)
+	else if (currentPath != parent) {
 		m_state.ChangeRemoteDir(currentPath);
+	}
 }
 
 
@@ -1240,7 +1304,7 @@ CServerPath CRemoteTreeView::MenuMkdir()
 	// Append a long segment which does (most likely) not exist in the path and
 	// replace it with "New directory" later. This way we get the exact position of
 	// "New directory" and can preselect it in the dialog.
-	wxString tmpName = _T("25CF809E56B343b5A12D1F0466E3B37A49A9087FDCF8412AA9AF8D1E849D01CF");
+	std::wstring tmpName = _T("25CF809E56B343b5A12D1F0466E3B37A49A9087FDCF8412AA9AF8D1E849D01CF");
 	if (newPath.AddSegment(tmpName)) {
 		wxString pathName = newPath.GetPath();
 		int pos = pathName.Find(tmpName);
@@ -1255,7 +1319,7 @@ CServerPath CRemoteTreeView::MenuMkdir()
 		return CServerPath();
 
 	newPath = path;
-	if (!newPath.ChangePath(dlg.GetValue())) {
+	if (!newPath.ChangePath(dlg.GetValue().ToStdWstring())) {
 		wxBell();
 		return CServerPath();
 	}
@@ -1375,17 +1439,18 @@ void CRemoteTreeView::ApplyFilters(bool resort)
 
 void CRemoteTreeView::OnMenuGeturl(wxCommandEvent& event)
 {
-	if (!m_contextMenuItem)
+	if (!m_contextMenuItem) {
 		return;
+	}
 
-	const CServerPath& path = GetPathFromItem(m_contextMenuItem);
+	CServerPath const& path = GetPathFromItem(m_contextMenuItem);
 	if (path.empty()) {
 		wxBell();
 		return;
 	}
 
-	const CServer *pServer = m_state.GetServer();
-	if (!pServer) {
+	ServerWithCredentials const& server = m_state.GetServer();
+	if (!server) {
 		wxBell();
 		return;
 	}
@@ -1395,9 +1460,9 @@ void CRemoteTreeView::OnMenuGeturl(wxCommandEvent& event)
 		return;
 	}
 
-	wxString url = pServer->Format((event.GetId() == XRCID("ID_GETURL_PASSWORD")) ? ServerFormat::url_with_password : ServerFormat::url);
+	wxString url = server.Format((event.GetId() == XRCID("ID_GETURL_PASSWORD")) ? ServerFormat::url_with_password : ServerFormat::url);
 
-	wxString const pathPart = url_encode(path.GetPath().ToStdWstring(), true);
+	std::wstring const pathPart = fz::percent_encode_w(path.GetPath(), true);
 	if (!pathPart.empty() && pathPart[0] != '/') {
 		url += '/';
 	}

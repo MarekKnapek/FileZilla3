@@ -1,9 +1,9 @@
-#ifndef __FILEEXISTSDLG_H__
-#define __FILEEXISTSDLG_H__
+#ifndef FILEZILLA_INTERFACE_FILEEXISTSDLG_HEADER
+#define FILEZILLA_INTERFACE_FILEEXISTSDLG_HEADER
 
 #include "dialogex.h"
 
-class CFileExistsDlg: public wxDialogEx
+class CFileExistsDlg final : public wxDialogEx
 {
 	DECLARE_EVENT_TABLE()
 
@@ -37,4 +37,4 @@ protected:
 	bool m_queueOnly{};
 };
 
-#endif //__FILEEXISTSDLG_H__
+#endif

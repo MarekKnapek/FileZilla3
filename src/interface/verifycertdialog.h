@@ -1,28 +1,54 @@
-#ifndef __VERIFYCERTDIALOG_H__
-#define __VERIFYCERTDIALOG_H__
+#ifndef FILEZILLA_INTERFACE_VERIFYCERTDIALOG_HEADER
+#define FILEZILLA_INTERFACE_VERIFYCERTDIALOG_HEADER
 
 #include "xmlfunctions.h"
+
+#include <set>
+
+class CertStore final
+{
+public:
+	CertStore();
+
+	bool IsTrusted(CCertificateNotification const& notification);
+	void SetTrusted(CCertificateNotification const& notification, bool permanent, bool trustAllHostnames);
+
+	void SetInsecure(std::wstring const& host, unsigned int port, bool permanent);
+
+	bool IsInsecure(std::wstring const& host, unsigned int port, bool permanentOnly = false);
+
+	bool HasCertificate(std::wstring const& host, unsigned int port);
+
+private:
+	struct t_certData {
+		std::wstring host;
+		bool trustSans{};
+		unsigned int port{};
+		std::vector<uint8_t> data;
+	};
+
+	bool IsTrusted(std::wstring const& host, unsigned int port, std::vector<uint8_t> const& data, bool permanentOnly, bool allowSans);
+	bool DoIsTrusted(std::wstring const& host, unsigned int port, std::vector<uint8_t> const& data, std::list<t_certData> const& trustedCerts, bool allowSans);
+
+	void LoadTrustedCerts();
+
+	std::list<t_certData> trustedCerts_;
+	std::list<t_certData> sessionTrustedCerts_;
+	std::set<std::tuple<std::wstring, unsigned int>> insecureHosts_;
+	std::set<std::tuple<std::wstring, unsigned int>> sessionInsecureHosts_;
+
+	CXmlFile m_xmlFile;
+};
 
 class wxDialogEx;
 class CVerifyCertDialog final : protected wxEvtHandler
 {
 public:
-	CVerifyCertDialog();
-	virtual ~CVerifyCertDialog();
+	CVerifyCertDialog(CertStore & certStore);
 
-	bool IsTrusted(CCertificateNotification const& notification);
 	void ShowVerificationDialog(CCertificateNotification& notification, bool displayOnly = false);
 
 private:
-	struct t_certData {
-		wxString host;
-		int port{};
-		unsigned char* data{};
-		unsigned int len{};
-	};
-
-	bool IsTrusted(const wxString& host, int port, const unsigned char* data, unsigned int len, bool permanentOnly);
-	bool DoIsTrusted(const wxString& host, int port, const unsigned char* data, unsigned int len, std::list<t_certData> const& trustedCerts);
 
 	bool DisplayAlgorithm(int controlId, wxString name, bool insecure);
 
@@ -33,18 +59,6 @@ private:
 
 	wxString DecodeValue(const wxString& value);
 
-	wxString ConvertHexToString(const unsigned char* data, unsigned int len);
-	unsigned char* ConvertStringToHex(const wxString& str, unsigned int &len);
-
-	void SetPermanentlyTrusted(CCertificateNotification const& notification);
-
-	void LoadTrustedCerts();
-
-	std::list<t_certData> m_trustedCerts;
-	std::list<t_certData> m_sessionTrustedCerts;
-
-	CXmlFile m_xmlFile;
-
 	std::vector<CCertificate> m_certificates;
 	wxDialogEx* m_pDlg{};
 	wxSizer* m_pSubjectSizer{};
@@ -52,6 +66,10 @@ private:
 	int line_height_{};
 
 	void OnCertificateChoice(wxCommandEvent& event);
+
+	CertStore & certStore_;
 };
 
-#endif //__VERIFYCERTDIALOG_H__
+void ConfirmInsecureConection(CertStore & certStore, CInsecureFTPNotification & notification);
+
+#endif

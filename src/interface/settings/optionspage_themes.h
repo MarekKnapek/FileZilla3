@@ -1,17 +1,18 @@
-#ifndef __OPTIONSPAGE_THEMES_H__
-#define __OPTIONSPAGE_THEMES_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_THEMES_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_THEMES_HEADER
 
-class COptionsPageThemes : public COptionsPage
+class COptionsPageThemes final : public COptionsPage
 {
 public:
-	virtual ~COptionsPageThemes();
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_THEMES"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
-	virtual bool Validate();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_THEMES"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
+	virtual bool Validate() override;
+
+	virtual bool CreatePage(COptions* pOptions, CSettingsDialog* pOwner, wxWindow* parent, wxSize& maxSize);
 
 protected:
-	bool DisplayTheme(const wxString& theme);
+	bool DisplayTheme(std::wstring const& theme);
 
 	virtual bool OnDisplayedFirstTime();
 
@@ -19,4 +20,4 @@ protected:
 	void OnThemeChange(wxCommandEvent& event);
 };
 
-#endif //__OPTIONSPAGE_THEMES_H__
+#endif

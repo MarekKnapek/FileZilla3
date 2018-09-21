@@ -1,4 +1,3 @@
-#include <wx/defs.h>
 #include <libfilezilla/libfilezilla.hpp>
 #ifdef FZ_WINDOWS
   #include <libfilezilla/private/windows.hpp>
@@ -17,6 +16,7 @@
   #include <sys/socket.h>
   #include <netdb.h>
   #include <fcntl.h>
+  #include <unistd.h>
   #include <arpa/inet.h>
   #include <netinet/in.h>
   #include <netinet/tcp.h>
@@ -25,6 +25,8 @@
   #endif
   #undef mutex
 #endif
+
+#include <string.h>
 
 // Fixups needed on FreeBSD
 #if !defined(EAI_ADDRFAMILY) && defined(EAI_FAMILY)
@@ -35,16 +37,6 @@
 #define AI_NUMERICSERV 0
 #endif
 
-// Union for strict aliasing-safe casting between
-// the different address types
-union sockaddr_u
-{
-	struct sockaddr_storage storage;
-	struct sockaddr sockaddr;
-	struct sockaddr_in in4;
-	struct sockaddr_in6 in6;
-};
-
 #define WAIT_CONNECT 0x01
 #define WAIT_READ	 0x02
 #define WAIT_WRITE	 0x04
@@ -52,67 +44,96 @@ union sockaddr_u
 #define WAIT_CLOSE	 0x10
 #define WAIT_EVENTCOUNT 5
 
-class CSocketThread;
+namespace fz {
 
 namespace {
-static std::vector<CSocketThread*> waiting_socket_threads;
-static fz::mutex waiting_socket_threads_mutex{ false };
+// Union for strict aliasing-safe casting between
+// the different address types
+union sockaddr_u
+{
+	sockaddr_storage storage;
+	sockaddr sockaddr_;
+	sockaddr_in in4;
+	sockaddr_in6 in6;
+};
 }
 
-void RemoveSocketEvents(fz::event_handler * handler, CSocketEventSource const* const source)
+void remove_socket_events(event_handler * handler, socket_event_source const* const source)
 {
-	auto socketEventFilter = [&](fz::event_loop::Events::value_type const& ev) -> bool {
+	auto socket_event_filter = [&](event_loop::Events::value_type const& ev) -> bool {
 		if (ev.first != handler) {
 			return false;
 		}
-		else if (ev.second->derived_type() == CSocketEvent::type()) {
-			return std::get<0>(static_cast<CSocketEvent const&>(*ev.second).v_) == source;
+		else if (ev.second->derived_type() == socket_event::type()) {
+			return std::get<0>(static_cast<socket_event const&>(*ev.second).v_) == source;
 		}
-		else if (ev.second->derived_type() == CHostAddressEvent::type()) {
-			return std::get<0>(static_cast<CHostAddressEvent const&>(*ev.second).v_) == source;
+		else if (ev.second->derived_type() == hostaddress_event::type()) {
+			return std::get<0>(static_cast<hostaddress_event const&>(*ev.second).v_) == source;
 		}
 		return false;
 	};
 
-	handler->event_loop_.filter_events(socketEventFilter);
+	handler->event_loop_.filter_events(socket_event_filter);
 }
 
-void ChangeSocketEventHandler(fz::event_handler * oldHandler, fz::event_handler * newHandler, CSocketEventSource const* const source)
+void change_socket_event_handler(event_handler * old_handler, event_handler * new_handler, socket_event_source const* const source)
 {
-	if (!oldHandler)
-		return;
-	if (oldHandler == newHandler) {
+	if (!old_handler) {
 		return;
 	}
 
-	if (!newHandler) {
-		RemoveSocketEvents(oldHandler, source);
+	if (old_handler == new_handler) {
+		return;
+	}
+
+	if (!new_handler) {
+		remove_socket_events(old_handler, source);
 	}
 	else {
-		auto socketEventFilter = [&](fz::event_loop::Events::value_type & ev) -> bool {
-			if (ev.first == oldHandler) {
-				if (ev.second->derived_type() == CSocketEvent::type()) {
-					if (std::get<0>(static_cast<CSocketEvent const&>(*ev.second).v_) == source) {
-						ev.first = newHandler;
+		auto socket_event_filter = [&](event_loop::Events::value_type & ev) -> bool {
+			if (ev.first == old_handler) {
+				if (ev.second->derived_type() == socket_event::type()) {
+					if (std::get<0>(static_cast<socket_event const&>(*ev.second).v_) == source) {
+						ev.first = new_handler;
 					}
 				}
-				else if (ev.second->derived_type() == CHostAddressEvent::type()) {
-					if (std::get<0>(static_cast<CHostAddressEvent const&>(*ev.second).v_) == source) {
-						ev.first = newHandler;
+				else if (ev.second->derived_type() == hostaddress_event::type()) {
+					if (std::get<0>(static_cast<hostaddress_event const&>(*ev.second).v_) == source) {
+						ev.first = new_handler;
 					}
 				}
 			}
 			return false;
 		};
 
-		oldHandler->event_loop_.filter_events(socketEventFilter);
+		old_handler->event_loop_.filter_events(socket_event_filter);
 	}
 }
 
 namespace {
-#ifdef FZ_WINDOWS
-static int ConvertMSWErrorCode(int error)
+bool has_pending_event(event_handler * handler, socket_event_source const* const source, socket_event_flag event)
 {
+	bool ret = false;
+
+	auto socket_event_filter = [&](event_loop::Events::value_type const& ev) -> bool {
+		if (ev.first == handler && ev.second->derived_type() == socket_event::type()) {
+			auto const& socket_ev = static_cast<socket_event const&>(*ev.second).v_;
+			if (std::get<0>(socket_ev) == source && std::get<1>(socket_ev) == event) {
+				ret = true;
+			}
+		}
+		return false;
+	};
+
+	handler->event_loop_.filter_events(socket_event_filter);
+
+	return ret;
+}
+
+#ifdef FZ_WINDOWS
+static int convert_msw_error_code(int error)
+{
+	// Takes an MSW socket error and converts it into an equivalent POSIX error code.
 	switch (error)
 	{
 	case WSAECONNREFUSED:
@@ -160,179 +181,246 @@ static int ConvertMSWErrorCode(int error)
 	}
 }
 
-int GetLastSocketError()
+int last_socket_error()
 {
-	return ConvertMSWErrorCode(WSAGetLastError());
+	return convert_msw_error_code(WSAGetLastError());
 }
 #else
-inline int GetLastSocketError() { return errno; }
+inline int last_socket_error() { return errno; }
 #endif
 
-#ifdef ERRORCODETEST
-class CErrorCodeTest
+int set_nonblocking(int fd)
 {
-public:
-	CErrorCodeTest()
-	{
-		int errors[] = {
-			0
-		};
-		for (int i = 0; errors[i]; ++i) {
+	// Set socket to non-blocking.
 #ifdef FZ_WINDOWS
-			int code = ConvertMSWErrorCode(errors[i]);
-#else
-			int code = errors[i];
-#endif
-			if (CSocket::GetErrorDescription(code).Len() < 15)
-				wxMessageBoxEx(CSocket::GetErrorDescription(code));
-		}
-
+	unsigned long nonblock = 1;
+	int res = ioctlsocket(fd, FIONBIO, &nonblock);
+	if (!res) {
+		return 0;
 	}
-};
+	else {
+		return convert_msw_error_code(WSAGetLastError());
+	}
+#else
+	int flags = fcntl(fd, F_GETFL);
+	if (flags == -1) {
+		return errno;
+	}
+	int res = fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+	if (res == -1) {
+		return errno;
+	}
+	return 0;
 #endif
 }
 
-class CSocketThread final
+int do_set_flags(int fd, int flags, int flags_mask, duration const& keepalive_interval)
 {
-	friend class CSocket;
+	if (flags_mask & socket::flag_nodelay) {
+		const int value = (flags & socket::flag_nodelay) ? 1 : 0;
+		int res = setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, (const char*)&value, sizeof(value));
+		if (res != 0) {
+			return last_socket_error();
+		}
+	}
+	if (flags_mask & socket::flag_keepalive) {
+#if FZ_WINDOWS
+		tcp_keepalive v{};
+		v.onoff = (flags & socket::flag_keepalive) ? 1 : 0;
+		v.keepalivetime = static_cast<ULONG>(keepalive_interval.get_milliseconds());
+		v.keepaliveinterval = 1000;
+		DWORD tmp{};
+		int res = WSAIoctl(fd, SIO_KEEPALIVE_VALS, &v, sizeof(v), nullptr, 0, &tmp, nullptr, nullptr);
+		if (res != 0) {
+			return last_socket_error();
+		}
+#else
+		const int value = (flags & socket::flag_keepalive) ? 1 : 0;
+		int res = setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, (const char*)&value, sizeof(value));
+		if (res != 0) {
+			return last_socket_error();
+		}
+#ifdef TCP_KEEPIDLE
+		int const idle = keepalive_interval.get_seconds();
+		res = setsockopt(fd, IPPROTO_TCP, TCP_KEEPINTVL, (const char*)&idle, sizeof(idle));
+		if (res != 0) {
+			return last_socket_error();
+		}
+#endif
+#endif
+	}
+
+	return 0;
+}
+
+int do_set_buffer_sizes(int fd, int size_read, int size_write)
+{
+	int ret = 0;
+	if (size_read != -1) {
+		int res = setsockopt(fd, SOL_SOCKET, SO_RCVBUF, (const char*)&size_read, sizeof(size_read));
+		if (res != 0) {
+			ret = last_socket_error();
+		}
+	}
+
+	if (size_write != -1) {
+		int res = setsockopt(fd, SOL_SOCKET, SO_SNDBUF, (const char*)&size_write, sizeof(size_write));
+		if (res != 0) {
+			ret = last_socket_error();
+		}
+	}
+
+	return ret;
+}
+
+}
+
+class socket_thread final
+{
+	friend class socket_base;
+	friend class socket;
+	friend class listen_socket;
 public:
-	CSocketThread()
-		: m_sync(false)
+	socket_thread()
+		: mutex_(false)
 	{
 #ifdef FZ_WINDOWS
-		m_sync_event = WSA_INVALID_EVENT;
+		sync_event_ = WSA_INVALID_EVENT;
 #else
-		m_pipe[0] = -1;
-		m_pipe[1] = -1;
+		pipe_[0] = -1;
+		pipe_[1] = -1;
 #endif
 		for (int i = 0; i < WAIT_EVENTCOUNT; ++i) {
-			m_triggered_errors[i] = 0;
+			triggered_errors_[i] = 0;
 		}
 	}
 
-	~CSocketThread()
+	~socket_thread()
 	{
 		thread_.join();
 #ifdef FZ_WINDOWS
-		if (m_sync_event != WSA_INVALID_EVENT)
-			WSACloseEvent(m_sync_event);
+		if (sync_event_ != WSA_INVALID_EVENT) {
+			WSACloseEvent(sync_event_);
+		}
 #else
-		if (m_pipe[0] != -1)
-			close(m_pipe[0]);
-		if (m_pipe[1] != -1)
-			close(m_pipe[1]);
+		if (pipe_[0] != -1) {
+			close(pipe_[0]);
+		}
+		if (pipe_[1] != -1) {
+			close(pipe_[1]);
+		}
 #endif
 	}
 
-	void SetSocket(CSocket* pSocket)
+	void set_socket(socket_base* pSocket)
 	{
-		fz::scoped_lock l(m_sync);
-		SetSocket(pSocket, l);
+		scoped_lock l(mutex_);
+		set_socket(pSocket, l);
 	}
 
-	void SetSocket(CSocket* pSocket, fz::scoped_lock const&)
+	void set_socket(socket_base* pSocket, scoped_lock const&)
 	{
-		m_pSocket = pSocket;
+		socket_ = pSocket;
 
-		m_host.clear();
-		m_port.clear();
+		host_.clear();
+		port_.clear();
 
-		m_waiting = 0;
+		waiting_ = 0;
 	}
 
-	int Connect(std::string const& bind)
+	int connect(std::string const& bind, std::string const& host, unsigned int port)
 	{
-		assert(m_pSocket);
-		if (!m_pSocket) {
+		assert(socket_);
+		if (!socket_) {
 			return EINVAL;
 		}
 
-		m_host = fz::to_utf8(m_pSocket->m_host);
-		if (m_host.empty()) {
+		host_ = host;
+		if (host_.empty()) {
 			return EINVAL;
 		}
 
-		m_bind = bind;
+		bind_ = bind;
 
-		// Connect method of CSocket ensures port is in range
-		char tmp[7];
-		sprintf(tmp, "%u", m_pSocket->m_port);
-		tmp[5] = 0;
-		m_port = tmp;
+		// Connect method of socket ensures port is in range
+		port_ = sprintf("%u", port);
 
-		Start();
+		start();
 
 		return 0;
 	}
 
-	int Start()
+	int start()
 	{
-		if (m_started) {
-			fz::scoped_lock l(m_sync);
-			assert(m_threadwait);
-			m_waiting = 0;
-			WakeupThread(l);
+		if (started_) {
+			scoped_lock l(mutex_);
+			assert(threadwait_);
+			waiting_ = 0;
+			wakeup_thread(l);
 			return 0;
 		}
-		m_started = true;
+		started_ = true;
 #ifdef FZ_WINDOWS
-		if (m_sync_event == WSA_INVALID_EVENT)
-			m_sync_event = WSACreateEvent();
-		if (m_sync_event == WSA_INVALID_EVENT)
+		if (sync_event_ == WSA_INVALID_EVENT) {
+			sync_event_ = WSACreateEvent();
+		}
+		if (sync_event_ == WSA_INVALID_EVENT) {
 			return 1;
+		}
 #else
-		if (m_pipe[0] == -1) {
-			if (pipe(m_pipe))
+		if (pipe_[0] == -1) {
+			if (pipe(pipe_)) {
 				return errno;
+			}
 		}
 #endif
 
-		thread_ = m_pSocket->thread_pool_.spawn([this]() { entry(); });
+		thread_ = socket_->thread_pool_.spawn([this]() { entry(); });
 
 		return thread_ ? 0 : 1;
 	}
 
 	// Cancels select or idle wait
-	void WakeupThread()
+	void wakeup_thread()
 	{
-		fz::scoped_lock l(m_sync);
-		WakeupThread(l);
+		scoped_lock l(mutex_);
+		wakeup_thread(l);
 	}
 
-	void WakeupThread(fz::scoped_lock & l)
+	void wakeup_thread(scoped_lock & l)
 	{
-		if (!m_started || m_finished) {
+		if (!started_ || finished_) {
 			return;
 		}
 
-		if (m_threadwait) {
-			m_threadwait = false;
-			m_condition.signal(l);
+		if (threadwait_) {
+			threadwait_ = false;
+			condition_.signal(l);
 			return;
 		}
 
 #ifdef FZ_WINDOWS
-		WSASetEvent(m_sync_event);
+		WSASetEvent(sync_event_);
 #else
 		char tmp = 0;
 
 		int ret;
 		do {
-			ret = write(m_pipe[1], &tmp, 1);
+			ret = write(pipe_[1], &tmp, 1);
 		} while (ret == -1 && errno == EINTR);
 #endif
 	}
 
 protected:
-	static int CreateSocketFd(addrinfo const& addr)
+	static int create_socket_fd(addrinfo const& addr)
 	{
 		int fd;
 #if defined(SOCK_CLOEXEC) && !defined(FZ_WINDOWS)
-		fd = socket(addr.ai_family, addr.ai_socktype | SOCK_CLOEXEC, addr.ai_protocol);
+		fd = ::socket(addr.ai_family, addr.ai_socktype | SOCK_CLOEXEC, addr.ai_protocol);
 		if (fd == -1 && errno == EINVAL)
 #endif
 		{
-			fd = socket(addr.ai_family, addr.ai_socktype, addr.ai_protocol);
+			fd = ::socket(addr.ai_family, addr.ai_socktype, addr.ai_protocol);
 		}
 
 		if (fd != -1) {
@@ -341,13 +429,13 @@ protected:
 			const int value = 1;
 			setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &value, sizeof(int));
 #endif
-			CSocket::SetNonblocking(fd);
+			set_nonblocking(fd);
 		}
 
 		return fd;
 	}
 
-	static void CloseSocketFd(int& fd)
+	static void close_socket_fd(int& fd)
 	{
 		if (fd != -1) {
 	#ifdef FZ_WINDOWS
@@ -359,37 +447,39 @@ protected:
 		}
 	}
 
-	int TryConnectHost(addrinfo & addr, sockaddr_u const& bindAddr, fz::scoped_lock & l)
+	int try_connect_host(addrinfo & addr, sockaddr_u const& bindAddr, scoped_lock & l)
 	{
-		if (m_pSocket->m_pEvtHandler) {
-			m_pSocket->m_pEvtHandler->send_event<CHostAddressEvent>(m_pSocket, CSocket::AddressToString(addr.ai_addr, addr.ai_addrlen));
+		if (socket_->evt_handler_) {
+			socket_->evt_handler_->send_event<hostaddress_event>(socket_, socket::address_to_string(addr.ai_addr, addr.ai_addrlen));
 		}
 
-		int fd = CreateSocketFd(addr);
+		int fd = create_socket_fd(addr);
 		if (fd == -1) {
-			if (m_pSocket->m_pEvtHandler) {
-				m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, addr.ai_next ? SocketEventType::connection_next : SocketEventType::connection, GetLastSocketError());
+			if (socket_->evt_handler_) {
+				socket_->evt_handler_->send_event<socket_event>(socket_, addr.ai_next ? socket_event_flag::connection_next : socket_event_flag::connection, last_socket_error());
 			}
 
 			return 0;
 		}
 
-		if (bindAddr.sockaddr.sa_family != AF_UNSPEC && bindAddr.sockaddr.sa_family == addr.ai_family) {
-			(void)bind(fd, &bindAddr.sockaddr, sizeof(bindAddr));
+		if (bindAddr.sockaddr_.sa_family != AF_UNSPEC && bindAddr.sockaddr_.sa_family == addr.ai_family) {
+			(void)bind(fd, &bindAddr.sockaddr_, sizeof(bindAddr));
 		}
 
-		CSocket::DoSetFlags(fd, m_pSocket->m_flags, m_pSocket->m_flags, m_pSocket->m_keepalive_interval);
-		CSocket::DoSetBufferSizes(fd, m_pSocket->m_buffer_sizes[0], m_pSocket->m_buffer_sizes[1]);
+		do_set_flags(fd, socket_->flags_, socket_->flags_, socket_->keepalive_interval_);
+		do_set_buffer_sizes(fd, socket_->buffer_sizes_[0], socket_->buffer_sizes_[1]);
 
-		int res = connect(fd, addr.ai_addr, addr.ai_addrlen);
+		int res = ::connect(fd, addr.ai_addr, addr.ai_addrlen);
 		if (res == -1) {
 #ifdef FZ_WINDOWS
 			// Map to POSIX error codes
 			int error = WSAGetLastError();
-			if (error == WSAEWOULDBLOCK)
+			if (error == WSAEWOULDBLOCK) {
 				res = EINPROGRESS;
-			else
-				res = GetLastSocketError();
+			}
+			else {
+				res = last_socket_error();
+			}
 #else
 			res = errno;
 #endif
@@ -397,44 +487,46 @@ protected:
 
 		if (res == EINPROGRESS) {
 
-			m_pSocket->m_fd = fd;
+			socket_->fd_ = fd;
 
 			bool wait_successful;
 			do {
-				wait_successful = DoWait(WAIT_CONNECT, l);
-				if ((m_triggered & WAIT_CONNECT))
+				wait_successful = do_wait(WAIT_CONNECT, l);
+				if ((triggered_ & WAIT_CONNECT)) {
 					break;
+				}
 			} while (wait_successful);
 
 			if (!wait_successful) {
-				CloseSocketFd(fd);
-				if (m_pSocket)
-					m_pSocket->m_fd = -1;
+				close_socket_fd(fd);
+				if (socket_) {
+					socket_->fd_ = -1;
+				}
 				return -1;
 			}
-			m_triggered &= ~WAIT_CONNECT;
+			triggered_ &= ~WAIT_CONNECT;
 
-			res = m_triggered_errors[0];
+			res = triggered_errors_[0];
 		}
 
 		if (res) {
-			if (m_pSocket->m_pEvtHandler) {
-				m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, addr.ai_next ? SocketEventType::connection_next : SocketEventType::connection, res);
+			if (socket_->evt_handler_) {
+				socket_->evt_handler_->send_event<socket_event>(socket_, addr.ai_next ? socket_event_flag::connection_next : socket_event_flag::connection, res);
 			}
 
-			CloseSocketFd(fd);
-			m_pSocket->m_fd = -1;
+			close_socket_fd(fd);
+			socket_->fd_ = -1;
 		}
 		else {
-			m_pSocket->m_fd = fd;
-			m_pSocket->m_state = CSocket::connected;
+			socket_->fd_ = fd;
+			socket_->state_ = socket::connected;
 
-			if (m_pSocket->m_pEvtHandler) {
-				m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::connection, 0);
+			if (socket_->evt_handler_) {
+				socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::connection, 0);
 			}
 
 			// We're now interested in all the other nice events
-			m_waiting |= WAIT_READ | WAIT_WRITE;
+			waiting_ |= WAIT_READ | WAIT_WRITE;
 
 			return 1;
 		}
@@ -443,17 +535,17 @@ protected:
 	}
 
 	// Only call while locked
-	bool DoConnect(fz::scoped_lock & l)
+	bool do_connect(scoped_lock & l)
 	{
-		if (m_host.empty() || m_port.empty()) {
-			m_pSocket->m_state = CSocket::closed;
+		if (host_.empty() || port_.empty()) {
+			socket_->state_ = socket::closed;
 			return false;
 		}
 
 		std::string host, port, bind;
-		std::swap(host, m_host);
-		std::swap(port, m_port);
-		std::swap(bind, m_bind);
+		std::swap(host, host_);
+		std::swap(port, port_);
+		std::swap(bind, bind_);
 
 		sockaddr_u bindAddr{};
 
@@ -463,7 +555,7 @@ protected:
 			bind_hints.ai_flags = AI_NUMERICHOST | AI_NUMERICSERV | AI_PASSIVE;
 			bind_hints.ai_socktype = SOCK_STREAM;
 			addrinfo *bindAddressList{};
-			int res = getaddrinfo(bind.empty() ? 0 : bind.c_str(), "0", &bind_hints, &bindAddressList);
+			int res = getaddrinfo(bind.empty() ? nullptr : bind.c_str(), "0", &bind_hints, &bindAddressList);
 			if (!res && bindAddressList) {
 				if (bindAddressList->ai_addr) {
 					memcpy(&bindAddr.storage, bindAddressList->ai_addr, bindAddressList->ai_addrlen);
@@ -473,7 +565,7 @@ protected:
 		}
 
 		addrinfo hints{};
-		hints.ai_family = m_pSocket->m_family;
+		hints.ai_family = socket_->family_;
 
 		l.unlock();
 
@@ -487,43 +579,47 @@ protected:
 
 		l.lock();
 
-		if (ShouldQuit()) {
-			if (!res && addressList)
+		if (should_quit()) {
+			if (!res && addressList) {
 				freeaddrinfo(addressList);
-			if (m_pSocket)
-				m_pSocket->m_state = CSocket::closed;
+			}
+			if (socket_) {
+				socket_->state_ = socket::closed;
+			}
 			return false;
 		}
 
-		// If state isn't connecting, Close() was called.
-		// If m_pHost is set, Close() was called and Connect()
+		// If state isn't connecting, close() was called.
+		// If host_ is set, close() was called and connect()
 		// afterwards, state is back at connecting.
 		// In either case, we need to abort this connection attempt.
-		if (m_pSocket->m_state != CSocket::connecting || !m_host.empty()) {
-			if (!res && addressList)
+		if (socket_->state_ != socket::connecting || !host_.empty()) {
+			if (!res && addressList) {
 				freeaddrinfo(addressList);
+			}
 			return false;
 		}
 
 		if (res) {
 #ifdef FZ_WINDOWS
-			res = ConvertMSWErrorCode(res);
+			res = convert_msw_error_code(res);
 #endif
 
-			if (m_pSocket->m_pEvtHandler) {
-				m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::connection, res);
+			if (socket_->evt_handler_) {
+				socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::connection, res);
 			}
-			m_pSocket->m_state = CSocket::closed;
+			socket_->state_ = socket::closed;
 
 			return false;
 		}
 
 		for (addrinfo *addr = addressList; addr; addr = addr->ai_next) {
-			res = TryConnectHost(*addr, bindAddr, l);
+			res = try_connect_host(*addr, bindAddr, l);
 			if (res == -1) {
 				freeaddrinfo(addressList);
-				if (m_pSocket)
-					m_pSocket->m_state = CSocket::closed;
+				if (socket_) {
+					socket_->state_ = socket::closed;
+				}
 				return false;
 			}
 			else if (res) {
@@ -533,194 +629,207 @@ protected:
 		}
 		freeaddrinfo(addressList);
 
-		if (m_pSocket->m_pEvtHandler) {
-			m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::connection, ECONNABORTED);
+		if (socket_->evt_handler_) {
+			socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::connection, ECONNABORTED);
 		}
-		m_pSocket->m_state = CSocket::closed;
+		socket_->state_ = socket::closed;
 
 		return false;
 	}
 
-	bool ShouldQuit() const
+	bool should_quit() const
 	{
-		return m_quit || !m_pSocket;
+		return quit_ || !socket_;
 	}
 
 	// Call only while locked
-	bool DoWait(int wait, fz::scoped_lock & l)
+	bool do_wait(int wait, scoped_lock & l)
 	{
-		m_waiting |= wait;
+		waiting_ |= wait;
 
 		for (;;) {
 #ifdef FZ_WINDOWS
 			int wait_events = FD_CLOSE;
-			if (m_waiting & WAIT_CONNECT)
+			if (waiting_ & WAIT_CONNECT) {
 				wait_events |= FD_CONNECT;
-			if (m_waiting & WAIT_READ)
+			}
+			if (waiting_ & WAIT_READ) {
 				wait_events |= FD_READ;
-			if (m_waiting & WAIT_WRITE)
+			}
+			if (waiting_ & WAIT_WRITE) {
 				wait_events |= FD_WRITE;
-			if (m_waiting & WAIT_ACCEPT)
+			}
+			if (waiting_ & WAIT_ACCEPT) {
 				wait_events |= FD_ACCEPT;
-			if (m_waiting & WAIT_CLOSE)
+			}
+			if (waiting_ & WAIT_CLOSE) {
 				wait_events |= FD_CLOSE;
-			WSAEventSelect(m_pSocket->m_fd, m_sync_event, wait_events);
+			}
+			WSAEventSelect(socket_->fd_, sync_event_, wait_events);
 			l.unlock();
-			WSAWaitForMultipleEvents(1, &m_sync_event, false, WSA_INFINITE, false);
+			WSAWaitForMultipleEvents(1, &sync_event_, false, WSA_INFINITE, false);
 
 			l.lock();
-			if (ShouldQuit()) {
+			if (should_quit()) {
 				return false;
 			}
 
 			WSANETWORKEVENTS events;
-			int res = WSAEnumNetworkEvents(m_pSocket->m_fd, m_sync_event, &events);
+			int res = WSAEnumNetworkEvents(socket_->fd_, sync_event_, &events);
 			if (res) {
-				res = GetLastSocketError();
+				res = last_socket_error();
 				return false;
 			}
 
-			if (m_waiting & WAIT_CONNECT) {
+			if (waiting_ & WAIT_CONNECT) {
 				if (events.lNetworkEvents & FD_CONNECT) {
-					m_triggered |= WAIT_CONNECT;
-					m_triggered_errors[0] = ConvertMSWErrorCode(events.iErrorCode[FD_CONNECT_BIT]);
-					m_waiting &= ~WAIT_CONNECT;
+					triggered_ |= WAIT_CONNECT;
+					triggered_errors_[0] = convert_msw_error_code(events.iErrorCode[FD_CONNECT_BIT]);
+					waiting_ &= ~WAIT_CONNECT;
 				}
 			}
-			if (m_waiting & WAIT_READ) {
+			if (waiting_ & WAIT_READ) {
 				if (events.lNetworkEvents & FD_READ) {
-					m_triggered |= WAIT_READ;
-					m_triggered_errors[1] = ConvertMSWErrorCode(events.iErrorCode[FD_READ_BIT]);
-					m_waiting &= ~WAIT_READ;
+					triggered_ |= WAIT_READ;
+					triggered_errors_[1] = convert_msw_error_code(events.iErrorCode[FD_READ_BIT]);
+					waiting_ &= ~WAIT_READ;
 				}
 			}
-			if (m_waiting & WAIT_WRITE) {
+			if (waiting_ & WAIT_WRITE) {
 				if (events.lNetworkEvents & FD_WRITE) {
-					m_triggered |= WAIT_WRITE;
-					m_triggered_errors[2] = ConvertMSWErrorCode(events.iErrorCode[FD_WRITE_BIT]);
-					m_waiting &= ~WAIT_WRITE;
+					triggered_ |= WAIT_WRITE;
+					triggered_errors_[2] = convert_msw_error_code(events.iErrorCode[FD_WRITE_BIT]);
+					waiting_ &= ~WAIT_WRITE;
 				}
 			}
-			if (m_waiting & WAIT_ACCEPT) {
+			if (waiting_ & WAIT_ACCEPT) {
 				if (events.lNetworkEvents & FD_ACCEPT) {
-					m_triggered |= WAIT_ACCEPT;
-					m_triggered_errors[3] = ConvertMSWErrorCode(events.iErrorCode[FD_ACCEPT_BIT]);
-					m_waiting &= ~WAIT_ACCEPT;
+					triggered_ |= WAIT_ACCEPT;
+					triggered_errors_[3] = convert_msw_error_code(events.iErrorCode[FD_ACCEPT_BIT]);
+					waiting_ &= ~WAIT_ACCEPT;
 				}
 			}
-			if (m_waiting & WAIT_CLOSE) {
+			if (waiting_ & WAIT_CLOSE) {
 				if (events.lNetworkEvents & FD_CLOSE) {
-					m_triggered |= WAIT_CLOSE;
-					m_triggered_errors[4] = ConvertMSWErrorCode(events.iErrorCode[FD_CLOSE_BIT]);
-					m_waiting &= ~WAIT_CLOSE;
+					triggered_ |= WAIT_CLOSE;
+					triggered_errors_[4] = convert_msw_error_code(events.iErrorCode[FD_CLOSE_BIT]);
+					waiting_ &= ~WAIT_CLOSE;
 				}
 			}
 
-			if (m_triggered || !m_waiting)
+			if (triggered_ || !waiting_) {
 				return true;
+			}
 #else
 			fd_set readfds;
 			fd_set writefds;
 			FD_ZERO(&readfds);
 			FD_ZERO(&writefds);
 
-			FD_SET(m_pipe[0], &readfds);
-			if (!(m_waiting & WAIT_CONNECT))
-				FD_SET(m_pSocket->m_fd, &readfds);
+			FD_SET(pipe_[0], &readfds);
+			if (!(waiting_ & WAIT_CONNECT)) {
+				FD_SET(socket_->fd_, &readfds);
+			}
 
-			if (m_waiting & (WAIT_WRITE | WAIT_CONNECT))
-				FD_SET(m_pSocket->m_fd, &writefds);
+			if (waiting_ & (WAIT_WRITE | WAIT_CONNECT)) {
+				FD_SET(socket_->fd_, &writefds);
+			}
 
-			int maxfd = std::max(m_pipe[0], m_pSocket->m_fd) + 1;
+			int maxfd = std::max(pipe_[0], socket_->fd_) + 1;
 
 			l.unlock();
 
-			int res = select(maxfd, &readfds, &writefds, 0, 0);
+			int res = select(maxfd, &readfds, &writefds, nullptr, nullptr);
 
 			l.lock();
 
-			if (res > 0 && FD_ISSET(m_pipe[0], &readfds)) {
+			if (res > 0 && FD_ISSET(pipe_[0], &readfds)) {
 				char buffer[100];
-				int damn_spurious_warning = read(m_pipe[0], buffer, 100);
+				int damn_spurious_warning = read(pipe_[0], buffer, 100);
 				(void)damn_spurious_warning; // We do not care about return value and this is definitely correct!
 			}
 
-			if (m_quit || !m_pSocket || m_pSocket->m_fd == -1) {
+			if (quit_ || !socket_ || socket_->fd_ == -1) {
 				return false;
 			}
 
-			if (!res)
+			if (!res) {
 				continue;
+			}
 			if (res == -1) {
 				res = errno;
 
-				if (res == EINTR)
+				if (res == EINTR) {
 					continue;
+				}
 
 				return false;
 			}
 
-			if (m_waiting & WAIT_CONNECT) {
-				if (FD_ISSET(m_pSocket->m_fd, &writefds)) {
+			if (waiting_ & WAIT_CONNECT) {
+				if (FD_ISSET(socket_->fd_, &writefds)) {
 					int error;
 					socklen_t len = sizeof(error);
-					int res = getsockopt(m_pSocket->m_fd, SOL_SOCKET, SO_ERROR, &error, &len);
-					if (res)
+					int getsockopt_res = getsockopt(socket_->fd_, SOL_SOCKET, SO_ERROR, &error, &len);
+					if (getsockopt_res) {
 						error = errno;
-					m_triggered |= WAIT_CONNECT;
-					m_triggered_errors[0] = error;
-					m_waiting &= ~WAIT_CONNECT;
+					}
+					triggered_ |= WAIT_CONNECT;
+					triggered_errors_[0] = error;
+					waiting_ &= ~WAIT_CONNECT;
 				}
 			}
-			else if (m_waiting & WAIT_ACCEPT) {
-				if (FD_ISSET(m_pSocket->m_fd, &readfds)) {
-					m_triggered |= WAIT_ACCEPT;
-					m_waiting &= ~WAIT_ACCEPT;
+			else if (waiting_ & WAIT_ACCEPT) {
+				if (FD_ISSET(socket_->fd_, &readfds)) {
+					triggered_ |= WAIT_ACCEPT;
+					waiting_ &= ~WAIT_ACCEPT;
 				}
 			}
-			else if (m_waiting & WAIT_READ) {
-				if (FD_ISSET(m_pSocket->m_fd, &readfds)) {
-					m_triggered |= WAIT_READ;
-					m_waiting &= ~WAIT_READ;
+			else if (waiting_ & WAIT_READ) {
+				if (FD_ISSET(socket_->fd_, &readfds)) {
+					triggered_ |= WAIT_READ;
+					waiting_ &= ~WAIT_READ;
 				}
 			}
-			if (m_waiting & WAIT_WRITE) {
-				if (FD_ISSET(m_pSocket->m_fd, &writefds)) {
-					m_triggered |= WAIT_WRITE;
-					m_waiting &= ~WAIT_WRITE;
+			if (waiting_ & WAIT_WRITE) {
+				if (FD_ISSET(socket_->fd_, &writefds)) {
+					triggered_ |= WAIT_WRITE;
+					waiting_ &= ~WAIT_WRITE;
 				}
 			}
 
-			if (m_triggered || !m_waiting)
+			if (triggered_ || !waiting_) {
 				return true;
+			}
 #endif
 		}
 	}
 
-	void SendEvents()
+	void send_events()
 	{
-		if (!m_pSocket || !m_pSocket->m_pEvtHandler)
+		if (!socket_ || !socket_->evt_handler_) {
 			return;
-		if (m_triggered & WAIT_READ) {
-			m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::read, m_triggered_errors[1]);
-			m_triggered &= ~WAIT_READ;
 		}
-		if (m_triggered & WAIT_WRITE) {
-			m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::write, m_triggered_errors[2]);
-			m_triggered &= ~WAIT_WRITE;
+		if (triggered_ & WAIT_READ) {
+			socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::read, triggered_errors_[1]);
+			triggered_ &= ~WAIT_READ;
 		}
-		if (m_triggered & WAIT_ACCEPT) {
-			m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::connection, m_triggered_errors[3]);
-			m_triggered &= ~WAIT_ACCEPT;
+		if (triggered_ & WAIT_WRITE) {
+			socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::write, triggered_errors_[2]);
+			triggered_ &= ~WAIT_WRITE;
 		}
-		if (m_triggered & WAIT_CLOSE) {
-			SendCloseEvent();
+		if (triggered_ & WAIT_ACCEPT) {
+			socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::connection, triggered_errors_[3]);
+			triggered_ &= ~WAIT_ACCEPT;
+		}
+		if (triggered_ & WAIT_CLOSE) {
+			send_close_event();
 		}
 	}
 
-	void SendCloseEvent()
+	void send_close_event()
 	{
-		if( !m_pSocket || !m_pSocket->m_pEvtHandler ) {
+		if (!socket_ || !socket_->evt_handler_) {
 			return;
 		}
 
@@ -731,31 +840,33 @@ protected:
 		//   of FD_CLOSE to avoid any possibility of losing data.
 		// First half is actually plain wrong.
 		char buf;
-		if( !m_triggered_errors[4] && recv( m_pSocket->m_fd, &buf, 1, MSG_PEEK ) > 0) {
-			if( !(m_waiting & WAIT_READ) ) {
+		if (!triggered_errors_[4] && recv( socket_->fd_, &buf, 1, MSG_PEEK ) > 0) {
+			if (!(waiting_ & WAIT_READ)) {
 				return;
 			}
-			m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::read, 0);
+			socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::read, 0);
 		}
 		else
 #endif
 		{
-			m_pSocket->m_pEvtHandler->send_event<CSocketEvent>(m_pSocket, SocketEventType::close, m_triggered_errors[4]);
-			m_triggered &= ~WAIT_CLOSE;
+			socket_->evt_handler_->send_event<socket_event>(socket_, socket_event_flag::close, triggered_errors_[4]);
+			triggered_ &= ~WAIT_CLOSE;
 		}
 	}
 
 	// Call only while locked
-	bool IdleLoop(fz::scoped_lock & l)
+	bool idle_loop(scoped_lock & l)
 	{
-		if (m_quit)
+		if (quit_) {
 			return false;
-		while (!m_pSocket || (!m_waiting && m_host.empty())) {
-			m_threadwait = true;
-			m_condition.wait(l);
+		}
+		while (!socket_ || (!waiting_ && host_.empty())) {
+			threadwait_ = true;
+			condition_.wait(l);
 
-			if (m_quit)
+			if (quit_) {
 				return false;
+			}
 		}
 
 		return true;
@@ -763,522 +874,241 @@ protected:
 
 	void entry()
 	{
-		fz::scoped_lock l(m_sync);
+		scoped_lock l(mutex_);
 		for (;;) {
-			if (!IdleLoop(l)) {
-				m_finished = true;
-				return;
+			if (!idle_loop(l)) {
+				break;
 			}
 
-			if (m_pSocket->m_state == CSocket::listening) {
-				while (IdleLoop(l)) {
-					if (m_pSocket->m_fd == -1) {
-						m_waiting = 0;
+			if (dynamic_cast<listen_socket*>(socket_)) {
+				while (idle_loop(l)) {
+					if (socket_->fd_ == -1) {
+						waiting_ = 0;
 						break;
 					}
-					if (!DoWait(0, l))
+					if (!do_wait(0, l)) {
 						break;
-					SendEvents();
+					}
+					send_events();
 				}
 			}
 			else {
-				if (m_pSocket->m_state == CSocket::connecting) {
-					if (!DoConnect(l))
+				if (socket_->state_ == socket::connecting) {
+					if (!do_connect(l)) {
 						continue;
+					}
 				}
 
 #ifdef FZ_WINDOWS
-				m_waiting |= WAIT_CLOSE;
+				waiting_ |= WAIT_CLOSE;
 				int wait_close = WAIT_CLOSE;
 #endif
-				while (IdleLoop(l)) {
-					if (m_pSocket->m_fd == -1) {
-						m_waiting = 0;
+				while (idle_loop(l)) {
+					if (socket_->fd_ == -1) {
+						waiting_ = 0;
 						break;
 					}
-					bool res = DoWait(0, l);
+					bool res = do_wait(0, l);
 
-					if (m_triggered & WAIT_CLOSE && m_pSocket) {
-						m_pSocket->m_state = CSocket::closing;
+					if (triggered_ & WAIT_CLOSE && socket_) {
+						socket_->state_ = socket::closing;
 #ifdef FZ_WINDOWS
 						wait_close = 0;
 #endif
 					}
 
-					if (!res)
+					if (!res) {
 						break;
+					}
 
-					SendEvents();
+					send_events();
 #ifdef FZ_WINDOWS
-					m_waiting |= wait_close;
+					waiting_ |= wait_close;
 #endif
 				}
 			}
 		}
 
-		m_finished = true;
+		if (thread_) {
+			finished_ = true;
+		}
+		else {
+			l.unlock();
+			delete this;
+		}
 		return;
 	}
 
-	CSocket* m_pSocket{};
+	socket_base* socket_{};
 
-	std::string m_host;
-	std::string m_port;
-	std::string m_bind;
+	std::string host_;
+	std::string port_;
+	std::string bind_;
 
 #ifdef FZ_WINDOWS
 	// We wait on this using WSAWaitForMultipleEvents
-	WSAEVENT m_sync_event;
+	WSAEVENT sync_event_;
 #else
 	// A pipe is used to unblock select
-	int m_pipe[2];
+	int pipe_[2];
 #endif
 
-	fz::mutex m_sync;
-	fz::condition m_condition;
+	mutex mutex_;
+	condition condition_;
 
-	bool m_started{};
-	bool m_quit{};
-	bool m_finished{};
+	bool started_{};
+	bool quit_{};
+	bool finished_{};
 
 	// The socket events we are waiting for
-	int m_waiting{};
+	int waiting_{};
 
 	// The triggered socket events
-	int m_triggered{};
-	int m_triggered_errors[WAIT_EVENTCOUNT];
+	int triggered_{};
+	int triggered_errors_[WAIT_EVENTCOUNT];
 
 	// Thread waits for instructions
-	bool m_threadwait{};
+	bool threadwait_{};
 
-	fz::async_task thread_;
+	async_task thread_;
 };
 
-CSocket::CSocket(fz::thread_pool & pool, fz::event_handler* pEvtHandler)
+socket_base::socket_base(thread_pool& pool, event_handler* evt_handler)
 	: thread_pool_(pool)
-	, m_pEvtHandler(pEvtHandler)
-	, m_keepalive_interval(fz::duration::from_hours(2))
+	, evt_handler_(evt_handler)
+	, keepalive_interval_(duration::from_hours(2))
 {
-#ifdef ERRORCODETEST
-	CErrorCodeTest test;
-#endif
-	m_family = AF_UNSPEC;
+	family_ = AF_UNSPEC;
 
-	m_buffer_sizes[0] = -1;
-	m_buffer_sizes[1] = -1;
+	buffer_sizes_[0] = -1;
+	buffer_sizes_[1] = -1;
 }
 
-CSocket::~CSocket()
+void socket_base::detach_thread(scoped_lock & l)
 {
-	if (m_state != none)
-		Close();
-
-	if (m_pSocketThread) {
-		fz::scoped_lock l(m_pSocketThread->m_sync);
-		DetachThread(l);
-	}
-}
-
-void CSocket::DetachThread(fz::scoped_lock & l)
-{
-	if (!m_pSocketThread)
+	if (!socket_thread_) {
 		return;
+	}
 
-	m_pSocketThread->SetSocket(0, l);
-	if (m_pSocketThread->m_finished) {
-		m_pSocketThread->WakeupThread(l);
+	socket_thread_->set_socket(nullptr, l);
+	if (socket_thread_->finished_) {
+		socket_thread_->wakeup_thread(l);
 		l.unlock();
-		delete m_pSocketThread;
+		delete socket_thread_;
+		socket_thread_ = nullptr;
 	}
 	else {
-		if (!m_pSocketThread->m_started) {
+		if (!socket_thread_->started_) {
+			auto thread = socket_thread_;
+			socket_thread_ = nullptr;
 			l.unlock();
-			delete m_pSocketThread;
+			delete thread;
 		}
 		else {
-			m_pSocketThread->m_quit = true;
-			m_pSocketThread->WakeupThread(l);
-			l.unlock();
-
-			fz::scoped_lock wl(waiting_socket_threads_mutex);
-			waiting_socket_threads.push_back(m_pSocketThread);
+			socket_thread_->quit_ = true;
+			socket_thread_->thread_.detach();
+			socket_thread_->wakeup_thread(l);
+			socket_thread_ = nullptr;
 		}
 	}
-	m_pSocketThread = 0;
-
-	Cleanup(false);
 }
 
-int CSocket::Connect(fz::native_string const& host, unsigned int port, address_family family, std::string const& bind)
+void socket_base::set_event_handler(event_handler* pEvtHandler)
 {
-	if (m_state != none)
-		return EISCONN;
+	if (socket_thread_) {
+		scoped_lock l(socket_thread_->mutex_);
 
-	if (port < 1 || port > 65535)
-		return EINVAL;
-
-	if (host.empty()) {
-		return EINVAL;
-	}
-
-	int af{};
-
-	switch (family)
-	{
-	case unspec:
-		af = AF_UNSPEC;
-		break;
-	case ipv4:
-		af = AF_INET;
-		break;
-	case ipv6:
-		af = AF_INET6;
-		break;
-	default:
-		return EINVAL;
-	}
-
-	if (m_pSocketThread && m_pSocketThread->m_started) {
-		fz::scoped_lock l(m_pSocketThread->m_sync);
-		if (!m_pSocketThread->m_threadwait) {
-			// Possibly inside a blocking call, e.g. getaddrinfo.
-			// Detach the thread so that we can continue.
-			DetachThread(l);
-		}
-	}
-	if (!m_pSocketThread) {
-		m_pSocketThread = new CSocketThread();
-		m_pSocketThread->SetSocket(this);
-	}
-
-	m_family = af;
-	m_state = connecting;
-
-	m_host = host;
-	m_port = port;
-	int res = m_pSocketThread->Connect(bind);
-	if (res) {
-		m_state = none;
-		delete m_pSocketThread;
-		m_pSocketThread = 0;
-		return res;
-	}
-
-	return EINPROGRESS;
-}
-
-void CSocket::SetEventHandler(fz::event_handler* pEvtHandler)
-{
-	if (m_pSocketThread) {
-		fz::scoped_lock l(m_pSocketThread->m_sync);
-
-		if (m_pEvtHandler == pEvtHandler) {
+		if (evt_handler_ == pEvtHandler) {
 			return;
 		}
 
-		ChangeSocketEventHandler(m_pEvtHandler, pEvtHandler, this);
+		change_socket_event_handler(evt_handler_, pEvtHandler, this);
 
-		m_pEvtHandler = pEvtHandler;
+		evt_handler_ = pEvtHandler;
 
-		if (pEvtHandler && m_state == connected) {
+		if (pEvtHandler && dynamic_cast<socket*>(this) && state_ == socket::connected) {
 #ifdef FZ_WINDOWS
 			// If a graceful shutdown is going on in background already,
 			// no further events are recorded. Send out events we're not
 			// waiting for (i.e. they got triggered already) manually.
 
-			if (!(m_pSocketThread->m_waiting & WAIT_WRITE)) {
-				pEvtHandler->send_event<CSocketEvent>(this, SocketEventType::write, 0);
+			if (!(socket_thread_->waiting_ & WAIT_WRITE)) {
+				pEvtHandler->send_event<socket_event>(this, socket_event_flag::write, 0);
 			}
 
-			pEvtHandler->send_event<CSocketEvent>(this, SocketEventType::read, 0);
-			if (m_pSocketThread->m_waiting & WAIT_READ) {
-				m_pSocketThread->m_waiting &= ~WAIT_READ;
-				m_pSocketThread->WakeupThread(l);
+			pEvtHandler->send_event<socket_event>(this, socket_event_flag::read, 0);
+			if (socket_thread_->waiting_ & WAIT_READ) {
+				socket_thread_->waiting_ &= ~WAIT_READ;
+				socket_thread_->wakeup_thread(l);
 			}
 #else
-			m_pSocketThread->m_waiting |= WAIT_READ | WAIT_WRITE;
-			m_pSocketThread->WakeupThread(l);
+			socket_thread_->waiting_ |= WAIT_READ | WAIT_WRITE;
+			socket_thread_->wakeup_thread(l);
 #endif
 		}
-		else if (pEvtHandler && m_state == closing) {
-			if (!(m_pSocketThread->m_triggered & WAIT_READ)) {
-				m_pSocketThread->m_waiting |= WAIT_READ;
+		else if (pEvtHandler && dynamic_cast<socket*>(this) && state_ == socket::closing) {
+			if (!(socket_thread_->triggered_ & WAIT_READ)) {
+				socket_thread_->waiting_ |= WAIT_READ;
 			}
-			m_pSocketThread->SendEvents();
+			socket_thread_->send_events();
 		}
 	}
 	else {
-		ChangeSocketEventHandler(m_pEvtHandler, pEvtHandler, this);
-		m_pEvtHandler = pEvtHandler;
+		change_socket_event_handler(evt_handler_, pEvtHandler, this);
+		evt_handler_ = pEvtHandler;
 	}
 }
 
-#define ERRORDECL(c, desc) { c, #c, desc },
-
-struct Error_table
+int socket_base::close()
 {
-	int code;
-	const char* const name;
-	const wchar_t* const description;
-};
+	if (socket_thread_) {
+		scoped_lock l(socket_thread_->mutex_);
+		int fd = fd_;
+		fd_ = -1;
 
-static Error_table const error_table[] =
-{
-	ERRORDECL(EACCES, TRANSLATE_T("Permission denied"))
-	ERRORDECL(EADDRINUSE, TRANSLATE_T("Local address in use"))
-	ERRORDECL(EAFNOSUPPORT, TRANSLATE_T("The specified address family is not supported"))
-	ERRORDECL(EINPROGRESS, TRANSLATE_T("Operation in progress"))
-	ERRORDECL(EINVAL, TRANSLATE_T("Invalid argument passed"))
-	ERRORDECL(EMFILE, TRANSLATE_T("Process file table overflow"))
-	ERRORDECL(ENFILE, TRANSLATE_T("System limit of open files exceeded"))
-	ERRORDECL(ENOBUFS, TRANSLATE_T("Out of memory"))
-	ERRORDECL(ENOMEM, TRANSLATE_T("Out of memory"))
-	ERRORDECL(EPERM, TRANSLATE_T("Permission denied"))
-	ERRORDECL(EPROTONOSUPPORT, TRANSLATE_T("Protocol not supported"))
-	ERRORDECL(EAGAIN, TRANSLATE_T("Resource temporarily unavailable"))
-	ERRORDECL(EALREADY, TRANSLATE_T("Operation already in progress"))
-	ERRORDECL(EBADF, TRANSLATE_T("Bad file descriptor"))
-	ERRORDECL(ECONNREFUSED, TRANSLATE_T("Connection refused by server"))
-	ERRORDECL(EFAULT, TRANSLATE_T("Socket address outside address space"))
-	ERRORDECL(EINTR, TRANSLATE_T("Interrupted by signal"))
-	ERRORDECL(EISCONN, TRANSLATE_T("Socket already connected"))
-	ERRORDECL(ENETUNREACH, TRANSLATE_T("Network unreachable"))
-	ERRORDECL(ENOTSOCK, TRANSLATE_T("File descriptor not a socket"))
-	ERRORDECL(ETIMEDOUT, TRANSLATE_T("Connection attempt timed out"))
-	ERRORDECL(EHOSTUNREACH, TRANSLATE_T("No route to host"))
-	ERRORDECL(ENOTCONN, TRANSLATE_T("Socket not connected"))
-	ERRORDECL(ENETRESET, TRANSLATE_T("Connection reset by network"))
-	ERRORDECL(EOPNOTSUPP, TRANSLATE_T("Operation not supported"))
-	ERRORDECL(ESHUTDOWN, TRANSLATE_T("Socket has been shut down"))
-	ERRORDECL(EMSGSIZE, TRANSLATE_T("Message too large"))
-	ERRORDECL(ECONNABORTED, TRANSLATE_T("Connection aborted"))
-	ERRORDECL(ECONNRESET, TRANSLATE_T("Connection reset by peer"))
-	ERRORDECL(EPIPE, TRANSLATE_T("Local endpoint has been closed"))
-	ERRORDECL(EHOSTDOWN, TRANSLATE_T("Host is down"))
+		socket_thread_->host_.clear();
+		socket_thread_->port_.clear();
 
-	// Getaddrinfo related
-#ifdef EAI_ADDRFAMILY
-	ERRORDECL(EAI_ADDRFAMILY, TRANSLATE_T("Network host does not have any network addresses in the requested address family"))
-#endif
-	ERRORDECL(EAI_AGAIN, TRANSLATE_T("Temporary failure in name resolution"))
-	ERRORDECL(EAI_BADFLAGS, TRANSLATE_T("Invalid value for ai_flags"))
-#ifdef EAI_BADHINTS
-	ERRORDECL(EAI_BADHINTS, TRANSLATE_T("Invalid value for hints"))
-#endif
-	ERRORDECL(EAI_FAIL, TRANSLATE_T("Nonrecoverable failure in name resolution"))
-	ERRORDECL(EAI_FAMILY, TRANSLATE_T("The ai_family member is not supported"))
-	ERRORDECL(EAI_MEMORY, TRANSLATE_T("Memory allocation failure"))
-#ifdef EAI_NODATA
-	ERRORDECL(EAI_NODATA, TRANSLATE_T("No address associated with nodename"))
-#endif
-	ERRORDECL(EAI_NONAME, TRANSLATE_T("Neither nodename nor servname provided, or not known"))
-#ifdef EAI_OVERFLOW
-	ERRORDECL(EAI_OVERFLOW, TRANSLATE_T("Argument buffer overflow"))
-#endif
-#ifdef EAI_PROTOCOL
-	ERRORDECL(EAI_PROTOCOL, TRANSLATE_T("Resolved protocol is unknown"))
-#endif
-	ERRORDECL(EAI_SERVICE, TRANSLATE_T("The servname parameter is not supported for ai_socktype"))
-	ERRORDECL(EAI_SOCKTYPE, TRANSLATE_T("The ai_socktype member is not supported"))
-#ifdef EAI_SYSTEM
-	ERRORDECL(EAI_SYSTEM, TRANSLATE_T("Other system error"))
-#endif
+		socket_thread_->wakeup_thread(l);
 
-	// Codes that have no POSIX equivalence
-#ifdef FZ_WINDOWS
-	ERRORDECL(WSANOTINITIALISED, TRANSLATE_T("Not initialized, need to call WSAStartup"))
-	ERRORDECL(WSAENETDOWN, TRANSLATE_T("System's network subsystem has failed"))
-	ERRORDECL(WSAEPROTOTYPE, TRANSLATE_T("Protocol not supported on given socket type"))
-	ERRORDECL(WSAESOCKTNOSUPPORT, TRANSLATE_T("Socket type not supported for address family"))
-	ERRORDECL(WSAEADDRNOTAVAIL, TRANSLATE_T("Cannot assign requested address"))
-	ERRORDECL(ERROR_NETNAME_DELETED, TRANSLATE_T("The specified network name is no longer available"))
-#endif
-	{ 0, 0, 0 }
-};
+		socket_thread::close_socket_fd(fd);
+		state_ = 0;
 
-std::string CSocket::GetErrorString(int error)
-{
-	for (int i = 0; error_table[i].code; ++i) {
-		if (error != error_table[i].code) {
-			continue;
-		}
-
-		return error_table[i].name;
-	}
-
-	return fz::sprintf("%d", error);
-}
-
-fz::native_string CSocket::GetErrorDescription(int error)
-{
-	for (int i = 0; error_table[i].code; ++i) {
-		if (error != error_table[i].code) {
-			continue;
-		}
-
-		return fz::to_native(fz::to_native(std::string(error_table[i].name)) + fzT(" - ") + fz::to_native(wxGetTranslation(error_table[i].description)));
-	}
-
-	return fz::sprintf(fzT("%d"), error);
-}
-
-int CSocket::Close()
-{
-	if (m_pSocketThread) {
-		fz::scoped_lock l(m_pSocketThread->m_sync);
-		int fd = m_fd;
-		m_fd = -1;
-
-		m_pSocketThread->m_host.clear();
-		m_pSocketThread->m_port.clear();
-
-		m_pSocketThread->WakeupThread(l);
-
-		CSocketThread::CloseSocketFd(fd);
-		m_state = none;
-
-		m_pSocketThread->m_triggered = 0;
+		socket_thread_->triggered_ = 0;
 		for (int i = 0; i < WAIT_EVENTCOUNT; ++i) {
-			m_pSocketThread->m_triggered_errors[i] = 0;
+			socket_thread_->triggered_errors_[i] = 0;
 		}
 
-		if (m_pEvtHandler) {
-			RemoveSocketEvents(m_pEvtHandler, this);
-			m_pEvtHandler = 0;
+		if (evt_handler_) {
+			remove_socket_events(evt_handler_, this);
+			evt_handler_ = nullptr;
 		}
 	}
 	else {
-		int fd = m_fd;
-		m_fd = -1;
-		CSocketThread::CloseSocketFd(fd);
-		m_state = none;
+		int fd = fd_;
+		fd_ = -1;
+		socket_thread::close_socket_fd(fd);
+		state_ = 0;
 
-		if (m_pEvtHandler) {
-			RemoveSocketEvents(m_pEvtHandler, this);
-			m_pEvtHandler = 0;
+		if (evt_handler_) {
+			remove_socket_events(evt_handler_, this);
+			evt_handler_ = nullptr;
 		}
 	}
 
 	return 0;
 }
 
-CSocket::SocketState CSocket::GetState()
-{
-	SocketState state;
-	if (m_pSocketThread)
-		m_pSocketThread->m_sync.lock();
-	state = m_state;
-	if (m_pSocketThread)
-		m_pSocketThread->m_sync.unlock();
 
-	return state;
-}
-
-void CSocket::Cleanup(bool force)
-{
-	fz::scoped_lock wl(waiting_socket_threads_mutex);
-	auto iter = waiting_socket_threads.begin();
-	for (; iter != waiting_socket_threads.end(); ++iter) {
-		CSocketThread *const pThread = *iter;
-
-		if (!force) {
-			fz::scoped_lock l(pThread->m_sync);
-			if (!pThread->m_finished) {
-				break;
-			}
-		}
-
-		delete pThread;
-	}
-	waiting_socket_threads.erase(waiting_socket_threads.begin(), iter);
-}
-
-int CSocket::Read(void* buffer, unsigned int size, int& error)
-{
-	int res = recv(m_fd, (char*)buffer, size, 0);
-
-	if (res == -1) {
-		error = GetLastSocketError();
-		if (error == EAGAIN) {
-			if (m_pSocketThread) {
-				fz::scoped_lock l(m_pSocketThread->m_sync);
-				if (!(m_pSocketThread->m_waiting & WAIT_READ)) {
-					m_pSocketThread->m_waiting |= WAIT_READ;
-					m_pSocketThread->WakeupThread(l);
-				}
-			}
-		}
-	}
-	else
-		error = 0;
-
-	return res;
-}
-
-int CSocket::Peek(void* buffer, unsigned int size, int& error)
-{
-	int res = recv(m_fd, (char*)buffer, size, MSG_PEEK);
-
-	if (res == -1) {
-		error = GetLastSocketError();
-	}
-	else
-		error = 0;
-
-	return res;
-}
-
-int CSocket::Write(const void* buffer, unsigned int size, int& error)
-{
-#ifdef MSG_NOSIGNAL
-	const int flags = MSG_NOSIGNAL;
-#else
-	const int flags = 0;
-
-#if !defined(SO_NOSIGPIPE) && !defined(FZ_WINDOWS)
-	// Some systems have neither. Need to block signal
-	struct sigaction old_action;
-	struct sigaction action = {};
-	action.sa_handler = SIG_IGN;
-	int signal_set = sigaction(SIGPIPE, &action, &old_action);
-#endif
-
-#endif
-
-	int res = send(m_fd, (const char*)buffer, size, flags);
-
-#if !defined(MSG_NOSIGNAL) && !defined(SO_NOSIGPIPE) && !defined(FZ_WINDOWS)
-	// Restore previous signal handler
-	if (!signal_set)
-		sigaction(SIGPIPE, &old_action, 0);
-#endif
-
-	if (res == -1) {
-		error = GetLastSocketError();
-		if (error == EAGAIN) {
-			if (m_pSocketThread) {
-				fz::scoped_lock l (m_pSocketThread->m_sync);
-				if (!(m_pSocketThread->m_waiting & WAIT_WRITE)) {
-					m_pSocketThread->m_waiting |= WAIT_WRITE;
-					m_pSocketThread->WakeupThread(l);
-				}
-			}
-		}
-	}
-	else
-		error = 0;
-
-	return res;
-}
-
-std::string CSocket::AddressToString(const struct sockaddr* addr, int addr_len, bool with_port, bool strip_zone_index)
+std::string socket_base::address_to_string(sockaddr const* addr, int addr_len, bool with_port, bool strip_zone_index)
 {
 	char hostbuf[NI_MAXHOST];
 	char portbuf[NI_MAXSERV];
 
 	int res = getnameinfo(addr, addr_len, hostbuf, NI_MAXHOST, portbuf, NI_MAXSERV, NI_NUMERICHOST | NI_NUMERICSERV);
-	if (res) // Should never fail
+	if (res) { // Should never fail
 		return std::string();
+	}
 
 	std::string host = hostbuf;
 	std::string port = portbuf;
@@ -1292,17 +1122,20 @@ std::string CSocket::AddressToString(const struct sockaddr* addr, int addr_len, 
 				host = host.substr(0, pos);
 			}
 		}
-		if (with_port)
+		if (with_port) {
 			host = "[" + host + "]";
+		}
 	}
 
-	if (with_port)
+	if (with_port) {
 		return host + ":" + port;
-	else
+	}
+	else {
 		return host;
+	}
 }
 
-std::string CSocket::AddressToString(char const* buf, int buf_len)
+std::string socket_base::address_to_string(char const* buf, int buf_len)
 {
 	if (buf_len != 4 && buf_len != 16) {
 		return std::string();
@@ -1318,76 +1151,169 @@ std::string CSocket::AddressToString(char const* buf, int buf_len)
 		addr.in4.sin_family = AF_INET;
 	}
 
-	return AddressToString(&addr.sockaddr, sizeof(addr), false, true);
+	return address_to_string(&addr.sockaddr_, sizeof(addr), false, true);
 }
 
-std::string CSocket::GetLocalIP(bool strip_zone_index /*=false*/) const
+std::string socket_base::local_ip(bool strip_zone_index) const
 {
-	struct sockaddr_storage addr;
+	sockaddr_storage addr;
 	socklen_t addr_len = sizeof(addr);
-	int res = getsockname(m_fd, (sockaddr*)&addr, &addr_len);
-	if (res)
+	int res = getsockname(fd_, (sockaddr*)&addr, &addr_len);
+	if (res) {
 		return std::string();
+	}
 
-	return AddressToString((sockaddr *)&addr, addr_len, false, strip_zone_index);
+	return address_to_string((sockaddr *)&addr, addr_len, false, strip_zone_index);
 }
 
-std::string CSocket::GetPeerIP(bool strip_zone_index /*=false*/) const
-{
-	struct sockaddr_storage addr;
-	socklen_t addr_len = sizeof(addr);
-	int res = getpeername(m_fd, (sockaddr*)&addr, &addr_len);
-	if (res)
-		return std::string();
-
-	return AddressToString((sockaddr *)&addr, addr_len, false, strip_zone_index);
-}
-
-CSocket::address_family CSocket::GetAddressFamily() const
+address_type socket_base::address_family() const
 {
 	sockaddr_u addr;
 	socklen_t addr_len = sizeof(addr);
-	int res = getsockname(m_fd, &addr.sockaddr, &addr_len);
-	if (res)
-		return unspec;
+	int res = getsockname(fd_, &addr.sockaddr_, &addr_len);
+	if (res) {
+		return address_type::unknown;
+	}
 
-	switch (addr.sockaddr.sa_family)
+	switch (addr.sockaddr_.sa_family)
 	{
 	case AF_INET:
-		return ipv4;
+		return address_type::ipv4;
 	case AF_INET6:
-		return ipv6;
+		return address_type::ipv6;
 	default:
-		return unspec;
+		return address_type::unknown;
 	}
 }
 
-int CSocket::Listen(address_family family, int port)
+int socket_base::local_port(int& error)
 {
-	if (m_state != none)
-		return EALREADY;
+	sockaddr_u addr;
+	socklen_t addr_len = sizeof(addr);
+	error = getsockname(fd_, &addr.sockaddr_, &addr_len);
+	if (error) {
+#ifdef FZ_WINDOWS
+		error = convert_msw_error_code(error);
+#endif
+		return -1;
+	}
 
-	if (port < 0 || port > 65535)
+	if (addr.storage.ss_family == AF_INET) {
+		return ntohs(addr.in4.sin_port);
+	}
+	else if (addr.storage.ss_family == AF_INET6) {
+		return ntohs(addr.in6.sin6_port);
+	}
+
+	error = EINVAL;
+	return -1;
+}
+
+void socket_base::set_flags(int flags)
+{
+	if (socket_thread_) {
+		socket_thread_->mutex_.lock();
+	}
+
+	if (fd_ != -1) {
+		do_set_flags(fd_, flags, flags ^ flags_, keepalive_interval_);
+	}
+	flags_ = flags;
+
+	if (socket_thread_) {
+		socket_thread_->mutex_.unlock();
+	}
+}
+
+int socket_base::set_buffer_sizes(int size_receive, int size_send)
+{
+	int ret = 0;
+
+	if (socket_thread_) {
+		socket_thread_->mutex_.lock();
+	}
+
+	buffer_sizes_[0] = size_receive;
+	buffer_sizes_[1] = size_send;
+
+	if (fd_ != -1) {
+		ret = do_set_buffer_sizes(fd_, size_receive, size_send);
+	}
+
+	if (socket_thread_) {
+		socket_thread_->mutex_.unlock();
+	}
+
+	return ret;
+}
+
+void socket_base::set_keepalive_interval(duration const& d)
+{
+	if (d < duration::from_minutes(1)) {
+		return;
+	}
+
+	if (socket_thread_) {
+		socket_thread_->mutex_.lock();
+	}
+
+	keepalive_interval_ = d;
+	if (fd_ != -1) {
+		do_set_flags(fd_, flags_, flag_keepalive, keepalive_interval_);
+	}
+
+	if (socket_thread_) {
+		socket_thread_->mutex_.unlock();
+	}
+}
+
+
+
+listen_socket::listen_socket(thread_pool & pool, event_handler* evt_handler)
+	: socket_base(pool, evt_handler)
+{
+}
+
+listen_socket::~listen_socket()
+{
+	if (state_ != none) {
+		close();
+	}
+
+	if (socket_thread_) {
+		scoped_lock l(socket_thread_->mutex_);
+		detach_thread(l);
+	}
+}
+
+int listen_socket::listen(address_type family, int port)
+{
+	if (state_ != none) {
+		return EALREADY;
+	}
+
+	if (port < 0 || port > 65535) {
 		return EINVAL;
+	}
 
 	switch (family)
 	{
-	case unspec:
-		m_family = AF_UNSPEC;
+	case address_type::unknown:
+		family_ = AF_UNSPEC;
 		break;
-	case ipv4:
-		m_family = AF_INET;
+	case address_type::ipv4:
+		family_ = AF_INET;
 		break;
-	case ipv6:
-		m_family = AF_INET6;
+	case address_type::ipv6:
+		family_ = AF_INET6;
 		break;
 	default:
 		return EINVAL;
 	}
 
 	{
-		struct addrinfo hints = {};
-		hints.ai_family = m_family;
+		addrinfo hints = {};
+		hints.ai_family = family_;
 		hints.ai_socktype = SOCK_STREAM;
 		hints.ai_flags = AI_PASSIVE;
 #ifdef AI_NUMERICSERV
@@ -1395,113 +1321,73 @@ int CSocket::Listen(address_family family, int port)
 		hints.ai_flags |= AI_NUMERICSERV;
 #endif
 
-		char portstring[6];
-		sprintf(portstring, "%d", port);
+		std::string portstring = sprintf("%d", port);
 
-		struct addrinfo* addressList = 0;
-		int res = getaddrinfo(0, portstring, &hints, &addressList);
+		addrinfo* addressList = nullptr;
+		int res = getaddrinfo(nullptr, portstring.c_str(), &hints, &addressList);
 
 		if (res) {
 #ifdef FZ_WINDOWS
-			return ConvertMSWErrorCode(res);
+			return convert_msw_error_code(res);
 #else
 			return res;
 #endif
 		}
 
-		for (struct addrinfo* addr = addressList; addr; addr = addr->ai_next) {
-			m_fd = CSocketThread::CreateSocketFd(*addr);
-			res = GetLastSocketError();
+		for (addrinfo* addr = addressList; addr; addr = addr->ai_next) {
+			fd_ = socket_thread::create_socket_fd(*addr);
+			res = last_socket_error();
 
-			if (m_fd == -1)
+			if (fd_ == -1) {
 				continue;
+			}
 
-			res = bind(m_fd, addr->ai_addr, addr->ai_addrlen);
-			if (!res)
+			res = bind(fd_, addr->ai_addr, addr->ai_addrlen);
+			if (!res) {
 				break;
+			}
 
-			res = GetLastSocketError();
-			CSocketThread::CloseSocketFd(m_fd);
+			res = last_socket_error();
+			socket_thread::close_socket_fd(fd_);
 		}
 		freeaddrinfo(addressList);
-		if (m_fd == -1)
+		if (fd_ == -1) {
 			return res;
+		}
 	}
 
-	int res = listen(m_fd, 1);
+	int res = ::listen(fd_, 1);
 	if (res) {
-		res = GetLastSocketError();
-		CSocketThread::CloseSocketFd(m_fd);
-		m_fd = -1;
+		res = last_socket_error();
+		socket_thread::close_socket_fd(fd_);
+		fd_ = -1;
 		return res;
 	}
 
-	m_state = listening;
+	state_ = listening;
 
-	m_pSocketThread = new CSocketThread();
-	m_pSocketThread->SetSocket(this);
+	socket_thread_ = new socket_thread();
+	socket_thread_->set_socket(this);
 
-	m_pSocketThread->m_waiting = WAIT_ACCEPT;
+	socket_thread_->waiting_ = WAIT_ACCEPT;
 
-	m_pSocketThread->Start();
+	socket_thread_->start();
 
 	return 0;
 }
 
-int CSocket::GetLocalPort(int& error)
+socket* listen_socket::accept(int &error)
 {
-	sockaddr_u addr;
-	socklen_t addr_len = sizeof(addr);
-	error = getsockname(m_fd, &addr.sockaddr, &addr_len);
-	if (error) {
-#ifdef FZ_WINDOWS
-		error = ConvertMSWErrorCode(error);
-#endif
-		return -1;
+	if (socket_thread_) {
+		scoped_lock l(socket_thread_->mutex_);
+		socket_thread_->waiting_ |= WAIT_ACCEPT;
+		socket_thread_->wakeup_thread(l);
 	}
-
-	if (addr.storage.ss_family == AF_INET)
-		return ntohs(addr.in4.sin_port);
-	else if (addr.storage.ss_family == AF_INET6)
-		return ntohs(addr.in6.sin6_port);
-
-	error = EINVAL;
-	return -1;
-}
-
-int CSocket::GetRemotePort(int& error)
-{
-	sockaddr_u addr;
-	socklen_t addr_len = sizeof(addr);
-	error = getpeername(m_fd, &addr.sockaddr, &addr_len);
-	if (error)
-	{
-#ifdef FZ_WINDOWS
-		error = ConvertMSWErrorCode(error);
-#endif
-		return -1;
-	}
-
-	if (addr.storage.ss_family == AF_INET)
-		return ntohs(addr.in4.sin_port);
-	else if (addr.storage.ss_family == AF_INET6)
-		return ntohs(addr.in6.sin6_port);
-
-	error = EINVAL;
-	return -1;
-}
-
-CSocket* CSocket::Accept(int &error)
-{
-	if (m_pSocketThread) {
-		fz::scoped_lock l(m_pSocketThread->m_sync);
-		m_pSocketThread->m_waiting |= WAIT_ACCEPT;
-		m_pSocketThread->WakeupThread(l);
-	}
-	int fd = accept(m_fd, 0, 0);
+	// TODO: accept4 for SOCK_CLOEXEC
+	int fd = ::accept(fd_, nullptr, nullptr);
 	if (fd == -1) {
-		error = GetLastSocketError();
-		return 0;
+		error = last_socket_error();
+		return nullptr;
 	}
 
 #if defined(SO_NOSIGPIPE) && !defined(MSG_NOSIGNAL)
@@ -1510,132 +1396,263 @@ CSocket* CSocket::Accept(int &error)
 	setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &value, sizeof(int));
 #endif
 
-	SetNonblocking(fd);
+	set_nonblocking(fd);
 
-	DoSetBufferSizes(fd, m_buffer_sizes[0], m_buffer_sizes[1]);
+	do_set_buffer_sizes(fd, buffer_sizes_[0], buffer_sizes_[1]);
 
-	CSocket* pSocket = new CSocket(thread_pool_, 0);
-	pSocket->m_state = connected;
-	pSocket->m_fd = fd;
-	pSocket->m_pSocketThread = new CSocketThread();
-	pSocket->m_pSocketThread->SetSocket(pSocket);
-	pSocket->m_pSocketThread->m_waiting = WAIT_READ | WAIT_WRITE;
-	pSocket->m_pSocketThread->Start();
+	socket* pSocket = new socket(thread_pool_, nullptr);
+	pSocket->state_ = socket::connected;
+	pSocket->fd_ = fd;
+	pSocket->socket_thread_ = new socket_thread();
+	pSocket->socket_thread_->set_socket(pSocket);
+	pSocket->socket_thread_->waiting_ = WAIT_READ | WAIT_WRITE;
+	pSocket->socket_thread_->start();
 
 	return pSocket;
 }
 
-int CSocket::SetNonblocking(int fd)
+listen_socket::listen_socket_state listen_socket::get_state()
 {
-	// Set socket to non-blocking.
+	listen_socket_state state;
+	if (socket_thread_) {
+		socket_thread_->mutex_.lock();
+	}
+	state = static_cast<listen_socket_state>(state_);
+	if (socket_thread_) {
+		socket_thread_->mutex_.unlock();
+	}
+
+	return state;
+}
+
+
+
+
+socket::socket(thread_pool & pool, event_handler* evt_handler)
+	: socket_base(pool, evt_handler)
+{
+}
+
+socket::~socket()
+{
+	if (state_ != none) {
+		close();
+	}
+
+	if (socket_thread_) {
+		scoped_lock l(socket_thread_->mutex_);
+		detach_thread(l);
+	}
+}
+
+int socket::connect(native_string const& host, unsigned int port, address_type family, std::string const& bind)
+{
+	if (state_ != none) {
+		return EISCONN;
+	}
+
+	if (port < 1 || port > 65535) {
+		return EINVAL;
+	}
+
+	if (host.empty()) {
+		return EINVAL;
+	}
+
+	int af{};
+
+	switch (family)
+	{
+	case address_type::unknown:
+		af = AF_UNSPEC;
+		break;
+	case address_type::ipv4:
+		af = AF_INET;
+		break;
+	case address_type::ipv6:
+		af = AF_INET6;
+		break;
+	default:
+		return EINVAL;
+	}
+
+	if (socket_thread_ && socket_thread_->started_) {
+		scoped_lock l(socket_thread_->mutex_);
+		if (!socket_thread_->threadwait_) {
+			// Possibly inside a blocking call, e.g. getaddrinfo.
+			// Detach the thread so that we can continue.
+			detach_thread(l);
+		}
+	}
+	if (!socket_thread_) {
+		socket_thread_ = new socket_thread();
+		socket_thread_->set_socket(this);
+	}
+
+	family_ = af;
+	state_ = connecting;
+
+	host_ = host;
+	port_ = port;
+	int res = socket_thread_->connect(bind, to_utf8(host_), port_);
+	if (res) {
+		state_ = none;
+		delete socket_thread_;
+		socket_thread_ = nullptr;
+		return res;
+	}
+
+	return EINPROGRESS;
+}
+
+socket::socket_state socket::get_state()
+{
+	socket_state state;
+	if (socket_thread_) {
+		socket_thread_->mutex_.lock();
+	}
+	state = static_cast<socket_state>(state_);
+	if (socket_thread_) {
+		socket_thread_->mutex_.unlock();
+	}
+
+	return state;
+}
+
+int socket::read(void* buffer, unsigned int size, int& error)
+{
+	int res = recv(fd_, (char*)buffer, size, 0);
+
+	if (res == -1) {
+		error = last_socket_error();
+		if (error == EAGAIN) {
+			if (socket_thread_) {
+				scoped_lock l(socket_thread_->mutex_);
+				if (!(socket_thread_->waiting_ & WAIT_READ)) {
+					socket_thread_->waiting_ |= WAIT_READ;
+					socket_thread_->wakeup_thread(l);
+				}
+			}
+		}
+	}
+	else {
+		error = 0;
+	}
+
+	return res;
+}
+
+int socket::peek(void* buffer, unsigned int size, int& error)
+{
+	int res = recv(fd_, (char*)buffer, size, MSG_PEEK);
+
+	if (res == -1) {
+		error = last_socket_error();
+	}
+	else {
+		error = 0;
+	}
+
+	return res;
+}
+
+int socket::write(const void* buffer, unsigned int size, int& error)
+{
+#ifdef MSG_NOSIGNAL
+	const int flags = MSG_NOSIGNAL;
+#else
+	const int flags = 0;
+
+#if !defined(SO_NOSIGPIPE) && !defined(FZ_WINDOWS)
+	// Some systems have neither. Need to block signal
+	sigaction old_action;
+	sigaction action = {};
+	action.sa_handler = SIG_IGN;
+	int signal_set = sigaction(SIGPIPE, &action, &old_action);
+#endif
+
+#endif
+
+	int res = send(fd_, (const char*)buffer, size, flags);
+
+#if !defined(MSG_NOSIGNAL) && !defined(SO_NOSIGPIPE) && !defined(FZ_WINDOWS)
+	// Restore previous signal handler
+	if (!signal_set) {
+		sigaction(SIGPIPE, &old_action, 0);
+	}
+#endif
+
+	if (res == -1) {
+		error = last_socket_error();
+		if (error == EAGAIN) {
+			if (socket_thread_) {
+				scoped_lock l (socket_thread_->mutex_);
+				if (!(socket_thread_->waiting_ & WAIT_WRITE)) {
+					socket_thread_->waiting_ |= WAIT_WRITE;
+					socket_thread_->wakeup_thread(l);
+				}
+			}
+		}
+	}
+	else {
+		error = 0;
+	}
+
+	return res;
+}
+
+std::string socket::peer_ip(bool strip_zone_index) const
+{
+	sockaddr_storage addr;
+	socklen_t addr_len = sizeof(addr);
+	int res = getpeername(fd_, (sockaddr*)&addr, &addr_len);
+	if (res) {
+		return std::string();
+	}
+
+	return address_to_string((sockaddr *)&addr, addr_len, false, strip_zone_index);
+}
+
+int socket::remote_port(int& error)
+{
+	sockaddr_u addr;
+	socklen_t addr_len = sizeof(addr);
+	error = getpeername(fd_, &addr.sockaddr_, &addr_len);
+	if (error) {
 #ifdef FZ_WINDOWS
-	unsigned long nonblock = 1;
-	int res = ioctlsocket(fd, FIONBIO, &nonblock);
-	if (!res)
-		return 0;
-	else
-		return ConvertMSWErrorCode(WSAGetLastError());
-#else
-	int flags = fcntl(fd, F_GETFL);
-	if (flags == -1)
-		return errno;
-	int res = fcntl(fd, F_SETFL, flags | O_NONBLOCK);
-	if (res == -1)
-		return errno;
-	return 0;
+		error = convert_msw_error_code(error);
 #endif
+		return -1;
+	}
+
+	if (addr.storage.ss_family == AF_INET) {
+		return ntohs(addr.in4.sin_port);
+	}
+	else if (addr.storage.ss_family == AF_INET6) {
+		return ntohs(addr.in6.sin6_port);
+	}
+
+	error = EINVAL;
+	return -1;
 }
 
-void CSocket::SetFlags(int flags)
-{
-	if (m_pSocketThread) {
-		m_pSocketThread->m_sync.lock();
-	}
-
-	if (m_fd != -1) {
-		DoSetFlags(m_fd, flags, flags ^ m_flags, m_keepalive_interval);
-	}
-	m_flags = flags;
-
-	if (m_pSocketThread) {
-		m_pSocketThread->m_sync.unlock();
-	}
-}
-
-int CSocket::DoSetFlags(int fd, int flags, int flags_mask, fz::duration const& keepalive_interval)
-{
-	if (flags_mask & flag_nodelay) {
-		const int value = (flags & flag_nodelay) ? 1 : 0;
-		int res = setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, (const char*)&value, sizeof(value));
-		if (res != 0) {
-			return GetLastSocketError();
-		}
-	}
-	if (flags_mask & flag_keepalive) {
-#if FZ_WINDOWS
-		tcp_keepalive v{};
-		v.onoff = (flags & flag_keepalive) ? 1 : 0;
-		v.keepalivetime = keepalive_interval.get_milliseconds();
-		v.keepaliveinterval = 1000;
-		DWORD tmp{};
-		int res = WSAIoctl(fd, SIO_KEEPALIVE_VALS, &v, sizeof(v), 0, 0, &tmp, 0, 0);
-		if (res != 0) {
-			return GetLastSocketError();
-		}
-#else
-		const int value = (flags & flag_keepalive) ? 1 : 0;
-		int res = setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, (const char*)&value, sizeof(value));
-		if (res != 0) {
-			return GetLastSocketError();
-		}
-#ifdef TCP_KEEPIDLE
-		int const idle = keepalive_interval.get_seconds();
-		res = setsockopt(fd, IPPROTO_TCP, TCP_KEEPINTVL, (const char*)&idle, sizeof(idle));
-		if (res != 0) {
-			return GetLastSocketError();
-		}
-#endif
-#endif
-	}
-
-	return 0;
-}
-
-int CSocket::SetBufferSizes(int size_receive, int size_send)
-{
-	int ret = 0;
-
-	if (m_pSocketThread)
-		m_pSocketThread->m_sync.lock();
-
-	m_buffer_sizes[0] = size_receive;
-	m_buffer_sizes[1] = size_send;
-
-	if (m_fd != -1)
-		ret = DoSetBufferSizes(m_fd, size_receive, size_send);
-
-	if (m_pSocketThread)
-		m_pSocketThread->m_sync.unlock();
-
-	return ret;
-}
-
-int CSocket::GetIdealSendBufferSize()
+int socket::ideal_send_buffer_size()
 {
 	int size = -1;
 
 #ifdef FZ_WINDOWS
-	if (m_pSocketThread)
-		m_pSocketThread->m_sync.lock();
+	if (socket_thread_) {
+		socket_thread_->mutex_.lock();
+	}
 
-	if (m_fd != -1) {
+	if (fd_ != -1) {
 		// MSDN says this:
 		// "Dynamic send buffering for TCP was added on Windows 7 and Windows
 		// Server 2008 R2.By default, dynamic send buffering for TCP is
 		// enabled unless an application sets the SO_SNDBUF socket option on
 		// the stream socket"
 		//
-		// Guess what: It doesn't do it by itself. Programs need to 
+		// Guess what: It doesn't do it by itself. Programs need to
 		// periodically and manually update SO_SNDBUF based on what
 		// SIO_IDEAL_SEND_BACKLOG_QUERY returns.
 #ifndef SIO_IDEAL_SEND_BACKLOG_QUERY
@@ -1643,60 +1660,45 @@ int CSocket::GetIdealSendBufferSize()
 #endif
 		ULONG v{};
 		DWORD outlen{};
-		if (!WSAIoctl(m_fd, SIO_IDEAL_SEND_BACKLOG_QUERY, 0, 0, &v, sizeof(v), &outlen, 0, 0)) {
+		if (!WSAIoctl(fd_, SIO_IDEAL_SEND_BACKLOG_QUERY, nullptr, 0, &v, sizeof(v), &outlen, nullptr, nullptr)) {
 			size = v;
 		}
 	}
 
-	if (m_pSocketThread)
-		m_pSocketThread->m_sync.unlock();
+	if (socket_thread_) {
+		socket_thread_->mutex_.unlock();
+	}
 #endif
 
 	return size;
 }
 
-
-int CSocket::DoSetBufferSizes(int fd, int size_read, int size_write)
+native_string socket::peer_host() const
 {
-	int ret = 0;
-	if (size_read != -1) {
-		int res = setsockopt(fd, SOL_SOCKET, SO_RCVBUF, (const char*)&size_read, sizeof(size_read));
-		if (res != 0) {
-			ret = GetLastSocketError();
-		}
-	}
-
-	if (size_write != -1) {
-		int res = setsockopt(fd, SOL_SOCKET, SO_SNDBUF, (const char*)&size_write, sizeof(size_write));
-		if (res != 0) {
-			ret = GetLastSocketError();
-		}
-	}
-
-	return ret;
+	return host_;
 }
 
-fz::native_string CSocket::GetPeerHost() const
+void socket::retrigger(socket_event_flag event)
 {
-	return m_host;
-}
-
-void CSocket::SetKeepaliveInterval(fz::duration const& d)
-{
-	if (d < fz::duration::from_minutes(1)) {
+	if (!socket_thread_) {
 		return;
 	}
 
-	if (m_pSocketThread) {
-		m_pSocketThread->m_sync.lock();
+	if (event != socket_event_flag::read && event != socket_event_flag::write) {
+		return;
+	}
+	
+	fz::scoped_lock l(socket_thread_->mutex_);
+
+	if (has_pending_event(evt_handler_, this, event)) {
+		return;
 	}
 
-	m_keepalive_interval = d;
-	if (m_fd != -1) {
-		DoSetFlags(m_fd, m_flags, flag_keepalive, m_keepalive_interval);
+	int const wait_flag = (event == socket_event_flag::read) ? WAIT_READ : WAIT_WRITE;
+	if (!(socket_thread_->waiting_ & wait_flag)) {
+		socket_thread_->waiting_ |= wait_flag;
+		socket_thread_->wakeup_thread(l);
 	}
+}
 
-	if (m_pSocketThread) {
-		m_pSocketThread->m_sync.unlock();
-	}
 }

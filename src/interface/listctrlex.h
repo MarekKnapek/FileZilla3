@@ -1,5 +1,5 @@
-#ifndef __LISTCTRLEX_H__
-#define __LISTCTRLEX_H__
+#ifndef FILEZILLA_INTERFACE_LISTCTRLEX_HEADER
+#define FILEZILLA_INTERFACE_LISTCTRLEX_HEADER
 
 #include "systemimagelist.h"
 #include <wx/dnd.h>
@@ -90,10 +90,10 @@ public:
 
 protected:
 	virtual void OnPostScroll();
-	virtual void OnPreEmitPostScrollEvent();
+	virtual void OnPreEmitPostScrollEvent() final;
 	void EmitPostScrollEvent();
 
-	virtual wxString GetItemText(int, unsigned int) { return _T(""); }
+	virtual wxString GetItemText(int, unsigned int) { return wxString(); }
 
 	virtual wxString OnGetItemText(long item, long column) const;
 	void ResetSearchPrefix();
@@ -172,4 +172,4 @@ private:
 	wxListCtrlEx& m_listCtrl;
 };
 
-#endif //__LISTCTRLEX_H__
+#endif

@@ -61,8 +61,11 @@
   !include "WinVer.nsh"
   !include "FileFunc.nsh"
   !include "Memento.nsh"
+  !include "StrFunc.nsh"
   !include "@srcdir@\process_running.nsh"
   !include "@srcdir@\UAC.nsh"
+
+  ${StrRep}
 
 ;--------------------------------
 ; Installer's VersionInfo
@@ -105,9 +108,11 @@
   Var USERNAME
   Var PERFORM_UPDATE
   Var SKIPLICENSE
+  Var SKIPUAC
   Var GetInstalledSize.total
   Var OldRunDir
   Var CommandLine
+  Var Quiet
 
 ;--------------------------------
 ; Interface Settings
@@ -155,7 +160,6 @@
   !define MUI_PAGE_CUSTOMFUNCTION_PRE PageStartmenuPre
   !insertmacro MUI_PAGE_STARTMENU Application $STARTMENU_FOLDER
 
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW PageInstfilesShow
   !define MUI_PAGE_CUSTOMFUNCTION_LEAVE PostInstPage
   !insertmacro MUI_PAGE_INSTFILES
 
@@ -200,6 +204,17 @@ Function UpdateShellVarContext
 
 FunctionEnd
 
+!Macro MessageBoxImpl options text sdreturn checks
+  ${If} $Quiet == 1
+    MessageBox ${options} `${text}` ${checks}
+  ${Else}
+    MessageBox ${options} `${text}` /SD ${sdreturn} ${checks}
+  ${Endif}
+
+!MacroEnd
+
+!define MessageBox `!insertmacro MessageBoxImpl`
+
 Function ReadAllUsersCommandline
 
   ${GetOptions} $CommandLine "/user" $R1
@@ -212,7 +227,7 @@ Function ReadAllUsersCommandline
     ${OrIf} $R1 == "=all"
       StrCpy $ALL_USERS 1
     ${Else}
-      MessageBox MB_ICONSTOP "Invalid option for /user. Has to be either /user=all or /user=current" /SD IDOK
+      ${MessageBox} MB_ICONSTOP "Invalid option for /user. Has to be either /user=all or /user=current" IDOK ''
       Abort
     ${EndIf}
   ${EndUnless}
@@ -328,6 +343,31 @@ Function ReadSkipLicense
 
 FunctionEnd
 
+Function ReadSkipUAC
+
+  ${GetOptions} $CommandLine "/skipuac" $R1
+
+  ${If} ${Errors}
+    StrCpy $SKIPUAC 0
+  ${Else}
+    StrCpy $SKIPUAC 1
+  ${EndIf}
+
+FunctionEnd
+
+Function ReadQuiet
+
+  ${GetOptions} $CommandLine "/quiet" $R1
+
+  ${If} ${Errors}
+    StrCpy $Quiet 0
+  ${Else}
+    StrCpy $Quiet 1
+    SetSilent silent
+  ${EndIf}
+
+FunctionEnd
+
 Function .onInit
 
   ; The very first thing we should do: See if there's still a running FZ, we use it to detect
@@ -339,38 +379,44 @@ Function .onInit
   ; Store command line
   ${GetParameters} $CommandLine
 
-  ${Unless} ${AtLeastWinVista}
-    MessageBox MB_YESNO|MB_ICONSTOP "Unsupported operating system.$\nFileZilla ${VERSION} requires at least Windows Vista and may not work correctly on your system.$\nDo you really want to continue with the installation?" /SD IDNO IDYES installonoldwindows
+  Call ReadQuiet
+
+  ${Unless} ${AtLeastWin7}
+    ${MessageBox} MB_YESNO|MB_ICONSTOP "Unsupported operating system.$\nFileZilla ${VERSION} requires at least Windows 7 and may not work correctly on your system.$\nDo you really want to continue with the installation?" IDNO 'IDYES installonoldwindows'
     Abort
 installonoldwindows:
   ${EndUnless}
 
   !if "@NSIS_64BIT@" == "1"
     ${Unless} ${RunningX64}
-      MessageBox MB_YESNO|MB_ICONSTOP "Unsupported operating system.$\nThis is the installer for the 64bit version of FileZilla ${VERSION} and does not run on your operating system which is only 32bit.$\nPlease download the 32bit FileZilla installer instead.$\nDo you really want to continue with the installation?" /SD IDNO IDYES install64on32
+      ${MessageBox} MB_YESNO|MB_ICONSTOP "Unsupported operating system.$\nThis is the installer for the 64bit version of FileZilla ${VERSION} and does not run on your operating system which is only 32bit.$\nPlease download the 32bit FileZilla installer instead.$\nDo you really want to continue with the installation?" IDNO 'IDYES install64on32'
       Abort
 install64on32:
     ${EndUnless}
   !endif
 
-  !insertmacro UAC_RunElevated
+  Call ReadSkipUAc
 
-  ${Switch} $0
-  ${Case} 0
-    ${IfThen} $1 = 1 ${|} Quit ${|} ;we are the outer process, the inner process has done its work, we are done.
+  ${If} $SKIPUAC != 1
+    !insertmacro UAC_RunElevated
 
-    ; Ignore success or failure here. Correct privileges are checked later on.
-    ${Break}
-  ${Case} 1223
-    ; User aborted elevation, continue regardless
-    ${Break}
-  ${Default}
-    MessageBox mb_iconstop "Could not elevate process (errorcode $0), continuing with normal user privileges." /SD IDOK
-    ${Break}
-  ${EndSwitch}
+    ${Switch} $0
+    ${Case} 0
+      ${IfThen} $1 = 1 ${|} Quit ${|} ;we are the outer process, the inner process has done its work, we are done.
 
-  ; The UAC plugin changes the error level even in the inner process, reset it.
-  SetErrorLevel -1
+      ; Ignore success or failure here. Correct privileges are checked later on.
+      ${Break}
+    ${Case} 1223
+      ; User aborted elevation, continue regardless
+      ${Break}
+    ${Default}
+      ${MessageBox} mb_iconstop "Could not elevate process (errorcode $0), continuing with normal user privileges." IDOK ''
+      ${Break}
+    ${EndSwitch}
+
+    ; The UAC plugin changes the error level even in the inner process, reset it.
+    SetErrorLevel -1
+  ${EndIf}
 
   ; /update argument
   Call ReadUpdateCommandline
@@ -391,6 +437,10 @@ install64on32:
   ; This can change ALL_USERS
   Call ReadPreviousVersion
 
+  ${If} $PREVIOUS_VERSION != ""
+    StrCpy $REINSTALL_UNINSTALL 1
+  ${EndIf}
+
   ; Load _all_ previous settings.
   ; Need to do it now as up to now, $ALL_USERS was possibly reflecting a
   ; previous installation. After this call, $ALL_USERS reflects the requested
@@ -403,10 +453,10 @@ install64on32:
     ${If} $IS_ADMIN == 0
 
       ${If} $PREVIOUS_VERSION != ""
-        MessageBox MB_ICONSTOP "FileZilla has been previously installed for all users.$\nPlease restart the installer with Administrator privileges." /SD IDOK
+        ${MessageBox} MB_ICONSTOP "FileZilla has been previously installed for all users.$\nPlease restart the installer with Administrator privileges." IDOK ''
         Abort
       ${Else}
-        MessageBox MB_ICONSTOP "Cannot install for all users.$\nPlease restart the installer with Administrator privileges." /SD IDOK
+        ${MessageBox} MB_ICONSTOP "Cannot install for all users.$\nPlease restart the installer with Administrator privileges." IDOK ''
         Abort
       ${EndIf}
     ${EndIf}
@@ -429,6 +479,10 @@ install64on32:
   ${EndIf}
 
   StrCpy $ALL_USERS_DEFAULT $ALL_USERS
+
+!ifdef ENABLE_OFFERS
+  Call OfferInit
+!endif
 
 FunctionEnd
 
@@ -536,7 +590,6 @@ Function PageReinstall
   ${EndIf}
 
   ${If} $PERFORM_UPDATE == 1
-    StrCpy $REINSTALL_UNINSTALL 1
     Abort
   ${EndIf}
 
@@ -577,17 +630,17 @@ Function PageReinstall
     nsDialogs::CreateItem /NOUNLOAD STATIC ${WS_VISIBLE}|${WS_CHILD}|${WS_CLIPSIBLINGS} 0 0 0 100% 40 "FileZilla ${VERSION} is already installed. Select the operation you want to perform and click Next to continue."
     Pop $R0
     nsDialogs::CreateItem /NOUNLOAD BUTTON ${BS_AUTORADIOBUTTON}|${BS_VCENTER}|${BS_MULTILINE}|${WS_VISIBLE}|${WS_CHILD}|${WS_CLIPSIBLINGS}|${WS_GROUP}|${WS_TABSTOP} 0 10 55 100% 30 "Add/Remove/Reinstall components"
-    Pop $R0
-    nsDialogs::CreateItem /NOUNLOAD BUTTON ${BS_AUTORADIOBUTTON}|${BS_TOP}|${BS_MULTILINE}|${WS_VISIBLE}|${WS_CHILD}|${WS_CLIPSIBLINGS} 0 10 85 100% 50 "Uninstall FileZilla"
     Pop $REINSTALL_UNINSTALLBUTTON
+    nsDialogs::CreateItem /NOUNLOAD BUTTON ${BS_AUTORADIOBUTTON}|${BS_TOP}|${BS_MULTILINE}|${WS_VISIBLE}|${WS_CHILD}|${WS_CLIPSIBLINGS} 0 10 85 100% 50 "Uninstall FileZilla"
+    Pop $R0
 
     ${If} $REINSTALL_UNINSTALL == ""
-      StrCpy $REINSTALL_UNINSTALL 2
+      StrCpy $REINSTALL_UNINSTALL 1
     ${EndIf}
 
   ${Else}
 
-    MessageBox MB_ICONSTOP "Unknown value of PREVIOUS_VERSION_STATE, aborting" /SD IDOK
+    ${MessageBox} MB_ICONSTOP "Unknown value of PREVIOUS_VERSION_STATE, aborting" IDOK ''
     Abort
 
   ${EndIf}
@@ -630,10 +683,7 @@ Function CleanLeftovers
   Delete "$INSTDIR\resources\update.xrc"
   Delete "$INSTDIR\resources\xxquickconnectbar.xrc"
   Delete "$INSTDIR\resources\xxtoolbar.xrc"
-  Delete "$INSTDIR\resources\20x20\unknown.png"
-  Delete "$INSTDIR\resources\24x24\unknown.png"
-  RMDir "$INSTDIR\resources\20x20"
-  RMDir "$INSTDIR\resources\24x24"
+  Delete "$INSTDIR\resources\xrc\toolbar.xrc"
   RMDir "$INSTDIR\resources"
 
   Delete "$INSTDIR\locales\ar_EG\filezilla.mo"
@@ -714,24 +764,36 @@ Function RunUninstaller
 
   ClearErrors
 
-  ${If} $PREVIOUS_VERSION_STATE == "same"
-  ${AndIf} $REINSTALL_UNINSTALL == "1"
-  ${AndIf} $PERFORM_UPDATE != "1"
-    ExecWait '"$R1" _?=$INSTDIR'
+  ${If} $REINSTALL_UNINSTALL == "2"
+  ${AndIf} $PREVIOUS_VERSION_STATE == "same"
+    StrCpy $R2 ""
   ${Else}
-    ExecWait '"$R1" /frominstall /keepstartmenudir _?=$INSTDIR'
+    StrCpy $R2 "/frominstall /keepstartmenudir"
+  ${EndIf}
+
+  ${If} $QUIET == 1
+    StrCpy $R2 "$R2 /quiet"
+  ${EndIf}
+
+  ${If} ${Silent}
+    StrCpy $R2 "$R2 /S"
+  ${EndIf}
+
+  StrCpy $R3 $R1 1
+  ${If} $R3 == '"'
+    ExecWait '$R1 $R2 _?=$INSTDIR'
+  ${Else}
+    ExecWait '"$R1" $R2 _?=$INSTDIR'
   ${EndIf}
 
   IfErrors no_remove_uninstaller
 
   IfFileExists "$INSTDIR\uninstall.exe" 0 no_remove_uninstaller
 
-    Delete "$R1"
+  Delete "$R1"
 
   ; Remove directory only if uninstalling for good
-  ${If} $PREVIOUS_VERSION_STATE == "same"
-  ${AndIf} $REINSTALL_UNINSTALL == "1"
-  ${AndIf} $PERFORM_UPDATE != "1"
+  ${If} $REINSTALL_UNINSTALL == "2"
     RMDir $INSTDIR
   ${EndIf}
 
@@ -751,34 +813,31 @@ Function PageLeaveReinstall
   ${Else}
     ; Custom up/downgrade or add/remove/reinstall
     StrCpy $REINSTALL_UNINSTALL 2
-  ${EndIf}
-
-  ${If} $REINSTALL_UNINSTALL == 1
-
     ${If} $PREVIOUS_VERSION_STATE == "same"
-
       Call RunUninstaller
       Quit
-
-    ${Else}
-
-      ; Need to reload defaults. User could have
-      ; chosen custom, change something, went back and selected
-      ; the express option.
-      StrCpy $ALL_USERS $ALL_USERS_DEFAULT
-      Call UpdateShellVarContext
-      Call LoadPreviousSettings
-
     ${EndIf}
-
   ${EndIf}
+
+  ; Need to reload defaults. User could have
+  ; chosen custom, change something, went back and selected
+  ; the express option.
+  StrCpy $ALL_USERS $ALL_USERS_DEFAULT
+  Call UpdateShellVarContext
+  Call LoadPreviousSettings
 
 FunctionEnd
 
 Function PageAllUsers
 
   ${If} $REINSTALL_UNINSTALL == 1
+  ${AndIf} $PREVIOUS_VERSION_STATE != "same"
     ; Keep same settings
+    Abort
+  ${EndIf}
+
+  ${If} $PERFORM_UPDATE == 1
+    StrCpy $REINSTALL_UNINSTALL 1
     Abort
   ${EndIf}
 
@@ -825,17 +884,10 @@ Function PageAllUsers
   ${EndIf}
 
   ${If} $PREVIOUS_VERSION == ""
-  ${OrIf} $PERFORM_UPDATE == 1}
     ${IF} $SKIPLICENSE == 1
       EnableWindow $mui.Button.Back 0
     ${ENDIF}
   ${EndIf}
-
-  ${If} $PERFORM_UPDATE == 1
-    StrCpy $REINSTALL_UNINSTALL 1
-    Abort
-  ${EndIf}
-
 
   nsDialogs::Show
 
@@ -855,7 +907,12 @@ FunctionEnd
 
 Function PageComponentsPre
 
+  ${If} $PERFORM_UPDATE == 1
+    Abort
+  ${EndIf}
+
   ${If} $REINSTALL_UNINSTALL == 1
+  ${AndIf} $PREVIOUS_VERSION_STATE != "same"
 
     Abort
 
@@ -865,7 +922,12 @@ FunctionEnd
 
 Function PageDirectoryPre
 
+  ${If} $PERFORM_UPDATE == 1
+    Abort
+  ${EndIf}
+
   ${If} $REINSTALL_UNINSTALL == "1"
+  ${AndIf} $PREVIOUS_VERSION_STATE != "same"
 
     Abort
 
@@ -875,7 +937,12 @@ FunctionEnd
 
 Function PageStartmenuPre
 
+  ${If} $PERFORM_UPDATE == 1
+    Abort
+  ${EndIf}
+
   ${If} $REINSTALL_UNINSTALL == "1"
+  ${AndIf} $PREVIOUS_VERSION_STATE != "same"
 
     ${If} "$STARTMENU_FOLDER" == ""
 
@@ -925,7 +992,7 @@ Function CheckFileZillaRunning
 
   ${While} $R1 != ''
 
-    MessageBox MB_ABORTRETRYIGNORE|MB_DEFBUTTON2 "FileZilla appears to be running.$\nPlease close all running instances of FileZilla before continuing the installation." /SD IDIGNORE IDABORT CheckFileZillaRunning_abort IDIGNORE CheckFileZillaRunning_ignore
+    ${MessageBox} MB_ABORTRETRYIGNORE|MB_DEFBUTTON2 "FileZilla appears to be running.$\nPlease close all running instances of FileZilla before continuing the installation." IDIGNORE 'IDABORT CheckFileZillaRunning_abort IDIGNORE CheckFileZillaRunning_ignore'
 
     Push "filezilla.exe"
     Call IsProcessRunning
@@ -938,20 +1005,6 @@ Function CheckFileZillaRunning
 
  CheckFileZillaRunning_abort:
   Quit
-
-FunctionEnd
-
-Function PageInstfilesShow
-
-  Call CheckFileZillaRunning
-
-  ${If} $REINSTALL_UNINSTALL != ""
-
-    Call RunUninstaller
-
-  ${EndIf}
-
-  Call CleanLeftovers
 
 FunctionEnd
 
@@ -972,7 +1025,7 @@ Function .onInstSuccess
     ${If} $R0 != ''
     ${AndIf} $R1 != ''
     ${AndIf} $R0 != $R1
-      MessageBox MB_ICONEXCLAMATION 'Multiple installations of FileZilla detected.$\n$\nFileZilla ${VERSION} has been installed to "$InstDir".$\nAn old installation of FileZilla $R0 still exists in the "$R2" directory.$\n$\nPlease delete the old version in the "$R2" directory.' /SD IDOK
+      ${MessageBox} MB_ICONEXCLAMATION 'Multiple installations of FileZilla detected.$\n$\nFileZilla ${VERSION} has been installed to "$InstDir".$\nAn old installation of FileZilla $R0 still exists in the "$R2" directory.$\n$\nPlease delete the old version in the "$R2" directory.' IDOK ''
     ${EndIf}
   ${EndIf}
 
@@ -988,28 +1041,52 @@ FunctionEnd
 ; Installer Sections
 ;--------------------------------
 
+!macro INSTALLICONSET SET
+  DetailPrint "Installing ${SET} icon set"
+  SetDetailsPrint none
+  SetOutPath "$INSTDIR\resources\${SET}"
+  File "${top_srcdir}/src\interface\resources\${SET}\theme.xml"
+  File /r "${top_srcdir}/src\interface\resources\${SET}\*.png"
+  File /nonfatal /r "${top_srcdir}/src\interface\resources\${SET}\*.gif"
+  SetDetailsPrint lastused
+!macroend
+
 Section "FileZilla Client" SecMain
 
   SectionIn 1 RO
+
+  Call CheckFileZillaRunning
+
+  ${If} $REINSTALL_UNINSTALL != ""
+
+    Call RunUninstaller
+
+  ${EndIf}
+
+  Call CleanLeftovers
+
 
   SetOutPath "$INSTDIR"
 
   File "..\src\interface\${LT_EXEDIR}FileZilla.exe"
   File "..\src\putty\${LT_EXEDIR}fzsftp.exe"
   File "..\src\putty\${LT_EXEDIR}fzputtygen.exe"
+!if /FileExists "..\src\storj\${LT_EXEDIR}fzstorj.exe"
+  File "..\src\storj\${LT_EXEDIR}fzstorj.exe"
+!endif
 
   File "${top_srcdir}\GPL.html"
   File "${top_srcdir}\NEWS"
   File "${top_srcdir}\AUTHORS"
 
+  !include "dll_install.nsh"
+
   DetailPrint "Installing resource files"
   SetDetailsPrint none
 
   SetOutPath "$INSTDIR\resources"
-  File "${top_srcdir}/src\interface\resources\*.png"
   File "${top_srcdir}/src\interface\resources\defaultfilters.xml"
   File "${top_srcdir}/src\interface\resources\finished.wav"
-  File "${top_srcdir}/src\interface\resources\theme.xml"
 
   SetOutPath "$INSTDIR\resources\xrc"
   File "${top_srcdir}/src\interface\resources\xrc\*.xrc"
@@ -1018,11 +1095,22 @@ Section "FileZilla Client" SecMain
   File "${top_srcdir}/src\interface\resources\16x16\*.png"
   File "${top_srcdir}/src\interface\resources\16x16\*.gif"
 
+  SetOutPath "$INSTDIR\resources\20x20"
+  File "${top_srcdir}/src\interface\resources\20x20\*.png"
+
+  SetOutPath "$INSTDIR\resources\24x24"
+  File "${top_srcdir}/src\interface\resources\24x24\*.png"
+
   SetOutPath "$INSTDIR\resources\32x32"
   File "${top_srcdir}/src\interface\resources\32x32\*.png"
 
   SetOutPath "$INSTDIR\resources\48x48"
   File "${top_srcdir}/src\interface\resources\48x48\*.png"
+
+  SetOutPath "$INSTDIR\resources\480x480"
+  File "${top_srcdir}/src\interface\resources\480x480\*.png"
+
+  !insertmacro INSTALLICONSET default
 
   SetDetailsPrint lastused
 
@@ -1039,10 +1127,20 @@ Section "FileZilla Client" SecMain
 !else
     WriteRegDWORD SHCTX "Software\FileZilla Client" "Package" 1
 !endif
+
+    ClearErrors
+    ${GetOptions} $CommandLine "/channel" $R1
+    ${Unless} ${Errors}
+      WriteRegStr SHCTX "Software\FileZilla Client" "Channel" $R1
+    ${EndUnless}
+
   ${EndIf}
+
   WriteRegDWORD SHCTX "Software\FileZilla Client" "Updated" $PERFORM_UPDATE
 
-  WriteRegExpandStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\FileZilla Client" "UninstallString" "$INSTDIR\uninstall.exe"
+  ${StrRep} $R0 "$INSTDIR\uninstall.exe" '"' '""'
+  WriteRegExpandStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\FileZilla Client" "UninstallString" '"$R0"'
+
   WriteRegExpandStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\FileZilla Client" "InstallLocation" "$INSTDIR"
   WriteRegStr   SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\FileZilla Client"   "DisplayName"    "FileZilla Client ${VERSION}"
   WriteRegStr   SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\FileZilla Client"   "DisplayIcon"    "$INSTDIR\FileZilla.exe"
@@ -1095,6 +1193,9 @@ Section "FileZilla Client" SecMain
     WriteRegDWORD HKLM "${DUMP_KEY}\filezilla.exe"  "DumpType" "1"
     WriteRegDWORD HKLM "${DUMP_KEY}\fzsftp.exe"     "DumpType" "1"
     WriteRegDWORD HKLM "${DUMP_KEY}\fzputtygen.exe" "DumpType" "1"
+!if /FileExists "..\src\storj\${LT_EXEDIR}fzstorj.exe"
+    WriteRegDWORD HKLM "${DUMP_KEY}\fzstorj.exe"    "DumpType" "1"
+!endif
     ${If} ${RunningX64}
       SetRegView lastused
     ${EndIf}
@@ -1106,19 +1207,10 @@ Section "FileZilla Client" SecMain
 
 SectionEnd
 
-!macro INSTALLICONSET SET
-  DetailPrint "Installing ${SET} icon set"
-  SetDetailsPrint none
-  SetOutPath "$INSTDIR\resources\${SET}"
-  File "${top_srcdir}/src\interface\resources\${SET}\theme.xml"
-  File /r "${top_srcdir}/src\interface\resources\${SET}\*.png"
-  File /nonfatal /r "${top_srcdir}/src\interface\resources\${SET}\*.gif"
-  SetDetailsPrint lastused
-!macroend
-
 ${MementoSection} "Icon sets" SecIconSets
 
   !insertmacro INSTALLICONSET blukis
+  !insertmacro INSTALLICONSET classic
   !insertmacro INSTALLICONSET cyril
   !insertmacro INSTALLICONSET flatzilla
   !insertmacro INSTALLICONSET lone
@@ -1206,8 +1298,9 @@ Function PostInstPage
   System::Call user32::IsWindowVisible(i$R0)i.s
   Pop $R0
 
-  StrCmp $R0 0 +2
-  SetAutoClose false
+  ${If} $R0 != 0
+    SetAutoClose false
+  ${EndIf}
 
 FunctionEnd
 
@@ -1338,12 +1431,20 @@ Function un.onInit
 
   ${un.GetParameters} $CommandLine
 
+  ${un.GetOptions} $CommandLine "/quiet" $R1
+  ${If} ${Errors}
+    StrCpy $Quiet 0
+  ${Else}
+    StrCpy $Quiet 1
+    SetSilent silent
+  ${EndIf}
+
   Call un.GetUserInfo
   Call un.ReadPreviousVersion
 
   ${If} $un.REMOVE_ALL_USERS == 1
   ${AndIf} $IS_ADMIN == 0
-    MessageBox MB_ICONSTOP "FileZilla has been installed for all users.$\nPlease restart the uninstaller with Administrator privileges to remove it." /SD IDOK
+    ${MessageBox} MB_ICONSTOP "FileZilla has been installed for all users.$\nPlease restart the uninstaller with Administrator privileges to remove it." IDOK ''
     Abort
   ${EndIf}
 
@@ -1420,6 +1521,7 @@ FunctionEnd
   Delete "$INSTDIR\resources\${SET}\24x24\*.png"
   Delete "$INSTDIR\resources\${SET}\32x32\*.png"
   Delete "$INSTDIR\resources\${SET}\48x48\*.png"
+  Delete "$INSTDIR\resources\${SET}\480x480\*.png"
   Delete "$INSTDIR\resources\${SET}\16x16\*.gif"
   Delete "$INSTDIR\resources\${SET}\20x20\*.gif"
   Delete "$INSTDIR\resources\${SET}\24x24\*.gif"
@@ -1430,6 +1532,7 @@ FunctionEnd
   RMDir "$INSTDIR\resources\${SET}\24x24"
   RMDir "$INSTDIR\resources\${SET}\32x32"
   RMDir "$INSTDIR\resources\${SET}\48x48"
+  RMDir "$INSTDIR\resources\${SET}\480x480"
   RMDir "$INSTDIR\resources\${SET}"
 
   SetDetailsPrint lastused
@@ -1457,30 +1560,37 @@ Section "Uninstall"
   Delete "$INSTDIR\filezilla.exe"
   Delete "$INSTDIR\fzsftp.exe"
   Delete "$INSTDIR\fzputtygen.exe"
+!if /FileExists "..\src\storj\${LT_EXEDIR}fzstorj.exe"
+  Delete "$INSTDIR\fzstorj.exe"
+!endif
 
   Delete "$INSTDIR\GPL.html"
   Delete "$INSTDIR\NEWS"
   Delete "$INSTDIR\AUTHORS"
 
+  !include "dll_uninstall.nsh"
+
   DetailPrint "Removing resource files"
   SetDetailsPrint none
 
   Delete "$INSTDIR\resources\xrc\*.xrc"
-  Delete "$INSTDIR\resources\*.png"
   Delete "$INSTDIR\resources\defaultfilters.xml"
   Delete "$INSTDIR\resources\finished.wav"
-  Delete "$INSTDIR\resources\theme.xml"
   Delete "$INSTDIR\resources\16x16\*.png"
+  Delete "$INSTDIR\resources\20x20\*.png"
+  Delete "$INSTDIR\resources\24x24\*.png"
   Delete "$INSTDIR\resources\32x32\*.png"
   Delete "$INSTDIR\resources\48x48\*.png"
+  Delete "$INSTDIR\resources\480x480\*.png"
   Delete "$INSTDIR\resources\16x16\*.gif"
   Delete "$INSTDIR\resources\32x32\*.gif"
-  Delete "$INSTDIR\resources\48x48\*.gif"
 
   SetDetailsPrint lastused
 
-  !insertmacro UNINSTALLICONSET cyril
   !insertmacro UNINSTALLICONSET blukis
+  !insertmacro UNINSTALLICONSET classic
+  !insertmacro UNINSTALLICONSET cyril
+  !insertmacro UNINSTALLICONSET default
   !insertmacro UNINSTALLICONSET flatzilla
   !insertmacro UNINSTALLICONSET lone
   !insertmacro UNINSTALLICONSET minimal
@@ -1508,8 +1618,11 @@ Section "Uninstall"
 !if "@FILEZILLA_LINGUAS@" != ""
   RMDir "$INSTDIR\locales"
 !endif
+  RMDir "$INSTDIR\resources\480x480"
   RMDir "$INSTDIR\resources\48x48"
   RMDir "$INSTDIR\resources\32x32"
+  RMDir "$INSTDIR\resources\20x20"
+  RMDir "$INSTDIR\resources\24x24"
   RMDir "$INSTDIR\resources\16x16"
   RMDir "$INSTDIR\resources\xrc"
   RMDir "$INSTDIR\resources"
@@ -1521,6 +1634,7 @@ Section "Uninstall"
 
     DeleteRegValue SHCTX "Software\FileZilla Client" "Package"
     DeleteRegValue SHCTX "Software\FileZilla Client" "Updated"
+	DeleteRegValue SHCTX "Software\FileZilla Client" "Channel"
   ${EndIf}
 
   ${If} $un.REMOVE_ALL_USERS == 1
@@ -1539,9 +1653,15 @@ Section "Uninstall"
     DeleteRegValue HKLM "${DUMP_KEY}\filezilla.exe"  "DumpType"
     DeleteRegValue HKLM "${DUMP_KEY}\fzsftp.exe"     "DumpType"
     DeleteRegValue HKLM "${DUMP_KEY}\fzputtygen.exe" "DumpType"
+!if /FileExists "..\src\storj\${LT_EXEDIR}fzstorj.exe"
+    DeleteRegValue HKLM "${DUMP_KEY}\fzstorj.exe"    "DumpType"
+!endif
     DeleteRegKey /ifempty HKLM "${DUMP_KEY}\filezilla.exe"
     DeleteRegKey /ifempty HKLM "${DUMP_KEY}\fzsftp.exe"
     DeleteRegKey /ifempty HKLM "${DUMP_KEY}\fzputtygen.exe"
+!if /FileExists "..\src\storj\${LT_EXEDIR}fzstorj.exe"
+    DeleteRegKey /ifempty HKLM "${DUMP_KEY}\fzstorj.exe"
+!endif
     ${If} ${RunningX64}
       SetRegView lastused
     ${EndIf}

@@ -1,5 +1,5 @@
-#ifndef __VIEWHEADER_H__
-#define __VIEWHEADER_H__
+#ifndef FILEZILLA_INTERFACE_VIEWHEADER_HEADER
+#define FILEZILLA_INTERFACE_VIEWHEADER_HEADER
 
 #include "state.h"
 
@@ -47,7 +47,7 @@ protected:
 	std::unique_ptr<CWindowTinter> m_windowTinter;
 };
 
-class CLocalViewHeader : public CViewHeader, CStateEventHandler
+class CLocalViewHeader final : public CViewHeader, CStateEventHandler
 {
 public:
 	CLocalViewHeader(wxWindow* pParent, CState& state);
@@ -68,7 +68,7 @@ protected:
 #endif
 };
 
-class CRemoteViewHeader : public CViewHeader, CStateEventHandler
+class CRemoteViewHeader final : public CViewHeader, CStateEventHandler
 {
 public:
 	CRemoteViewHeader(wxWindow* pParent, CState& state);
@@ -85,4 +85,4 @@ protected:
 	void OnSelectionChanged(wxCommandEvent& event);
 };
 
-#endif //__VIEWHEADER_H__
+#endif

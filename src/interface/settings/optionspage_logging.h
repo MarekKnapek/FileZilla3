@@ -1,13 +1,13 @@
-#ifndef __OPTIONSPAGE_LOGGING_H__
-#define __OPTIONSPAGE_LOGGING_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_LOGGING_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_LOGGING_HEADER
 
-class COptionsPageLogging : public COptionsPage
+class COptionsPageLogging final : public COptionsPage
 {
 public:
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_LOGGING"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
-	virtual bool Validate();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_LOGGING"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
+	virtual bool Validate() override;
 
 protected:
 	void SetCtrlState();
@@ -17,4 +17,4 @@ protected:
 	void OnCheck(wxCommandEvent& event);
 };
 
-#endif //__OPTIONSPAGE_LOGGING_H__
+#endif

@@ -1,5 +1,5 @@
-#ifndef __IPCMUTEX_H__
-#define __IPCMUTEX_H__
+#ifndef FILEZILLA_INTERFACE_IPCMUTEX_HEADER
+#define FILEZILLA_INTERFACE_IPCMUTEX_HEADER
 
 /*
  * Unfortunately wxWidgets does not provide interprocess mutexes, so I've to
@@ -27,8 +27,9 @@ enum t_ipcMutexType
 	MUTEX_TRUSTEDCERTS = 8,
 	MUTEX_GLOBALBOOKMARKS = 9,
 	MUTEX_SEARCHCONDITIONS = 10,
+	MUTEX_MAC_SANDBOX_USERDIRS = 11, // Only used if configured with --enable-mac-sandbox
 
-	MUTEX_LASTFREE = 11
+	MUTEX_LASTFREE = 12
 };
 
 class CInterProcessMutex
@@ -77,4 +78,4 @@ protected:
 	t_ipcMutexType m_type;
 };
 
-#endif //__IPCMUTEX_H__
+#endif

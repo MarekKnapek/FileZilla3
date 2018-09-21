@@ -1,5 +1,5 @@
-#ifndef __IOTHREAD_H__
-#define __IOTHREAD_H__
+#ifndef FILEZILLA_ENGINE_IOTHREAD_HEADER
+#define FILEZILLA_ENGINE_IOTHREAD_HEADER
 
 #include <libfilezilla/event.hpp>
 #include <libfilezilla/thread_pool.hpp>
@@ -33,7 +33,7 @@ public:
 	~CIOThread();
 
 	bool Create(fz::thread_pool& pool, std::unique_ptr<fz::file> && pFile, bool read, bool binary);
-	virtual void Destroy(); // Only call that might be blocking
+	void Destroy(); // Only call that might be blocking
 
 	// Call before first call to one of the GetNext*Buffer functions
 	// This handler will receive the CIOThreadEvent events. The events
@@ -98,4 +98,4 @@ private:
 	fz::async_task thread_;
 };
 
-#endif //__IOTHREAD_H__
+#endif

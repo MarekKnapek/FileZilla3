@@ -1,5 +1,5 @@
-#ifndef __LISTINGCOMPARISON_H__
-#define __LISTINGCOMPARISON_H__
+#ifndef FILEZILLA_INTERFACE_LISTINGCOMPARISON_HEADER
+#define FILEZILLA_INTERFACE_LISTINGCOMPARISON_HEADER
 
 class CComparisonManager;
 class CComparableListing
@@ -7,7 +7,7 @@ class CComparableListing
 	friend class CComparisonManager;
 public:
 	CComparableListing(wxWindow* pParent);
-	virtual ~CComparableListing() {}
+	virtual ~CComparableListing() = default;
 
 	enum t_fileEntryFlags
 	{
@@ -70,4 +70,4 @@ protected:
 	bool m_isComparing{};
 };
 
-#endif //__LISTINGCOMPARISON_H__
+#endif

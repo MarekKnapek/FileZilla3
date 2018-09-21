@@ -27,13 +27,13 @@ CExternalIPResolver::~CExternalIPResolver()
 	remove_handler();
 
 	delete [] m_pRecvBuffer;
-	m_pRecvBuffer = 0;
+	m_pRecvBuffer = nullptr;
 
-	delete m_pSocket;
-	m_pSocket = 0;
+	delete socket_;
+	socket_ = nullptr;
 }
 
-void CExternalIPResolver::GetExternalIP(std::wstring const& address, CSocket::address_family protocol, bool force)
+void CExternalIPResolver::GetExternalIP(std::wstring const& address, fz::address_type protocol, bool force)
 {
 	{
 		fz::scoped_lock l(s_sync);
@@ -83,40 +83,40 @@ void CExternalIPResolver::GetExternalIP(std::wstring const& address, CSocket::ad
 		return;
 	}
 
-	m_pSocket = new CSocket(thread_pool_, this);
+	socket_ = new fz::socket(thread_pool_, this);
 
-	int res = m_pSocket->Connect(fz::to_native(host), m_port, protocol);
+	int res = socket_->connect(fz::to_native(host), m_port, protocol);
 	if (res && res != EINPROGRESS) {
 		Close(false);
 		return;
 	}
 
-	m_sendBuffer = fz::sprintf("GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: %s\r\nConnection: close\r\n\r\n", fz::to_utf8(address), fz::to_utf8(hostWithPort), PACKAGE_STRING);
+	m_sendBuffer = fz::sprintf("GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: %s\r\nConnection: close\r\n\r\n", fz::to_utf8(address), fz::to_utf8(hostWithPort), fz::replaced_substrings(PACKAGE_STRING, " ", "/"));
 }
 
 void CExternalIPResolver::operator()(fz::event_base const& ev)
 {
-	fz::dispatch<CSocketEvent>(ev, this, &CExternalIPResolver::OnSocketEvent);
+	fz::dispatch<fz::socket_event>(ev, this, &CExternalIPResolver::OnSocketEvent);
 }
 
-void CExternalIPResolver::OnSocketEvent(CSocketEventSource*, SocketEventType t, int error)
+void CExternalIPResolver::OnSocketEvent(fz::socket_event_source*, fz::socket_event_flag t, int error)
 {
-	if (!m_pSocket) {
+	if (!socket_) {
 		return;
 	}
 
 	switch (t)
 	{
-	case SocketEventType::read:
+	case fz::socket_event_flag::read:
 		OnReceive();
 		break;
-	case SocketEventType::connection:
+	case fz::socket_event_flag::connection:
 		OnConnect(error);
 		break;
-	case SocketEventType::close:
+	case fz::socket_event_flag::close:
 		OnClose();
 		break;
-	case SocketEventType::write:
+	case fz::socket_event_flag::write:
 		OnSend();
 		break;
 	default:
@@ -135,8 +135,9 @@ void CExternalIPResolver::OnClose()
 {
 	if (m_data.empty())
 		Close(false);
-	else
-		OnData(0, 0);
+	else {
+		OnData(nullptr, 0);
+	}
 }
 
 void CExternalIPResolver::OnReceive()
@@ -150,10 +151,10 @@ void CExternalIPResolver::OnReceive()
 		return;
 	}
 
-	while (m_pSocket) {
+	while (socket_) {
 		unsigned int len = m_recvBufferLen - m_recvBufferPos;
 		int error;
-		int read = m_pSocket->Read(m_pRecvBuffer + m_recvBufferPos, len, error);
+		int read = socket_->read(m_pRecvBuffer + m_recvBufferPos, len, error);
 		if (read == -1) {
 			if (error != EAGAIN)
 				Close(false);
@@ -188,7 +189,7 @@ void CExternalIPResolver::OnSend()
 {
 	while (!m_sendBuffer.empty()) {
 		int error;
-		int written = m_pSocket->Write(m_sendBuffer.c_str(), m_sendBuffer.size(), error);
+		int written = socket_->write(m_sendBuffer.c_str(), m_sendBuffer.size(), error);
 		if (written == -1) {
 			if (error != EAGAIN) {
 				Close(false);
@@ -213,10 +214,10 @@ void CExternalIPResolver::Close(bool successful)
 	m_sendBuffer.clear();
 
 	delete [] m_pRecvBuffer;
-	m_pRecvBuffer = 0;
+	m_pRecvBuffer = nullptr;
 
-	delete m_pSocket;
-	m_pSocket = 0;
+	delete socket_;
+	socket_ = nullptr;
 
 	if (m_done) {
 		return;
@@ -234,7 +235,7 @@ void CExternalIPResolver::Close(bool successful)
 
 	if (m_handler) {
 		m_handler->send_event<CExternalIPResolveEvent>();
-		m_handler = 0;
+		m_handler = nullptr;
 	}
 }
 
@@ -304,11 +305,11 @@ void CExternalIPResolver::OnHeader()
 
 				// Redirect if neccessary
 				if (m_responseCode >= 300) {
-					delete m_pSocket;
-					m_pSocket = 0;
+					delete socket_;
+					socket_ = nullptr;
 
 					delete [] m_pRecvBuffer;
-					m_pRecvBuffer = 0;
+					m_pRecvBuffer = nullptr;
 
 					std::wstring location = m_location;
 
@@ -348,8 +349,9 @@ void CExternalIPResolver::OnHeader()
 		memmove(m_pRecvBuffer, m_pRecvBuffer + i + 2, m_recvBufferPos - i - 2);
 		m_recvBufferPos -= i + 2;
 
-		if (!m_recvBufferPos)
+		if (!m_recvBufferPos) {
 			break;
+		}
 	}
 }
 
@@ -375,7 +377,7 @@ void CExternalIPResolver::OnData(char* buffer, unsigned int len)
 		}
 	}
 
-	if (m_protocol == CSocket::ipv6) {
+	if (m_protocol == fz::address_type::ipv6) {
 		if (!m_data.empty() && m_data[0] == '[') {
 			if (m_data.back() != ']') {
 				Close(false);

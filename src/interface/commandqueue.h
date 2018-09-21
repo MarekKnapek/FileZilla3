@@ -1,5 +1,5 @@
-#ifndef __COMMANDQUEUE_H__
-#define __COMMANDQUEUE_H__
+#ifndef FILEZILLA_INTERFACE_COMMANDQUEUE_HEADER
+#define FILEZILLA_INTERFACE_COMMANDQUEUE_HEADER
 
 class CFileZillaEngine;
 class CNotification;
@@ -8,18 +8,17 @@ class CMainFrame;
 
 DECLARE_EVENT_TYPE(fzEVT_GRANTEXCLUSIVEENGINEACCESS, -1)
 
-class CCommandQueue
+class CCommandQueue final
 {
 public:
 	enum command_origin
 	{
 		any = -1,
-		normal, // Most user actions 
+		normal, // Most user actions
 		recursiveOperation
 	};
 
 	CCommandQueue(CFileZillaEngine *pEngine, CMainFrame* pMainFrame, CState& state);
-	~CCommandQueue();
 
 	void ProcessCommand(CCommand *pCommand, command_origin origin = normal);
 	void ProcessNextCommand();
@@ -44,9 +43,9 @@ protected:
 	CFileZillaEngine *m_pEngine;
 	CMainFrame* m_pMainFrame;
 	CState& m_state;
-	bool m_exclusiveEngineRequest;
-	bool m_exclusiveEngineLock;
-	int m_requestId;
+	bool m_exclusiveEngineRequest{};
+	bool m_exclusiveEngineLock{};
+	int m_requestId{};
 	static int m_requestIdCounter;
 
 	// Used to make this class reentrance-safe
@@ -68,5 +67,5 @@ protected:
 	bool m_quit{};
 };
 
-#endif //__COMMANDQUEUE_H__
+#endif
 

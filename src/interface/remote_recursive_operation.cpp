@@ -16,7 +16,7 @@ recursion_root::recursion_root(CServerPath const& start_dir, bool allow_parent)
 	wxASSERT_MSG(!start_dir.empty(), _T("Empty startDir in recursion_root constructor"));
 }
 
-void recursion_root::add_dir_to_visit(CServerPath const& path, wxString const& subdir, CLocalPath const& localDir, bool is_link)
+void recursion_root::add_dir_to_visit(CServerPath const& path, std::wstring const& subdir, CLocalPath const& localDir, bool is_link)
 {
 	new_dir dirToVisit;
 
@@ -27,13 +27,13 @@ void recursion_root::add_dir_to_visit(CServerPath const& path, wxString const& s
 	m_dirsToVisit.push_back(dirToVisit);
 }
 
-void recursion_root::add_dir_to_visit_restricted(CServerPath const& path, wxString const& restrict, bool recurse)
+void recursion_root::add_dir_to_visit_restricted(CServerPath const& path, std::wstring const& restrict, bool recurse)
 {
 	new_dir dirToVisit;
 	dirToVisit.parent = path;
 	dirToVisit.recurse = recurse;
 	if (!restrict.empty()) {
-		dirToVisit.restrict = fz::sparse_optional<wxString>(restrict);
+		dirToVisit.restrict = fz::sparse_optional<std::wstring>(restrict);
 	}
 	m_dirsToVisit.push_back(dirToVisit);
 }
@@ -111,8 +111,9 @@ void CRemoteRecursiveOperation::StartRecursiveOperation(OperationMode mode, Acti
 
 bool CRemoteRecursiveOperation::NextOperation()
 {
-	if (m_operationMode == recursive_none)
+	if (m_operationMode == recursive_none) {
 		return false;
+	}
 
 	while (!recursion_roots_.empty()) {
 		auto & root = recursion_roots_.front();
@@ -137,7 +138,7 @@ bool CRemoteRecursiveOperation::NextOperation()
 		auto curPath = m_state.GetRemotePath();
 		if (!curPath.empty() && (curPath == m_finalDir || m_finalDir.IsParentOf(curPath, false))) {
 			StopRecursiveOperation();
-			m_state.ChangeRemoteDir(m_finalDir, wxString(), LIST_FLAG_REFRESH);
+			m_state.ChangeRemoteDir(m_finalDir, std::wstring(), LIST_FLAG_REFRESH);
 			return false;
 		}
 	}
@@ -150,20 +151,24 @@ bool CRemoteRecursiveOperation::NextOperation()
 bool CRemoteRecursiveOperation::BelowRecursionRoot(const CServerPath& path, recursion_root::new_dir &dir)
 {
 	if (!dir.start_dir.empty()) {
-		if (path.IsSubdirOf(dir.start_dir, false))
+		if (path.IsSubdirOf(dir.start_dir, false)) {
 			return true;
-		else
+		}
+		else {
 			return false;
+		}
 	}
 
 	auto & root = recursion_roots_.front();
-	if (path.IsSubdirOf(root.m_remoteStartDir, false))
+	if (path.IsSubdirOf(root.m_remoteStartDir, false)) {
 		return true;
+	}
 
 	// In some cases (chmod from tree for example) it is neccessary to list the
 	// parent first
-	if (path == root.m_remoteStartDir && root.m_allowParent)
+	if (path == root.m_remoteStartDir && root.m_allowParent) {
 		return true;
+	}
 
 	if (dir.link == 2) {
 		dir.start_dir = path;
@@ -174,7 +179,7 @@ bool CRemoteRecursiveOperation::BelowRecursionRoot(const CServerPath& path, recu
 }
 
 // Defined in RemoteListView.cpp
-extern wxString StripVMSRevision(const wxString& name);
+std::wstring StripVMSRevision(std::wstring const& name);
 
 void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing* pDirectoryListing)
 {
@@ -229,8 +234,8 @@ void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing*
 
 	++m_processedDirectories;
 
-	const CServer* pServer = m_state.GetServer();
-	wxASSERT(pServer);
+	ServerWithCredentials const& server = m_state.GetServer();
+	wxASSERT(server);
 
 	if (!pDirectoryListing->GetCount() && m_operationMode == recursive_transfer) {
 		if (m_immediate) {
@@ -238,7 +243,7 @@ void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing*
 			m_state.RefreshLocalFile(dir.localDir.GetPath());
 		}
 		else {
-			m_pQueue->QueueFile(true, true, _T(""), _T(""), dir.localDir, CServerPath(), *pServer, -1);
+			m_pQueue->QueueFile(true, true, _T(""), _T(""), dir.localDir, CServerPath(), server, -1);
 			m_pQueue->QueueFile_Finish(false);
 		}
 	}
@@ -250,7 +255,7 @@ void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing*
 
 	std::deque<std::wstring> filesToDelete;
 
-	wxString const remotePath = pDirectoryListing->path.GetPath();
+	std::wstring const remotePath = pDirectoryListing->path.GetPath();
 
 	if (m_operationMode == recursive_synchronize_download && !dir.localDir.empty()) {
 		// Step one in synchronization: Delete local files not on the server
@@ -275,7 +280,7 @@ void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing*
 
 				// Local item isn't filtered
 
-				int remoteIndex = pDirectoryListing->FindFile_CmpCase(name);
+				int remoteIndex = pDirectoryListing->FindFile_CmpCase(fz::to_wstring(name));
 				if (remoteIndex != -1) {
 					CDirentry const& entry = (*pDirectoryListing)[remoteIndex];
 					if (!filter.FilenameFiltered(m_filters.second, entry.name, remotePath, entry.is_dir(), entry.size, 0, entry.time)) {
@@ -339,13 +344,13 @@ void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing*
 			case recursive_transfer_flatten:
 			case recursive_synchronize_download:
 				{
-					wxString localFile = CQueueView::ReplaceInvalidCharacters(entry.name);
+					std::wstring localFile = CQueueView::ReplaceInvalidCharacters(entry.name);
 					if (pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION)) {
 						localFile = StripVMSRevision(localFile);
 					}
 					m_pQueue->QueueFile(!m_immediate, true,
-						entry.name, (entry.name == localFile) ? wxString() : localFile,
-						dir.localDir, pDirectoryListing->path, *pServer, entry.size);
+						entry.name, (entry.name == localFile) ? std::wstring() : localFile,
+						dir.localDir, pDirectoryListing->path, server, entry.size);
 					added = true;
 				}
 				break;
@@ -365,7 +370,7 @@ void CRemoteRecursiveOperation::ProcessDirectoryListing(const CDirectoryListing*
 			{
 				char permissions[9];
 				bool res = m_pChmodDlg->ConvertPermissions(*entry.permissions, permissions);
-				wxString newPerms = m_pChmodDlg->GetPermissions(res ? permissions : 0, entry.is_dir());
+				std::wstring newPerms = m_pChmodDlg->GetPermissions(res ? permissions : 0, entry.is_dir()).ToStdWstring();
 				m_state.m_pCommandQueue->ProcessCommand(new CChmodCommand(pDirectoryListing->path, entry.name, newPerms), CCommandQueue::recursiveOperation);
 			}
 		}
@@ -412,10 +417,11 @@ void CRemoteRecursiveOperation::StopRecursiveOperation()
 
 void CRemoteRecursiveOperation::ListingFailed(int error)
 {
-	if (m_operationMode == recursive_none || recursion_roots_.empty())
+	if (m_operationMode == recursive_none || recursion_roots_.empty()) {
 		return;
+	}
 
-	if( (error & FZ_REPLY_CANCELED) == FZ_REPLY_CANCELED) {
+	if ((error & FZ_REPLY_CANCELED) == FZ_REPLY_CANCELED) {
 		// User has cancelled operation
 		StopRecursiveOperation();
 		return;
@@ -431,6 +437,15 @@ void CRemoteRecursiveOperation::ListingFailed(int error)
 		// (e.g. hitting a blocked port) or a disconnect (e.g. no-filetransfer-timeout)
 		dir.second_try = true;
 		root.m_dirsToVisit.push_front(dir);
+	}
+	else {
+		if (m_operationMode == recursive_delete && dir.doVisit && !dir.subdir.empty()) {
+			// After recursing into directory to delete its contents, delete directory itself
+			// Gets handled in NextOperation
+			recursion_root::new_dir dir2 = dir;
+			dir2.doVisit = false;
+			root.m_dirsToVisit.push_front(dir2);
+		}
 	}
 
 	NextOperation();
@@ -448,8 +463,8 @@ void CRemoteRecursiveOperation::LinkIsNotDir()
 	recursion_root::new_dir dir = root.m_dirsToVisit.front();
 	root.m_dirsToVisit.pop_front();
 
-	const CServer* pServer = m_state.GetServer();
-	if (!pServer) {
+	ServerWithCredentials const& server = m_state.GetServer();
+	if (!server) {
 		NextOperation();
 		return;
 	}
@@ -465,11 +480,11 @@ void CRemoteRecursiveOperation::LinkIsNotDir()
 	}
 	else if (m_operationMode != recursive_list) {
 		CLocalPath localPath = dir.localDir;
-		wxString localFile = dir.subdir;
+		std::wstring localFile = dir.subdir;
 		if (m_operationMode != recursive_transfer_flatten) {
 			localPath.MakeParent();
 		}
-		m_pQueue->QueueFile(!m_immediate, true, dir.subdir, (dir.subdir == localFile) ? wxString() : localFile, localPath, dir.parent, *pServer, -1);
+		m_pQueue->QueueFile(!m_immediate, true, dir.subdir, (dir.subdir == localFile) ? std::wstring() : localFile, localPath, dir.parent, server, -1);
 		m_pQueue->QueueFile_Finish(m_immediate);
 	}
 

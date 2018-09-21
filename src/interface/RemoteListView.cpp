@@ -2,6 +2,7 @@
 
 #define FILELISTCTRL_INCLUDE_TEMPLATE_DEFINITION
 
+#include "view.h"
 #include "chmoddialog.h"
 #include "commandqueue.h"
 #include "dndobjects.h"
@@ -25,13 +26,17 @@
 #include <algorithm>
 
 #include <libfilezilla/file.hpp>
+#include <libfilezilla/uri.hpp>
 
 #ifdef __WXMSW__
 #include "shellapi.h"
 #include "commctrl.h"
 #endif
 
-class CRemoteListViewDropTarget : public CScrollableDropTarget<wxListCtrlEx>
+std::map<ServerProtocol, CRemoteListView::ChmodHandler> CRemoteListView::chmodHandlers = {
+};
+
+class CRemoteListViewDropTarget final : public CScrollableDropTarget<wxListCtrlEx>
 {
 public:
 	CRemoteListViewDropTarget(CRemoteListView* pRemoteListView)
@@ -67,32 +72,36 @@ public:
 		if (def == wxDragError ||
 			def == wxDragNone ||
 			def == wxDragCancel)
+		{
 			return def;
+		}
 
-		if (!m_pRemoteListView->m_pDirectoryListing)
+		if (!m_pRemoteListView->m_pDirectoryListing) {
 			return wxDragError;
+		}
 
-		if (!GetData())
+		if (!GetData()) {
 			return wxDragError;
+		}
 
 		CDragDropManager* pDragDropManager = CDragDropManager::Get();
-		if (pDragDropManager)
+		if (pDragDropManager) {
 			pDragDropManager->pDropTarget = m_pRemoteListView;
+		}
 
-		if (m_pDataObject->GetReceivedFormat() == m_pFileDataObject->GetFormat())
-		{
+		if (m_pDataObject->GetReceivedFormat() == m_pFileDataObject->GetFormat()) {
 			wxString subdir;
 			int flags = 0;
 			int hit = m_pRemoteListView->HitTest(wxPoint(x, y), flags, 0);
-			if (hit != -1 && (flags & wxLIST_HITTEST_ONITEM))
-			{
+			if (hit != -1 && (flags & wxLIST_HITTEST_ONITEM)) {
 				int index = m_pRemoteListView->GetItemIndex(hit);
-				if (index != -1 && m_pRemoteListView->m_fileData[index].comparison_flags != CComparableListing::fill)
-				{
-					if (index == (int)m_pRemoteListView->m_pDirectoryListing->GetCount())
+				if (index != -1 && m_pRemoteListView->m_fileData[index].comparison_flags != CComparableListing::fill) {
+					if (index == (int)m_pRemoteListView->m_pDirectoryListing->GetCount()) {
 						subdir = _T("..");
-					else if ((*m_pRemoteListView->m_pDirectoryListing)[index].is_dir())
+					}
+					else if ((*m_pRemoteListView->m_pDirectoryListing)[index].is_dir()) {
 						subdir = (*m_pRemoteListView->m_pDirectoryListing)[index].name;
+					}
 				}
 			}
 
@@ -102,81 +111,72 @@ public:
 
 		// At this point it's the remote data object.
 
-		if (m_pRemoteDataObject->GetProcessId() != (int)wxGetProcessId())
-		{
+		if (m_pRemoteDataObject->GetProcessId() != (int)wxGetProcessId()) {
 			wxMessageBoxEx(_("Drag&drop between different instances of FileZilla has not been implemented yet."));
 			return wxDragNone;
 		}
 
-		if (!m_pRemoteDataObject->GetServer().EqualsNoPass(*m_pRemoteListView->m_state.GetServer()))
-		{
+		if (m_pRemoteDataObject->GetServer().server != m_pRemoteListView->m_state.GetServer().server) {
 			wxMessageBoxEx(_("Drag&drop between different servers has not been implemented yet."));
 			return wxDragNone;
 		}
 
 		// Find drop directory (if it exists)
-		wxString subdir;
+		std::wstring subdir;
 		int flags = 0;
 		int hit = m_pRemoteListView->HitTest(wxPoint(x, y), flags, 0);
-		if (hit != -1 && (flags & wxLIST_HITTEST_ONITEM))
-		{
+		if (hit != -1 && (flags & wxLIST_HITTEST_ONITEM)) {
 			int index = m_pRemoteListView->GetItemIndex(hit);
-			if (index != -1 && m_pRemoteListView->m_fileData[index].comparison_flags != CComparableListing::fill)
-			{
-				if (index == (int)m_pRemoteListView->m_pDirectoryListing->GetCount())
+			if (index != -1 && m_pRemoteListView->m_fileData[index].comparison_flags != CComparableListing::fill) {
+				if (index == (int)m_pRemoteListView->m_pDirectoryListing->GetCount()) {
 					subdir = _T("..");
-				else if ((*m_pRemoteListView->m_pDirectoryListing)[index].is_dir())
+				}
+				else if ((*m_pRemoteListView->m_pDirectoryListing)[index].is_dir()) {
 					subdir = (*m_pRemoteListView->m_pDirectoryListing)[index].name;
+				}
 			}
 		}
 
 		// Get target path
 		CServerPath target = m_pRemoteListView->m_pDirectoryListing->path;
-		if (subdir == _T(".."))
-		{
-			if (target.HasParent())
+		if (subdir == _T("..")) {
+			if (target.HasParent()) {
 				target = target.GetParent();
+			}
 		}
-		else if (!subdir.empty())
+		else if (!subdir.empty()) {
 			target.AddSegment(subdir);
+		}
 
 		// Make sure target path is valid
-		if (target == m_pRemoteDataObject->GetServerPath())
-		{
+		if (target == m_pRemoteDataObject->GetServerPath()) {
 			wxMessageBoxEx(_("Source and target of the drop operation are identical"));
 			return wxDragNone;
 		}
 
-		const std::list<CRemoteDataObject::t_fileInfo>& files = m_pRemoteDataObject->GetFiles();
-		for (std::list<CRemoteDataObject::t_fileInfo>::const_iterator iter = files.begin(); iter != files.end(); ++iter)
-		{
-			const CRemoteDataObject::t_fileInfo& info = *iter;
-			if (info.dir)
-			{
+		const std::vector<CRemoteDataObject::t_fileInfo>& files = m_pRemoteDataObject->GetFiles();
+		for (auto const& info : files) {
+			if (info.dir) {
 				CServerPath dir = m_pRemoteDataObject->GetServerPath();
 				dir.AddSegment(info.name);
-				if (dir == target)
+				if (dir == target) {
 					return wxDragNone;
-				else if (dir.IsParentOf(target, false))
-				{
+				}
+				else if (dir.IsParentOf(target, false)) {
 					wxMessageBoxEx(_("A directory cannot be dragged into one of its subdirectories."));
 					return wxDragNone;
 				}
 			}
 		}
 
-		for (std::list<CRemoteDataObject::t_fileInfo>::const_iterator iter = files.begin(); iter != files.end(); ++iter)
-		{
-			const CRemoteDataObject::t_fileInfo& info = *iter;
+		for (auto const& info : files) {
 			m_pRemoteListView->m_state.m_pCommandQueue->ProcessCommand(
 				new CRenameCommand(m_pRemoteDataObject->GetServerPath(), info.name, target, info.name)
 				);
 		}
 
 		// Refresh remote listing
-		m_pRemoteListView->m_state.m_pCommandQueue->ProcessCommand(
-			new CListCommand()
-			);
+		m_pRemoteListView->m_state.m_pCommandQueue->ProcessCommand(new CListCommand());
 
 		return wxDragNone;
 	}
@@ -186,8 +186,9 @@ public:
 		CScrollableDropTarget<wxListCtrlEx>::OnDrop(x, y);
 		ClearDropHighlight();
 
-		if (!m_pRemoteListView->m_pDirectoryListing)
+		if (!m_pRemoteListView->m_pDirectoryListing) {
 			return false;
+		}
 
 		return true;
 	}
@@ -202,34 +203,31 @@ public:
 	{
 		int flags;
 		int hit = m_pRemoteListView->HitTest(point, flags, 0);
-		if (!(flags & wxLIST_HITTEST_ONITEM))
+		if (!(flags & wxLIST_HITTEST_ONITEM)) {
 			hit = -1;
+		}
 
-		if (hit != -1)
-		{
+		if (hit != -1) {
 			int index = m_pRemoteListView->GetItemIndex(hit);
-			if (index == -1 || m_pRemoteListView->m_fileData[index].comparison_flags == CComparableListing::fill)
+			if (index == -1 || m_pRemoteListView->m_fileData[index].comparison_flags == CComparableListing::fill) {
 				hit = -1;
-			else if (index != (int)m_pRemoteListView->m_pDirectoryListing->GetCount())
-			{
-				if (!(*m_pRemoteListView->m_pDirectoryListing)[index].is_dir())
+			}
+			else if (index != (int)m_pRemoteListView->m_pDirectoryListing->GetCount()) {
+				if (!(*m_pRemoteListView->m_pDirectoryListing)[index].is_dir()) {
 					hit = -1;
-				else
-				{
+				}
+				else {
 					const CDragDropManager* pDragDropManager = CDragDropManager::Get();
-					if (pDragDropManager && pDragDropManager->pDragSource == m_pRemoteListView)
-					{
+					if (pDragDropManager && pDragDropManager->pDragSource == m_pRemoteListView) {
 						if (m_pRemoteListView->GetItemState(hit, wxLIST_STATE_SELECTED))
 							hit = -1;
 					}
 				}
 			}
 		}
-		if (hit != m_pRemoteListView->m_dropTarget)
-		{
+		if (hit != m_pRemoteListView->m_dropTarget) {
 			ClearDropHighlight();
-			if (hit != -1)
-			{
+			if (hit != -1) {
 				m_pRemoteListView->m_dropTarget = hit;
 #ifdef __WXMSW__
 				m_pRemoteListView->SetItemState(hit, wxLIST_STATE_DROPHILITED, wxLIST_STATE_DROPHILITED);
@@ -258,16 +256,18 @@ public:
 			return wxDragNone;
 		}
 
-		const CServer* const pServer = m_pRemoteListView->m_state.GetServer();
-		wxASSERT(pServer);
+		ServerWithCredentials server = m_pRemoteListView->m_state.GetServer();
+		wxASSERT(server);
 
 		int hit = DoDisplayDropHighlight(wxPoint(x, y));
 		const CDragDropManager* pDragDropManager = CDragDropManager::Get();
 
 		if (hit == -1 && pDragDropManager &&
 			pDragDropManager->remoteParent == m_pRemoteListView->m_pDirectoryListing->path &&
-			*pServer == pDragDropManager->server)
+			server == pDragDropManager->server)
+		{
 			return wxDragNone;
+		}
 
 		return wxDragCopy;
 	}
@@ -292,7 +292,7 @@ protected:
 	wxDataObjectComposite* m_pDataObject;
 };
 
-class CInfoText : public wxWindow
+class CInfoText final : public wxWindow
 {
 public:
 	CInfoText(wxWindow* parent)
@@ -375,9 +375,10 @@ BEGIN_EVENT_TABLE(CRemoteListView, CFileListCtrl<CGenericFileData>)
 	EVT_MENU(XRCID("ID_CONTEXT_REFRESH"), CRemoteListView::OnMenuRefresh)
 END_EVENT_TABLE()
 
-CRemoteListView::CRemoteListView(wxWindow* pParent, CState& state, CQueueView* pQueue)
+CRemoteListView::CRemoteListView(CView* pParent, CState& state, CQueueView* pQueue)
 	: CFileListCtrl<CGenericFileData>(pParent, pQueue),
-	CStateEventHandler(state)
+	CStateEventHandler(state),
+	m_parentView(pParent)
 {
 	state.RegisterHandler(this, STATECHANGE_REMOTE_DIR);
 	state.RegisterHandler(this, STATECHANGE_APPLYFILTER);
@@ -427,13 +428,15 @@ int CRemoteListView::OnGetItemImage(long item) const
 {
 	CRemoteListView *pThis = const_cast<CRemoteListView *>(this);
 	int index = GetItemIndex(item);
-	if (index == -1)
+	if (index == -1) {
 		return -1;
+	}
 
 	int &icon = pThis->m_fileData[index].icon;
 
-	if (icon != -2)
+	if (icon != -2) {
 		return icon;
+	}
 
 	icon = pThis->GetIconIndex(iconType::file, (*m_pDirectoryListing)[index].name, false, (*m_pDirectoryListing)[index].is_dir());
 	return icon;
@@ -441,24 +444,28 @@ int CRemoteListView::OnGetItemImage(long item) const
 
 int CRemoteListView::GetItemIndex(unsigned int item) const
 {
-	if (item >= m_indexMapping.size())
+	if (item >= m_indexMapping.size()) {
 		return -1;
+	}
 
 	unsigned int index = m_indexMapping[item];
-	if (index >= m_fileData.size())
+	if (index >= m_fileData.size()) {
 		return -1;
+	}
 
 	return index;
 }
 
 bool CRemoteListView::IsItemValid(unsigned int item) const
 {
-	if (item >= m_indexMapping.size())
+	if (item >= m_indexMapping.size()) {
 		return false;
+	}
 
 	unsigned int index = m_indexMapping[item];
-	if (index >= m_fileData.size())
+	if (index >= m_fileData.size()) {
 		return false;
+	}
 
 	return true;
 }
@@ -470,7 +477,7 @@ void CRemoteListView::UpdateDirectoryListing_Added(std::shared_ptr<CDirectoryLis
 
 	m_indexMapping[0] = pDirectoryListing->GetCount();
 
-	CFilterManager filter;
+	CFilterManager const& filter = m_state.GetStateFilterManager();
 	const wxString path = m_pDirectoryListing->path.GetPath();
 
 	CGenericFileData last = m_fileData.back();
@@ -483,34 +490,39 @@ void CRemoteListView::UpdateDirectoryListing_Added(std::shared_ptr<CDirectoryLis
 		added_indexes.reserve(to_add);
 	}
 
-	CFileListCtrl<CGenericFileData>::CSortComparisonObject compare = GetSortComparisonObject();
+	std::unique_ptr<CFileListCtrlSortBase> compare = GetSortComparisonObject();
 	for (unsigned int i = pDirectoryListing->GetCount() - to_add; i < pDirectoryListing->GetCount(); ++i) {
 		const CDirentry& entry = (*pDirectoryListing)[i];
 		CGenericFileData data;
 		if (entry.is_dir()) {
 			data.icon = m_dirIcon;
 #ifndef __WXMSW__
-			if (entry.is_link())
+			if (entry.is_link()) {
 				data.icon += 3;
+			}
 #endif
 		}
 		m_fileData.push_back(data);
 
-		if (filter.FilenameFiltered(entry.name, path, entry.is_dir(), entry.size, false, 0, entry.time))
+		if (filter.FilenameFiltered(entry.name, path, entry.is_dir(), entry.size, false, 0, entry.time)) {
 			continue;
+		}
 
 		if (m_pFilelistStatusBar) {
-			if (entry.is_dir())
+			if (entry.is_dir()) {
 				m_pFilelistStatusBar->AddDirectory();
-			else
+			}
+			else {
 				m_pFilelistStatusBar->AddFile(entry.size);
+			}
 		}
 
 		// Find correct position in index mapping
 		std::vector<unsigned int>::iterator start = m_indexMapping.begin();
-		if (m_hasParent)
+		if (m_hasParent) {
 			++start;
-		std::vector<unsigned int>::iterator insertPos = std::lower_bound(start, m_indexMapping.end(), i, compare);
+		}
+		std::vector<unsigned int>::iterator insertPos = std::lower_bound(start, m_indexMapping.end(), i, SortPredicate(compare));
 
 		const int added_index = insertPos - m_indexMapping.begin();
 		m_indexMapping.insert(insertPos, i);
@@ -524,7 +536,6 @@ void CRemoteListView::UpdateDirectoryListing_Added(std::shared_ptr<CDirectoryLis
 			added_indexes.insert(added_indexes_insert_pos, added_index);
 		}
 	}
-	compare.Destroy();
 
 	m_fileData.push_back(last);
 
@@ -711,10 +722,12 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 	CancelLabelEdit();
 
 	bool reset = false;
-	if (!pDirectoryListing || !m_pDirectoryListing)
+	if (!pDirectoryListing || !m_pDirectoryListing) {
 		reset = true;
-	else if (m_pDirectoryListing->path != pDirectoryListing->path)
+	}
+	else if (m_pDirectoryListing->path != pDirectoryListing->path) {
 		reset = true;
+	}
 	else if (m_pDirectoryListing->m_firstListTime == pDirectoryListing->m_firstListTime && !IsComparing()
 		&& m_pDirectoryListing->GetCount() > 200)
 	{
@@ -734,8 +747,9 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 		}
 	}
 
-	wxString prevFocused;
-	std::list<wxString> selectedNames;
+	int focusedItem = -1;
+	std::wstring prevFocused;
+	std::vector<std::wstring> selectedNames;
 	bool ensureVisible = false;
 	if (reset) {
 		ResetSearchPrefix();
@@ -751,7 +765,7 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 	}
 	else {
 		// Remember which items were selected
-		selectedNames = RememberSelectedItems(prevFocused);
+		selectedNames = RememberSelectedItems(prevFocused, focusedItem);
 	}
 
 	if (m_pFilelistStatusBar) {
@@ -778,15 +792,17 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 
 		const wxString path = m_pDirectoryListing->path.GetPath();
 
-		CFilterManager filter;
+		CFilterManager const& filter = m_state.GetStateFilterManager();
+		
 		for (unsigned int i = 0; i < m_pDirectoryListing->GetCount(); ++i) {
 			const CDirentry& entry = (*m_pDirectoryListing)[i];
 			CGenericFileData data;
 			if (entry.is_dir()) {
 				data.icon = m_dirIcon;
 #ifndef __WXMSW__
-				if (entry.is_link())
+				if (entry.is_link()) {
 					data.icon += 3;
+				}
 #endif
 			}
 			m_fileData.push_back(data);
@@ -796,13 +812,16 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 				continue;
 			}
 
-			if (entry.is_dir())
+			if (entry.is_dir()) {
 				++totalDirCount;
+			}
 			else {
-				if (entry.size == -1)
+				if (entry.size == -1) {
 					++unknown_sizes;
-				else
+				}
+				else {
 					totalSize += entry.size;
+				}
 				++totalFileCount;
 			}
 
@@ -818,29 +837,37 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 		SetInfoText();
 	}
 
-	if (m_pFilelistStatusBar)
+	if (m_pFilelistStatusBar) {
 		m_pFilelistStatusBar->SetDirectoryContents(totalFileCount, totalDirCount, totalSize, unknown_sizes, hidden);
+	}
 
 	if (m_dropTarget != -1) {
 		bool resetDropTarget = false;
 		int index = GetItemIndex(m_dropTarget);
-		if (index == -1)
+		if (index == -1) {
 			resetDropTarget = true;
-		else if (index != (int)m_pDirectoryListing->GetCount())
-			if (!(*m_pDirectoryListing)[index].is_dir())
+		}
+		else if (index != (int)m_pDirectoryListing->GetCount()) {
+			if (!(*m_pDirectoryListing)[index].is_dir()) {
 				resetDropTarget = true;
+			}
+		}
 
 		if (resetDropTarget) {
-			SetItemState(m_dropTarget, 0, wxLIST_STATE_DROPHILITED);
+			if (m_dropTarget < GetItemCount()) {
+				SetItemState(m_dropTarget, 0, wxLIST_STATE_DROPHILITED);
+			}
 			m_dropTarget = -1;
 		}
 	}
 
 	if (!IsComparing()) {
-		if ((unsigned int)GetItemCount() > m_indexMapping.size())
+		if (static_cast<size_t>(GetItemCount()) > m_indexMapping.size()) {
 			eraseBackground = true;
-		if ((unsigned int)GetItemCount() != m_indexMapping.size())
+		}
+		if (static_cast<size_t>(GetItemCount()) != m_indexMapping.size()) {
 			SetItemCount(m_indexMapping.size());
+		}
 
 		if (GetItemCount() && reset) {
 			EnsureVisible(0);
@@ -853,10 +880,10 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 	if (IsComparing()) {
 		m_originalIndexMapping.clear();
 		RefreshComparison();
-		ReselectItems(selectedNames, prevFocused, ensureVisible);
+		ReselectItems(selectedNames, prevFocused, focusedItem, ensureVisible);
 	}
 	else {
-		ReselectItems(selectedNames, prevFocused, ensureVisible);
+		ReselectItems(selectedNames, prevFocused, focusedItem, ensureVisible);
 		RefreshListOnly(eraseBackground);
 	}
 }
@@ -865,25 +892,26 @@ void CRemoteListView::SetDirectoryListing(std::shared_ptr<CDirectoryListing> con
 // foo.bar;1
 // foo.bar;2
 // foo.bar;3
-wxString StripVMSRevision(const wxString& name)
+std::wstring StripVMSRevision(std::wstring const& name)
 {
-	int pos = name.Find(';', true);
-	if (pos < 1)
+	size_t pos = name.rfind(';');
+	if (pos == std::wstring::npos || !pos) {
 		return name;
-
-	const int len = name.Len();
-	if (pos == len - 1)
-		return name;
-
-	int p = pos;
-	while (++p < len)
-	{
-		const wxChar& c = name[p];
-		if (c < '0' || c > '9')
-			return name;
 	}
 
-	return name.Left(pos);
+	if (pos == name.size() - 1) {
+		return name;
+	}
+
+	size_t p = pos;
+	while (++p < name.size()) {
+		wchar_t const& c = name[p];
+		if (c < '0' || c > '9') {
+			return name;
+		}
+	}
+
+	return name.substr(0, pos);
 }
 
 
@@ -932,16 +960,18 @@ void CRemoteListView::OnItemActivated(wxListEvent &event)
 
 	if (item) {
 		int index = GetItemIndex(item);
-		if (index == -1)
+		if (index == -1) {
 			return;
-		if (m_fileData[index].comparison_flags == fill)
+		}
+		if (m_fileData[index].comparison_flags == fill) {
 			return;
+		}
 
-		const CDirentry& entry = (*m_pDirectoryListing)[index];
-		const wxString& name = entry.name;
+		CDirentry const& entry = (*m_pDirectoryListing)[index];
+		std::wstring const& name = entry.name;
 
-		const CServer* pServer = m_state.GetServer();
-		if (!pServer) {
+		ServerWithCredentials const& server = m_state.GetServer();
+		if (!server) {
 			wxBell();
 			return;
 		}
@@ -959,7 +989,7 @@ void CRemoteListView::OnItemActivated(wxListEvent &event)
 					m_pLinkResolveState->remote_path = m_pDirectoryListing->path;
 					m_pLinkResolveState->link = name;
 					m_pLinkResolveState->local_path = m_state.GetLocalDir();
-					m_pLinkResolveState->server = *pServer;
+					m_pLinkResolveState->server = server;
 				}
 				m_state.ChangeRemoteDir(m_pDirectoryListing->path, name, entry.is_link() ? LIST_FLAG_LINK : 0);
 			}
@@ -991,12 +1021,13 @@ void CRemoteListView::OnItemActivated(wxListEvent &event)
 				return;
 			}
 
-			wxString localFile = CQueueView::ReplaceInvalidCharacters(name);
-			if (m_pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION))
+			std::wstring localFile = CQueueView::ReplaceInvalidCharacters(name);
+			if (m_pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION)) {
 				localFile = StripVMSRevision(localFile);
+			}
 			m_pQueue->QueueFile(queue_only, true, name,
-				(name == localFile) ? wxString() : localFile,
-				local_path, m_pDirectoryListing->path, *pServer, entry.size);
+				(name == localFile) ? std::wstring() : localFile,
+				local_path, m_pDirectoryListing->path, server, entry.size);
 			m_pQueue->QueueFile_Finish(true);
 		}
 	}
@@ -1030,11 +1061,11 @@ void CRemoteListView::OnMenuEnter(wxCommandEvent &)
 			return;
 		}
 
-		const CDirentry& entry = (*m_pDirectoryListing)[index];
-		const wxString& name = entry.name;
+		CDirentry const& entry = (*m_pDirectoryListing)[index];
+		std::wstring const& name = entry.name;
 
-		const CServer* pServer = m_state.GetServer();
-		if (!pServer) {
+		ServerWithCredentials const& server = m_state.GetServer();
+		if (!server) {
 			wxBell();
 			return;
 		}
@@ -1049,12 +1080,12 @@ void CRemoteListView::OnMenuEnter(wxCommandEvent &)
 			m_pLinkResolveState->remote_path = m_pDirectoryListing->path;
 			m_pLinkResolveState->link = name;
 			m_pLinkResolveState->local_path = m_state.GetLocalDir();
-			m_pLinkResolveState->server = *pServer;
+			m_pLinkResolveState->server = server;
 		}
 		m_state.ChangeRemoteDir(m_pDirectoryListing->path, name, entry.is_link() ? LIST_FLAG_LINK : 0);
 	}
 	else {
-		m_state.ChangeRemoteDir(m_pDirectoryListing->path, _T(".."));
+		m_state.ChangeRemoteDir(m_pDirectoryListing->path, L"..");
 	}
 }
 
@@ -1065,9 +1096,29 @@ void CRemoteListView::OnContextMenu(wxContextMenuEvent& event)
 		return;
 	}
 
-	wxMenu* pMenu = wxXmlResource::Get()->LoadMenu(_T("ID_MENU_REMOTEFILELIST"));
-	if (!pMenu)
-		return;
+	wxMenu menu;
+	auto item = new wxMenuItem(&menu, XRCID("ID_DOWNLOAD"), _("&Download"), _("Download selected files and directories"));
+	item->SetBitmap(wxArtProvider::GetBitmap(_T("ART_DOWNLOAD"), wxART_MENU));
+	menu.Append(item);
+    item = new wxMenuItem(&menu, XRCID("ID_ADDTOQUEUE"), _("&Add files to queue"), _("Add selected files and folders to the transfer queue"));
+	item->SetBitmap(wxArtProvider::GetBitmap(_T("ART_DOWNLOADADD"), wxART_MENU));
+	menu.Append(item);
+    menu.Append(XRCID("ID_ENTER"), _("E&nter directory"), _("Enter selected directory"));
+	menu.Append(XRCID("ID_EDIT"), _("&View/Edit"));
+
+    menu.AppendSeparator();
+    menu.Append(XRCID("ID_MKDIR"), _("&Create directory"), _("Create a new subdirectory in the current directory"));
+    menu.Append(XRCID("ID_MKDIR_CHGDIR"), _("Create director&y and enter it"), _("Create a new subdirectory in the current directory and change into it"));
+    menu.Append(XRCID("ID_NEW_FILE"), _("Crea&te new file"), _("Create a new, empty file in the current directory"));
+	menu.Append(XRCID("ID_CONTEXT_REFRESH"), _("Re&fresh"));
+
+    menu.AppendSeparator();
+    menu.Append(XRCID("ID_DELETE"), _("D&elete"), _("Delete selected files and directories"));
+    menu.Append(XRCID("ID_RENAME"), _("&Rename"), _("Rename selected files and directories"));
+    menu.Append(XRCID("ID_GETURL"), _("C&opy URL(s) to clipboard"), _("Copy the URLs of the selected items to clipboard."));
+    menu.Append(XRCID("ID_GETURL_PASSWORD"), _("C&opy URL(s) with password to clipboard"), _("Copy the URLs of the selected items to clipboard, including password."));
+    menu.Append(XRCID("ID_CHMOD"), _("&File permissions..."), _("Change the file permissions."));
+
 
 	bool const idle = m_state.IsRemoteIdle();
 	bool const userIdle = m_state.IsRemoteIdle(true);
@@ -1085,39 +1136,42 @@ void CRemoteListView::OnContextMenu(wxContextMenuEvent& event)
 			}
 		}
 		else {
-			pMenu->Enable(XRCID("ID_ENTER"), false);
+			menu.Enable(XRCID("ID_ENTER"), false);
 		}
 		if (!canEnter) {
-			pMenu->Delete(XRCID("ID_ENTER"));
+			menu.Delete(XRCID("ID_ENTER"));
 		}
-		pMenu->Enable(XRCID("ID_DOWNLOAD"), false);
-		pMenu->Enable(XRCID("ID_ADDTOQUEUE"), false);
-		pMenu->Enable(XRCID("ID_MKDIR"), false);
-		pMenu->Enable(XRCID("ID_MKDIR_CHGDIR"), false);
-		pMenu->Enable(XRCID("ID_DELETE"), false);
-		pMenu->Enable(XRCID("ID_RENAME"), false);
-		pMenu->Enable(XRCID("ID_CHMOD"), false);
-		pMenu->Enable(XRCID("ID_EDIT"), false);
-		pMenu->Enable(XRCID("ID_GETURL"), false);
-		pMenu->Enable(XRCID("ID_CONTEXT_REFRESH"), false);
-		pMenu->Enable(XRCID("ID_NEW_FILE"), false);
+		menu.Enable(XRCID("ID_DOWNLOAD"), false);
+		menu.Enable(XRCID("ID_ADDTOQUEUE"), false);
+		menu.Enable(XRCID("ID_MKDIR"), false);
+		menu.Enable(XRCID("ID_MKDIR_CHGDIR"), false);
+		menu.Enable(XRCID("ID_DELETE"), false);
+		menu.Enable(XRCID("ID_RENAME"), false);
+		menu.Enable(XRCID("ID_CHMOD"), false);
+		menu.Enable(XRCID("ID_EDIT"), false);
+		menu.Enable(XRCID("ID_GETURL"), false);
+		menu.Enable(XRCID("ID_GETURL_PASSWORD"), false);
+		menu.Enable(XRCID("ID_CONTEXT_REFRESH"), false);
+		menu.Enable(XRCID("ID_NEW_FILE"), false);
 	}
 	else if (GetNextItem(-1, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED) == -1) {
-		pMenu->Delete(XRCID("ID_ENTER"));
-		pMenu->Enable(XRCID("ID_DOWNLOAD"), false);
-		pMenu->Enable(XRCID("ID_ADDTOQUEUE"), false);
-		pMenu->Enable(XRCID("ID_DELETE"), false);
-		pMenu->Enable(XRCID("ID_RENAME"), false);
-		pMenu->Enable(XRCID("ID_CHMOD"), false);
-		pMenu->Enable(XRCID("ID_EDIT"), false);
-		pMenu->Enable(XRCID("ID_GETURL"), false);
+		menu.Delete(XRCID("ID_ENTER"));
+		menu.Enable(XRCID("ID_DOWNLOAD"), false);
+		menu.Enable(XRCID("ID_ADDTOQUEUE"), false);
+		menu.Enable(XRCID("ID_DELETE"), false);
+		menu.Enable(XRCID("ID_RENAME"), false);
+		menu.Enable(XRCID("ID_CHMOD"), false);
+		menu.Enable(XRCID("ID_EDIT"), false);
+		menu.Enable(XRCID("ID_GETURL"), false);
+		menu.Enable(XRCID("ID_GETURL_PASSWORD"), false);
 	}
 	else {
 		if ((GetItemCount() && GetItemState(0, wxLIST_STATE_SELECTED))) {
-			pMenu->Enable(XRCID("ID_RENAME"), false);
-			pMenu->Enable(XRCID("ID_CHMOD"), false);
-			pMenu->Enable(XRCID("ID_EDIT"), false);
-			pMenu->Enable(XRCID("ID_GETURL"), false);
+			menu.Enable(XRCID("ID_RENAME"), false);
+			menu.Enable(XRCID("ID_CHMOD"), false);
+			menu.Enable(XRCID("ID_EDIT"), false);
+			menu.Enable(XRCID("ID_GETURL"), false);
+			menu.Enable(XRCID("ID_GETURL_PASSWORD"), false);
 		}
 
 		int count = 0;
@@ -1132,48 +1186,56 @@ void CRemoteListView::OnContextMenu(wxContextMenuEvent& event)
 			}
 
 			int index = GetItemIndex(item);
-			if (index == -1)
-				continue;
-			count++;
-			if (m_fileData[index].comparison_flags == fill) {
-				fillCount++;
+			if (index == -1) {
 				continue;
 			}
-			if ((*m_pDirectoryListing)[index].is_dir())
+			++count;
+			if (m_fileData[index].comparison_flags == fill) {
+				++fillCount;
+				continue;
+			}
+			if ((*m_pDirectoryListing)[index].is_dir()) {
 				selectedDir = true;
+			}
 		}
 		if (!count || fillCount == count) {
-			pMenu->Delete(XRCID("ID_ENTER"));
-			pMenu->Enable(XRCID("ID_DOWNLOAD"), false);
-			pMenu->Enable(XRCID("ID_ADDTOQUEUE"), false);
-			pMenu->Enable(XRCID("ID_DELETE"), false);
-			pMenu->Enable(XRCID("ID_RENAME"), false);
-			pMenu->Enable(XRCID("ID_CHMOD"), false);
-			pMenu->Enable(XRCID("ID_EDIT"), false);
-			pMenu->Enable(XRCID("ID_GETURL"), false);
+			menu.Delete(XRCID("ID_ENTER"));
+			menu.Enable(XRCID("ID_DOWNLOAD"), false);
+			menu.Enable(XRCID("ID_ADDTOQUEUE"), false);
+			menu.Enable(XRCID("ID_DELETE"), false);
+			menu.Enable(XRCID("ID_RENAME"), false);
+			menu.Enable(XRCID("ID_CHMOD"), false);
+			menu.Enable(XRCID("ID_EDIT"), false);
+			menu.Enable(XRCID("ID_GETURL"), false);
+			menu.Enable(XRCID("ID_GETURL_PASSWORD"), false);
 		}
 		else {
-			if (selectedDir)
-				pMenu->Enable(XRCID("ID_EDIT"), false);
-			else
-				pMenu->Delete(XRCID("ID_ENTER"));
+			if (selectedDir) {
+				menu.Enable(XRCID("ID_EDIT"), false);
+				if (!CServer::ProtocolHasFeature(m_state.GetServer().server.GetProtocol(), ProtocolFeature::DirectoryRename)) {
+					menu.Enable(XRCID("ID_RENAME"), false);
+				}
+			}
+			else {
+				menu.Delete(XRCID("ID_ENTER"));
+			}
 			if (count > 1) {
-				if (selectedDir)
-					pMenu->Delete(XRCID("ID_ENTER"));
-				pMenu->Enable(XRCID("ID_RENAME"), false);
+				if (selectedDir) {
+					menu.Delete(XRCID("ID_ENTER"));
+				}
+				menu.Enable(XRCID("ID_RENAME"), false);
 			}
 
 			if (!m_state.GetLocalDir().IsWriteable()) {
-				pMenu->Enable(XRCID("ID_DOWNLOAD"), false);
-				pMenu->Enable(XRCID("ID_ADDTOQUEUE"), false);
+				menu.Enable(XRCID("ID_DOWNLOAD"), false);
+				menu.Enable(XRCID("ID_ADDTOQUEUE"), false);
 			}
 		}
 	}
 
-	pMenu->Delete(XRCID(wxGetKeyState(WXK_SHIFT) ? "ID_GETURL" : "ID_GETURL_PASSWORD"));
+	menu.Delete(XRCID(wxGetKeyState(WXK_SHIFT) ? "ID_GETURL" : "ID_GETURL_PASSWORD"));
 
-	PopupMenu(pMenu);
-	delete pMenu;
+	PopupMenu(&menu);
 }
 
 void CRemoteListView::OnMenuDownload(wxCommandEvent& event)
@@ -1219,8 +1281,8 @@ void CRemoteListView::TransferSelectedFiles(const CLocalPath& local_parent, bool
 
 	wxASSERT(local_parent.IsWriteable());
 
-	const CServer* pServer = m_state.GetServer();
-	if (!pServer) {
+	ServerWithCredentials const& server = m_state.GetServer();
+	if (!server) {
 		wxBell();
 		return;
 	}
@@ -1231,23 +1293,28 @@ void CRemoteListView::TransferSelectedFiles(const CLocalPath& local_parent, bool
 	recursion_root root(m_pDirectoryListing->path, false);
 	for (;;) {
 		item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-		if (item == -1)
+		if (item == -1) {
 			break;
-		if (!item)
+		}
+		if (!item) {
 			continue;
+		}
 
 		int index = GetItemIndex(item);
-		if (index == -1)
+		if (index == -1) {
 			continue;
-		if (m_fileData[index].comparison_flags == fill)
+		}
+		if (m_fileData[index].comparison_flags == fill) {
 			continue;
+		}
 
-		const CDirentry& entry = (*m_pDirectoryListing)[index];
-		const wxString& name = entry.name;
+		CDirentry const& entry = (*m_pDirectoryListing)[index];
+		std::wstring const& name = entry.name;
 
 		if (entry.is_dir()) {
-			if (!idle)
+			if (!idle) {
 				continue;
+			}
 			CLocalPath local_path(local_parent);
 			local_path.AddSegment(CQueueView::ReplaceInvalidCharacters(name));
 			CServerPath remotePath = m_pDirectoryListing->path;
@@ -1256,17 +1323,19 @@ void CRemoteListView::TransferSelectedFiles(const CLocalPath& local_parent, bool
 			}
 		}
 		else {
-			wxString localFile = CQueueView::ReplaceInvalidCharacters(name);
-			if (m_pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION))
+			std::wstring localFile = CQueueView::ReplaceInvalidCharacters(name);
+			if (m_pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION)) {
 				localFile = StripVMSRevision(localFile);
+			}
 			m_pQueue->QueueFile(queue_only, true,
-				name, (name == localFile) ? wxString() : localFile,
-				local_parent, m_pDirectoryListing->path, *pServer, entry.size);
+				name, (name == localFile) ? std::wstring() : localFile,
+				local_parent, m_pDirectoryListing->path, server, entry.size);
 			added = true;
 		}
 	}
-	if (added)
+	if (added) {
 		m_pQueue->QueueFile_Finish(!queue_only);
+	}
 
 	if (!root.empty()) {
 		pRecursiveOperation->AddRecursionRoot(std::move(root));
@@ -1286,7 +1355,7 @@ void CRemoteListView::OnMenuMkdirChgDir(wxCommandEvent&)
 {
 	CServerPath newdir = MenuMkdir();
 	if (!newdir.empty()) {
-		m_state.ChangeRemoteDir(newdir, wxString(), 0, true);
+		m_state.ChangeRemoteDir(newdir, std::wstring(), 0, true);
 	}
 }
 
@@ -1308,7 +1377,7 @@ CServerPath CRemoteListView::MenuMkdir()
 	// Append a long segment which does (most likely) not exist in the path and
 	// replace it with "New directory" later. This way we get the exact position of
 	// "New directory" and can preselect it in the dialog.
-	wxString tmpName = _T("25CF809E56B343b5A12D1F0466E3B37A49A9087FDCF8412AA9AF8D1E849D01CF");
+	std::wstring tmpName = _T("25CF809E56B343b5A12D1F0466E3B37A49A9087FDCF8412AA9AF8D1E849D01CF");
 	if (path.AddSegment(tmpName)) {
 		wxString pathName = path.GetPath();
 		int pos = pathName.Find(tmpName);
@@ -1332,7 +1401,7 @@ CServerPath CRemoteListView::MenuMkdir()
 	}
 
 	path = m_pDirectoryListing->path;
-	if (!path.ChangePath(dlg.GetValue())) {
+	if (!path.ChangePath(dlg.GetValue().ToStdWstring())) {
 		wxBell();
 		return CServerPath();
 	}
@@ -1420,53 +1489,90 @@ void CRemoteListView::OnMenuDelete(wxCommandEvent&)
 		follow_symlink = XRCCTRL(dlg, "ID_RECURSE", wxRadioButton)->GetValue();
 	}
 
-	CRemoteRecursiveOperation* pRecursiveOperation = m_state.GetRemoteRecursiveOperation();
-	wxASSERT(pRecursiveOperation);
+	CFilterManager filter;
+	if (CServer::ProtocolHasFeature(m_state.GetServer().server.GetProtocol(), ProtocolFeature::RecursiveDelete) && !filter.HasActiveRemoteFilters()) {
+		std::deque<std::wstring> filesToDelete;
 
-	std::deque<std::wstring> filesToDelete;
+		for (item = -1; ;) {
+			item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
+			if (!item) {
+				continue;
+			}
+			if (item == -1) {
+				break;
+			}
 
-	recursion_root root(m_pDirectoryListing->path, false);
-	for (item = -1; ;) {
-		item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-		if (!item) {
-			continue;
-		}
-		if (item == -1) {
-			break;
-		}
+			int index = GetItemIndex(item);
+			if (index == -1) {
+				continue;
+			}
+			if (m_fileData[index].comparison_flags == fill) {
+				continue;
+			}
 
-		int index = GetItemIndex(item);
-		if (index == -1) {
-			continue;
-		}
-		if (m_fileData[index].comparison_flags == fill) {
-			continue;
-		}
+			const CDirentry& entry = (*m_pDirectoryListing)[index];
+			std::wstring const& name = entry.name;
 
-		const CDirentry& entry = (*m_pDirectoryListing)[index];
-		std::wstring const& name = entry.name;
-
-		if (entry.is_dir() && (follow_symlink || !entry.is_link())) {
-			CServerPath remotePath = m_pDirectoryListing->path;
-			if (remotePath.AddSegment(name)) {
-				root.add_dir_to_visit(m_pDirectoryListing->path, name, CLocalPath(), true);;
+			if (entry.is_dir()) {
+				m_state.m_pCommandQueue->ProcessCommand(new CRemoveDirCommand(m_pDirectoryListing->path, name));
+			}
+			else {
+				filesToDelete.push_back(name);
 			}
 		}
-		else {
-			filesToDelete.push_back(name);
+
+		if (!filesToDelete.empty()) {
+			m_state.m_pCommandQueue->ProcessCommand(new CDeleteCommand(m_pDirectoryListing->path, std::move(filesToDelete)));
 		}
 	}
+	else {
+		CRemoteRecursiveOperation* pRecursiveOperation = m_state.GetRemoteRecursiveOperation();
+		wxASSERT(pRecursiveOperation);
 
-	if (!filesToDelete.empty()) {
-		m_state.m_pCommandQueue->ProcessCommand(new CDeleteCommand(m_pDirectoryListing->path, std::move(filesToDelete)));
-	}
+		std::deque<std::wstring> filesToDelete;
 
-	if (!root.empty()) {
-		pRecursiveOperation->AddRecursionRoot(std::move(root));
-		
-		CFilterManager filter;
-		pRecursiveOperation->StartRecursiveOperation(CRecursiveOperation::recursive_delete,
-													 filter.GetActiveFilters(), m_pDirectoryListing->path);
+		recursion_root root(m_pDirectoryListing->path, false);
+		for (item = -1; ;) {
+			item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
+			if (!item) {
+				continue;
+			}
+			if (item == -1) {
+				break;
+			}
+
+			int index = GetItemIndex(item);
+			if (index == -1) {
+				continue;
+			}
+			if (m_fileData[index].comparison_flags == fill) {
+				continue;
+			}
+
+			const CDirentry& entry = (*m_pDirectoryListing)[index];
+			std::wstring const& name = entry.name;
+
+			if (entry.is_dir() && (follow_symlink || !entry.is_link())) {
+				CServerPath remotePath = m_pDirectoryListing->path;
+				if (remotePath.AddSegment(name)) {
+					root.add_dir_to_visit(m_pDirectoryListing->path, name, CLocalPath(), true);
+				}
+			}
+			else {
+				filesToDelete.push_back(name);
+			}
+		}
+
+		if (!filesToDelete.empty()) {
+			m_state.m_pCommandQueue->ProcessCommand(new CDeleteCommand(m_pDirectoryListing->path, std::move(filesToDelete)));
+		}
+
+		if (!root.empty()) {
+			pRecursiveOperation->AddRecursionRoot(std::move(root));
+
+			pRecursiveOperation->StartRecursiveOperation(CRecursiveOperation::recursive_delete,
+														 filter.GetActiveFilters(), m_pDirectoryListing->path);
+		}
 	}
 }
 
@@ -1519,7 +1625,6 @@ void CRemoteListView::OnKeyDown(wxKeyEvent& event)
 
 		wxCommandEvent tmp;
 		OnMenuDelete(tmp);
-		return;
 	}
 	else if (code == WXK_F2) {
 		wxCommandEvent tmp;
@@ -1537,84 +1642,85 @@ void CRemoteListView::OnKeyDown(wxKeyEvent& event)
 	else if (code == 'N' && event.GetModifiers() == (wxMOD_CONTROL | wxMOD_SHIFT)) {
 		MenuMkdir();
 	}
-	else
+	else if (code == 'F' && event.GetModifiers() == wxMOD_CONTROL) {
+		if (m_parentView) {
+			m_parentView->ShowSearchPanel();
+		}
+	}
+	else {
 		event.Skip();
+	}
 }
 
 bool CRemoteListView::OnBeginRename(const wxListEvent& event)
 {
-	if (!m_state.IsRemoteIdle())
-	{
+	if (!m_state.IsRemoteIdle()) {
 		wxBell();
 		return false;
 	}
 
-	if (!m_pDirectoryListing)
-	{
+	if (!m_pDirectoryListing) {
 		wxBell();
 		return false;
 	}
 
 	int item = event.GetIndex();
-	if (!item)
+	if (!item) {
 		return false;
+	}
 
 	int index = GetItemIndex(item);
-	if (index == -1 || m_fileData[index].comparison_flags == fill)
+	if (index == -1 || m_fileData[index].comparison_flags == fill) {
 		return false;
+	}
 
 	return true;
 }
 
 bool CRemoteListView::OnAcceptRename(const wxListEvent& event)
 {
-	if (!m_state.IsRemoteIdle())
-	{
+	if (!m_state.IsRemoteIdle()) {
 		wxBell();
 		return false;
 	}
 
-	if (!m_pDirectoryListing)
-	{
+	if (!m_pDirectoryListing) {
 		wxBell();
 		return false;
 	}
 
 	int item = event.GetIndex();
-	if (!item)
+	if (!item) {
 		return false;
+	}
 
 	int index = GetItemIndex(item);
-	if (index == -1 || m_fileData[index].comparison_flags == fill)
-	{
+	if (index == -1 || m_fileData[index].comparison_flags == fill) {
 		wxBell();
 		return false;
 	}
 
 	const CDirentry& entry = (*m_pDirectoryListing)[index];
 
-	wxString newFile = event.GetLabel();
+	std::wstring newFile = event.GetLabel().ToStdWstring();
 
 	CServerPath newPath = m_pDirectoryListing->path;
-	if (!newPath.ChangePath(newFile, true))
-	{
+	if (!newPath.ChangePath(newFile, true)) {
 		wxMessageBoxEx(_("Filename invalid"), _("Cannot rename file"), wxICON_EXCLAMATION);
 		return false;
 	}
 
-	if (newPath == m_pDirectoryListing->path)
-	{
-		if (entry.name == newFile)
+	if (newPath == m_pDirectoryListing->path) {
+		if (entry.name == newFile) {
 			return false;
+		}
 
 		// Check if target file already exists
-		for (unsigned int i = 0; i < m_pDirectoryListing->GetCount(); i++)
-		{
-			if (newFile == (*m_pDirectoryListing)[i].name)
-			{
-				if (wxMessageBoxEx(_("Target filename already exists, really continue?"), _("File exists"), wxICON_QUESTION | wxYES_NO) != wxYES)
+		for (unsigned int i = 0; i < m_pDirectoryListing->GetCount(); ++i) {
+			if (newFile == (*m_pDirectoryListing)[i].name) {
+				if (wxMessageBoxEx(_("Target filename already exists, really continue?"), _("File exists"), wxICON_QUESTION | wxYES_NO) != wxYES) {
 					return false;
-
+				}
 				break;
 			}
 		}
@@ -1627,6 +1733,9 @@ bool CRemoteListView::OnAcceptRename(const wxListEvent& event)
 
 void CRemoteListView::OnMenuChmod(wxCommandEvent&)
 {
+	auto const& server = m_state.GetServer();
+	auto protocol = server.server.GetProtocol();
+	
 	if (!m_state.IsRemoteConnected() || !m_state.IsRemoteIdle()) {
 		wxBell();
 		return;
@@ -1634,7 +1743,7 @@ void CRemoteListView::OnMenuChmod(wxCommandEvent&)
 
 	int fileCount = 0;
 	int dirCount = 0;
-	wxString name;
+	std::wstring name;
 
 	char permissions[9] = {};
 
@@ -1676,12 +1785,32 @@ void CRemoteListView::OnMenuChmod(wxCommandEvent&)
 		return;
 	}
 
-	for (int i = 0; i < 9; i++)
-		if (permissions[i] == -1)
+	for (int i = 0; i < 9; i++) {
+		if (permissions[i] == -1) {
 			permissions[i] = 0;
+		}
+	}
 
+	ChmodUICommand cmd = {
+		this,
+		permissions,
+		fileCount,
+		dirCount,
+		name
+	};
+	auto handler = chmodHandlers[protocol];
+	if (handler) {
+		handler(cmd, m_state);
+	}
+	else {
+		HandleGenericChmod(cmd);
+	}
+}
+
+void CRemoteListView::HandleGenericChmod(ChmodUICommand &command)
+{
 	CChmodDialog* pChmodDlg = new CChmodDialog;
-	if (!pChmodDlg->Create(this, fileCount, dirCount, name, permissions)) {
+	if (!pChmodDlg->Create(command.parentWindow, command.fileCount, command.dirCount, command.name, command.permissions)) {
 		pChmodDlg->Destroy();
 		return;
 	}
@@ -1704,7 +1833,7 @@ void CRemoteListView::OnMenuChmod(wxCommandEvent&)
 	wxASSERT(pRecursiveOperation);
 	recursion_root root(m_pDirectoryListing->path, false);
 
-	item = -1;
+	long item = -1;
 	for (;;) {
 		item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
 		if (item == -1)
@@ -1733,7 +1862,7 @@ void CRemoteListView::OnMenuChmod(wxCommandEvent&)
 		{
 			char newPermissions[9]{};
 			bool res = pChmodDlg->ConvertPermissions(*entry.permissions, newPermissions);
-			wxString newPerms = pChmodDlg->GetPermissions(res ? newPermissions : 0, entry.is_dir());
+			std::wstring const newPerms = pChmodDlg->GetPermissions(res ? newPermissions : 0, entry.is_dir()).ToStdWstring();
 
 			m_state.m_pCommandQueue->ProcessCommand(new CChmodCommand(m_pDirectoryListing->path, entry.name, newPerms));
 		}
@@ -1763,20 +1892,23 @@ void CRemoteListView::OnMenuChmod(wxCommandEvent&)
 
 void CRemoteListView::ApplyCurrentFilter()
 {
-	CFilterManager filter;
+	CFilterManager const& filter = m_state.GetStateFilterManager();
 
 	if (!filter.HasSameLocalAndRemoteFilters() && IsComparing()) {
 		ExitComparisonMode();
 	}
 
-	if (m_fileData.size() <= 1)
+	if (m_fileData.size() <= 1) {
 		return;
+	}
 
-	wxString focused;
-	std::list<wxString> selectedNames = RememberSelectedItems(focused);
+	int focusedItem = -1;
+	std::wstring focused;
+	std::vector<std::wstring> selectedNames = RememberSelectedItems(focused, focusedItem);
 
-	if (m_pFilelistStatusBar)
+	if (m_pFilelistStatusBar) {
 		m_pFilelistStatusBar->UnselectAll();
+	}
 
 	int64_t totalSize{};
 	int unknown_sizes = 0;
@@ -1795,22 +1927,26 @@ void CRemoteListView::ApplyCurrentFilter()
 			++hidden;
 			continue;
 		}
-
-		if (entry.is_dir())
+	
+		if (entry.is_dir()) {
 			++totalDirCount;
+		}
 		else {
-			if (entry.size == -1)
+			if (entry.size == -1) {
 				++unknown_sizes;
-			else
+			}
+			else {
 				totalSize += entry.size;
+			}
 			++totalFileCount;
 		}
 
 		m_indexMapping.push_back(i);
 	}
 
-	if (m_pFilelistStatusBar)
+	if (m_pFilelistStatusBar) {
 		m_pFilelistStatusBar->SetDirectoryContents(totalFileCount, totalDirCount, totalSize, unknown_sizes, hidden);
+	}
 
 	SetItemCount(m_indexMapping.size());
 
@@ -1821,147 +1957,178 @@ void CRemoteListView::ApplyCurrentFilter()
 		RefreshComparison();
 	}
 
-	ReselectItems(selectedNames, focused);
-	if (!IsComparing())
+	ReselectItems(selectedNames, focused, focusedItem);
+	if (!IsComparing()) {
 		RefreshListOnly();
+	}
 }
 
-std::list<wxString> CRemoteListView::RememberSelectedItems(wxString& focused)
+std::vector<std::wstring> CRemoteListView::RememberSelectedItems(std::wstring& focused, int & focusedItem)
 {
 	wxASSERT(GetItemCount() == (int)m_indexMapping.size());
-	std::list<wxString> selectedNames;
+	std::vector<std::wstring> selectedNames;
 	// Remember which items were selected
 #ifndef __WXMSW__
 	// GetNextItem is O(n) if nothing is selected, GetSelectedItemCount() is O(1)
 	if (GetSelectedItemCount())
 #endif
 	{
-		int item = GetNextItem(-1, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-		while (item != -1)
-		{
-			SetSelection(item, false);
-			if (!item)
-			{
-				selectedNames.push_back(_T(".."));
-				item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-				continue;
-			}
-			int index = GetItemIndex(item);
-			if (index == -1 || m_fileData[index].comparison_flags == fill)
-			{
-				item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-				continue;
-			}
-			const CDirentry& entry = (*m_pDirectoryListing)[index];
-
-			if (entry.is_dir())
-				selectedNames.push_back(_T("d") + entry.name);
-			else
-				selectedNames.push_back(_T("-") + entry.name);
-
+		int item = -1;
+		for (;;) {
 			item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
+			if (item < 0) {
+				break;
+			}
+			
+			if (!item) {
+				selectedNames.push_back(L"..");
+			}
+			else {
+				int index = GetItemIndex(item);
+				if (index != -1 && m_fileData[index].comparison_flags != fill) {
+					const CDirentry& entry = (*m_pDirectoryListing)[index];
+					if (entry.is_dir()) {
+						selectedNames.push_back(L"d" + entry.name);
+					}
+					else {
+						selectedNames.push_back(L"-" + entry.name);
+					}
+				}
+			}
+			SetSelection(item, false);
 		}
 	}
 
+	focusedItem = -1;
 	int item = GetNextItem(-1, wxLIST_NEXT_ALL, wxLIST_STATE_FOCUSED);
 	if (item != -1) {
 		int index = GetItemIndex(item);
-		if (index != -1 && m_fileData[index].comparison_flags != fill)
-		{
-			if (!item)
+		if (index != -1 && m_fileData[index].comparison_flags != fill) {
+			if (!item) {
 				focused = _T("..");
-			else
+			}
+			else {
 				focused = (*m_pDirectoryListing)[index].name;
+			}
 		}
-
-		SetItemState(item, 0, wxLIST_STATE_FOCUSED);
+		focusedItem = item;
 	}
 
 	return selectedNames;
 }
 
-void CRemoteListView::ReselectItems(std::list<wxString>& selectedNames, wxString focused, bool ensureVisible)
+void CRemoteListView::ReselectItems(std::vector<std::wstring>& selectedNames, std::wstring focused, int focusedItem, bool ensureVisible)
 {
-	if (!GetItemCount())
+	if (!GetItemCount()) {
 		return;
+	}
 
-	if (focused == _T("..")) {
-		focused = _T("");
+	// Reselect previous items if neccessary.
+	// Sorting direction did not change. We just have to scan through items once
+
+	if (focused == L"..") {
+		focused.clear();
 		SetItemState(0, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
 	}
 
 	if (selectedNames.empty()) {
-		if (focused.empty())
+		if (focused.empty()) {
 			return;
+		}
 
 		for (unsigned int i = 1; i < m_indexMapping.size(); ++i) {
 			const int index = m_indexMapping[i];
-			if (m_fileData[index].comparison_flags == fill)
+			if (m_fileData[index].comparison_flags == fill) {
 				continue;
+			}
 
 			if ((*m_pDirectoryListing)[index].name == focused) {
 				SetItemState(i, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
-				if (ensureVisible)
+				if (ensureVisible) {
 					EnsureVisible(i);
+				}
 				return;
 			}
 		}
+
+		if (focusedItem != -1 && GetItemCount() != 0) {
+			if (focusedItem >= GetItemCount()) {
+				--focusedItem;
+			}
+			SetItemState(focusedItem, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
+		}
+
 		return;
 	}
+	else {
+		auto nameIt = selectedNames.cbegin();
+		if (*nameIt == L"..") {
+			++nameIt;
+			SetItemState(0, wxLIST_STATE_SELECTED, wxLIST_STATE_SELECTED);
+		}
 
-	if (selectedNames.front() == _T("..")) {
-		selectedNames.pop_front();
-		SetItemState(0, wxLIST_STATE_SELECTED, wxLIST_STATE_SELECTED);
-	}
+		int firstSelected = -1;
 
-	int firstSelected = -1;
-
-	// Reselect previous items if neccessary.
-	// Sorting direction did not change. We just have to scan through items once
-	unsigned int i = 0;
-	for (std::list<wxString>::const_iterator iter = selectedNames.begin(); iter != selectedNames.end(); ++iter)
-	{
-		while (++i < m_indexMapping.size())
-		{
-			int index = GetItemIndex(i);
-			if (index == -1 || m_fileData[index].comparison_flags == fill)
-				continue;
-			const CDirentry& entry = (*m_pDirectoryListing)[index];
-			if (entry.name == focused)
-			{
-				SetItemState(i, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
-				if (ensureVisible)
-					EnsureVisible(i);
-				focused = _T("");
+		// Reselect previous items if neccessary.
+		// Sorting direction did not change. We just have to scan through items once
+		unsigned int i = 0;
+		for (; nameIt != selectedNames.cend(); ++nameIt) {
+			std::wstring const& selectedName = *nameIt;
+			while (++i < m_indexMapping.size()) {
+				int index = GetItemIndex(i);
+				if (index == -1 || m_fileData[index].comparison_flags == fill) {
+					continue;
+				}
+				CDirentry const& entry = (*m_pDirectoryListing)[index];
+				if (entry.name == focused) {
+					SetItemState(i, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
+					if (ensureVisible) {
+						EnsureVisible(i);
+					}
+					focused.clear();
+					focusedItem = -1;
+				}
+				if (entry.is_dir() && selectedName == (_T("d") + entry.name)) {
+					if (firstSelected == -1) {
+						firstSelected = i;
+					}
+					if (m_pFilelistStatusBar) {
+						m_pFilelistStatusBar->SelectDirectory();
+					}
+					SetSelection(i, true);
+					break;
+				}
+				else if (selectedName == (_T("-") + entry.name)) {
+					if (firstSelected == -1) {
+						firstSelected = i;
+					}
+					if (m_pFilelistStatusBar) {
+						m_pFilelistStatusBar->SelectFile(entry.size);
+					}
+					SetSelection(i, true);
+					break;
+				}
 			}
-			if (entry.is_dir() && *iter == (_T("d") + entry.name))
-			{
-				if (firstSelected == -1)
-					firstSelected = i;
-				if (m_pFilelistStatusBar)
-					m_pFilelistStatusBar->SelectDirectory();
-				SetSelection(i, true);
-				break;
-			}
-			else if (*iter == (_T("-") + entry.name))
-			{
-				if (firstSelected == -1)
-					firstSelected = i;
-				if (m_pFilelistStatusBar)
-					m_pFilelistStatusBar->SelectFile(entry.size);
-				SetSelection(i, true);
+			if (i == m_indexMapping.size()) {
 				break;
 			}
 		}
-		if (i == m_indexMapping.size())
-			break;
-	}
-	if (!focused.empty())
-	{
-		if (firstSelected != -1)
-			SetItemState(firstSelected, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
-		else
-			SetItemState(0, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
+		if (!focused.empty()) {
+			if (firstSelected != -1) {
+				SetItemState(firstSelected, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
+			}
+			else {
+				if (GetItemCount() != 0) {
+					if (focusedItem == -1) {
+						focusedItem = 0;
+					}
+					else if (focusedItem >= GetItemCount()) {
+						focusedItem = GetItemCount() - 1;
+					}
+					SetItemState(focusedItem, wxLIST_STATE_FOCUSED, wxLIST_STATE_FOCUSED);
+				}
+			}
+		}
 	}
 }
 
@@ -2006,11 +2173,12 @@ void CRemoteListView::RepositionInfoText()
 
 void CRemoteListView::OnStateChange(t_statechange_notifications notification, const wxString& data, const void* data2)
 {
-	if (notification == STATECHANGE_REMOTE_DIR)
+	if (notification == STATECHANGE_REMOTE_DIR) {
 		SetDirectoryListing(m_state.GetRemoteDir());
+	}
 	else if (notification == STATECHANGE_REMOTE_LINKNOTDIR) {
 		wxASSERT(data2);
-		LinkIsNotDir(*(CServerPath*)data2, data);
+		LinkIsNotDir(*(CServerPath*)data2, data.ToStdWstring());
 	}
 	else if (notification == STATECHANGE_SERVER) {
 		m_windowTinter->SetBackgroundTint(m_state.GetSite().m_colour);
@@ -2064,11 +2232,12 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 	bool idle = m_state.m_pCommandQueue->Idle();
 
 	long item = -1;
-	int count = 0;
+	size_t count = 0;
 	for (;;) {
 		item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-		if (item == -1)
+		if (item == -1) {
 			break;
+		}
 
 		if (!item) {
 			// Can't drag ".."
@@ -2077,8 +2246,9 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 		}
 
 		int index = GetItemIndex(item);
-		if (index == -1 || m_fileData[index].comparison_flags == fill)
+		if (index == -1 || m_fileData[index].comparison_flags == fill) {
 			continue;
+		}
 		if ((*m_pDirectoryListing)[index].is_dir() && !idle) {
 			// Drag could result in recursive operation, don't allow at this point
 			wxBell();
@@ -2093,13 +2263,14 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 
 	wxDataObjectComposite object;
 
-	CServer const* pServer = m_state.GetServer();
-	if (!pServer)
+	ServerWithCredentials server = m_state.GetServer(); // Make copy doe to DoDragDrop running the event loop
+	if (!server) {
 		return;
-	CServer const server = *pServer;
+	}
 	CServerPath const path = m_pDirectoryListing->path;
 
-	CRemoteDataObject *pRemoteDataObject = new CRemoteDataObject(*pServer, m_pDirectoryListing->path);
+	CRemoteDataObject *pRemoteDataObject = new CRemoteDataObject(server, m_pDirectoryListing->path);
+	pRemoteDataObject->Reserve(count);
 
 	CDragDropManager* pDragDropManager = CDragDropManager::Init();
 	pDragDropManager->pDragSource = this;
@@ -2110,12 +2281,14 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 	item = -1;
 	for (;;) {
 		item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-		if (item == -1)
+		if (item == -1) {
 			break;
+		}
 
 		int index = GetItemIndex(item);
-		if (index == -1 || m_fileData[index].comparison_flags == fill)
+		if (index == -1 || m_fileData[index].comparison_flags == fill) {
 			continue;
+		}
 		const CDirentry& entry = (*m_pDirectoryListing)[index];
 
 		pRemoteDataObject->AddFile(entry.name, entry.is_dir(), entry.size, entry.is_link());
@@ -2155,9 +2328,9 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 #if FZ3_USESHELLEXT
 	if (ext) {
 		if (!pRemoteDataObject->DidSendData()) {
-			pServer = m_state.GetServer();
+			server = m_state.GetServer();
 			if (!m_state.IsRemoteIdle() ||
-				!pServer || *pServer != server ||
+				!server || server != pRemoteDataObject->GetServer() ||
 				!m_pDirectoryListing || m_pDirectoryListing->path != path)
 			{
 				// Remote listing has changed since drag started
@@ -2171,8 +2344,9 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 			item = -1;
 			for (;;) {
 				item = GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
-				if (item == -1)
+				if (item == -1) {
 					break;
+				}
 
 				if (!item) {
 					// Can't drag ".."
@@ -2181,8 +2355,9 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 				}
 
 				int index = GetItemIndex(item);
-				if (index == -1 || m_fileData[index].comparison_flags == fill)
+				if (index == -1 || m_fileData[index].comparison_flags == fill) {
 					continue;
+				}
 				if ((*m_pDirectoryListing)[index].is_dir() && !idle) {
 					// Drag could result in recursive operation, don't allow at this point
 					wxBell();
@@ -2190,7 +2365,7 @@ void CRemoteListView::OnBeginDrag(wxListEvent&)
 				}
 			}
 
-			CLocalPath target(ext->GetTarget());
+			CLocalPath target(ext->GetTarget().ToStdWstring());
 			if (target.empty()) {
 				ext.reset(); // Release extension before the modal message box
 				wxMessageBoxEx(_("Could not determine the target of the Drag&Drop operation.\nEither the shell extension is not installed properly or you didn't drop the files into an Explorer window."));
@@ -2220,8 +2395,9 @@ void CRemoteListView::OnMenuEdit(wxCommandEvent&)
 		}
 
 		int index = GetItemIndex(item);
-		if (index == -1 || m_fileData[index].comparison_flags == fill)
+		if (index == -1 || m_fileData[index].comparison_flags == fill) {
 			continue;
+		}
 
 		const CDirentry& entry = (*m_pDirectoryListing)[index];
 		if (entry.is_dir()) {
@@ -2238,9 +2414,8 @@ void CRemoteListView::OnMenuEdit(wxCommandEvent&)
 		return;
 	}
 
-	const CServerPath path = m_pDirectoryListing->path;
-	const CServer server = *m_state.GetServer();
-	pEditHandler->Edit(CEditHandler::remote, selected_items, path, server, this);
+	CServerPath const path = m_pDirectoryListing->path;
+	pEditHandler->Edit(CEditHandler::remote, selected_items, path, m_state.GetServer(), this);
 }
 
 #ifdef __WXDEBUG__
@@ -2308,12 +2483,14 @@ void CRemoteListView::StartComparison()
 
 bool CRemoteListView::get_next_file(wxString& name, bool& dir, int64_t& size, fz::datetime& date)
 {
-	if (++m_comparisonIndex >= (int)m_originalIndexMapping.size())
+	if (++m_comparisonIndex >= (int)m_originalIndexMapping.size()) {
 		return false;
+	}
 
 	const unsigned int index = m_originalIndexMapping[m_comparisonIndex];
-	if (index >= m_fileData.size())
+	if (index >= m_fileData.size()) {
 		return false;
+	}
 
 	if (index == m_pDirectoryListing->GetCount()) {
 		name = _T("..");
@@ -2374,91 +2551,110 @@ wxListItemAttr* CRemoteListView::OnGetItemAttr(long item) const
 wxString CRemoteListView::GetItemText(int item, unsigned int column)
 {
 	int index = GetItemIndex(item);
-	if (index == -1)
+	if (index == -1) {
 		return wxString();
+	}
 
-	if (!column)
-	{
-		if ((unsigned int)index == m_pDirectoryListing->GetCount())
+	if (!column) {
+		if ((unsigned int)index == m_pDirectoryListing->GetCount()) {
 			return _T("..");
-		else if ((unsigned int)index < m_pDirectoryListing->GetCount())
+		}
+		else if ((unsigned int)index < m_pDirectoryListing->GetCount()) {
 			return (*m_pDirectoryListing)[index].name;
-		else
+		}
+		else {
 			return wxString();
+		}
 	}
-	if (!item)
+	if (!item) {
 		return wxString(); //.. has no attributes
-
-	if ((unsigned int)index >= m_pDirectoryListing->GetCount())
-		return wxString();
-
-	if (column == 1)
-	{
-		const CDirentry& entry = (*m_pDirectoryListing)[index];
-		if (entry.is_dir() || entry.size < 0)
-			return wxString();
-		else
-			return CSizeFormat::Format(entry.size);
 	}
-	else if (column == 2)
-	{
+
+	if ((unsigned int)index >= m_pDirectoryListing->GetCount()) {
+		return wxString();
+	}
+
+	if (column == 1) {
+		const CDirentry& entry = (*m_pDirectoryListing)[index];
+		if (entry.is_dir() || entry.size < 0) {
+			return wxString();
+		}
+		else {
+			return CSizeFormat::Format(entry.size);
+		}
+	}
+	else if (column == 2) {
 		CGenericFileData& data = m_fileData[index];
-		if (data.fileType.empty())
-		{
+		if (data.fileType.empty()) {
 			const CDirentry& entry = (*m_pDirectoryListing)[index];
-			if (m_pDirectoryListing->path.GetType() == VMS)
-				data.fileType = GetType(StripVMSRevision(entry.name), entry.is_dir()).ToStdWstring();
-			else
-				data.fileType = GetType(entry.name, entry.is_dir()).ToStdWstring();
+			if (m_pDirectoryListing->path.GetType() == VMS) {
+				data.fileType = GetType(StripVMSRevision(entry.name), entry.is_dir());
+			}
+			else {
+				data.fileType = GetType(entry.name, entry.is_dir());
+			}
 		}
 
 		return data.fileType;
 	}
-	else if (column == 3)
-	{
+	else if (column == 3) {
 		const CDirentry& entry = (*m_pDirectoryListing)[index];
 		return CTimeFormat::Format(entry.time);
 	}
-	else if (column == 4)
+	else if (column == 4) {
 		return *(*m_pDirectoryListing)[index].permissions;
-	else if (column == 5)
+	}
+	else if (column == 5) {
 		return *(*m_pDirectoryListing)[index].ownerGroup;
+	}
 	return wxString();
 }
 
-CFileListCtrl<CGenericFileData>::CSortComparisonObject CRemoteListView::GetSortComparisonObject()
+std::unique_ptr<CFileListCtrlSortBase> CRemoteListView::GetSortComparisonObject()
 {
 	CFileListCtrlSort<CDirectoryListing>::DirSortMode dirSortMode = GetDirSortMode();
 	CFileListCtrlSort<CDirectoryListing>::NameSortMode nameSortMode = GetNameSortMode();
 
 	CDirectoryListing const& directoryListing = *m_pDirectoryListing;
 	if (!m_sortDirection) {
-		if (m_sortColumn == 1)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CFileListCtrlSortSize<CDirectoryListing, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 2)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CFileListCtrlSortType<CDirectoryListing, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 3)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CFileListCtrlSortTime<CDirectoryListing, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 4)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CFileListCtrlSortPermissions<CDirectoryListing, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 5)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CFileListCtrlSortOwnerGroup<CDirectoryListing, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CFileListCtrlSortName<CDirectoryListing, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
+		if (m_sortColumn == 1) {
+			return std::make_unique<CFileListCtrlSortSize<CDirectoryListing, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 2) {
+			return std::make_unique<CFileListCtrlSortType<CDirectoryListing, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 3) {
+			return std::make_unique<CFileListCtrlSortTime<CDirectoryListing, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 4) {
+			return std::make_unique<CFileListCtrlSortPermissions<CDirectoryListing, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 5) {
+			return std::make_unique<CFileListCtrlSortOwnerGroup<CDirectoryListing, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else {
+			return std::make_unique<CFileListCtrlSortName<CDirectoryListing, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
 	}
 	else {
-		if (m_sortColumn == 1)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CReverseSort<CFileListCtrlSortSize<CDirectoryListing, CGenericFileData>, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 2)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CReverseSort<CFileListCtrlSortType<CDirectoryListing, CGenericFileData>, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 3)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CReverseSort<CFileListCtrlSortTime<CDirectoryListing, CGenericFileData>, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 4)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CReverseSort<CFileListCtrlSortPermissions<CDirectoryListing, CGenericFileData>, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else if (m_sortColumn == 5)
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CReverseSort<CFileListCtrlSortOwnerGroup<CDirectoryListing, CGenericFileData>, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
-		else
-			return CFileListCtrl<CGenericFileData>::CSortComparisonObject(new CReverseSort<CFileListCtrlSortName<CDirectoryListing, CGenericFileData>, CGenericFileData>(directoryListing, m_fileData, dirSortMode, nameSortMode, this));
+		if (m_sortColumn == 1) {
+			return std::make_unique<CReverseSort<CFileListCtrlSortSize<CDirectoryListing, CGenericFileData>, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 2) {
+			return std::make_unique<CReverseSort<CFileListCtrlSortType<CDirectoryListing, CGenericFileData>, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 3) {
+			return std::make_unique<CReverseSort<CFileListCtrlSortTime<CDirectoryListing, CGenericFileData>, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 4) {
+			return std::make_unique<CReverseSort<CFileListCtrlSortPermissions<CDirectoryListing, CGenericFileData>, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else if (m_sortColumn == 5) {
+			return std::make_unique<CReverseSort<CFileListCtrlSortOwnerGroup<CDirectoryListing, CGenericFileData>, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
+		else {
+			return std::make_unique<CReverseSort<CFileListCtrlSortName<CDirectoryListing, CGenericFileData>, CGenericFileData>>(directoryListing, m_fileData, dirSortMode, nameSortMode, this);
+		}
 	}
 }
 
@@ -2478,14 +2674,15 @@ int64_t CRemoteListView::ItemGetSize(int index) const
 	return (*m_pDirectoryListing)[index].size;
 }
 
-void CRemoteListView::LinkIsNotDir(const CServerPath& path, const wxString& link)
+void CRemoteListView::LinkIsNotDir(CServerPath const& path, std::wstring const& link)
 {
 	if (m_pLinkResolveState && m_pLinkResolveState->remote_path == path && m_pLinkResolveState->link == link) {
-		wxString localFile = CQueueView::ReplaceInvalidCharacters(link);
-		if (m_pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION))
+		std::wstring localFile = CQueueView::ReplaceInvalidCharacters(link);
+		if (m_pDirectoryListing->path.GetType() == VMS && COptions::Get()->GetOptionVal(OPTION_STRIP_VMS_REVISION)) {
 			localFile = StripVMSRevision(localFile);
+		}
 		m_pQueue->QueueFile(false, true,
-			link, (link != localFile) ? localFile : wxString(),
+			link, (link != localFile) ? localFile : std::wstring(),
 			m_pLinkResolveState->local_path, m_pLinkResolveState->remote_path, m_pLinkResolveState->server, -1);
 		m_pQueue->QueueFile_Finish(true);
 	}
@@ -2499,8 +2696,8 @@ void CRemoteListView::OnMenuGeturl(wxCommandEvent& event)
 		return;
 	}
 
-	const CServer* pServer = m_state.GetServer();
-	if (!pServer) {
+	ServerWithCredentials const& server = m_state.GetServer();
+	if (!server) {
 		return;
 	}
 
@@ -2514,10 +2711,11 @@ void CRemoteListView::OnMenuGeturl(wxCommandEvent& event)
 		}
 
 		int index = GetItemIndex(item);
-		if (index == -1 || m_fileData[index].comparison_flags == fill)
+		if (index == -1 || m_fileData[index].comparison_flags == fill) {
 			continue;
+		}
 
-		const CDirentry& entry = (*m_pDirectoryListing)[index];
+		CDirentry const& entry = (*m_pDirectoryListing)[index];
 
 		selected_item_list.push_back(entry);
 	}
@@ -2533,12 +2731,12 @@ void CRemoteListView::OnMenuGeturl(wxCommandEvent& event)
 
 	const CServerPath& path = m_pDirectoryListing->path;
 
-	wxString const server = pServer->Format((event.GetId() == XRCID("ID_GETURL_PASSWORD")) ? ServerFormat::url_with_password : ServerFormat::url);
+	wxString const url = server.Format((event.GetId() == XRCID("ID_GETURL_PASSWORD")) ? ServerFormat::url_with_password : ServerFormat::url);
 
-	auto getUrl = [](wxString const& serverPart, CServerPath const& path, wxString const& name) {
+	auto getUrl = [](wxString const& serverPart, CServerPath const& path, std::wstring const& name) {
 		wxString url = serverPart;
 
-		auto const pathPart = url_encode(path.FormatFilename(name, false).ToStdWstring(), true);
+		auto const pathPart = fz::percent_encode_w(path.FormatFilename(name, false), true);
 		if (!pathPart.empty() && pathPart[0] != '/') {
 			url += '/';
 		}
@@ -2549,11 +2747,11 @@ void CRemoteListView::OnMenuGeturl(wxCommandEvent& event)
 
 	wxString urls;
 	if (selected_item_list.size() == 1) {
-		urls = getUrl(server, path, selected_item_list.front().name);
+		urls = getUrl(url, path, selected_item_list.front().name);
 	}
 	else {
 		for (auto const& entry : selected_item_list) {
-			urls += getUrl(server, path, entry.name);
+			urls += getUrl(url, path, entry.name);
 #ifdef __WXMSW__
 			urls += _T("\r\n");
 #else
@@ -2571,13 +2769,16 @@ void CRemoteListView::OnMenuGeturl(wxCommandEvent& event)
 int CRemoteListView::GetOverlayIndex(int item)
 {
 	int index = GetItemIndex(item);
-	if (index == -1)
+	if (index == -1) {
 		return 0;
-	if ((unsigned int)index >= m_pDirectoryListing->GetCount())
+	}
+	if ((unsigned int)index >= m_pDirectoryListing->GetCount()) {
 		return 0;
+	}
 
-	if ((*m_pDirectoryListing)[index].is_link())
+	if ((*m_pDirectoryListing)[index].is_link()) {
 		return GetLinkOverlayIndex();
+	}
 
 	return 0;
 }
@@ -2613,11 +2814,13 @@ void CRemoteListView::OnMenuNewfile(wxCommandEvent&)
 	}
 
 	CInputDialog dlg;
-	if (!dlg.Create(this, _("Create empty file"), _("Please enter the name of the file which should be created:")))
+	if (!dlg.Create(this, _("Create empty file"), _("Please enter the name of the file which should be created:"))) {
 		return;
+	}
 
-	if (dlg.ShowModal() != wxID_OK)
+	if (dlg.ShowModal() != wxID_OK) {
 		return;
+	}
 
 	if (dlg.GetValue().empty()) {
 		wxBell();
@@ -2645,8 +2848,8 @@ void CRemoteListView::OnMenuNewfile(wxCommandEvent&)
 		(void)f;
 	}
 
-	CServer const* pServer = m_state.GetServer();
-	if (!pServer) {
+	ServerWithCredentials const& server = m_state.GetServer();
+	if (!server) {
 		wxBell();
 		return;
 	}

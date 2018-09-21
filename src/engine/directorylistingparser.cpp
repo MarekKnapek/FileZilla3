@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <vector>
 
+#include <string.h>
+
 std::map<std::wstring, int> CDirectoryListingParser::m_MonthNamesMap;
 
 //#define LISTDEBUG_MVS
@@ -44,6 +46,15 @@ ObjectCache objcache;
 class CToken final
 {
 protected:
+	enum flags : unsigned char {
+		numeric_left = 0x01,
+		non_numeric_left = 0x02,
+		numeric_right = 0x04,
+		non_numeric_right = 0x08,
+		numeric  = 0x10,
+		non_numeric = 0x20
+	};
+
 	enum TokenInformation
 	{
 		Unknown,
@@ -70,10 +81,13 @@ public:
 		return m_pToken;
 	}
 
-	unsigned int GetLength() const
-	{
+	unsigned size() const {
 		return m_len;
 	}
+
+	explicit operator bool() const { return m_len != 0; }
+
+	wchar_t operator[](unsigned int i) const { return m_pToken[i]; }
 
 	std::wstring GetString() const
 	{
@@ -91,23 +105,22 @@ public:
 		{
 		case decimal:
 		default:
-			if (m_numeric == Unknown)
-			{
-				m_numeric = Yes;
-				for (unsigned int i = 0; i < m_len; ++i)
-					if (m_pToken[i] < '0' || m_pToken[i] > '9')
-					{
-						m_numeric = No;
+			if (!(flags_ & (numeric | non_numeric))) {
+				flags_ |= numeric;
+				for (unsigned int i = 0; i < m_len; ++i) {
+					if (m_pToken[i] < '0' || m_pToken[i] > '9') {
+						flags_ ^= numeric | non_numeric;
 						break;
 					}
+				}
 			}
-			return m_numeric == Yes;
+			return flags_ & numeric;
 		case hex:
-			for (unsigned int i = 0; i < m_len; ++i)
-			{
-				const char c = m_pToken[i];
-				if ((c < '0' || c > '9') && (c < 'A' || c > 'F') && (c < 'a' || c > 'f'))
+			for (unsigned int i = 0; i < m_len; ++i) {
+				auto const c = m_pToken[i];
+				if ((c < '0' || c > '9') && (c < 'A' || c > 'F') && (c < 'a' || c > 'f')) {
 					return false;
+				}
 			}
 			return true;
 		}
@@ -115,47 +128,51 @@ public:
 
 	bool IsNumeric(unsigned int start, unsigned int len)
 	{
-		for (unsigned int i = start; i < std::min(start + len, m_len); ++i)
-			if (m_pToken[i] < '0' || m_pToken[i] > '9')
+		for (unsigned int i = start; i < std::min(start + len, m_len); ++i) {
+			if (m_pToken[i] < '0' || m_pToken[i] > '9') {
 				return false;
+			}
+		}
 		return true;
 	}
 
 	bool IsLeftNumeric()
 	{
-		if (m_leftNumeric == Unknown) {
-			if (m_len < 2)
-				m_leftNumeric = No;
-			else if (m_pToken[0] < '0' || m_pToken[0] > '9')
-				m_leftNumeric = No;
-			else
-				m_leftNumeric = Yes;
+		if (!(flags_ & (numeric_left | non_numeric_left))) {
+			if (m_len < 2 || m_pToken[0] < '0' || m_pToken[0] > '9') {
+				flags_ |= non_numeric_left;
+			}
+			else {
+				flags_ |= numeric_left;
+			}
 		}
-		return m_leftNumeric == Yes;
+		return flags_ & numeric_left;
 	}
 
 	bool IsRightNumeric()
 	{
-		if (m_rightNumeric == Unknown) {
-			if (m_len < 2)
-				m_rightNumeric = No;
-			else if (m_pToken[m_len - 1] < '0' || m_pToken[m_len - 1] > '9')
-				m_rightNumeric = No;
-			else
-				m_rightNumeric = Yes;
+		if (!(flags_ & (numeric_right | non_numeric_right))) {
+			if (m_len < 2 || m_pToken[m_len - 1] < '0' || m_pToken[m_len - 1] > '9') {
+				flags_ |= non_numeric_right;
+			}
+			else {
+				flags_ |= numeric_right;
+			}
 		}
-		return m_rightNumeric == Yes;
+		return flags_ & numeric_right;
 	}
 
 	int Find(const wchar_t* chr, int start = 0) const
 	{
-		if (!chr)
+		if (!chr) {
 			return -1;
+		}
 
 		for (unsigned int i = start; i < m_len; ++i) {
 			for (int c = 0; chr[c]; ++c) {
-				if (m_pToken[i] == chr[c])
+				if (m_pToken[i] == chr[c]) {
 					return i;
+				}
 			}
 		}
 		return -1;
@@ -163,34 +180,41 @@ public:
 
 	int Find(wchar_t chr, int start = 0) const
 	{
-		if (!m_pToken)
+		if (!m_pToken) {
 			return -1;
+		}
 
-		for (unsigned int i = start; i < m_len; ++i)
-			if (m_pToken[i] == chr)
+		for (unsigned int i = start; i < m_len; ++i) {
+			if (m_pToken[i] == chr) {
 				return i;
+			}
+		}
 
 		return -1;
 	}
 
 	int64_t GetNumber(unsigned int start, int len)
 	{
-		if (len == -1)
+		if (len == -1) {
 			len = m_len - start;
-		if (len < 1)
+		}
+		if (len < 1) {
 			return -1;
+		}
 
-		if (start + static_cast<unsigned int>(len) > m_len)
+		if (start + static_cast<unsigned int>(len) > m_len) {
 			return -1;
+		}
 
-		if (m_pToken[start] < '0' || m_pToken[start] > '9')
+		if (m_pToken[start] < '0' || m_pToken[start] > '9') {
 			return -1;
+		}
 
 		int64_t number = 0;
-		for (unsigned int i = start; i < (start + len); ++i)
-		{
-			if (m_pToken[i] < '0' || m_pToken[i] > '9')
+		for (unsigned int i = start; i < (start + len); ++i) {
+			if (m_pToken[i] < '0' || m_pToken[i] > '9') {
 				break;
+			}
 			number *= 10;
 			number += m_pToken[i] - '0';
 		}
@@ -206,8 +230,9 @@ public:
 				if (IsNumeric() || IsLeftNumeric()) {
 					m_number = 0;
 					for (unsigned int i = 0; i < m_len; ++i) {
-						if (m_pToken[i] < '0' || m_pToken[i] > '9')
+						if (m_pToken[i] < '0' || m_pToken[i] > '9') {
 							break;
+						}
 						m_number *= 10;
 						m_number += m_pToken[i] - '0';
 					}
@@ -215,10 +240,10 @@ public:
 				else if (IsRightNumeric()) {
 					m_number = 0;
 					int start = m_len - 1;
-					while (m_pToken[start - 1] >= '0' && m_pToken[start - 1] <= '9')
+					while (m_pToken[start - 1] >= '0' && m_pToken[start - 1] <= '9') {
 						--start;
-					for (unsigned int i = start; i < m_len; ++i)
-					{
+					}
+					for (unsigned int i = start; i < m_len; ++i) {
 						m_number *= 10;
 						m_number += m_pToken[i] - '0';
 					}
@@ -242,36 +267,29 @@ public:
 						number *= 16;
 						number += c - 'A' + 10;
 					}
-					else
+					else {
 						return -1;
+					}
 				}
 				return number;
 			}
 		}
 	}
 
-	wchar_t operator[](unsigned int n) const
-	{
-		if (n >= m_len)
-			return 0;
-
-		return m_pToken[n];
-	}
-
 protected:
+	int64_t m_number{-1};
+
 	wchar_t const* m_pToken{};
+
 	unsigned int m_len{};
 
-	TokenInformation m_numeric{Unknown};
-	TokenInformation m_leftNumeric{Unknown};
-	TokenInformation m_rightNumeric{Unknown};
-	int64_t m_number{-1};
+	unsigned char flags_{};
 };
 
 class CLine final
 {
 public:
-	CLine(std::wstring && line, int trailing_whitespace = -1)
+	CLine(std::wstring && line, size_t trailing_whitespace = std::string::npos)
 		: trailing_whitespace_(trailing_whitespace)
 		, line_(line)
 	{
@@ -284,104 +302,105 @@ public:
 
 	~CLine()
 	{
-		std::vector<CToken *>::iterator iter;
-		for (iter = m_Tokens.begin(); iter != m_Tokens.end(); ++iter)
-			delete *iter;
-		for (iter = m_LineEndTokens.begin(); iter != m_LineEndTokens.end(); ++iter)
-			delete *iter;
 	}
 
-	bool GetToken(unsigned int n, CToken &token, bool toEnd = false, bool include_whitespace = false)
+	CToken GetToken(unsigned int n)
 	{
-		if (!toEnd) {
-			if (m_Tokens.size() > n) {
-				token = *(m_Tokens[n]);
-				return true;
-			}
+		if (m_Tokens.size() > n) {
+			return m_Tokens[n];
+		}
 
-			size_t start = m_parsePos;
-			while (m_parsePos < line_.size()) {
-				if (line_[m_parsePos] == ' ' || line_[m_parsePos] == '\t') {
-					CToken *pToken = new CToken(line_.c_str() + start, m_parsePos - start);
-					m_Tokens.push_back(pToken);
+		size_t start = m_parsePos;
+		while (m_parsePos < line_.size()) {
+			if (line_[m_parsePos] == ' ' || line_[m_parsePos] == '\t') {
+				m_Tokens.emplace_back(line_.c_str() + start, m_parsePos - start);
 
-					while (m_parsePos < line_.size() && (line_[m_parsePos] == ' ' || line_[m_parsePos] == '\t'))
-						++m_parsePos;
-
-					if (m_Tokens.size() > n) {
-						token = *(m_Tokens[n]);
-						return true;
-					}
-
-					start = m_parsePos;
+				while (m_parsePos < line_.size() && (line_[m_parsePos] == ' ' || line_[m_parsePos] == '\t')) {
+					++m_parsePos;
 				}
-				++m_parsePos;
+
+				if (m_Tokens.size() > n) {
+					return m_Tokens[n];
+				}
+
+				start = m_parsePos;
 			}
-			if (m_parsePos != start) {
-				CToken *pToken = new CToken(line_.c_str() + start, m_parsePos - start);
-				m_Tokens.push_back(pToken);
+			++m_parsePos;
+		}
+		if (m_parsePos != start) {
+			m_Tokens.emplace_back(line_.c_str() + start, m_parsePos - start);
+		}
+
+		if (m_Tokens.size() > n) {
+			return m_Tokens[n];
+		}
+
+		return CToken();
+	}
+
+	CToken GetEndToken(unsigned int n, bool include_whitespace = false)
+	{
+		if (include_whitespace) {
+			int prev = n;
+			if (prev) {
+				--prev;
 			}
 
-			if (m_Tokens.size() > n) {
-				token = *(m_Tokens[n]);
-				return true;
+			CToken ref = GetToken(prev);
+			if (!ref) {
+				return ref;
+			}
+			wchar_t const* p = ref.GetToken() + ref.size() + 1;
+
+			if (static_cast<size_t>(p - line_.c_str()) >= line_.size()) {
+				return CToken();
 			}
 
-			return false;
+			auto newLen = line_.size() - (p - line_.c_str());
+			return CToken(p, newLen);
+		}
+
+		if (m_LineEndTokens.size() > n) {
+			return m_LineEndTokens[n];
+		}
+
+		if (m_Tokens.size() <= n) {
+			if (!GetToken(n)) {
+				return CToken();
+			}
+		}
+
+		if (trailing_whitespace_ == std::string::npos) {
+			trailing_whitespace_ = 0;
+			size_t i = line_.size() - 1;
+			while (i < line_.size() && (line_[i] == ' ' || line_[i] == '\t')) {
+				--i;
+				++trailing_whitespace_;
+			}
+		}
+
+		for (unsigned int i = static_cast<unsigned int>(m_LineEndTokens.size()); i <= n; ++i) {
+			CToken const& refToken = m_Tokens[i];
+			const wchar_t* p = refToken.GetToken();
+			if ((p - line_.c_str()) + trailing_whitespace_ >= line_.size()) {
+				return CToken();
+			}
+			auto newLen = line_.size() - (p - line_.c_str()) - trailing_whitespace_;
+			m_LineEndTokens.emplace_back(p, newLen);
+		}
+		return m_LineEndTokens[n];
+	}
+
+	bool GetToken(unsigned int n, CToken & token, bool to_end = false, bool include_whitespace = false)
+	{
+		if (to_end) {
+			token = GetEndToken(n, include_whitespace);
 		}
 		else {
-			if (include_whitespace) {
-				int prev = n;
-				if (prev)
-					--prev;
-
-				CToken ref;
-				if (!GetToken(prev, ref))
-					return false;
-				wchar_t const* p = ref.GetToken() + ref.GetLength() + 1;
-
-				auto const newLen = line_.size() - (p - line_.c_str());
-				if (newLen <= 0) {
-					return false;
-				}
-				token = CToken(p, newLen);
-				return true;
-			}
-
-			if (m_LineEndTokens.size() > n) {
-				token = *(m_LineEndTokens[n]);
-				return true;
-			}
-
-			if (m_Tokens.size() <= n) {
-				if (!GetToken(n, token)) {
-					return false;
-				}
-			}
-
-			if (trailing_whitespace_ == -1) {
-				trailing_whitespace_ = 0;
-				size_t i = line_.size() - 1;
-				while (i < line_.size() && (line_[i] == ' ' || line_[i] == '\t')) {
-					--i;
-					++trailing_whitespace_;
-				}
-			}
-
-			for (unsigned int i = static_cast<unsigned int>(m_LineEndTokens.size()); i <= n; ++i) {
-				const CToken *refToken = m_Tokens[i];
-				const wchar_t* p = refToken->GetToken();
-				auto const newLen = line_.size() - (p - line_.c_str()) - trailing_whitespace_;
-				if (newLen <= 0) {
-					return false;
-				}
-				CToken *pToken = new CToken(p, newLen);
-				m_LineEndTokens.push_back(pToken);
-			}
-			token = *(m_LineEndTokens[n]);
-			return true;
+			token = GetToken(n);
 		}
-	};
+		return token.operator bool();
+	}
 
 	CLine *Concat(CLine const* pLine) const
 	{
@@ -394,200 +413,195 @@ public:
 	}
 
 protected:
-	std::vector<CToken *> m_Tokens;
-	std::vector<CToken *> m_LineEndTokens;
+	std::vector<CToken> m_Tokens;
+	std::vector<CToken> m_LineEndTokens;
 	size_t m_parsePos{};
-	int trailing_whitespace_;
+	size_t trailing_whitespace_;
 	std::wstring const line_;
 };
 
 CDirectoryListingParser::CDirectoryListingParser(CControlSocket* pControlSocket, const CServer& server, listingEncoding::type encoding)
 	: m_pControlSocket(pControlSocket)
-	, m_currentOffset(0)
-	, m_totalData()
-	, m_prevLine(0)
 	, m_server(server)
-	, m_fileListOnly(true)
-	, m_maybeMultilineVms(false)
 	, m_listingEncoding(encoding)
 {
 	if (m_MonthNamesMap.empty()) {
 		//Fill the month names map
 
 		//English month names
-		m_MonthNamesMap[_T("jan")] = 1;
-		m_MonthNamesMap[_T("feb")] = 2;
-		m_MonthNamesMap[_T("mar")] = 3;
-		m_MonthNamesMap[_T("apr")] = 4;
-		m_MonthNamesMap[_T("may")] = 5;
-		m_MonthNamesMap[_T("jun")] = 6;
-		m_MonthNamesMap[_T("june")] = 6;
-		m_MonthNamesMap[_T("jul")] = 7;
-		m_MonthNamesMap[_T("july")] = 7;
-		m_MonthNamesMap[_T("aug")] = 8;
-		m_MonthNamesMap[_T("sep")] = 9;
-		m_MonthNamesMap[_T("sept")] = 9;
-		m_MonthNamesMap[_T("oct")] = 10;
-		m_MonthNamesMap[_T("nov")] = 11;
-		m_MonthNamesMap[_T("dec")] = 12;
+		m_MonthNamesMap[L"jan"] = 1;
+		m_MonthNamesMap[L"feb"] = 2;
+		m_MonthNamesMap[L"mar"] = 3;
+		m_MonthNamesMap[L"apr"] = 4;
+		m_MonthNamesMap[L"may"] = 5;
+		m_MonthNamesMap[L"jun"] = 6;
+		m_MonthNamesMap[L"june"] = 6;
+		m_MonthNamesMap[L"jul"] = 7;
+		m_MonthNamesMap[L"july"] = 7;
+		m_MonthNamesMap[L"aug"] = 8;
+		m_MonthNamesMap[L"sep"] = 9;
+		m_MonthNamesMap[L"sept"] = 9;
+		m_MonthNamesMap[L"oct"] = 10;
+		m_MonthNamesMap[L"nov"] = 11;
+		m_MonthNamesMap[L"dec"] = 12;
 
 		//Numerical values for the month
-		m_MonthNamesMap[_T("1")] = 1;
-		m_MonthNamesMap[_T("01")] = 1;
-		m_MonthNamesMap[_T("2")] = 2;
-		m_MonthNamesMap[_T("02")] = 2;
-		m_MonthNamesMap[_T("3")] = 3;
-		m_MonthNamesMap[_T("03")] = 3;
-		m_MonthNamesMap[_T("4")] = 4;
-		m_MonthNamesMap[_T("04")] = 4;
-		m_MonthNamesMap[_T("5")] = 5;
-		m_MonthNamesMap[_T("05")] = 5;
-		m_MonthNamesMap[_T("6")] = 6;
-		m_MonthNamesMap[_T("06")] = 6;
-		m_MonthNamesMap[_T("7")] = 7;
-		m_MonthNamesMap[_T("07")] = 7;
-		m_MonthNamesMap[_T("8")] = 8;
-		m_MonthNamesMap[_T("08")] = 8;
-		m_MonthNamesMap[_T("9")] = 9;
-		m_MonthNamesMap[_T("09")] = 9;
-		m_MonthNamesMap[_T("10")] = 10;
-		m_MonthNamesMap[_T("11")] = 11;
-		m_MonthNamesMap[_T("12")] = 12;
+		m_MonthNamesMap[L"1"] = 1;
+		m_MonthNamesMap[L"01"] = 1;
+		m_MonthNamesMap[L"2"] = 2;
+		m_MonthNamesMap[L"02"] = 2;
+		m_MonthNamesMap[L"3"] = 3;
+		m_MonthNamesMap[L"03"] = 3;
+		m_MonthNamesMap[L"4"] = 4;
+		m_MonthNamesMap[L"04"] = 4;
+		m_MonthNamesMap[L"5"] = 5;
+		m_MonthNamesMap[L"05"] = 5;
+		m_MonthNamesMap[L"6"] = 6;
+		m_MonthNamesMap[L"06"] = 6;
+		m_MonthNamesMap[L"7"] = 7;
+		m_MonthNamesMap[L"07"] = 7;
+		m_MonthNamesMap[L"8"] = 8;
+		m_MonthNamesMap[L"08"] = 8;
+		m_MonthNamesMap[L"9"] = 9;
+		m_MonthNamesMap[L"09"] = 9;
+		m_MonthNamesMap[L"10"] = 10;
+		m_MonthNamesMap[L"11"] = 11;
+		m_MonthNamesMap[L"12"] = 12;
 
 		//German month names
-		m_MonthNamesMap[_T("mrz")] = 3;
-		m_MonthNamesMap[_T("m\xe4r")] = 3;
-		m_MonthNamesMap[_T("m\xe4rz")] = 3;
-		m_MonthNamesMap[_T("mai")] = 5;
-		m_MonthNamesMap[_T("juni")] = 6;
-		m_MonthNamesMap[_T("juli")] = 7;
-		m_MonthNamesMap[_T("okt")] = 10;
-		m_MonthNamesMap[_T("dez")] = 12;
+		m_MonthNamesMap[L"mrz"] = 3;
+		m_MonthNamesMap[L"m\xe4r"] = 3;
+		m_MonthNamesMap[L"m\xe4rz"] = 3;
+		m_MonthNamesMap[L"mai"] = 5;
+		m_MonthNamesMap[L"juni"] = 6;
+		m_MonthNamesMap[L"juli"] = 7;
+		m_MonthNamesMap[L"okt"] = 10;
+		m_MonthNamesMap[L"dez"] = 12;
 
 		//Austrian month names
-		m_MonthNamesMap[_T("j\xe4n")] = 1;
+		m_MonthNamesMap[L"j\xe4n"] = 1;
 
 		//French month names
-		m_MonthNamesMap[_T("janv")] = 1;
-		m_MonthNamesMap[_T("f\xe9") _T("b")] = 1;
-		m_MonthNamesMap[_T("f\xe9v")] = 2;
-		m_MonthNamesMap[_T("fev")] = 2;
-		m_MonthNamesMap[_T("f\xe9vr")] = 2;
-		m_MonthNamesMap[_T("fevr")] = 2;
-		m_MonthNamesMap[_T("mars")] = 3;
-		m_MonthNamesMap[_T("mrs")] = 3;
-		m_MonthNamesMap[_T("avr")] = 4;
-		m_MonthNamesMap[_T("avril")] = 4;
-		m_MonthNamesMap[_T("juin")] = 6;
-		m_MonthNamesMap[_T("juil")] = 7;
-		m_MonthNamesMap[_T("jui")] = 7;
-		m_MonthNamesMap[_T("ao\xfb")] = 8;
-		m_MonthNamesMap[_T("ao\xfbt")] = 8;
-		m_MonthNamesMap[_T("aout")] = 8;
-		m_MonthNamesMap[_T("d\xe9") _T("c")] = 12;
-		m_MonthNamesMap[_T("dec")] = 12;
+		m_MonthNamesMap[L"janv"] = 1;
+		m_MonthNamesMap[L"f\xe9" L"b"] = 1;
+		m_MonthNamesMap[L"f\xe9v"] = 2;
+		m_MonthNamesMap[L"fev"] = 2;
+		m_MonthNamesMap[L"f\xe9vr"] = 2;
+		m_MonthNamesMap[L"fevr"] = 2;
+		m_MonthNamesMap[L"mars"] = 3;
+		m_MonthNamesMap[L"mrs"] = 3;
+		m_MonthNamesMap[L"avr"] = 4;
+		m_MonthNamesMap[L"avril"] = 4;
+		m_MonthNamesMap[L"juin"] = 6;
+		m_MonthNamesMap[L"juil"] = 7;
+		m_MonthNamesMap[L"jui"] = 7;
+		m_MonthNamesMap[L"ao\xfb"] = 8;
+		m_MonthNamesMap[L"ao\xfbt"] = 8;
+		m_MonthNamesMap[L"aout"] = 8;
+		m_MonthNamesMap[L"d\xe9" L"c"] = 12;
+		m_MonthNamesMap[L"dec"] = 12;
 
 		//Italian month names
-		m_MonthNamesMap[_T("gen")] = 1;
-		m_MonthNamesMap[_T("mag")] = 5;
-		m_MonthNamesMap[_T("giu")] = 6;
-		m_MonthNamesMap[_T("lug")] = 7;
-		m_MonthNamesMap[_T("ago")] = 8;
-		m_MonthNamesMap[_T("set")] = 9;
-		m_MonthNamesMap[_T("ott")] = 10;
-		m_MonthNamesMap[_T("dic")] = 12;
+		m_MonthNamesMap[L"gen"] = 1;
+		m_MonthNamesMap[L"mag"] = 5;
+		m_MonthNamesMap[L"giu"] = 6;
+		m_MonthNamesMap[L"lug"] = 7;
+		m_MonthNamesMap[L"ago"] = 8;
+		m_MonthNamesMap[L"set"] = 9;
+		m_MonthNamesMap[L"ott"] = 10;
+		m_MonthNamesMap[L"dic"] = 12;
 
 		//Spanish month names
-		m_MonthNamesMap[_T("ene")] = 1;
-		m_MonthNamesMap[_T("fbro")] = 2;
-		m_MonthNamesMap[_T("mzo")] = 3;
-		m_MonthNamesMap[_T("ab")] = 4;
-		m_MonthNamesMap[_T("abr")] = 4;
-		m_MonthNamesMap[_T("agto")] = 8;
-		m_MonthNamesMap[_T("sbre")] = 9;
-		m_MonthNamesMap[_T("obre")] = 9;
-		m_MonthNamesMap[_T("nbre")] = 9;
-		m_MonthNamesMap[_T("dbre")] = 9;
+		m_MonthNamesMap[L"ene"] = 1;
+		m_MonthNamesMap[L"fbro"] = 2;
+		m_MonthNamesMap[L"mzo"] = 3;
+		m_MonthNamesMap[L"ab"] = 4;
+		m_MonthNamesMap[L"abr"] = 4;
+		m_MonthNamesMap[L"agto"] = 8;
+		m_MonthNamesMap[L"sbre"] = 9;
+		m_MonthNamesMap[L"obre"] = 9;
+		m_MonthNamesMap[L"nbre"] = 9;
+		m_MonthNamesMap[L"dbre"] = 9;
 
 		//Polish month names
-		m_MonthNamesMap[_T("sty")] = 1;
-		m_MonthNamesMap[_T("lut")] = 2;
-		m_MonthNamesMap[_T("kwi")] = 4;
-		m_MonthNamesMap[_T("maj")] = 5;
-		m_MonthNamesMap[_T("cze")] = 6;
-		m_MonthNamesMap[_T("lip")] = 7;
-		m_MonthNamesMap[_T("sie")] = 8;
-		m_MonthNamesMap[_T("wrz")] = 9;
-		m_MonthNamesMap[_T("pa\x9f")] = 10;
-		m_MonthNamesMap[_T("pa\xbc")] = 10; // ISO-8859-2
-		m_MonthNamesMap[_T("paz")] = 10; // ASCII
-		m_MonthNamesMap[_T("pa\xc5\xba")] = 10; // UTF-8
-		m_MonthNamesMap[_T("pa\x017a")] = 10; // some servers send this
-		m_MonthNamesMap[_T("lis")] = 11;
-		m_MonthNamesMap[_T("gru")] = 12;
+		m_MonthNamesMap[L"sty"] = 1;
+		m_MonthNamesMap[L"lut"] = 2;
+		m_MonthNamesMap[L"kwi"] = 4;
+		m_MonthNamesMap[L"maj"] = 5;
+		m_MonthNamesMap[L"cze"] = 6;
+		m_MonthNamesMap[L"lip"] = 7;
+		m_MonthNamesMap[L"sie"] = 8;
+		m_MonthNamesMap[L"wrz"] = 9;
+		m_MonthNamesMap[L"pa\x9f"] = 10;
+		m_MonthNamesMap[L"pa\xbc"] = 10; // ISO-8859-2
+		m_MonthNamesMap[L"paz"] = 10; // ASCII
+		m_MonthNamesMap[L"pa\xc5\xba"] = 10; // UTF-8
+		m_MonthNamesMap[L"pa\x017a"] = 10; // some servers send this
+		m_MonthNamesMap[L"lis"] = 11;
+		m_MonthNamesMap[L"gru"] = 12;
 
 		//Russian month names
-		m_MonthNamesMap[_T("\xff\xed\xe2")] = 1;
-		m_MonthNamesMap[_T("\xf4\xe5\xe2")] = 2;
-		m_MonthNamesMap[_T("\xec\xe0\xf0")] = 3;
-		m_MonthNamesMap[_T("\xe0\xef\xf0")] = 4;
-		m_MonthNamesMap[_T("\xec\xe0\xe9")] = 5;
-		m_MonthNamesMap[_T("\xe8\xfe\xed")] = 6;
-		m_MonthNamesMap[_T("\xe8\xfe\xeb")] = 7;
-		m_MonthNamesMap[_T("\xe0\xe2\xe3")] = 8;
-		m_MonthNamesMap[_T("\xf1\xe5\xed")] = 9;
-		m_MonthNamesMap[_T("\xee\xea\xf2")] = 10;
-		m_MonthNamesMap[_T("\xed\xee\xff")] = 11;
-		m_MonthNamesMap[_T("\xe4\xe5\xea")] = 12;
+		m_MonthNamesMap[L"\xff\xed\xe2"] = 1;
+		m_MonthNamesMap[L"\xf4\xe5\xe2"] = 2;
+		m_MonthNamesMap[L"\xec\xe0\xf0"] = 3;
+		m_MonthNamesMap[L"\xe0\xef\xf0"] = 4;
+		m_MonthNamesMap[L"\xec\xe0\xe9"] = 5;
+		m_MonthNamesMap[L"\xe8\xfe\xed"] = 6;
+		m_MonthNamesMap[L"\xe8\xfe\xeb"] = 7;
+		m_MonthNamesMap[L"\xe0\xe2\xe3"] = 8;
+		m_MonthNamesMap[L"\xf1\xe5\xed"] = 9;
+		m_MonthNamesMap[L"\xee\xea\xf2"] = 10;
+		m_MonthNamesMap[L"\xed\xee\xff"] = 11;
+		m_MonthNamesMap[L"\xe4\xe5\xea"] = 12;
 
 		//Dutch month names
-		m_MonthNamesMap[_T("mrt")] = 3;
-		m_MonthNamesMap[_T("mei")] = 5;
+		m_MonthNamesMap[L"mrt"] = 3;
+		m_MonthNamesMap[L"mei"] = 5;
 
 		//Portuguese month names
-		m_MonthNamesMap[_T("out")] = 10;
+		m_MonthNamesMap[L"out"] = 10;
 
 		//Finnish month names
-		m_MonthNamesMap[_T("tammi")] = 1;
-		m_MonthNamesMap[_T("helmi")] = 2;
-		m_MonthNamesMap[_T("maalis")] = 3;
-		m_MonthNamesMap[_T("huhti")] = 4;
-		m_MonthNamesMap[_T("touko")] = 5;
-		m_MonthNamesMap[_T("kes\xe4")] = 6;
-		m_MonthNamesMap[_T("hein\xe4")] = 7;
-		m_MonthNamesMap[_T("elo")] = 8;
-		m_MonthNamesMap[_T("syys")] = 9;
-		m_MonthNamesMap[_T("loka")] = 10;
-		m_MonthNamesMap[_T("marras")] = 11;
-		m_MonthNamesMap[_T("joulu")] = 12;
+		m_MonthNamesMap[L"tammi"] = 1;
+		m_MonthNamesMap[L"helmi"] = 2;
+		m_MonthNamesMap[L"maalis"] = 3;
+		m_MonthNamesMap[L"huhti"] = 4;
+		m_MonthNamesMap[L"touko"] = 5;
+		m_MonthNamesMap[L"kes\xe4"] = 6;
+		m_MonthNamesMap[L"hein\xe4"] = 7;
+		m_MonthNamesMap[L"elo"] = 8;
+		m_MonthNamesMap[L"syys"] = 9;
+		m_MonthNamesMap[L"loka"] = 10;
+		m_MonthNamesMap[L"marras"] = 11;
+		m_MonthNamesMap[L"joulu"] = 12;
 
 		//Slovenian month names
-		m_MonthNamesMap[_T("avg")] = 8;
+		m_MonthNamesMap[L"avg"] = 8;
 
 		//Icelandic
-		m_MonthNamesMap[_T("ma\x00ed")] = 5;
-		m_MonthNamesMap[_T("j\x00fan")] = 6;
-		m_MonthNamesMap[_T("j\x00fal")] = 7;
-		m_MonthNamesMap[_T("\x00e1g")] = 8;
-		m_MonthNamesMap[_T("n\x00f3v")] = 11;
-		m_MonthNamesMap[_T("des")] = 12;
+		m_MonthNamesMap[L"ma\x00ed"] = 5;
+		m_MonthNamesMap[L"j\x00fan"] = 6;
+		m_MonthNamesMap[L"j\x00fal"] = 7;
+		m_MonthNamesMap[L"\x00e1g"] = 8;
+		m_MonthNamesMap[L"n\x00f3v"] = 11;
+		m_MonthNamesMap[L"des"] = 12;
 
 		//Lithuanian
-		m_MonthNamesMap[_T("sau")] = 1;
-		m_MonthNamesMap[_T("vas")] = 2;
-		m_MonthNamesMap[_T("kov")] = 3;
-		m_MonthNamesMap[_T("bal")] = 4;
-		m_MonthNamesMap[_T("geg")] = 5;
-		m_MonthNamesMap[_T("bir")] = 6;
-		m_MonthNamesMap[_T("lie")] = 7;
-		m_MonthNamesMap[_T("rgp")] = 8;
-		m_MonthNamesMap[_T("rgs")] = 9;
-		m_MonthNamesMap[_T("spa")] = 10;
-		m_MonthNamesMap[_T("lap")] = 11;
-		m_MonthNamesMap[_T("grd")] = 12;
+		m_MonthNamesMap[L"sau"] = 1;
+		m_MonthNamesMap[L"vas"] = 2;
+		m_MonthNamesMap[L"kov"] = 3;
+		m_MonthNamesMap[L"bal"] = 4;
+		m_MonthNamesMap[L"geg"] = 5;
+		m_MonthNamesMap[L"bir"] = 6;
+		m_MonthNamesMap[L"lie"] = 7;
+		m_MonthNamesMap[L"rgp"] = 8;
+		m_MonthNamesMap[L"rgs"] = 9;
+		m_MonthNamesMap[L"spa"] = 10;
+		m_MonthNamesMap[L"lap"] = 11;
+		m_MonthNamesMap[L"grd"] = 12;
 
 		// Hungarian
-		m_MonthNamesMap[_T("szept")] = 9;
+		m_MonthNamesMap[L"szept"] = 9;
 
 		//There are more languages and thus month
 		//names, but as long as nobody reports a
@@ -601,34 +615,37 @@ CDirectoryListingParser::CDirectoryListingParser(CControlSocket* pControlSocket,
 			// January could be 1 or 0, depends how the server counts
 			combo[fz::sprintf(L"%s%02d", iter->first, iter->second)] = iter->second;
 			combo[fz::sprintf(L"%s%02d", iter->first, iter->second - 1)] = iter->second;
-			if (iter->second < 10)
+			if (iter->second < 10) {
 				combo[fz::sprintf(L"%s%d", iter->first, iter->second)] = iter->second;
-			else
+			}
+			else {
 				combo[fz::sprintf(L"%s%d", iter->first, iter->second % 10)] = iter->second;
-			if (iter->second <= 10)
+			}
+			if (iter->second <= 10) {
 				combo[fz::sprintf(L"%s%d", iter->first, iter->second - 1)] = iter->second;
-			else
+			}
+			else {
 				combo[fz::sprintf(L"%s%d", iter->first, (iter->second - 1) % 10)] = iter->second;
+			}
 		}
 		m_MonthNamesMap.insert(combo.begin(), combo.end());
 
-		m_MonthNamesMap[_T("1")] = 1;
-		m_MonthNamesMap[_T("2")] = 2;
-		m_MonthNamesMap[_T("3")] = 3;
-		m_MonthNamesMap[_T("4")] = 4;
-		m_MonthNamesMap[_T("5")] = 5;
-		m_MonthNamesMap[_T("6")] = 6;
-		m_MonthNamesMap[_T("7")] = 7;
-		m_MonthNamesMap[_T("8")] = 8;
-		m_MonthNamesMap[_T("9")] = 9;
-		m_MonthNamesMap[_T("10")] = 10;
-		m_MonthNamesMap[_T("11")] = 11;
-		m_MonthNamesMap[_T("12")] = 12;
+		m_MonthNamesMap[L"1"] = 1;
+		m_MonthNamesMap[L"2"] = 2;
+		m_MonthNamesMap[L"3"] = 3;
+		m_MonthNamesMap[L"4"] = 4;
+		m_MonthNamesMap[L"5"] = 5;
+		m_MonthNamesMap[L"6"] = 6;
+		m_MonthNamesMap[L"7"] = 7;
+		m_MonthNamesMap[L"8"] = 8;
+		m_MonthNamesMap[L"9"] = 9;
+		m_MonthNamesMap[L"10"] = 10;
+		m_MonthNamesMap[L"11"] = 11;
+		m_MonthNamesMap[L"12"] = 12;
 	}
 
 #ifdef LISTDEBUG
-	for (unsigned int i = 0; data[i][0]; ++i)
-	{
+	for (unsigned int i = 0; data[i][0]; ++i) {
 		unsigned int len = (unsigned int)strlen(data[i]);
 		char *pData = new char[len + 3];
 		strcpy(pData, data[i]);
@@ -640,8 +657,9 @@ CDirectoryListingParser::CDirectoryListingParser(CControlSocket* pControlSocket,
 
 CDirectoryListingParser::~CDirectoryListingParser()
 {
-	for (auto iter = m_DataList.begin(); iter != m_DataList.end(); ++iter)
+	for (auto iter = m_DataList.begin(); iter != m_DataList.end(); ++iter) {
 		delete [] iter->p;
+	}
 
 	delete m_prevLine;
 }
@@ -663,10 +681,11 @@ bool CDirectoryListingParser::ParseData(bool partial)
 
 				if (res) {
 					delete pLine;
-					m_prevLine = 0;
+					m_prevLine = nullptr;
 				}
-				else
+				else {
 					m_prevLine = pLine;
+				}
 			}
 			else {
 				m_prevLine = pLine;
@@ -674,7 +693,7 @@ bool CDirectoryListingParser::ParseData(bool partial)
 		}
 		else {
 			delete m_prevLine;
-			m_prevLine = 0;
+			m_prevLine = nullptr;
 			delete pLine;
 		}
 		pLine = GetLine(partial, error);
@@ -695,18 +714,19 @@ CDirectoryListing CDirectoryListingParser::Parse(const CServerPath &path)
 	}
 
 	if (!m_fileList.empty()) {
-		assert(m_entryList.empty());
+		assert(entries_.empty());
 
+		entries_.reserve(m_fileList.size());
 		for (auto const& file : m_fileList) {
 			CDirentry entry;
 			entry.name = file;
 			entry.flags = 0;
 			entry.size = -1;
-			m_entryList.emplace_back(std::move(entry));
+			entries_.emplace_back(std::move(entry));
 		}
 	}
 
-	listing.Assign(m_entryList);
+	listing.Assign(std::move(entries_));
 
 	return listing;
 }
@@ -721,67 +741,85 @@ bool CDirectoryListingParser::ParseLine(CLine &line, ServerType const serverType
 
 	if (serverType == ZVM) {
 		res = ParseAsZVM(line, entry);
-		if (res)
+		if (res) {
 			goto done;
+		}
 	}
 	else if (serverType == HPNONSTOP) {
 		res = ParseAsHPNonstop(line, entry);
-		if (res)
+		if (res) {
 			goto done;
+		}
 	}
 
 	ires = ParseAsMlsd(line, entry);
-	if (ires == 1)
+	if (ires == 1) {
 		goto done;
-	else if (ires == 2)
+	}
+	else if (ires == 2) {
 		goto skip;
+	}
 	res = ParseAsUnix(line, entry, true); // Common 'ls -l'
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsDos(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsEplf(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsVms(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseOther(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsIbm(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsWfFtp(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsIBM_MVS(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsIBM_MVS_PDS(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 	res = ParseAsOS9(line, entry);
-	if (res)
+	if (res) {
 		goto done;
+	}
 #ifndef LISTDEBUG_MVS
 	if (serverType == MVS)
 #endif //LISTDEBUG_MVS
 	{
 		res = ParseAsIBM_MVS_Migrated(line, entry);
-		if (res)
+		if (res) {
 			goto done;
+		}
 		res = ParseAsIBM_MVS_PDS2(line, entry);
-		if (res)
+		if (res) {
 			goto done;
+		}
 		res = ParseAsIBM_MVS_Tape(line, entry);
-		if (res)
+		if (res) {
 			goto done;
+		}
 	}
 	res = ParseAsUnix(line, entry, false); // 'ls -l' but without the date/time
-	if (res)
+	if (res) {
 		goto done;
+	}
 
 	// Some servers just send a list of filenames. If a line could not be parsed,
 	// check if it's a filename. If that's the case, store it for later, else clear
@@ -790,20 +828,22 @@ bool CDirectoryListingParser::ParseLine(CLine &line, ServerType const serverType
 	// contained a space, assume it's a raw filelisting.
 
 	if (!concatenated) {
-		CToken token;
-		if (!line.GetToken(0, token, true) || token.Find(' ') != -1) {
+		CToken token = line.GetEndToken(0);
+		if (!token || token.Find(' ') != -1) {
 			m_maybeMultilineVms = false;
 			m_fileList.clear();
 			m_fileListOnly = false;
 		}
 		else {
 			m_maybeMultilineVms = token.Find(';') != -1;
-			if (m_fileListOnly)
+			if (m_fileListOnly) {
 				m_fileList.emplace_back(token.GetString());
+			}
 		}
 	}
-	else
+	else {
 		m_maybeMultilineVms = false;
+	}
 
 	if (!override || override->name.empty()) {
 		return false;
@@ -825,8 +865,9 @@ done:
 	m_fileListOnly = false;
 
 	// Don't add . or ..
-	if (entry.name == _T(".") || entry.name == _T(".."))
+	if (entry.name == L"." || entry.name == L"..") {
 		return true;
+	}
 
 	if (serverType == VMS && entry.is_dir()) {
 		// Trim version information from directories
@@ -842,7 +883,7 @@ done:
 		}
 	}
 
-	m_entryList.emplace_back(std::move(refEntry));
+	entries_.emplace_back(std::move(refEntry));
 
 skip:
 	m_maybeMultilineVms = false;
@@ -855,11 +896,12 @@ skip:
 bool CDirectoryListingParser::ParseAsUnix(CLine &line, CDirentry &entry, bool expect_date)
 {
 	int index = 0;
-	CToken token;
-	if (!line.GetToken(index, token))
+	CToken permissionToken = line.GetToken(index);
+	if (!permissionToken) {
 		return false;
+	}
 
-	wchar_t chr = token[0];
+	wchar_t chr = permissionToken[0];
 	if (chr != 'b' &&
 		chr != 'c' &&
 		chr != 'd' &&
@@ -867,35 +909,44 @@ bool CDirectoryListingParser::ParseAsUnix(CLine &line, CDirentry &entry, bool ex
 		chr != 'p' &&
 		chr != 's' &&
 		chr != '-')
+	{
 		return false;
+	}
 
-	std::wstring permissions = token.GetString();
+	std::wstring permissions = permissionToken.GetString();
 
 	entry.flags = 0;
 
-	if (chr == 'd' || chr == 'l')
+	if (chr == 'd' || chr == 'l') {
 		entry.flags |= CDirentry::flag_dir;
+	}
 
-	if (chr == 'l')
+	if (chr == 'l') {
 		entry.flags |= CDirentry::flag_link;
+	}
 
 	// Check for netware servers, which split the permissions into two parts
 	bool netware = false;
-	if (token.GetLength() == 1) {
-		if (!line.GetToken(++index, token))
+	if (permissionToken.size() == 1) {
+		CToken cont_perm = line.GetToken(++index);
+		if (!cont_perm) {
 			return false;
-		permissions += _T(" ") + token.GetString();
+		}
+		permissions += L" " + cont_perm.GetString();
 		netware = true;
 	}
 
 	int numOwnerGroup = 3;
 	if (!netware) {
 		// Filter out link count, we don't need it
-		if (!line.GetToken(++index, token))
+		CToken linkCount = line.GetToken(++index);
+		if (!linkCount) {
 			return false;
+		}
 
-		if (!token.IsNumeric())
+		if (!linkCount.IsNumeric()) {
 			--index;
+		}
 	}
 
 	// Repeat until numOwnerGroup is 0 since not all servers send every possible field
@@ -906,33 +957,41 @@ bool CDirectoryListingParser::ParseAsUnix(CLine &line, CDirentry &entry, bool ex
 
 		std::wstring ownerGroup;
 		for (int i = 0; i < numOwnerGroup; ++i) {
-			if (!line.GetToken(++index, token))
+			CToken ownerGroupToken = line.GetToken(++index);
+			if (!ownerGroupToken) {
 				return false;
-			if (i)
-				ownerGroup += _T(" ");
-			ownerGroup += token.GetString();
+			}
+			if (i) {
+				ownerGroup += L" ";
+			}
+			ownerGroup += ownerGroupToken.GetString();
 		}
 
-		if (!line.GetToken(++index, token))
+
+		CToken sizeToken = line.GetToken(++index);
+		if (!sizeToken) {
 			return false;
+		}
 
 		// Check for concatenated groupname and size fields
-		if (!ParseComplexFileSize(token, entry.size)) {
-			if (!token.IsRightNumeric())
+		if (!ParseComplexFileSize(sizeToken, entry.size)) {
+			if (!sizeToken.IsRightNumeric()) {
 				continue;
-			entry.size = token.GetNumber();
-		}
+			}
+			entry.size = sizeToken.GetNumber();
 
-		// Append missing group to ownerGroup
-		if (!token.IsNumeric() && token.IsRightNumeric()) {
-			if (!ownerGroup.empty())
-				ownerGroup += _T(" ");
+			// Append missing group to ownerGroup
+			if (!ownerGroup.empty()) {
+				ownerGroup += L" ";
+			}
 
-			std::wstring const group = token.GetString();
+			std::wstring const group = sizeToken.GetString();
 			int i;
 			for (i = group.size() - 1;
 				 i >= 0 && group[i] >= '0' && group[i] <= '9';
-				 --i) {}
+				 --i)
+			{
+			}
 
 			ownerGroup += group.substr(0, i + 1);
 		}
@@ -944,21 +1003,25 @@ bool CDirectoryListingParser::ParseAsUnix(CLine &line, CDirentry &entry, bool ex
 		}
 
 		// Get the filename
-		if (!line.GetToken(++index, token, 1))
+		CToken nameToken = line.GetEndToken(++index);
+		if (!nameToken) {
 			continue;
+		}
 
-		entry.name = token.GetString();
+		entry.name = nameToken.GetString();
 
 		// Filter out special chars at the end of the filenames
-		chr = token[token.GetLength() - 1];
+		chr = nameToken[nameToken.size() - 1];
 		if (chr == '/' ||
 			chr == '|' ||
 			chr == '*')
+		{
 			entry.name.pop_back();
+		}
 
 		if (entry.is_link()) {
 			size_t pos;
-			if ((pos = entry.name.find(_T(" -> "))) != std::wstring::npos) {
+			if ((pos = entry.name.find(L" -> ")) != std::wstring::npos) {
 				entry.target = fz::sparse_optional<std::wstring>(entry.name.substr(pos + 4));
 				entry.name = entry.name.substr(0, pos);
 			}
@@ -980,12 +1043,11 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 	bool mayHaveTime = true;
 	bool bHasYearAndTime = false;
 
-	CToken token;
-
 	// Get the month date field
-	CToken dateMonth;
-	if (!line.GetToken(++index, token))
+	CToken token = line.GetToken(++index);
+	if (!token) {
 		return false;
+	}
 
 	int year = -1;
 	int month = -1;
@@ -993,31 +1055,38 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 	long hour = -1;
 	long minute = -1;
 
+	CToken dateMonth;
+
 	// Some servers use the following date formats:
 	// 26-05 2002, 2002-10-14, 01-jun-99 or 2004.07.15
 	// slashes instead of dashes are also possible
-	int pos = token.Find(_T("-/."));
+	int pos = token.Find(L"-/.");
 	if (pos != -1) {
-		int pos2 = token.Find(_T("-/."), pos + 1);
+		int pos2 = token.Find(L"-/.", pos + 1);
 		if (pos2 == -1) {
 			if (token[pos] != '.') {
 				// something like 26-05 2002
-				day = token.GetNumber(pos + 1, token.GetLength() - pos - 1);
-				if (day < 1 || day > 31)
+				day = token.GetNumber(pos + 1, token.size() - pos - 1);
+				if (day < 1 || day > 31) {
 					return false;
+				}
 				dateMonth = CToken(token.GetToken(), pos);
 			}
-			else
+			else {
 				dateMonth = token;
+			}
 		}
-		else if (token[pos] != token[pos2])
+		else if (token[pos] != token[pos2]) {
 			return false;
+		}
 		else {
-			if (!ParseShortDate(token, entry))
+			if (!ParseShortDate(token, entry)) {
 				return false;
+			}
 
-			if (token[pos] == '.')
+			if (token[pos] == '.') {
 				return true;
+			}
 
 			tm t = entry.time.get_tm(fz::datetime::utc);
 			year = t.tm_year + 1900;
@@ -1032,59 +1101,73 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 			// 2) 2005 13 3
 			// assume first one.
 			year = token.GetNumber();
-			if (!line.GetToken(++index, dateMonth))
+			dateMonth = line.GetToken(++index);
+			if (!dateMonth) {
 				return false;
+			}
 			mayHaveTime = false;
 		}
-		else
+		else {
 			dateMonth = token;
+		}
 	}
 	else {
-		if (token.IsLeftNumeric() && (unsigned int)token[token.GetLength() - 1] > 127 &&
+		if (token.IsLeftNumeric() && (unsigned int)token[token.size() - 1] > 127 &&
 			token.GetNumber() > 1000)
 		{
-			if (token.GetNumber() > 10000)
+			if (token.GetNumber() > 10000) {
 				return false;
+			}
 
 			// Asian date format: 2005xxx 5xx 20xxx with some non-ascii characters following
 			year = token.GetNumber();
-			if (!line.GetToken(++index, dateMonth))
+
+			dateMonth = line.GetToken(++index);
+			if (!dateMonth) {
 				return false;
+			}
 			mayHaveTime = false;
 		}
-		else
+		else {
 			dateMonth = token;
+		}
 	}
 
 	if (day < 1) {
 		// Get day field
-		if (!line.GetToken(++index, token))
+		CToken dayToken = line.GetToken(++index);
+		if (!dayToken) {
 			return false;
+		}
 
 		int dateDay;
 
 		// Check for non-numeric day
-		if (!token.IsNumeric() && !token.IsLeftNumeric()) {
+		if (!dayToken.IsNumeric() && !dayToken.IsLeftNumeric()) {
 			int offset = 0;
-			if (dateMonth.GetString().back() == '.')
+			if (dateMonth.GetString().back() == '.') {
 				++offset;
-			if (!dateMonth.IsNumeric(0, dateMonth.GetLength() - offset))
+			}
+			if (!dateMonth.IsNumeric(0, dateMonth.size() - offset)) {
 				return false;
-			dateDay = dateMonth.GetNumber(0, dateMonth.GetLength() - offset);
-			dateMonth = token;
+			}
+			dateDay = dateMonth.GetNumber(0, dateMonth.size() - offset);
+			dateMonth = dayToken;
 		}
-		else if( token.GetLength() == 5 && token[2] == ':' && token.IsRightNumeric() ) {
+		else if (dayToken.size() == 5 && dayToken[2] == ':' && dayToken.IsRightNumeric() ) {
 			// This is a time. We consumed too much already.
 			return false;
 		}
 		else {
-			dateDay = token.GetNumber();
-			if (token[token.GetLength() - 1] == ',')
+			dateDay = dayToken.GetNumber();
+			if (dayToken[dayToken.size() - 1] == ',') {
 				bHasYearAndTime = true;
+			}
 		}
 
-		if (dateDay < 1 || dateDay > 31)
+		if (dateDay < 1 || dateDay > 31) {
 			return false;
+		}
 		day = dateDay;
 	}
 
@@ -1095,33 +1178,37 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 			// suffix at the end of the monthname. Filter it out.
 			int i;
 			for (i = strMonth.size() - 1; i > 0; --i) {
-				if (strMonth[i] >= '0' && strMonth[i] <= '9')
+				if (strMonth[i] >= '0' && strMonth[i] <= '9') {
 					break;
+				}
 			}
 			strMonth = strMonth.substr(0, i + 1);
 		}
 		// Check month name
-		while (!strMonth.empty() && (strMonth.back() == ',' || strMonth.back() == '.'))
+		while (!strMonth.empty() && (strMonth.back() == ',' || strMonth.back() == '.')) {
 			strMonth.pop_back();
-		if (!GetMonthFromName(strMonth, month))
+		}
+		if (!GetMonthFromName(strMonth, month)) {
 			return false;
+		}
 	}
 
 	// Get time/year field
-	if (!line.GetToken(++index, token))
+	CToken timeOrYearToken = line.GetToken(++index);
+	if (!timeOrYearToken) {
 		return false;
+	}
 
-	pos = token.Find(_T(":.-"));
+	pos = timeOrYearToken.Find(L":.-");
 	if (pos != -1 && mayHaveTime) {
 		// token is a time
-		if (!pos || static_cast<size_t>(pos) == (token.GetLength() - 1))
+		if (!pos || static_cast<size_t>(pos) == (timeOrYearToken.size() - 1)) {
 			return false;
+		}
 
-		wxString str = token.GetString();
-		if (!str.Left(pos).ToLong(&hour))
-			return false;
-		if (!str.Mid(pos + 1).ToLong(&minute))
-			return false;
+		std::wstring str = timeOrYearToken.GetString();
+		hour = fz::to_integral<int>(str.substr(0, pos), -1);
+		minute = fz::to_integral<int>(str.substr(pos + 1), -1);
 
 		if (hour < 0 || hour > 23) {
 			// Allow alternate midnight representation
@@ -1129,12 +1216,13 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 				return false;
 			}
 		}
-		else if (minute < 0 || minute > 59)
+		else if (minute < 0 || minute > 59) {
 			return false;
+		}
 
 		// Some servers use times only for files newer than 6 months
-		if( year <= 0 ) {
-			wxASSERT( month != -1 && day != -1 );
+		if (year <= 0) {
+			assert(month != -1 && day != -1);
 			tm const t = fz::datetime::now().get_tm(fz::datetime::utc);
 			year = t.tm_year + 1900;
 			int const currentDayOfYear = t.tm_mday + 31 * t.tm_mon;
@@ -1146,38 +1234,43 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 			// Problem: Servers which do send the time but not the year even
 			// one day away from getting 1 year old. This is far more uncommon
 			// however.
-			if ((currentDayOfYear + 1) < fileDayOfYear)
+			if ((currentDayOfYear + 1) < fileDayOfYear) {
 				year -= 1;
+			}
 		}
 	}
 	else if (year <= 0) {
 		// token is a year
-		if (!token.IsNumeric() && !token.IsLeftNumeric())
+		if (!timeOrYearToken.IsNumeric() && !timeOrYearToken.IsLeftNumeric()) {
 			return false;
+		}
 
-		year = token.GetNumber();
+		year = timeOrYearToken.GetNumber();
 
-		if (year > 3000)
+		if (year > 3000) {
 			return false;
-		if (year < 1000)
+		}
+		if (year < 1000) {
 			year += 1900;
+		}
 
 		if (bHasYearAndTime) {
-			if (!line.GetToken(++index, token))
+			CToken timeToken = line.GetToken(++index);
+			if (!timeToken) {
 				return false;
+			}
 
-			if (token.Find(':') == 2 && token.GetLength() == 5 && token.IsLeftNumeric() && token.IsRightNumeric()) {
-				pos = token.Find(':');
+			if (timeToken.Find(':') == 2 && timeToken.size() == 5 && timeToken.IsLeftNumeric() && timeToken.IsRightNumeric()) {
+				pos = timeToken.Find(':');
 				// token is a time
-				if (!pos || static_cast<size_t>(pos) == (token.GetLength() - 1))
+				if (!pos || static_cast<size_t>(pos) == (timeToken.size() - 1)) {
 					return false;
+				}
 
-				wxString str = token.GetString();
+				std::wstring str = timeToken.GetString();
 
-				if (!str.Left(pos).ToLong(&hour))
-					return false;
-				if (!str.Mid(pos + 1).ToLong(&minute))
-					return false;
+				hour = fz::to_integral<int>(str.substr(0, pos), -1);
+				minute = fz::to_integral<int>(str.substr(pos + 1), -1);
 
 				if (hour < 0 || hour > 23) {
 					// Allow alternate midnight representation
@@ -1185,15 +1278,18 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 						return false;
 					}
 				}
-				else if (minute < 0 || minute > 59)
+				else if (minute < 0 || minute > 59) {
 					return false;
+				}
 			}
-			else
+			else {
 				--index;
+			}
 		}
 	}
-	else
+	else {
 		--index;
+	}
 
 	if (!entry.time.set(fz::datetime::utc, year, month, day, hour, minute)) {
 		return false;
@@ -1204,8 +1300,9 @@ bool CDirectoryListingParser::ParseUnixDateTime(CLine & line, int &index, CDiren
 
 bool CDirectoryListingParser::ParseShortDate(CToken &token, CDirentry &entry, bool saneFieldOrder)
 {
-	if (token.GetLength() < 1)
+	if (token.size() < 1) {
 		return false;
+	}
 
 	bool gotYear = false;
 	bool gotMonth = false;
@@ -1216,53 +1313,61 @@ bool CDirectoryListingParser::ParseShortDate(CToken &token, CDirentry &entry, bo
 	int month = 0;
 	int day = 0;
 
-	int pos = token.Find(_T("-./"));
-	if (pos < 1)
+	int pos = token.Find(L"-./");
+	if (pos < 1) {
 		return false;
+	}
 
 	if (!token.IsNumeric(0, pos)) {
 		// Seems to be monthname-dd-yy
 
 		// Check month name
 		std::wstring const dateMonth = token.GetString().substr(0, pos);
-		if (!GetMonthFromName(dateMonth, month))
+		if (!GetMonthFromName(dateMonth, month)) {
 			return false;
+		}
 		gotMonth = true;
 		gotMonthName = true;
 	}
 	else if (pos == 4) {
 		// Seems to be yyyy-mm-dd
 		year = token.GetNumber(0, pos);
-		if (year < 1900 || year > 3000)
+		if (year < 1900 || year > 3000) {
 			return false;
+		}
 		gotYear = true;
 	}
 	else if (pos <= 2) {
 		int64_t value = token.GetNumber(0, pos);
 		if (token[pos] == '.') {
 			// Maybe dd.mm.yyyy
-			if (value < 1 || value > 31)
+			if (value < 1 || value > 31) {
 				return false;
+			}
 			day = value;
 			gotDay = true;
 		}
 		else {
 			if (saneFieldOrder) {
 				year = value;
-				if (year < 50)
+				if (year < 50) {
 					year += 2000;
-				else
+				}
+				else {
 					year += 1900;
+				}
 				gotYear = true;
 			}
 			else {
 				// Detect mm-dd-yyyy or mm/dd/yyyy and
 				// dd-mm-yyyy or dd/mm/yyyy
-				if (value < 1)
+				if (value < 1) {
 					return false;
+				}
 				if (value > 12) {
-					if (value > 31)
+					if (value > 31) {
 						return false;
+					}
 
 					day = value;
 					gotDay = true;
@@ -1274,23 +1379,28 @@ bool CDirectoryListingParser::ParseShortDate(CToken &token, CDirentry &entry, bo
 			}
 		}
 	}
-	else
+	else {
 		return false;
+	}
 
-	int pos2 = token.Find(_T("-./"), pos + 1);
-	if (pos2 == -1 || (pos2 - pos) == 1)
+	int pos2 = token.Find(L"-./", pos + 1);
+	if (pos2 == -1 || (pos2 - pos) == 1) {
 		return false;
-	if (static_cast<size_t>(pos2) == (token.GetLength() - 1))
+	}
+	if (static_cast<size_t>(pos2) == (token.size() - 1)) {
 		return false;
+	}
 
 	// If we already got the month and the second field is not numeric,
 	// change old month into day and use new token as month
 	if (!token.IsNumeric(pos + 1, pos2 - pos - 1) && gotMonth) {
-		if (gotMonthName)
+		if (gotMonthName) {
 			return false;
+		}
 
-		if (gotDay)
+		if (gotDay) {
 			return false;
+		}
 
 		gotDay = true;
 		gotMonth = false;
@@ -1301,43 +1411,49 @@ bool CDirectoryListingParser::ParseShortDate(CToken &token, CDirentry &entry, bo
 		// Month field in yyyy-mm-dd or dd-mm-yyyy
 		// Check month name
 		std::wstring dateMonth = token.GetString().substr(pos + 1, pos2 - pos - 1);
-		if (!GetMonthFromName(dateMonth, month))
+		if (!GetMonthFromName(dateMonth, month)) {
 			return false;
+		}
 		gotMonth = true;
 	}
 	else {
 		int64_t value = token.GetNumber(pos + 1, pos2 - pos - 1);
 		// Day field in mm-dd-yyyy
-		if (value < 1 || value > 31)
+		if (value < 1 || value > 31) {
 			return false;
+		}
 		day = value;
 		gotDay = true;
 	}
 
-	int64_t value = token.GetNumber(pos2 + 1, token.GetLength() - pos2 - 1);
+	int64_t value = token.GetNumber(pos2 + 1, token.size() - pos2 - 1);
 	if (gotYear) {
 		// Day field in yyy-mm-dd
-		if (value <= 0 || value > 31)
+		if (value <= 0 || value > 31) {
 			return false;
+		}
 		day = value;
 		gotDay = true;
 	}
 	else {
-		if (value < 0 || value > 9999)
+		if (value < 0 || value > 9999) {
 			return false;
+		}
 
-		if (value < 50)
+		if (value < 50) {
 			value += 2000;
-		else if (value < 1000)
+		}
+		else if (value < 1000) {
 			value += 1900;
+		}
 		year = value;
 
 		gotYear = true;
 	}
 
-	wxASSERT(gotYear);
-	wxASSERT(gotMonth);
-	wxASSERT(gotDay);
+	assert(gotYear);
+	assert(gotMonth);
+	assert(gotDay);
 
 	if (!entry.time.set(fz::datetime::utc, year, month, day)) {
 		return false;
@@ -1352,52 +1468,60 @@ bool CDirectoryListingParser::ParseAsDos(CLine &line, CDirentry &entry)
 	CToken token;
 
 	// Get first token, has to be a valid date
-	if (!line.GetToken(index, token))
+	if (!line.GetToken(index, token)) {
 		return false;
+	}
 
 	entry.flags = 0;
 
-	if (!ParseShortDate(token, entry))
+	if (!ParseShortDate(token, entry)) {
 		return false;
+	}
 
 	// Extract time
-	if (!line.GetToken(++index, token))
+	if (!line.GetToken(++index, token)) {
 		return false;
+	}
 
-	if (!ParseTime(token, entry))
+	if (!ParseTime(token, entry)) {
 		return false;
+	}
 
 	// If next token is <DIR>, entry is a directory
 	// else, it should be the filesize.
 	if (!line.GetToken(++index, token))
 		return false;
 
-	if (token.GetString() == _T("<DIR>")) {
+	if (token.GetString() == L"<DIR>") {
 		entry.flags |= CDirentry::flag_dir;
 		entry.size = -1;
 	}
 	else if (token.IsNumeric() || token.IsLeftNumeric()) {
 		// Convert size, filter out separators
 		int64_t size = 0;
-		int len = token.GetLength();
+		int len = token.size();
 		for (int i = 0; i < len; ++i) {
-			char chr = token[i];
-			if (chr == ',' || chr == '.')
+			auto const chr = token[i];
+			if (chr == ',' || chr == '.') {
 				continue;
-			if (chr < '0' || chr > '9')
+			}
+			if (chr < '0' || chr > '9') {
 				return false;
+			}
 
 			size *= 10;
 			size += chr - '0';
 		}
 		entry.size = size;
 	}
-	else
+	else {
 		return false;
+	}
 
 	// Extract filename
-	if (!line.GetToken(++index, token, true))
+	if (!line.GetToken(++index, token, true)) {
 		return false;
+	}
 	entry.name = token.GetString();
 
 	entry.target.clear();
@@ -1414,7 +1538,7 @@ bool CDirectoryListingParser::ParseTime(CToken &token, CDirentry &entry)
 		return false;
 
 	int pos = token.Find(':');
-	if (pos < 1 || static_cast<unsigned int>(pos) >= (token.GetLength() - 1))
+	if (pos < 1 || static_cast<unsigned int>(pos) >= (token.size() - 1))
 		return false;
 
 	int64_t hour = token.GetNumber(0, pos);
@@ -1446,7 +1570,7 @@ bool CDirectoryListingParser::ParseTime(CToken &token, CDirentry &entry)
 
 	// Convert to 24h format
 	if (!token.IsRightNumeric()) {
-		if (token[token.GetLength() - 2] == 'P') {
+		if (token[token.size() - 2] == 'P') {
 			if (hour < 12)
 				hour += 12;
 		}
@@ -1468,7 +1592,7 @@ bool CDirectoryListingParser::ParseAsEplf(CLine &line, CDirentry &entry)
 		return false;
 
 	int pos = token.Find('\t');
-	if (pos == -1 || static_cast<size_t>(pos) == (token.GetLength() - 1))
+	if (pos == -1 || static_cast<size_t>(pos) == (token.size() - 1))
 		return false;
 
 	entry.name = token.GetString().substr(pos + 1);
@@ -1482,30 +1606,36 @@ bool CDirectoryListingParser::ParseAsEplf(CLine &line, CDirentry &entry)
 	while (fact < pos) {
 		int separator = token.Find(',', fact);
 		int len;
-		if (separator == -1)
+		if (separator == -1) {
 			len = pos - fact;
-		else
+		}
+		else {
 			len = separator - fact;
+		}
 
 		if (!len) {
 			++fact;
 			continue;
 		}
 
-		char type = token[fact];
+		auto const type = token[fact];
 
-		if (type == '/')
+		if (type == '/') {
 			entry.flags |= CDirentry::flag_dir;
-		else if (type == 's')
+		}
+		else if (type == 's') {
 			entry.size = token.GetNumber(fact + 1, len - 1);
+		}
 		else if (type == 'm') {
 			int64_t number = token.GetNumber(fact + 1, len - 1);
-			if (number < 0)
+			if (number < 0) {
 				return false;
+			}
 			entry.time = fz::datetime(static_cast<time_t>(number), fz::datetime::seconds);
 		}
-		else if (type == 'u' && len > 2 && token[fact + 1] == 'p')
+		else if (type == 'u' && len > 2 && token[fact + 1] == 'p') {
 			permissions = token.GetString().substr(fact + 2, len - 2);
+		}
 
 		fact += len + 1;
 	}
@@ -1549,9 +1679,9 @@ bool CDirectoryListingParser::ParseAsVms(CLine &line, CDirentry &entry)
 
 	entry.flags = 0;
 
-	if (pos > 4 && token.GetString().substr(pos - 4, 4) == _T(".DIR")) {
+	if (pos > 4 && token.GetString().substr(pos - 4, 4) == L".DIR") {
 		entry.flags |= CDirentry::flag_dir;
-		if (token.GetString().substr(pos) == _T(";1"))
+		if (token.GetString().substr(pos) == L";1")
 			entry.name = token.GetString().substr(0, pos - 4);
 		else
 			entry.name = token.GetString().substr(0, pos - 4) + token.GetString().substr(pos);
@@ -1571,7 +1701,7 @@ bool CDirectoryListingParser::ParseAsVms(CLine &line, CDirentry &entry)
 	// This field can either be the filesize, a username (at least that's what I think) enclosed in [] or a date.
 	if (!token.IsNumeric() && !token.IsLeftNumeric()) {
 		// Must be username
-		const int len = token.GetLength();
+		const int len = token.size();
 		if (len < 3 || token[0] != '[' || token[len - 1] != ']')
 			return false;
 		ownerGroup = token.GetString().substr(1, len - 2);
@@ -1622,7 +1752,7 @@ bool CDirectoryListingParser::ParseAsVms(CLine &line, CDirentry &entry)
 		return true;
 
 	if (!ParseTime(token, entry)) {
-		int len = token.GetLength();
+		int len = token.size();
 		if (token[0] == '[' && token[len - 1] != ']')
 			return false;
 		if (token[0] == '(' && token[len - 1] != ')')
@@ -1657,20 +1787,20 @@ bool CDirectoryListingParser::ParseAsVms(CLine &line, CDirentry &entry)
 
 	// Owner / group and permissions
 	while (line.GetToken(++index, token)) {
-		const int len = token.GetLength();
+		const int len = token.size();
 		if (len > 2 && token[0] == '(' && token[len - 1] == ')') {
 			if (!permissions.empty())
-				permissions += _T(" ");
+				permissions += L" ";
 			permissions += token.GetString().substr(1, len - 2);
 		}
 		else if (len > 2 && token[0] == '[' && token[len - 1] == ']') {
 			if (!ownerGroup.empty())
-				ownerGroup += _T(" ");
+				ownerGroup += L" ";
 			ownerGroup += token.GetString().substr(1, len - 2);
 		}
 		else {
 			if (!ownerGroup.empty())
-				ownerGroup += _T(" ");
+				ownerGroup += L" ";
 			ownerGroup += token.GetString();
 		}
 	}
@@ -1722,7 +1852,7 @@ bool CDirectoryListingParser::ParseAsIbm(CLine &line, CDirentry &entry)
 		return false;
 
 	entry.name = token.GetString();
-	if (token[token.GetLength() - 1] == '/') {
+	if (token[token.size() - 1] == '/') {
 		entry.name.pop_back();
 		entry.flags |= CDirentry::flag_dir;
 	}
@@ -1740,54 +1870,64 @@ bool CDirectoryListingParser::ParseOther(CLine &line, CDirentry &entry)
 	int index = 0;
 	CToken firstToken;
 
-	if (!line.GetToken(index, firstToken))
+	if (!line.GetToken(index, firstToken)) {
 		return false;
+	}
 
-	if (!firstToken.IsNumeric())
+	if (!firstToken.IsNumeric()) {
 		return false;
+	}
 
 	// Possible formats: Numerical unix, VShell or OS/2
 
 	CToken token;
-	if (!line.GetToken(++index, token))
+	if (!line.GetToken(++index, token)) {
 		return false;
+	}
 
 	entry.flags = 0;
 
 	// If token is a number, than it's the numerical Unix style format,
 	// else it's the VShell, OS/2 or nortel.VxWorks format
 	if (token.IsNumeric()) {
-		if (firstToken.GetLength() >= 2 && firstToken[1] == '4')
+		if (firstToken.size() >= 2 && firstToken[1] == '4') {
 			entry.flags |= CDirentry::flag_dir;
+		}
 
 		std::wstring ownerGroup = token.GetString();
 
-		if (!line.GetToken(++index, token))
+		if (!line.GetToken(++index, token)) {
 			return false;
+		}
 
-		ownerGroup += _T(" ") + token.GetString();
+		ownerGroup += L" " + token.GetString();
 
 		// Get size
-		if (!line.GetToken(++index, token))
+		if (!line.GetToken(++index, token)) {
 			return false;
+		}
 
-		if (!token.IsNumeric())
+		if (!token.IsNumeric()) {
 			return false;
+		}
 
 		entry.size = token.GetNumber();
 
 		// Get date/time
-		if (!line.GetToken(++index, token))
+		if (!line.GetToken(++index, token)) {
 			return false;
+		}
 
 		int64_t number = token.GetNumber();
-		if (number < 0)
+		if (number < 0) {
 			return false;
+		}
 		entry.time = fz::datetime(static_cast<time_t>(number), fz::datetime::seconds);
 
 		// Get filename
-		if (!line.GetToken(++index, token, true))
+		if (!line.GetToken(++index, token, true)) {
 			return false;
+		}
 
 		entry.name = token.GetString();
 		entry.target.clear();
@@ -1797,8 +1937,9 @@ bool CDirectoryListingParser::ParseOther(CLine &line, CDirentry &entry)
 	}
 	else {
 		// Possible conflict with multiline VMS listings
-		if (m_maybeMultilineVms)
+		if (m_maybeMultilineVms) {
 			return false;
+		}
 
 		// VShell, OS/2 or nortel.VxWorks style format
 		entry.size = firstToken.GetNumber();
@@ -1810,84 +1951,102 @@ bool CDirectoryListingParser::ParseOther(CLine &line, CDirentry &entry)
 			// OS/2 or nortel.VxWorks
 			int skippedCount = 0;
 			do {
-				if (token.GetString() == _T("DIR"))
+				if (token.GetString() == L"DIR") {
 					entry.flags |= CDirentry::flag_dir;
-				else if (token.Find(_T("-/.")) != -1)
+				}
+				else if (token.Find(L"-/.") != -1) {
 					break;
+				}
 
 				++skippedCount;
 
-				if (!line.GetToken(++index, token))
+				if (!line.GetToken(++index, token)) {
 					return false;
+				}
 			} while (true);
 
-			if (!ParseShortDate(token, entry))
+			if (!ParseShortDate(token, entry)) {
 				return false;
+			}
 
 			// Get time
-			if (!line.GetToken(++index, token))
+			if (!line.GetToken(++index, token)) {
 				return false;
+			}
 
-			if (!ParseTime(token, entry))
+			if (!ParseTime(token, entry)) {
 				return false;
+			}
 
 			// Get filename
-			if (!line.GetToken(++index, token, true))
+			if (!line.GetToken(++index, token, true)) {
 				return false;
+			}
 
 			entry.name = token.GetString();
 			if (entry.name.size() >= 5) {
 				std::wstring type = fz::str_tolower_ascii(entry.name.substr(entry.name.size() - 5));
-				if (!skippedCount && type == _T("<dir>")) {
+				if (!skippedCount && type == L"<dir>") {
 					entry.flags |= CDirentry::flag_dir;
 					entry.name = entry.name.substr(0, entry.name.size() - 5);
-					while (!entry.name.empty() && entry.name.back() == ' ')
+					while (!entry.name.empty() && entry.name.back() == ' ') {
 						entry.name.pop_back();
+					}
 				}
 			}
 		}
 		else {
 			// Get day
-			if (!line.GetToken(++index, token))
+			if (!line.GetToken(++index, token)) {
 				return false;
+			}
 
-			if (!token.IsNumeric() && !token.IsLeftNumeric())
+			if (!token.IsNumeric() && !token.IsLeftNumeric()) {
 				return false;
+			}
 
 			int64_t day = token.GetNumber();
-			if (day < 0 || day > 31)
+			if (day < 0 || day > 31) {
 				return false;
+			}
 
 			// Get Year
-			if (!line.GetToken(++index, token))
+			if (!line.GetToken(++index, token)) {
 				return false;
+			}
 
-			if (!token.IsNumeric())
+			if (!token.IsNumeric()) {
 				return false;
+			}
 
 			int64_t year = token.GetNumber();
-			if (year < 50)
+			if (year < 50) {
 				year += 2000;
-			else if (year < 1000)
+			}
+			else if (year < 1000) {
 				year += 1900;
+			}
 
 			if (!entry.time.set(fz::datetime::utc, year, month, day)) {
 				return false;
 			}
 
 			// Get time
-			if (!line.GetToken(++index, token))
+			if (!line.GetToken(++index, token)) {
 				return false;
+			}
 
-			if (!ParseTime(token, entry))
+			if (!ParseTime(token, entry)) {
 				return false;
+			}
 
 			// Get filename
-			if (!line.GetToken(++index, token, 1))
+			if (!line.GetToken(++index, token, 1)) {
 				return false;
+			}
 
 			entry.name = token.GetString();
-			char chr = token[token.GetLength() - 1];
+			auto const chr = token[token.size() - 1];
 			if (chr == '/' || chr == '\\') {
 				entry.flags |= CDirentry::flag_dir;
 				entry.name.pop_back();
@@ -1904,13 +2063,14 @@ bool CDirectoryListingParser::ParseOther(CLine &line, CDirentry &entry)
 
 bool CDirectoryListingParser::AddData(char *pData, int len)
 {
-	ConvertEncoding( pData, len );
+	ConvertEncoding(pData, len);
 
 	m_DataList.emplace_back(pData, len);
 	m_totalData += len;
 
-	if (m_totalData < 512)
+	if (m_totalData < 512) {
 		return true;
+	}
 
 	return ParseData(true);
 }
@@ -1930,13 +2090,16 @@ bool CDirectoryListingParser::AddLine(std::wstring && line, std::wstring && name
 	return true;
 }
 
-CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
+CLine *CDirectoryListingParser::GetLine(bool breakAtEnd, bool &error)
 {
 	while (!m_DataList.empty()) {
 		// Trim empty lines and spaces
 		auto iter = m_DataList.begin();
 		int len = iter->len;
-		while (iter->p[m_currentOffset] == '\r' || iter->p[m_currentOffset] == '\n' || iter->p[m_currentOffset] == ' ' || iter->p[m_currentOffset] == '\t' || !iter->p[m_currentOffset]) {
+		while (iter->p[m_currentOffset] == '\r' || iter->p[m_currentOffset] == '\n'
+			|| iter->p[m_currentOffset] == ' ' || iter->p[m_currentOffset] == '\t'
+			|| !iter->p[m_currentOffset])
+		{
 			++m_currentOffset;
 			if (m_currentOffset >= len) {
 				delete [] iter->p;
@@ -1944,7 +2107,7 @@ CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
 				m_currentOffset = 0;
 				if (iter == m_DataList.end()) {
 					m_DataList.clear();
-					return 0;
+					return nullptr;
 				}
 				len = iter->len;
 			}
@@ -1969,10 +2132,11 @@ CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
 							m_pControlSocket->LogMessage(MessageType::Error, _("Received a line exceeding 10000 characters, aborting."));
 						}
 						error = true;
-						return 0;
+						return nullptr;
 					}
-					if (breakAtEnd)
-						return 0;
+					if (breakAtEnd) {
+						return nullptr;
+					}
 					break;
 				}
 				len = iter->len;
@@ -1985,14 +2149,14 @@ CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
 				m_pControlSocket->LogMessage(MessageType::Error, _("Received a line exceeding 10000 characters, aborting."));
 			}
 			error = true;
-			return 0;
+			return nullptr;
 		}
 		m_currentOffset = currentOffset;
 
 		// Reslen is now the length of the line, including any terminating whitespace
-		int const buflen = reslen + 1;
-		char *res = new char[buflen];
-		res[reslen] = 0;
+		int const buflen = reslen;
+		char *res = new char[buflen + 1];
+		res[buflen] = 0;
 
 		int respos = 0;
 
@@ -2000,8 +2164,9 @@ CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
 		auto i = m_DataList.begin();
 		while (i != iter && reslen) {
 			int copylen = i->len - startpos;
-			if (copylen > reslen)
+			if (copylen > reslen) {
 				copylen = reslen;
+			}
 			memcpy(&res[respos], &i->p[startpos], copylen);
 			reslen -= copylen;
 			respos += i->len - startpos;
@@ -2014,18 +2179,21 @@ CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
 		// Copy last chunk
 		if (iter != m_DataList.end() && reslen) {
 			int copylen = m_currentOffset-startpos;
-			if (copylen > reslen)
+			if (copylen > reslen) {
 				copylen = reslen;
+			}
 			memcpy(&res[respos], &iter->p[startpos], copylen);
 			if (reslen >= iter->len) {
 				delete [] iter->p;
 				m_DataList.erase(m_DataList.begin(), ++iter);
 			}
-			else
+			else {
 				m_DataList.erase(m_DataList.begin(), iter);
+			}
 		}
-		else
+		else {
 			m_DataList.erase(m_DataList.begin(), iter);
+		}
 
 		std::wstring buffer;
 		if (m_pControlSocket) {
@@ -2033,22 +2201,27 @@ CLine *CDirectoryListingParser::GetLine(bool breakAtEnd /*=false*/, bool &error)
 			m_pControlSocket->LogMessageRaw(MessageType::RawList, buffer);
 		}
 		else {
-			wxString str(res, wxConvUTF8);
-			if (str.empty()) {
-				str = wxString(res, wxConvLocal);
-				if (str.empty())
-					str = wxString(res, wxConvISO8859_1);
+			buffer = fz::to_wstring_from_utf8(res);
+			if (buffer.empty()) {
+				buffer = fz::to_wstring(res);
+				if (buffer.empty()) {
+					buffer = std::wstring(res, res + strlen(res));
+				}
 			}
-			buffer = str.ToStdWstring();
 		}
 		delete [] res;
+
+		// Strip BOM
+		if (buffer[0] == 0xfeff) {
+			buffer = buffer.substr(1);
+		}
 
 		if (!buffer.empty()) {
 			return new CLine(std::move(buffer));
 		}
 	}
 
-	return 0;
+	return nullptr;
 }
 
 bool CDirectoryListingParser::ParseAsWfFtp(CLine &line, CDirentry &entry)
@@ -2119,10 +2292,10 @@ bool CDirectoryListingParser::ParseAsIBM_MVS(CLine &line, CDirentry &entry)
 		return false;
 
 	entry.flags = 0;
-	if (token.GetString() != _T("**NONE**") && !ParseShortDate(token, entry)) {
+	if (token.GetString() != L"**NONE**" && !ParseShortDate(token, entry)) {
 		// Perhaps of the following type:
 		// TSO004 3390 VSAM FOO.BAR
-		if (token.GetString() != _T("VSAM"))
+		if (token.GetString() != L"VSAM")
 			return false;
 
 		if (!line.GetToken(index++, token))
@@ -2145,12 +2318,12 @@ bool CDirectoryListingParser::ParseAsIBM_MVS(CLine &line, CDirentry &entry)
 	if (!token.IsNumeric())
 		return false;
 
-	int prevLen = token.GetLength();
+	int prevLen = token.size();
 
 	// used
 	if (!line.GetToken(index++, token))
 		return false;
-	if (token.IsNumeric() || token.GetString() == _T("????") || token.GetString() == _T("++++") ) {
+	if (token.IsNumeric() || token.GetString() == L"????" || token.GetString() == L"++++" ) {
 		// recfm
 		if (!line.GetToken(index++, token))
 			return false;
@@ -2178,7 +2351,7 @@ bool CDirectoryListingParser::ParseAsIBM_MVS(CLine &line, CDirentry &entry)
 	if (!line.GetToken(index++, token))
 		return false;
 
-	if (token.GetString() == _T("PO") || token.GetString() == _T("PO-E"))
+	if (token.GetString() == L"PO" || token.GetString() == L"PO-E")
 	{
 		entry.flags |= CDirentry::flag_dir;
 		entry.size = -1;
@@ -2273,7 +2446,7 @@ bool CDirectoryListingParser::ParseAsIBM_MVS_Migrated(CLine &line, CDirentry &en
 		return false;
 
 	std::wstring s = fz::str_tolower_ascii(token.GetString());
-	if (s != _T("migrated"))
+	if (s != L"migrated")
 		return false;
 
 	if (!line.GetToken(++index, token))
@@ -2296,8 +2469,9 @@ bool CDirectoryListingParser::ParseAsIBM_MVS_PDS2(CLine &line, CDirentry &entry)
 {
 	int index = 0;
 	CToken token;
-	if (!line.GetToken(index, token))
+	if (!line.GetToken(index, token)) {
 		return false;
+	}
 
 	entry.name = token.GetString();
 
@@ -2306,53 +2480,64 @@ bool CDirectoryListingParser::ParseAsIBM_MVS_PDS2(CLine &line, CDirentry &entry)
 	entry.permissions = entry.ownerGroup;
 	entry.size = -1;
 
-	if (!line.GetToken(++index, token))
+	if (!line.GetToken(++index, token)) {
 		return true;
+	}
 
 	entry.size = token.GetNumber(CToken::hex);
-	if (entry.size == -1)
+	if (entry.size == -1) {
 		return false;
+	}
 
 	// Unused hexadecimal token
-	if (!line.GetToken(++index, token))
+	if (!line.GetToken(++index, token)) {
 		return false;
-	if (!token.IsNumeric(CToken::hex))
+	}
+	if (!token.IsNumeric(CToken::hex)) {
 		return false;
+	}
 
 	// Unused numeric token
-	if (!line.GetToken(++index, token))
+	if (!line.GetToken(++index, token)) {
 		return false;
-	if (!token.IsNumeric())
+	}
+	if (!token.IsNumeric()) {
 		return false;
+	}
 
 	int start = ++index;
 	while (line.GetToken(index, token)) {
 		++index;
 	}
-	if ((index - start < 2))
+	if ((index - start < 2)) {
 		return false;
+	}
 	--index;
 
 	if (!line.GetToken(index, token)) {
 		return false;
 	}
-	if (!token.IsNumeric() && (token.GetString() != _T("ANY")))
+	if (!token.IsNumeric() && (token.GetString() != L"ANY")) {
 		return false;
+	}
 
 	if (!line.GetToken(index - 1, token)) {
 		return false;
 	}
-	if (!token.IsNumeric() && (token.GetString() != _T("ANY")))
+	if (!token.IsNumeric() && (token.GetString() != L"ANY")) {
 		return false;
+	}
 
 	for (int i = start; i < index - 1; ++i) {
 		if (!line.GetToken(i, token)) {
 			return false;
 		}
-		int len = token.GetLength();
-		for (int j = 0; j < len; ++j)
-			if (token[j] < 'A' || token[j] > 'Z')
+		int len = token.size();
+		for (int j = 0; j < len; ++j) {
+			if (token[j] < 'A' || token[j] > 'Z') {
 				return false;
+			}
+		}
 	}
 
 	return true;
@@ -2364,20 +2549,24 @@ bool CDirectoryListingParser::ParseAsIBM_MVS_Tape(CLine &line, CDirentry &entry)
 	CToken token;
 
 	// volume
-	if (!line.GetToken(index++, token))
+	if (!line.GetToken(index++, token)) {
 		return false;
+	}
 
 	// unit
-	if (!line.GetToken(index++, token))
+	if (!line.GetToken(index++, token)) {
 		return false;
+	}
 
 	std::wstring s = fz::str_tolower_ascii(token.GetString());
-	if (s != _T("tape"))
+	if (s != L"tape") {
 		return false;
+	}
 
 	// dsname
-	if (!line.GetToken(index++, token))
+	if (!line.GetToken(index++, token)) {
 		return false;
+	}
 
 	entry.name = token.GetString();
 	entry.flags = 0;
@@ -2385,8 +2574,9 @@ bool CDirectoryListingParser::ParseAsIBM_MVS_Tape(CLine &line, CDirentry &entry)
 	entry.permissions = objcache.get(std::wstring());
 	entry.size = -1;
 
-	if (line.GetToken(index++, token))
+	if (line.GetToken(index++, token)) {
 		return false;
+	}
 
 	return true;
 }
@@ -2395,56 +2585,57 @@ bool CDirectoryListingParser::ParseComplexFileSize(CToken& token, int64_t& size,
 {
 	if (token.IsNumeric()) {
 		size = token.GetNumber();
-		if (blocksize != -1)
+		if (blocksize != -1) {
 			size *= blocksize;
+		}
 
 		return true;
 	}
 
-	int len = token.GetLength();
+	int len = token.size();
 
-	char last = token[len - 1];
-	if (last == 'B' || last == 'b')
-	{
-		if (len == 1)
+	auto last = token[len - 1];
+	if (last == 'B' || last == 'b') {
+		if (len == 1) {
 			return false;
+		}
 
-		char c = token[--len - 1];
-		if (c < '0' || c > '9')
-		{
+		auto const c = token[--len - 1];
+		if (c < '0' || c > '9') {
 			--len;
 			last = c;
 		}
-		else
+		else {
 			last = 0;
+		}
 	}
-	else if (last >= '0' && last <= '9')
+	else if (last >= '0' && last <= '9') {
 		last = 0;
-	else
-	{
-		if (--len == 0)
+	}
+	else {
+		if (--len == 0) {
 			return false;
+		}
 	}
 
 	size = 0;
 
 	int dot = -1;
-	for (int i = 0; i < len; ++i)
-	{
-		char c = token[i];
-		if (c >= '0' && c <= '9')
-		{
+	for (int i = 0; i < len; ++i) {
+		auto const c = token[i];
+		if (c >= '0' && c <= '9') {
 			size *= 10;
 			size += c - '0';
 		}
-		else if (c == '.')
-		{
-			if (dot != -1)
+		else if (c == '.') {
+			if (dot != -1) {
 				return false;
+			}
 			dot = len - i - 1;
 		}
-		else
+		else {
 			return false;
+		}
 	}
 	switch (last)
 	{
@@ -2469,14 +2660,16 @@ bool CDirectoryListingParser::ParseComplexFileSize(CToken& token, int64_t& size,
 	case 'B':
 		break;
 	case 0:
-		if (blocksize != -1)
+		if (blocksize != -1) {
 			size *= blocksize;
+		}
 		break;
 	default:
 		return false;
 	}
-	while (dot-- > 0)
+	while (dot-- > 0) {
 		size /= 10;
+	}
 
 	return true;
 }
@@ -2487,19 +2680,22 @@ int CDirectoryListingParser::ParseAsMlsd(CLine &line, CDirentry &entry)
 
 	// Parsing is done strict, abort on slightest error.
 
-	CToken token;
-
-	if (!line.GetToken(0, token))
+	CToken token = line.GetToken(0);
+	if (!token) {
 		return 0;
+	}
 
 	std::wstring const facts = token.GetString();
-	if (facts.empty())
+	if (facts.empty()) {
 		return 0;
+	}
 
 	entry.flags = 0;
 	entry.size = -1;
+	entry.time.clear();
+	entry.target.clear();
 
-	std::wstring owner, group, uid, gid;
+	std::wstring owner, ownername, group, groupname, user, uid, gid;
 	std::wstring ownerGroup;
 	std::wstring permissions;
 
@@ -2514,90 +2710,129 @@ int CDirectoryListingParser::ParseAsMlsd(CLine &line, CDirentry &entry)
 		}
 
 		auto const pos = facts.find('=', start);
-		if (pos == std::wstring::npos || pos < start + 1 || pos > delim)
+		if (pos == std::wstring::npos || pos < start + 1 || pos > delim) {
 			return 0;
+		}
 
 		std::wstring factname = fz::str_tolower_ascii(facts.substr(start, pos - start));
 		std::wstring value = facts.substr(pos + 1, delim - pos - 1);
-		if (factname == _T("type")) {
+		if (factname == L"type") {
 			auto colonPos = value.find(':');
 			std::wstring valuePrefix;
-			if (colonPos == std::wstring::npos)
+			if (colonPos == std::wstring::npos) {
 				valuePrefix = fz::str_tolower_ascii(value);
-			else
-				valuePrefix = fz::str_tolower_ascii(value.substr(0, colonPos));
-
-			if (valuePrefix == _T("dir") && colonPos == std::wstring::npos)
-				entry.flags |= CDirentry::flag_dir;
-			else if (valuePrefix == _T("os.unix=slink") || valuePrefix == _T("os.unix=symlink")) {
-				entry.flags |= CDirentry::flag_dir | CDirentry::flag_link;
-				if (colonPos != std::wstring::npos)
-					entry.target = fz::sparse_optional<std::wstring>(value.substr(colonPos));
 			}
-			else if ((valuePrefix == _T("cdir") || valuePrefix == _T("pdir")) && colonPos == std::wstring::npos) {
+			else {
+				valuePrefix = fz::str_tolower_ascii(value.substr(0, colonPos));
+			}
+
+			if (valuePrefix == L"dir" && colonPos == std::wstring::npos) {
+				entry.flags |= CDirentry::flag_dir;
+			}
+			else if (valuePrefix == L"os.unix=slink" || valuePrefix == L"os.unix=symlink") {
+				entry.flags |= CDirentry::flag_dir | CDirentry::flag_link;
+				if (colonPos != std::wstring::npos) {
+					entry.target = fz::sparse_optional<std::wstring>(value.substr(colonPos));
+				}
+			}
+			else if ((valuePrefix == L"cdir" || valuePrefix == L"pdir") && colonPos == std::wstring::npos) {
 				// Current and parent directory, don't parse it
 				return 2;
 			}
 		}
-		else if (factname == _T("size")) {
+		else if (factname == L"size") {
 			entry.size = 0;
 
 			for (unsigned int i = 0; i < value.size(); ++i) {
-				if (value[i] < '0' || value[i] > '9')
+				if (value[i] < '0' || value[i] > '9') {
 					return 0;
+				}
 				entry.size *= 10;
 				entry.size += value[i] - '0';
 			}
 		}
-		else if (factname == _T("modify") ||
-			(!entry.has_date() && factname == _T("create")))
+		else if (factname == L"modify" ||
+			(!entry.has_date() && factname == L"create"))
 		{
 			entry.time = fz::datetime(value, fz::datetime::utc);
 			if (entry.time.empty()) {
 				return 0;
 			}
 		}
-		else if (factname == _T("perm")) {
+		else if (factname == L"perm") {
 			if (!value.empty()) {
-				if (!permissions.empty())
-					permissions = value + _T(" (") + permissions + _T(")");
-				else
+				if (!permissions.empty()) {
+					permissions = value + L" (" + permissions + L")";
+				}
+				else {
 					permissions = value;
+				}
 			}
 		}
-		else if (factname == _T("unix.mode")) {
-			if (!permissions.empty())
-				permissions = permissions + _T(" (") + value + _T(")");
-			else
+		else if (factname == L"unix.mode") {
+			if (!permissions.empty()) {
+				permissions = permissions + L" (" + value + L")";
+			}
+			else {
 				permissions = value;
+			}
 		}
-		else if (factname == _T("unix.owner") || factname == _T("unix.user"))
+		else if (factname == L"unix.owner") {
 			owner = value;
-		else if (factname == _T("unix.group"))
+		}
+		else if (factname == L"unix.ownername") {
+			ownername = value;
+		}
+		else if (factname == L"unix.group") {
 			group = value;
-		else if (factname == _T("unix.uid"))
+		}
+		else if (factname == L"unix.groupname") {
+			groupname = value;
+		}
+		else if (factname == L"unix.user") {
+			user = value;
+		}
+		else if (factname == L"unix.uid") {
 			uid = value;
-		else if (factname == _T("unix.gid"))
+		}
+		else if (factname == L"unix.gid") {
 			gid = value;
+		}
 
 		start = delim + 1;
 	}
 
 	// The order of the facts is undefined, so assemble ownerGroup in correct
 	// order
-	if (!owner.empty())
-		ownerGroup += owner;
-	else if (!uid.empty())
-		ownerGroup += uid;
-	if (!group.empty())
-		ownerGroup += _T(" ") + group;
-	else if (!gid.empty())
-		ownerGroup += _T(" ") + gid;
+	if (!ownername.empty()) {
+		ownerGroup = ownername;
+	}
+	else if (!owner.empty()) {
+		ownerGroup = owner;
+	}
+	else if (!user.empty()) {
+		ownerGroup = user;
+	}
+	else if (!uid.empty()) {
+		ownerGroup = uid;
+	}
 
-	if (!line.GetToken(1, token, true, true))
+	if (!groupname.empty()) {
+		ownerGroup += L" " + groupname;
+	}
+	else if (!group.empty()) {
+		ownerGroup += L" " + group;
+	}
+	else if (!gid.empty()) {
+		ownerGroup += L" " + gid;
+	}
+
+	CToken nameToken = line.GetEndToken(1, true);
+	if (!nameToken) {
 		return 0;
+	}
 
-	entry.name = token.GetString();
+	entry.name = nameToken.GetString();
 	entry.ownerGroup = objcache.get(ownerGroup);
 	entry.permissions = objcache.get(permissions);
 
@@ -2615,13 +2850,13 @@ bool CDirectoryListingParser::ParseAsOS9(CLine &line, CDirentry &entry)
 
 	// Make sure it's number.number
 	int pos = ownerGroupToken.Find('.');
-	if (pos == -1 || !pos || pos == ((int)ownerGroupToken.GetLength() - 1))
+	if (pos == -1 || !pos || pos == ((int)ownerGroupToken.size() - 1))
 		return false;
 
 	if (!ownerGroupToken.IsNumeric(0, pos))
 		return false;
 
-	if (!ownerGroupToken.IsNumeric(pos + 1, ownerGroupToken.GetLength() - pos - 1))
+	if (!ownerGroupToken.IsNumeric(pos + 1, ownerGroupToken.size() - pos - 1))
 		return false;
 
 	entry.flags = 0;
@@ -2672,14 +2907,15 @@ bool CDirectoryListingParser::ParseAsOS9(CLine &line, CDirentry &entry)
 
 void CDirectoryListingParser::Reset()
 {
-	for (auto iter = m_DataList.begin(); iter != m_DataList.end(); ++iter)
-		delete [] iter->p;
+	for (auto & item : m_DataList) {
+		delete [] item.p;
+	}
 	m_DataList.clear();
 
 	delete m_prevLine;
-	m_prevLine = 0;
+	m_prevLine = nullptr;
 
-	m_entryList.clear();
+	entries_.clear();
 	m_fileList.clear();
 	m_currentOffset = 0;
 	m_fileListOnly = true;
@@ -2700,13 +2936,13 @@ bool CDirectoryListingParser::ParseAsZVM(CLine &line, CDirentry &entry)
 	// Get filename extension
 	if (!line.GetToken(++index, token))
 		return false;
-	entry.name += _T(".") + token.GetString();
+	entry.name += L"." + token.GetString();
 
 	// File format. Unused
 	if (!line.GetToken(++index, token))
 		return false;
 	std::wstring format = token.GetString();
-	if (format != _T("V") && format != _T("F"))
+	if (format != L"V" && format != L"F")
 		return false;
 
 	// Record length
@@ -2811,11 +3047,11 @@ bool CDirectoryListingParser::ParseAsHPNonstop(CLine &line, CDirentry &entry)
 		return false;
 	std::wstring ownerGroup = token.GetString();
 
-	if (token[token.GetLength() - 1] == ',') {
+	if (token[token.size() - 1] == ',') {
 		// Owner, part 2
 		if (!line.GetToken(++index, token))
 			return false;
-		ownerGroup += _T(" ") + token.GetString();
+		ownerGroup += L" " + token.GetString();
 	}
 
 	// Permissions
@@ -2845,7 +3081,7 @@ bool CDirectoryListingParser::GetMonthFromName(const std::wstring& name, int &mo
 	return true;
 }
 
-char ebcdic_table[256] = {
+char const ebcdic_table[256] = {
 	' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  // 0
 	' ',  ' ',  ' ',  ' ',  ' ',  '\n', ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  '\n', // 1
 	' ',  ' ',  ' ',  ' ',  ' ',  '\n', ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  ' ',  // 2
@@ -2866,8 +3102,9 @@ char ebcdic_table[256] = {
 
 void CDirectoryListingParser::ConvertEncoding(char *pData, int len)
 {
-	if (m_listingEncoding != listingEncoding::ebcdic)
+	if (m_listingEncoding != listingEncoding::ebcdic) {
 		return;
+	}
 
 	for (int i = 0; i < len; ++i) {
 		pData[i] = ebcdic_table[static_cast<unsigned char>(pData[i])];
@@ -2876,16 +3113,18 @@ void CDirectoryListingParser::ConvertEncoding(char *pData, int len)
 
 void CDirectoryListingParser::DeduceEncoding()
 {
-	if (m_listingEncoding != listingEncoding::unknown)
+	if (m_listingEncoding != listingEncoding::unknown) {
 		return;
+	}
 
 	int count[256];
 
 	memset(&count, 0, sizeof(int)*256);
 
 	for (auto const& data : m_DataList) {
-		for (int i = 0; i < data.len; ++i)
+		for (int i = 0; i < data.len; ++i) {
 			++count[static_cast<unsigned char>(data.p[i])];
+		}
 	}
 
 	int count_normal = 0;
@@ -2928,9 +3167,11 @@ void CDirectoryListingParser::DeduceEncoding()
 			m_pControlSocket->LogMessage(MessageType::Status, _("Received a directory listing which appears to be encoded in EBCDIC."));
 		}
 		m_listingEncoding = listingEncoding::ebcdic;
-		for (auto it = m_DataList.begin(); it != m_DataList.end(); ++it)
-			ConvertEncoding(it->p, it->len);
+		for (auto & data : m_DataList) {
+			ConvertEncoding(data.p, data.len);
+		}
 	}
-	else
+	else {
 		m_listingEncoding = listingEncoding::normal;
+	}
 }

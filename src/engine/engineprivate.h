@@ -1,5 +1,5 @@
-#ifndef __FILEZILLAENGINEPRIVATE_H__
-#define __FILEZILLAENGINEPRIVATE_H__
+#ifndef FILEZILLA_ENGINEPRIVATE_HEADER
+#define FILEZILLA_ENGINEPRIVATE_HEADER
 
 #include <libfilezilla/event.hpp>
 #include <libfilezilla/event_handler.hpp>
@@ -15,11 +15,11 @@
 class CControlSocket;
 class CLogging;
 class CRateLimiter;
+class OpLockManager;
 
 enum EngineNotificationType
 {
 	engineCancel,
-	engineTransferEnd
 };
 
 struct filezilla_engine_event_type;
@@ -91,8 +91,7 @@ public:
 	CDirectoryCache& GetDirectoryCache() { return directory_cache_; }
 	CPathCache& GetPathCache() { return path_cache_; }
 	fz::thread_pool& GetThreadPool() { return thread_pool_; }
-
-	void SendDirectoryListingNotification(const CServerPath& path, bool onList, bool modified, bool failed);
+	CFileZillaEngineContext& GetContext() { return context_; }
 
 	// If deleting or renaming a directory, it could be possible that another
 	// engine's CControlSocket instance still has that directory as
@@ -103,9 +102,13 @@ public:
 	// directory.
 	void InvalidateCurrentWorkingDirs(const CServerPath& path);
 
-	int GetEngineId() const {return m_engine_id; }
+	unsigned int GetEngineId() const { return m_engine_id; }
 
 	CTransferStatusManager transfer_status_;
+
+	CustomEncodingConverterBase const& GetEncodingConverter() const { return encoding_converter_; }
+
+	OpLockManager & opLockManager_;
 protected:
 	virtual void OnOptionsChanged(changed_options_t const& options);
 
@@ -138,35 +141,34 @@ protected:
 
 	void operator()(fz::event_base const& ev);
 	void OnEngineEvent(EngineNotificationType type);
-	void OnTimer(int timer_id);
+	void OnTimer(fz::timer_id);
 	void OnCommandEvent();
+	void OnInvalidateCurrentWorkingDir(CServer const& server, CServerPath const& path);
 
-	// General mutex for operations on the engine
 	// Todo: More fine-grained locking, a global mutex isn't nice
-	static fz::mutex mutex_;
+	static fz::mutex global_mutex_;
+
+	// General mutex for operations on this engine
+	mutable fz::mutex mutex_;
 
 	// Used to synchronize access to the notification list
 	fz::mutex notification_mutex_{false};
 
 	EngineNotificationHandler& notification_handler_;
 
-	int m_engine_id;
+	unsigned int const m_engine_id;
 
 	static std::vector<CFileZillaEnginePrivate*> m_engineList;
 
 	// Indicicates if data has been received/sent and whether to send any notifications
 	static std::atomic_int m_activeStatus[2];
 
-	// Remember last path used in a dirlisting.
-	CServerPath m_lastListDir;
-	fz::monotonic_clock m_lastListTime;
-
-	std::unique_ptr<CControlSocket> m_pControlSocket;
+	std::unique_ptr<CControlSocket> controlSocket_;
 
 	std::unique_ptr<CCommand> m_pCurrentCommand;
 
 	// Protect access to these three with notification_mutex_
-	std::list<CNotification*> m_NotificationList;
+	std::deque<CNotification*> m_NotificationList;
 	bool m_maySendNotificationEvent{true};
 	unsigned int m_asyncRequestCounter{};
 
@@ -182,13 +184,13 @@ protected:
 
 	void RegisterFailedLoginAttempt(const CServer& server, bool critical);
 
-	// Get the amount of time to wait till next reconnection attempt in milliseconds
-	unsigned int GetRemainingReconnectDelay(const CServer& server);
+	// Get the amount of time to wait till next reconnection attempt
+	fz::duration GetRemainingReconnectDelay(CServer const& server);
 
 	struct t_failedLogins final
 	{
 		CServer server;
-		fz::datetime time;
+		fz::monotonic_clock time;
 		bool critical{};
 	};
 	static std::list<t_failedLogins> m_failedLogins;
@@ -202,9 +204,14 @@ protected:
 	CFileZillaEngine& parent_;
 
 	bool queue_logs_{true};
-	std::deque<CLogmsgNotification*> queued_logs_;
+
+	std::vector<CLogmsgNotification*> queued_logs_;
 
 	fz::thread_pool & thread_pool_;
+
+	CustomEncodingConverterBase const& encoding_converter_;
+
+	CFileZillaEngineContext& context_;
 };
 
 struct command_event_type{};
@@ -213,4 +220,4 @@ typedef fz::simple_event<command_event_type> CCommandEvent;
 struct async_request_reply_event_type{};
 typedef fz::simple_event<async_request_reply_event_type, std::unique_ptr<CAsyncRequestNotification>> CAsyncRequestReplyEvent;
 
-#endif //__FILEZILLAENGINEPRIVATE_H__
+#endif

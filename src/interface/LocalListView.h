@@ -1,5 +1,5 @@
-#ifndef __LOCALLISTVIEW_H__
-#define __LOCALLISTVIEW_H__
+#ifndef FILEZILLA_INTERFACE_LOCALLISTVIEW_HEADER
+#define FILEZILLA_INTERFACE_LOCALLISTVIEW_HEADER
 
 #include "filelistctrl.h"
 #include "state.h"
@@ -9,6 +9,7 @@ class CLocalListViewDropTarget;
 #ifdef __WXMSW__
 class CVolumeDescriptionEnumeratorThread;
 #endif
+class CView;
 class CWindowTinter;
 
 class CLocalFileData final : public CGenericFileData
@@ -16,7 +17,7 @@ class CLocalFileData final : public CGenericFileData
 public:
 	std::wstring name;
 #ifdef __WXMSW__
-	fz::sparse_optional<wxString> label;
+	fz::sparse_optional<std::wstring> label;
 #endif
 	fz::datetime time;
 	int64_t size;
@@ -25,13 +26,13 @@ public:
 	bool is_dir() const { return dir; }
 };
 
-class CLocalListView : public CFileListCtrl<CLocalFileData>, CStateEventHandler
+class CLocalListView final : public CFileListCtrl<CLocalFileData>, CStateEventHandler
 {
 	friend class CLocalListViewDropTarget;
 	friend class CLocalListViewSortType;
 
 public:
-	CLocalListView(wxWindow* parent, CState& state, CQueueView *pQueue);
+	CLocalListView(CView* parent, CState& state, CQueueView *pQueue);
 	virtual ~CLocalListView();
 
 protected:
@@ -47,12 +48,12 @@ protected:
 	virtual wxListItemAttr* OnGetItemAttr(long item) const;
 
 	// Clears all selections and returns the list of items that were selected
-	std::list<wxString> RememberSelectedItems(wxString& focused);
+	std::vector<std::wstring> RememberSelectedItems(std::wstring & focused, int & focusedItem);
 
 	// Select a list of items based in their names.
 	// Sort order may not change between call to RememberSelectedItems and
 	// ReselectItems
-	void ReselectItems(const std::list<wxString>& selectedNames, wxString focused, bool ensureVisible = false);
+	void ReselectItems(std::vector<std::wstring> const& selectedNames, std::wstring focused, int focusedItem, bool ensureVisible = false);
 
 #ifdef __WXMSW__
 	void DisplayDrives();
@@ -74,7 +75,7 @@ protected:
 	bool IsItemValid(unsigned int item) const;
 	CLocalFileData *GetData(unsigned int item);
 
-	virtual CSortComparisonObject GetSortComparisonObject();
+	virtual std::unique_ptr<CFileListCtrlSortBase> GetSortComparisonObject() override;
 
 	void RefreshFile(const wxString& file);
 
@@ -85,11 +86,13 @@ protected:
 
 	CLocalPath m_dir;
 
-	int m_dropTarget;
+	int m_dropTarget{-1};
 
 	wxString MenuMkdir();
 
 	std::unique_ptr<CWindowTinter> m_windowTinter;
+
+	CView *m_parentView{};
 
 	// Event handlers
 	DECLARE_EVENT_TABLE()
@@ -105,11 +108,12 @@ protected:
 	void OnMenuOpen(wxCommandEvent& event);
 	void OnMenuEdit(wxCommandEvent& event);
 	void OnMenuEnter(wxCommandEvent& event);
+	void OnMenuRefresh(wxCommandEvent& event);
+
 #ifdef __WXMSW__
 	void OnVolumesEnumerated(wxCommandEvent& event);
-	CVolumeDescriptionEnumeratorThread* m_pVolumeEnumeratorThread;
+	std::unique_ptr<CVolumeDescriptionEnumeratorThread> volumeEnumeratorThread_;
 #endif
-	void OnMenuRefresh(wxCommandEvent& event);
 };
 
 #endif

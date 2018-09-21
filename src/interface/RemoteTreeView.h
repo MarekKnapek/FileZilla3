@@ -1,5 +1,5 @@
-#ifndef __REMOTETREEVIEW_H__
-#define __REMOTETREEVIEW_H__
+#ifndef FILEZILLA_INTERFACE_REMOTETREEVIEW_HEADER
+#define FILEZILLA_INTERFACE_REMOTETREEVIEW_HEADER
 
 #include <option_change_event_handler.h>
 #include "systemimagelist.h"
@@ -9,10 +9,8 @@
 
 class CQueueView;
 class CWindowTinter;
-class CRemoteTreeView : public wxTreeCtrlEx, CSystemImageList, CStateEventHandler, COptionChangeEventHandler
+class CRemoteTreeView final : public wxTreeCtrlEx, CSystemImageList, CStateEventHandler, COptionChangeEventHandler
 {
-	DECLARE_CLASS(CRemoteTreeView)
-
 	friend class CRemoteTreeViewDropTarget;
 
 public:
@@ -21,7 +19,7 @@ public:
 
 protected:
 	wxTreeItemId MakeParent(CServerPath path, bool select);
-	void SetDirectoryListing(std::shared_ptr<CDirectoryListing> const& pListing, bool modified);
+	void SetDirectoryListing(std::shared_ptr<CDirectoryListing> const& pListing, bool primary);
 	virtual void OnStateChange(t_statechange_notifications notification, const wxString&, const void*);
 
 	void DisplayItem(wxTreeItemId parent, const CDirectoryListing& listing);
@@ -40,12 +38,12 @@ protected:
 	CQueueView* m_pQueue;
 
 	void CreateImageList();
-	wxBitmap CreateIcon(int index, const wxString& overlay = _T(""));
-	wxImageList* m_pImageList;
+	wxBitmap CreateIcon(int index, wxString const& overlay = wxString());
+	wxImageList* m_pImageList{};
 
 	// Set to true in SetDirectoryListing.
 	// Used to suspends event processing in OnItemExpanding for example
-	bool m_busy;
+	bool m_busy{};
 
 	wxTreeItemId m_ExpandAfterList;
 

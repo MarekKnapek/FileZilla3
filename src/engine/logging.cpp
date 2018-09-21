@@ -2,12 +2,13 @@
 
 #include "logging_private.h"
 
-#ifdef FZ_WINDOWS
-#include <wx/filename.h>
-#endif
-#include <wx/log.h>
-
 #include <errno.h>
+
+#ifndef FZ_WINDOWS
+#include <sys/stat.h>
+#include <unistd.h>
+#include <fcntl.h>
+#endif
 
 bool CLogging::m_logfile_initialized = false;
 #ifdef FZ_WINDOWS
@@ -95,15 +96,16 @@ bool CLogging::InitLogFile(fz::scoped_lock& l) const
 		return false;
 
 #ifdef FZ_WINDOWS
-	m_log_fd = CreateFile(m_file.c_str(), FILE_APPEND_DATA, FILE_SHARE_DELETE | FILE_SHARE_WRITE | FILE_SHARE_READ, 0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
-	if (m_log_fd == INVALID_HANDLE_VALUE)
+	m_log_fd = CreateFile(m_file.c_str(), FILE_APPEND_DATA, FILE_SHARE_DELETE | FILE_SHARE_WRITE | FILE_SHARE_READ, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (m_log_fd == INVALID_HANDLE_VALUE) {
+		DWORD err = GetLastError();
 #else
 	m_log_fd = open(m_file.c_str(), O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, 0644);
-	if (m_log_fd == -1)
+	if (m_log_fd == -1) {
+		int err = errno;
 #endif
-	{
 		l.unlock(); //Avoid recursion
-		LogMessage(MessageType::Error, _("Could not open log file: %s"), wxSysErrorMsg());
+		LogMessage(MessageType::Error, _("Could not open log file: %s"), GetSystemErrorDescription(err));
 		return false;
 	}
 
@@ -153,13 +155,13 @@ void CLogging::LogToFile(MessageType nMessageType, std::wstring const& msg) cons
 #endif
 
 	fz::datetime now = fz::datetime::now();
-	std::string const out = fz::sprintf("%s %u %d %s %s"
+	std::string const out = fz::sprintf("%s %u %u %s %s"
 #ifdef FZ_WINDOWS
 		"\r\n",
 #else
 		"\n",
 #endif
-		now.format(_T("%Y-%m-%d %H:%M:%S"), fz::datetime::local), m_pid, engine_.GetEngineId(), m_prefixes[static_cast<int>(nMessageType)], fz::to_utf8(msg));
+		now.format("%Y-%m-%d %H:%M:%S", fz::datetime::local), m_pid, engine_.GetEngineId(), m_prefixes[static_cast<int>(nMessageType)], fz::to_utf8(msg));
 
 #ifdef FZ_WINDOWS
 	if (m_max_size) {
@@ -170,28 +172,28 @@ void CLogging::LogToFile(MessageType nMessageType, std::wstring const& msg) cons
 
 			// m_log_fd might no longer be the original file.
 			// Recheck on a new handle. Proteced with a mutex against other processes
-			HANDLE hMutex = ::CreateMutex(0, true, _T("FileZilla 3 Logrotate Mutex"));
+			HANDLE hMutex = ::CreateMutexW(nullptr, true, L"FileZilla 3 Logrotate Mutex");
 			if (!hMutex) {
-				wxString error = wxSysErrorMsg();
+				DWORD err = GetLastError();
 				l.unlock();
-				LogMessage(MessageType::Error, _("Could not create logging mutex: %s"), error);
+				LogMessage(MessageType::Error, _("Could not create logging mutex: %s"), GetSystemErrorDescription(err));
 				return;
 			}
 
-			HANDLE hFile = CreateFile(m_file.c_str(), FILE_APPEND_DATA, FILE_SHARE_DELETE | FILE_SHARE_WRITE | FILE_SHARE_READ, 0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+			HANDLE hFile = CreateFileW(m_file.c_str(), FILE_APPEND_DATA, FILE_SHARE_DELETE | FILE_SHARE_WRITE | FILE_SHARE_READ, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 			if (hFile == INVALID_HANDLE_VALUE) {
-				wxString error = wxSysErrorMsg();
+				DWORD err = GetLastError();
 
 				// Oh dear..
 				ReleaseMutex(hMutex);
 				CloseHandle(hMutex);
 
 				l.unlock(); // Avoid recursion
-				LogMessage(MessageType::Error, _("Could not open log file: %s"), error);
+				LogMessage(MessageType::Error, _("Could not open log file: %s"), GetSystemErrorDescription(err));
 				return;
 			}
 
-			wxString error;
+			DWORD err{};
 			if (GetFileSizeEx(hFile, &size) && size.QuadPart > m_max_size) {
 				CloseHandle(hFile);
 
@@ -199,39 +201,52 @@ void CLogging::LogToFile(MessageType nMessageType, std::wstring const& msg) cons
 				// a handle. Move it far away first.
 				// Todo: Handle the case in which logdir and tmpdir are on different volumes.
 				// (Why is everthing so needlessly complex on MSW?)
-				wxString tmp = wxFileName::CreateTempFileName(_T("fz3"));
-				MoveFileEx((m_file + _T(".1")).c_str(), tmp.wc_str(), MOVEFILE_REPLACE_EXISTING);
-				DeleteFile(tmp.wc_str());
-				MoveFileEx(m_file.c_str(), (m_file + _T(".1")).c_str(), MOVEFILE_REPLACE_EXISTING);
-				m_log_fd = CreateFile(m_file.c_str(), FILE_APPEND_DATA, FILE_SHARE_DELETE | FILE_SHARE_WRITE | FILE_SHARE_READ, 0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+
+				wchar_t tempDir[MAX_PATH + 1];
+				DWORD res = GetTempPath(MAX_PATH, tempDir);
+				if (res && res <= MAX_PATH) {
+					tempDir[MAX_PATH] = 0;
+
+					wchar_t tempFile[MAX_PATH + 1];
+					res = GetTempFileNameW(tempDir, L"fz3", 0, tempFile);
+					if (res) {
+						tempFile[MAX_PATH] = 0;
+						MoveFileExW((m_file + L".1").c_str(), tempFile, MOVEFILE_REPLACE_EXISTING);
+						DeleteFileW(tempFile);
+					}
+				}
+				MoveFileExW(m_file.c_str(), (m_file + L".1").c_str(), MOVEFILE_REPLACE_EXISTING);
+				m_log_fd = CreateFileW(m_file.c_str(), FILE_APPEND_DATA, FILE_SHARE_DELETE | FILE_SHARE_WRITE | FILE_SHARE_READ, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 				if (m_log_fd == INVALID_HANDLE_VALUE) {
 					// If this function would return bool, I'd return FILE_NOT_FOUND here.
-					error = wxSysErrorMsg();
+					err = GetLastError();
 				}
 			}
-			else
+			else {
 				m_log_fd = hFile;
+			}
 
 			if (hMutex) {
 				ReleaseMutex(hMutex);
 				CloseHandle(hMutex);
 			}
 
-			if (!error.empty()) {
+			if (err) {
 				l.unlock(); // Avoid recursion
-				LogMessage(MessageType::Error, _("Could not open log file: %s"), error);
+				LogMessage(MessageType::Error, _("Could not open log file: %s"), GetSystemErrorDescription(err));
 				return;
 			}
 		}
 	}
 	DWORD len = out.size();
 	DWORD written;
-	BOOL res = WriteFile(m_log_fd, out.c_str(), len, &written, 0);
+	BOOL res = WriteFile(m_log_fd, out.c_str(), len, &written, nullptr);
 	if (!res || written != len) {
+		DWORD err = GetLastError();
 		CloseHandle(m_log_fd);
 		m_log_fd = INVALID_HANDLE_VALUE;
 		l.unlock(); // Avoid recursion
-		LogMessage(MessageType::Error, _("Could not write to log file: %s"), wxSysErrorMsg());
+		LogMessage(MessageType::Error, _("Could not write to log file: %s"), GetSystemErrorDescription(err));
 	}
 #else
 	if (m_max_size) {
@@ -244,21 +259,19 @@ void CLogging::LogToFile(MessageType nMessageType, std::wstring const& msg) cons
 			lock.l_start = 0;
 			lock.l_len = 1;
 
-			int rc;
-
 			// Retry through signals
 			while ((rc = fcntl(m_log_fd, F_SETLKW, &lock)) == -1 && errno == EINTR);
 
 			// Ignore any other failures
 			int fd = open(m_file.c_str(), O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, 0644);
 			if (fd == -1) {
-				wxString error = wxSysErrorMsg();
+				int err = errno;
 
 				close(m_log_fd);
 				m_log_fd = -1;
 
 				l.unlock(); // Avoid recursion
-				LogMessage(MessageType::Error, error);
+				LogMessage(MessageType::Error, _("Could not open log file: %s"), GetSystemErrorDescription(err));
 				return;
 			}
 			struct stat buf2;
@@ -275,15 +288,16 @@ void CLogging::LogToFile(MessageType nMessageType, std::wstring const& msg) cons
 			// The file is indeed the log file and we are holding a lock on it.
 
 			// Rename it
-			rc = rename(m_file.c_str(), (m_file + _T(".1")).c_str());
+			rc = rename(m_file.c_str(), (m_file + ".1").c_str());
 			close(m_log_fd);
 			close(fd);
 
 			// Get the new file
 			m_log_fd = open(m_file.c_str(), O_WRONLY | O_APPEND | O_CREAT | O_CLOEXEC, 0644);
 			if (m_log_fd == -1) {
+				int err = errno;
 				l.unlock(); // Avoid recursion
-				LogMessage(MessageType::Error, _("Could not open log file: %s"), wxSysErrorMsg());
+				LogMessage(MessageType::Error, _("Could not open log file: %s"), GetSystemErrorDescription(err));
 				return;
 			}
 
@@ -295,11 +309,12 @@ void CLogging::LogToFile(MessageType nMessageType, std::wstring const& msg) cons
 	}
 	size_t written = write(m_log_fd, out.c_str(), out.size());
 	if (written != out.size()) {
+		int err = errno;
 		close(m_log_fd);
 		m_log_fd = -1;
 
 		l.unlock(); // Avoid recursion
-		LogMessage(MessageType::Error, _("Could not write to log file: %s"), wxSysErrorMsg());
+		LogMessage(MessageType::Error, _("Could not write to log file: %s"), GetSystemErrorDescription(err));
 	}
 #endif
 }

@@ -1,5 +1,5 @@
-#ifndef __SITEMANAGER_DIALOG_H__
-#define __SITEMANAGER_DIALOG_H__
+#ifndef FILEZILLA_INTERFACE_SITEMANAGER_DIALOG_HEADER
+#define FILEZILLA_INTERFACE_SITEMANAGER_DIALOG_HEADER
 
 #include "dialogex.h"
 #include "sitemanager.h"
@@ -7,6 +7,8 @@
 class CInterProcessMutex;
 class CWindowStateManager;
 class CSiteManagerDropTarget;
+class CSiteManagerSite;
+
 class CSiteManagerDialog final : public wxDialogEx
 {
 	friend class CSiteManagerDropTarget;
@@ -16,7 +18,7 @@ class CSiteManagerDialog final : public wxDialogEx
 public:
 	struct _connected_site
 	{
-		CServer server;
+		ServerWithCredentials server;
 		std::wstring old_path;
 		std::wstring new_path;
 	};
@@ -26,34 +28,28 @@ public:
 	virtual ~CSiteManagerDialog();
 
 	// Creation. If pServer is set, it will cause a new item to be created.
-	bool Create(wxWindow* parent, std::vector<_connected_site> *connected_sites, const CServer* pServer = 0);
+	bool Create(wxWindow* parent, std::vector<_connected_site> *connected_sites, ServerWithCredentials const* pServer = 0);
 
 	bool GetServer(Site& data, Bookmark& bookmark);
-	
+
 protected:
-	// Creates the controls and sizers
-	void CreateControls(wxWindow* parent);
 
 	bool Verify();
 	bool UpdateItem();
-	bool UpdateServer(Site &server, const wxString& name);
-	bool UpdateBookmark(Bookmark &bookmark, const CServer& server);
+	bool UpdateBookmark(Bookmark &bookmark, ServerWithCredentials const& server);
 	bool Load();
 	bool Save(pugi::xml_node element = pugi::xml_node(), wxTreeItemId treeId = wxTreeItemId());
 	bool SaveChild(pugi::xml_node element, wxTreeItemId child);
+	void UpdateServer(Site &server, wxString const& name);
 	void SetCtrlState();
 	bool LoadDefaultSites();
-
-	void SetProtocol(ServerProtocol protocol);
-	ServerProtocol GetProtocol() const;
-	LogonType GetLogonType() const;
 
 	bool IsPredefinedItem(wxTreeItemId item);
 
 	wxString FindFirstFreeName(const wxTreeItemId &parent, const wxString& name);
 
-	void AddNewSite(wxTreeItemId parent, const CServer& server, bool connected = false);
-	void CopyAddServer(const CServer& server);
+	void AddNewSite(wxTreeItemId parent, ServerWithCredentials const& server, bool connected = false);
+	void CopyAddServer(ServerWithCredentials const& server);
 
 	void AddNewBookmark(wxTreeItemId parent);
 
@@ -75,12 +71,7 @@ protected:
 	void OnEndLabelEdit(wxTreeEvent& event);
 	void OnSelChanging(wxTreeEvent& event);
 	void OnSelChanged(wxTreeEvent& event);
-	void OnLogontypeSelChanged(wxCommandEvent& event);
-	void OnRemoteDirBrowse(wxCommandEvent& event);
 	void OnItemActivated(wxTreeEvent& event);
-	void OnLimitMultipleConnectionsChanged(wxCommandEvent& event);
-	void OnCharsetChange(wxCommandEvent& event);
-	void OnProtocolSelChanged(wxCommandEvent& event);
 	void OnBeginDrag(wxTreeEvent& event);
 	void OnChar(wxKeyEvent& event);
 	void OnCopySite(wxCommandEvent& event);
@@ -88,9 +79,6 @@ protected:
 	void OnExportSelected(wxCommandEvent&);
 	void OnNewBookmark(wxCommandEvent&);
 	void OnBookmarkBrowse(wxCommandEvent&);
-	void OnKeyFileBrowse(wxCommandEvent&);
-
-	void SetControlVisibility(ServerProtocol protocol, LogonType type);
 
 	CInterProcessMutex* m_pSiteManagerMutex{};
 
@@ -106,7 +94,7 @@ protected:
 protected:
 	CWindowStateManager* m_pWindowStateManager{};
 
-	wxNotebook *m_pNotebook_Site{};
+	CSiteManagerSite *m_pNotebook_Site{};
 	wxNotebook *m_pNotebook_Bookmark{};
 
 	std::vector<_connected_site> *m_connected_sites{};
@@ -114,4 +102,4 @@ protected:
 	bool m_is_deleting{};
 };
 
-#endif //__SITEMANAGER_DIALOG_H__
+#endif

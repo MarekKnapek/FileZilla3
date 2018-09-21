@@ -1,5 +1,5 @@
-#ifndef __SEARCH_H__
-#define __SEARCH_H__
+#ifndef FILEZILLA_INTERFACE_SEARCH_HEADER
+#define FILEZILLA_INTERFACE_SEARCH_HEADER
 
 #include "filter_conditions_dialog.h"
 #include "local_recursive_operation.h"
@@ -10,7 +10,7 @@ class CWindowStateManager;
 class CSearchDialogFileList;
 class CQueueView;
 class CFilelistStatusBar;
-class CSearchDialog : protected CFilterConditionsDialog, public CStateEventHandler
+class CSearchDialog final : protected CFilterConditionsDialog, public CStateEventHandler
 {
 	friend class CSearchDialogFileList;
 public:
@@ -49,7 +49,7 @@ protected:
 	search_mode m_searching{};
 
 	CServerPath m_original_dir;
-	
+
 	DECLARE_EVENT_TABLE()
 	void OnSearch(wxCommandEvent& event);
 	void OnStop(wxCommandEvent& event);
@@ -60,6 +60,8 @@ protected:
 	void OnDelete(wxCommandEvent&);
 	void OnCharHook(wxKeyEvent& event);
 	void OnChangeSearchMode(wxCommandEvent&);
+	void OnGetUrl(wxCommandEvent& event);
+	void OnOpen(wxCommandEvent& event);
 
 	std::set<CServerPath> m_visited;
 
@@ -67,4 +69,4 @@ protected:
 	CServerPath m_remote_search_root;
 };
 
-#endif //__SEARCH_H__
+#endif

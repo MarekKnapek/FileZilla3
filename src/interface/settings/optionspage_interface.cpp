@@ -1,10 +1,13 @@
 #include <filezilla.h>
 #include "../Options.h"
 #include "settingsdialog.h"
-#include "optionspage.h"
 #include "optionspage_interface.h"
 #include "../Mainfrm.h"
 #include "../power_management.h"
+#include "../xrc_helper.h"
+#include <libfilezilla/util.hpp>
+
+#include <wx/statbox.h>
 
 BEGIN_EVENT_TABLE(COptionsPageInterface, COptionsPage)
 EVT_CHECKBOX(XRCID("ID_FILEPANESWAP"), COptionsPageInterface::OnLayoutChange)
@@ -29,21 +32,25 @@ bool COptionsPageInterface::LoadPage()
 
 	SetCheckFromOption(XRCID("ID_SPEED_DISPLAY"), OPTION_SPEED_DISPLAY, failure);
 
-	if (!CPowerManagement::IsSupported())
+	if (!CPowerManagement::IsSupported()) {
 		XRCCTRL(*this, "ID_PREVENT_IDLESLEEP", wxCheckBox)->Hide();
-
-	if (m_pOptions->OptionFromFzDefaultsXml(OPTION_DEFAULT_KIOSKMODE) || m_pOptions->GetOptionVal(OPTION_DEFAULT_KIOSKMODE) == 2)
-	{
-		XRCCTRL(*this, "ID_DONT_SAVE_PASSWORDS", wxCheckBox)->SetValue(true);
-		XRCCTRL(*this, "ID_DONT_SAVE_PASSWORDS", wxCheckBox)->Disable();
 	}
-	else
-		SetCheckFromOption(XRCID("ID_DONT_SAVE_PASSWORDS"), OPTION_DEFAULT_KIOSKMODE, failure);
 
-	SetCheckFromOption(XRCID("ID_INTERFACE_SITEMANAGER_ON_STARTUP"), OPTION_INTERFACE_SITEMANAGER_ON_STARTUP, failure);
+	int const startupAction = m_pOptions->GetOptionVal(OPTION_STARTUP_ACTION);
+	switch (startupAction) {
+	default:
+		xrc_call(*this, "ID_INTERFACE_STARTUP_NORMAL", &wxRadioButton::SetValue, true);
+		break;
+	case 1:
+		xrc_call(*this, "ID_INTERFACE_STARTUP_SITEMANAGER", &wxRadioButton::SetValue, true);
+		break;
+	case 2:
+		xrc_call(*this, "ID_INTERFACE_STARTUP_RESTORE", &wxRadioButton::SetValue, true);
+		break;
+	}
 
 	int action = m_pOptions->GetOptionVal(OPTION_ALREADYCONNECTED_CHOICE);
-	if( action & 2 ) {
+	if (action & 2) {
 		action = 1 + (action & 1);
 	}
 	else {
@@ -73,13 +80,17 @@ bool COptionsPageInterface::SavePage()
 
 	SetOptionFromCheck(XRCID("ID_SPEED_DISPLAY"), OPTION_SPEED_DISPLAY);
 
-	if (!m_pOptions->OptionFromFzDefaultsXml(OPTION_DEFAULT_KIOSKMODE) && m_pOptions->GetOptionVal(OPTION_DEFAULT_KIOSKMODE) != 2)
-		SetOptionFromCheck(XRCID("ID_DONT_SAVE_PASSWORDS"), OPTION_DEFAULT_KIOSKMODE);
-
-	SetOptionFromCheck(XRCID("ID_INTERFACE_SITEMANAGER_ON_STARTUP"), OPTION_INTERFACE_SITEMANAGER_ON_STARTUP);
+	int startupAction = 0;
+	if (xrc_call(*this, "ID_INTERFACE_STARTUP_SITEMANAGER", &wxRadioButton::GetValue)) {
+		startupAction = 1;
+	}
+	else if (xrc_call(*this, "ID_INTERFACE_STARTUP_RESTORE", &wxRadioButton::GetValue)) {
+		startupAction = 2;
+	}
+	m_pOptions->SetOption(OPTION_STARTUP_ACTION, startupAction);
 
 	int action = GetChoice(XRCID("ID_NEWCONN_ACTION"));
-	if( !action ) {
+	if (!action) {
 		action = m_pOptions->GetOptionVal(OPTION_ALREADYCONNECTED_CHOICE) & 1;
 	}
 	else {
@@ -90,14 +101,70 @@ bool COptionsPageInterface::SavePage()
 	return true;
 }
 
-bool COptionsPageInterface::Validate()
-{
-	return true;
-}
-
 void COptionsPageInterface::OnLayoutChange(wxCommandEvent&)
 {
 	m_pOptions->SetOption(OPTION_FILEPANE_LAYOUT, GetChoice(XRCID("ID_FILEPANELAYOUT")));
 	m_pOptions->SetOption(OPTION_FILEPANE_SWAP, GetCheck(XRCID("ID_FILEPANESWAP")) ? 1 : 0);
 	m_pOptions->SetOption(OPTION_MESSAGELOG_POSITION, GetChoice(XRCID("ID_MESSAGELOGPOS")));
+}
+
+bool COptionsPageInterface::CreateControls(wxWindow* parent)
+{
+	auto const& layout = m_pOwner->layout();
+
+	Create(parent);
+	auto outer = new wxBoxSizer(wxVERTICAL);
+
+	auto boxSizer = new wxStaticBoxSizer(wxVERTICAL, this, _("Layout"));
+	outer->Add(boxSizer, layout.grow);
+	auto box = boxSizer->GetStaticBox();
+
+	auto layoutSizer = layout.createFlex(1);
+	boxSizer->Add(layoutSizer, 0, wxALL, layout.border);
+	auto innerlayoutSizer = layout.createFlex(2);
+	layoutSizer->Add(innerlayoutSizer);
+	innerlayoutSizer->Add(new wxStaticText(box, -1, _("&Layout of file and directory panes:")), layout.valign);
+	auto choice = new wxChoice(box, XRCID("ID_FILEPANELAYOUT"));
+	choice->Append(_("Classic"));
+	choice->Append(_("Explorer"));
+	choice->Append(_("Widescreen"));
+	choice->Append(_("Blackboard"));
+	innerlayoutSizer->Add(choice, layout.valign);
+	innerlayoutSizer->Add(new wxStaticText(box, -1, _("Message log positio&n:")), layout.valign);
+	choice = new wxChoice(box, XRCID("ID_MESSAGELOGPOS"));
+	choice->Append(_("Above the file lists"));
+	choice->Append(_("Next to the transfer queue"));
+	choice->Append(_("As tab in the transfer queue pane"));
+	innerlayoutSizer->Add(choice, layout.valign);
+	layoutSizer->Add(new wxCheckBox(box, XRCID("ID_FILEPANESWAP"), _("&Swap local and remote panes")));
+
+	boxSizer = new wxStaticBoxSizer(wxVERTICAL, this, _("Behaviour"));
+	outer->Add(boxSizer, layout.grow);
+	box = boxSizer->GetStaticBox();
+
+	auto behaviour = layout.createFlex(1);
+	boxSizer->Add(behaviour, 0, wxALL, layout.border);
+	behaviour->Add(new wxCheckBox(box, XRCID("ID_MINIMIZE_TRAY"), _("&Minimize to tray")));
+	behaviour->Add(new wxCheckBox(box, XRCID("ID_PREVENT_IDLESLEEP"), _("P&revent system from entering idle sleep during transfers and other operations")));
+	behaviour->AddSpacer(0);
+	behaviour->Add(new wxStaticText(box, -1, _("On startup of FileZilla:")));
+	behaviour->Add(new wxRadioButton(box, XRCID("ID_INTERFACE_STARTUP_NORMAL"), _("S&tart normally"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP));
+	behaviour->Add(new wxRadioButton(box, XRCID("ID_INTERFACE_STARTUP_SITEMANAGER"), _("S&how the Site Manager on startup")));
+	behaviour->Add(new wxRadioButton(box, XRCID("ID_INTERFACE_STARTUP_RESTORE"), _("Restore ta&bs and reconnect")));
+	behaviour->AddSpacer(0);
+	behaviour->Add(new wxStaticText(box, -1, _("When st&arting a new connection while already connected:")));
+	choice = new wxChoice(box, XRCID("ID_NEWCONN_ACTION"));
+	choice->Append(_("Ask for action"));
+	choice->Append(_("Connect in new tab"));
+	choice->Append(_("Connect in current tab"));
+	behaviour->Add(choice);
+
+	boxSizer = new wxStaticBoxSizer(wxVERTICAL, this, _("Transfer Queue"));
+	outer->Add(boxSizer, layout.grow);
+	box = boxSizer->GetStaticBox();
+	boxSizer->Add(new wxCheckBox(box, XRCID("ID_SPEED_DISPLAY"), _("&Display momentary transfer speed instead of average speed")), 0, wxALL, layout.border);
+
+	SetSizer(outer);
+
+	return true;
 }

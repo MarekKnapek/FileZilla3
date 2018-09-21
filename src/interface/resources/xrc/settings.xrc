@@ -1,4 +1,5 @@
-<resource version="2.3.0.1" xmlns="http://www.wxwindows.org/wxxrc">
+<?xml version="1.0"?>
+<resource xmlns="http://www.wxwindows.org/wxxrc" version="2.3.0.1">
   <object class="wxDialog" name="ID_SETTINGS">
     <title>Settings</title>
     <centered>1</centered>
@@ -241,7 +242,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="">
+                <object class="wxStaticText">
                   <label>A proper server does not require this. Contact the server administrator if you need this.</label>
                 </object>
                 <flag>wxALIGN_TOP</flag>
@@ -619,13 +620,13 @@
             <object class="wxFlexGridSizer">
               <cols>1</cols>
               <object class="sizeritem">
-                <object class="wxStaticText" name="">
+                <object class="wxStaticText">
                   <label>To support public key authentication, FileZilla needs to know the private keys to use.</label>
                 </object>
               </object>
               <object class="spacer"/>
               <object class="sizeritem">
-                <object class="wxStaticText" name="">
+                <object class="wxStaticText">
                   <label>Private &amp;keys:</label>
                 </object>
               </object>
@@ -1262,160 +1263,6 @@
       </object>
     </object>
   </object>
-  <object class="wxPanel" name="ID_SETTINGS_INTERFACE">
-    <object class="wxBoxSizer">
-      <orient>wxVERTICAL</orient>
-      <object class="sizeritem">
-        <object class="wxStaticBoxSizer">
-          <label>Layout</label>
-          <orient>wxVERTICAL</orient>
-          <object class="sizeritem">
-            <object class="wxFlexGridSizer">
-              <object class="sizeritem">
-                <object class="wxFlexGridSizer">
-                  <object class="sizeritem">
-                    <object class="wxStaticText">
-                      <label>&amp;Layout of file and directory panes:</label>
-                    </object>
-                    <flag>wxALIGN_CENTRE_VERTICAL</flag>
-                  </object>
-                  <object class="sizeritem">
-                    <object class="wxChoice" name="ID_FILEPANELAYOUT">
-                      <content>
-                        <item>Classic</item>
-                        <item>Explorer</item>
-                        <item>Widescreen</item>
-                        <item>Blackboard</item>
-                      </content>
-                    </object>
-                    <flag>wxALIGN_CENTRE_VERTICAL</flag>
-                  </object>
-                  <cols>2</cols>
-                  <hgap>5</hgap>
-                </object>
-              </object>
-              <object class="sizeritem">
-                <object class="wxCheckBox" name="ID_FILEPANESWAP">
-                  <label>&amp;Swap local and remote panes</label>
-                </object>
-              </object>
-              <cols>1</cols>
-              <vgap>5</vgap>
-            </object>
-            <flag>wxBOTTOM|wxLEFT|wxRIGHT</flag>
-            <border>4</border>
-          </object>
-        </object>
-        <flag>wxGROW</flag>
-      </object>
-      <object class="sizeritem">
-        <object class="wxStaticBoxSizer">
-          <object class="sizeritem">
-            <object class="wxBoxSizer">
-              <orient>wxHORIZONTAL</orient>
-              <object class="sizeritem">
-                <object class="wxStaticText">
-                  <label>Positio&amp;n of the message log:</label>
-                </object>
-                <flag>wxRIGHT|wxALIGN_CENTRE_VERTICAL</flag>
-                <border>5</border>
-              </object>
-              <object class="sizeritem">
-                <object class="wxChoice" name="ID_MESSAGELOGPOS">
-                  <content>
-                    <item>Above the file lists</item>
-                    <item>Next to the transfer queue</item>
-                    <item>As tab in the transfer queue pane</item>
-                  </content>
-                </object>
-                <flag>wxALIGN_CENTRE_VERTICAL</flag>
-              </object>
-            </object>
-            <flag>wxBOTTOM|wxLEFT|wxRIGHT|wxGROW</flag>
-            <border>4</border>
-          </object>
-          <label>Message log position</label>
-          <orient>wxVERTICAL</orient>
-        </object>
-        <flag>wxGROW|wxTOP</flag>
-        <border>5</border>
-      </object>
-      <object class="sizeritem">
-        <object class="wxStaticBoxSizer">
-          <label>Behaviour</label>
-          <orient>wxVERTICAL</orient>
-          <object class="sizeritem">
-            <object class="wxFlexGridSizer">
-              <object class="sizeritem">
-                <object class="wxCheckBox" name="ID_DONT_SAVE_PASSWORDS">
-                  <label>D&amp;o not save passwords</label>
-                </object>
-              </object>
-              <object class="sizeritem">
-                <object class="wxCheckBox" name="ID_MINIMIZE_TRAY">
-                  <label>&amp;Minimize to tray</label>
-                </object>
-              </object>
-              <object class="sizeritem">
-                <object class="wxCheckBox" name="ID_PREVENT_IDLESLEEP">
-                  <label>P&amp;revent system from entering idle sleep during transfers and other operations</label>
-                </object>
-              </object>
-              <object class="sizeritem">
-                <object class="wxCheckBox" name="ID_INTERFACE_SITEMANAGER_ON_STARTUP">
-                  <label>S&amp;how the Site Manager on startup</label>
-                </object>
-                <flag>wxALL|wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL</flag>
-              </object>
-              <cols>1</cols>
-              <vgap>5</vgap>
-              <object class="spacer"/>
-              <object class="sizeritem">
-                <object class="wxStaticText">
-                  <label>When st&amp;arting a new connection while already connected:</label>
-                </object>
-              </object>
-              <object class="sizeritem">
-                <object class="wxChoice" name="ID_NEWCONN_ACTION">
-                  <content>
-                    <item>Ask for action</item>
-                    <item>Connect in new tab</item>
-                    <item>Connect in current tab</item>
-                  </content>
-                  <selection>0</selection>
-                </object>
-              </object>
-            </object>
-            <flag>wxBOTTOM|wxLEFT|wxRIGHT</flag>
-            <border>4</border>
-          </object>
-        </object>
-        <flag>wxGROW|wxTOP</flag>
-        <border>5</border>
-      </object>
-      <object class="sizeritem">
-        <object class="wxStaticBoxSizer">
-          <object class="sizeritem">
-            <object class="wxFlexGridSizer">
-              <cols>1</cols>
-              <vgap>5</vgap>
-              <object class="sizeritem">
-                <object class="wxCheckBox" name="ID_SPEED_DISPLAY">
-                  <label>&amp;Display momentary transfer speed instead of average speed</label>
-                </object>
-              </object>
-            </object>
-            <flag>wxBOTTOM|wxLEFT|wxRIGHT</flag>
-            <border>4</border>
-          </object>
-          <label>Transfer Queue</label>
-          <orient>wxVERTICAL</orient>
-        </object>
-        <flag>wxTOP|wxGROW</flag>
-        <border>5</border>
-      </object>
-    </object>
-  </object>
   <object class="wxPanel" name="ID_SETTINGS_THEMES">
     <object class="wxBoxSizer">
       <orient>wxVERTICAL</orient>
@@ -1433,7 +1280,7 @@
                 <flag>wxALIGN_CENTRE_VERTICAL</flag>
               </object>
               <object class="sizeritem">
-                <object class="wxChoice" name="ID_THEME" />
+                <object class="wxChoice" name="ID_THEME"/>
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText">
@@ -1447,7 +1294,7 @@
                 <flag>wxGROW</flag>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="">
+                <object class="wxStaticText">
                   <label>Email:</label>
                 </object>
               </object>
@@ -1456,6 +1303,17 @@
                   <label>&lt;Email&gt;</label>
                 </object>
                 <flag>wxGROW</flag>
+              </object>
+              <object class="sizeritem">
+                <object class="wxStaticText" name="ID_SCALE_LABEL">
+                  <label>Scale factor:</label>
+                </object>
+                <flag>wxALIGN_CENTRE_VERTICAL</flag>
+              </object>
+              <object class="sizeritem">
+                <object class="wxStaticText" name="ID_SCALE">
+                  <label>&lt;Scale&gt;</label>
+                </object>
               </object>
               <vgap>5</vgap>
               <hgap>5</hgap>
@@ -1468,10 +1326,10 @@
       </object>
       <object class="sizeritem">
         <object class="wxStaticBoxSizer">
-          <label>Available sizes</label>
+          <label>Preview</label>
           <orient>wxVERTICAL</orient>
           <object class="sizeritem">
-            <object class="wxNotebook" name="ID_PREVIEW"/>
+            <object class="wxScrolledWindow" subclass="CIconPreview" name="ID_PREVIEW"/>
             <option>1</option>
             <flag>wxALL|wxGROW</flag>
             <border>5</border>
@@ -1737,25 +1595,25 @@
                 </object>
                 <flag>wxALIGN_CENTRE_VERTICAL</flag>
               </object>
-                <object class="sizeritem">
-                  <object class="wxStaticText">
-                    <label>_Name sorting mode:</label>
-                  </object>
-                  <flag>wxALIGN_CENTRE_VERTICAL</flag>
+              <object class="sizeritem">
+                <object class="wxStaticText">
+                  <label>_Name sorting mode:</label>
                 </object>
-                  <object class="sizeritem">
-                    <object class="wxChoice" name="ID_NAMESORTMODE">
-                      <selection>0</selection>
-                      <content>
-                        <item platform="win">Case insensitive (default)</item>
-                        <item platform="mac|unix">Case insensitive</item>
-                        <item platform="win">Case sensitive</item>
-                        <item platform="mac|unix">Case sensitive (default)</item>
-                        <item>Natural sort</item>
-                      </content>
-                    </object>
-                    <flag>wxALIGN_CENTRE_VERTICAL</flag>
+                <flag>wxALIGN_CENTRE_VERTICAL</flag>
+              </object>
+              <object class="sizeritem">
+                <object class="wxChoice" name="ID_NAMESORTMODE">
+                  <selection>0</selection>
+                  <content>
+                    <item platform="win">Case insensitive (default)</item>
+                    <item platform="mac|unix">Case insensitive</item>
+                    <item platform="win">Case sensitive</item>
+                    <item platform="mac|unix">Case sensitive (default)</item>
+                    <item>Natural sort</item>
+                  </content>
                 </object>
+                <flag>wxALIGN_CENTRE_VERTICAL</flag>
+              </object>
               <vgap>5</vgap>
               <hgap>5</hgap>
             </object>
@@ -2010,7 +1868,7 @@
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText">
-                  <label>Example: png &quot;c:\program files\viewer\viewer.exe&quot; -open</label>
+                  <label>Example: png "c:\program files\viewer\viewer.exe" -open</label>
                 </object>
               </object>
               <cols>1</cols>
@@ -2185,7 +2043,7 @@
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText">
-                  <label>If the size of the logfile reaches the limit, it gets renamed by adding &quot;.1&quot; to the end of the filename (possibly overwriting older logfiles) and a new file gets created.</label>
+                  <label>If the size of the logfile reaches the limit, it gets renamed by adding ".1" to the end of the filename (possibly overwriting older logfiles) and a new file gets created.</label>
                 </object>
                 <flag>wxLEFT</flag>
                 <border>18</border>
@@ -2262,7 +2120,7 @@
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText">
-                  <label>If reporting bugs, please provide logs with &quot;Verbose&quot; logging level.</label>
+                  <label>If reporting bugs, please provide logs with "Verbose" logging level.</label>
                 </object>
               </object>
               <object class="spacer">

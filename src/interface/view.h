@@ -1,8 +1,8 @@
-#ifndef __VIEW_H__
-#define __VIEW_H__
+#ifndef FILEZILLA_INTERFACE_VIEW_HEADER
+#define FILEZILLA_INTERFACE_VIEW_HEADER
 
 class CViewHeader;
-class CView : public wxNavigationEnabled<wxWindow>
+class CView final : public wxNavigationEnabled<wxWindow>
 {
 public:
 	CView(wxWindow* pParent);
@@ -15,6 +15,9 @@ public:
 	wxStatusBar* GetStatusBar() { return m_pStatusBar; }
 
 	void SetFooter(wxWindow* footer);
+	void SetSearchPanel(wxWindow* panel);
+
+	void ShowSearchPanel();
 
 protected:
 	void Arrange(wxWindow* child, wxRect& clientRect, bool top);
@@ -26,9 +29,10 @@ protected:
 	wxStatusBar* m_pStatusBar{};
 
 	wxWindow* m_pFooter{};
+	wxWindow* m_pSearchPanel{};
 
 	DECLARE_EVENT_TABLE()
 	void OnSize(wxSizeEvent&);
 };
 
-#endif //__VIEW_H__
+#endif

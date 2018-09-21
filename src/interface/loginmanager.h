@@ -1,5 +1,9 @@
-#ifndef __LOGINMANAGER_H__
-#define __LOGINMANAGER_H__
+#ifndef FILEZILLA_INTERFACE_LOGINMANAGER_HEADER
+#define FILEZILLA_INTERFACE_LOGINMANAGER_HEADER
+
+#include "serverdata.h"
+
+#include <list>
 
 // The purpose of this class is to manage some aspects of the login
 // behaviour. These are:
@@ -11,30 +15,37 @@ class CLoginManager
 public:
 	static CLoginManager& Get() { return m_theLoginManager; }
 
-	bool GetPassword(CServer& server, bool silent, wxString const& name = wxString(), wxString const& challenge = wxString(), bool canRemember = true);
+	bool GetPassword(ServerWithCredentials& server, bool silent, std::wstring const& name = std::wstring());
+	bool GetPassword(ServerWithCredentials& server, bool silent, std::wstring const& name, std::wstring const& challenge, bool canRemember);
 
-	void CachedPasswordFailed(const CServer& server, wxString const& challenge = wxString());
+	void CachedPasswordFailed(CServer const& server, std::wstring const& challenge = std::wstring());
 
-	void RememberPassword(CServer & server, wxString const& challenge = wxString());
+	void RememberPassword(ServerWithCredentials & server, std::wstring const& challenge = std::wstring());
+
+	bool AskDecryptor(public_key const& pub, bool allowForgotten, bool allowCancel);
+	private_key GetDecryptor(public_key const& pub);
 
 protected:
-	bool DisplayDialog(CServer& server, wxString const& name, wxString challenge, bool canRemember);
+	bool DisplayDialogForEncrypted(ServerWithCredentials& server, std::wstring const& name);
+	bool DisplayDialog(ServerWithCredentials& server, std::wstring const& name, std::wstring const& challenge, bool canRemember);
 
 	static CLoginManager m_theLoginManager;
 
 	// Session password cache for Ask-type servers
 	struct t_passwordcache
 	{
-		wxString host;
+		std::wstring host;
 		unsigned int port;
-		wxString user;
-		wxString password;
-		wxString challenge;
+		std::wstring user;
+		std::wstring password;
+		std::wstring challenge;
 	};
-	
-	std::list<t_passwordcache>::iterator FindItem(CServer const& server, wxString const& challenge);
-	
+
+	std::list<t_passwordcache>::iterator FindItem(CServer const& server, std::wstring const& challenge);
+
 	std::list<t_passwordcache> m_passwordCache;
+
+	std::map<public_key, private_key> decryptors_;
 };
 
-#endif //__LOGINMANAGER_H__
+#endif

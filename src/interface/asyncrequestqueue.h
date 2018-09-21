@@ -1,13 +1,16 @@
-#ifndef __ASYNCREQUESTQUEUE_H__
-#define __ASYNCREQUESTQUEUE_H__
+#ifndef FILEZILLA_INTERFACE_ASYNCREQUESTQUEUE_HEADER
+#define FILEZILLA_INTERFACE_ASYNCREQUESTQUEUE_HEADER
 
 #include <wx/timer.h>
 
+#include <memory>
+
+class CertStore;
 class CMainFrame;
 class CQueueView;
 class CVerifyCertDialog;
 
-class CAsyncRequestQueue : public wxEvtHandler
+class CAsyncRequestQueue final : public wxEvtHandler
 {
 public:
 	CAsyncRequestQueue(CMainFrame *pMainFrame);
@@ -27,9 +30,10 @@ protected:
 	// Request attention if needed
 	bool CheckWindowState();
 
-	CMainFrame *m_pMainFrame;
-	CQueueView *m_pQueueView;
-	CVerifyCertDialog *m_pVerifyCertDlg;
+	CMainFrame *m_pMainFrame{};
+	CQueueView *m_pQueueView{};
+	std::unique_ptr<CertStore> certStore_;
+	std::unique_ptr<CVerifyCertDialog> verifyCertDlg_;
 
 	bool ProcessNextRequest();
 	bool ProcessDefaults(CFileZillaEngine *pEngine, std::unique_ptr<CAsyncRequestNotification> & pNotification);
@@ -54,9 +58,9 @@ protected:
 	void OnTimer(wxTimerEvent& event);
 
 	// Reentrancy guard
-	bool m_inside_request;
+	bool m_inside_request{};
 
 	wxTimer m_timer;
 };
 
-#endif //__ASYNCREQUESTQUEUE_H__
+#endif

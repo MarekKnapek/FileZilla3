@@ -1,10 +1,16 @@
 #include <filezilla.h>
 #include "local_path.h"
+
+#include <libfilezilla/format.hpp>
+
 #ifndef FZ_WINDOWS
 #include <errno.h>
+#include <sys/stat.h>
 #endif
 
 #include <deque>
+
+#include <assert.h>
 
 #ifdef FZ_WINDOWS
 wchar_t const CLocalPath::path_separator = '\\';
@@ -12,12 +18,12 @@ wchar_t const CLocalPath::path_separator = '\\';
 wchar_t const CLocalPath::path_separator = '/';
 #endif
 
-CLocalPath::CLocalPath(const wxString& path, wxString* file /*=0*/)
+CLocalPath::CLocalPath(std::wstring const& path, std::wstring* file)
 {
-	SetPath(path.ToStdWstring(), file);
+	SetPath(path, file);
 }
 
-bool CLocalPath::SetPath(std::wstring const& path, wxString* file)
+bool CLocalPath::SetPath(std::wstring const& path, std::wstring* file)
 {
 	// This function ensures that the path is in canonical form on success.
 	if (path.empty()) {
@@ -26,10 +32,11 @@ bool CLocalPath::SetPath(std::wstring const& path, wxString* file)
 	}
 
 #ifdef FZ_WINDOWS
-	if (path == _T("\\")) {
+	if (path == L"\\") {
 		m_path.get() = path;
-		if (file)
+		if (file) {
 			file->clear();
+		}
 		return true;
 	}
 #endif
@@ -63,12 +70,12 @@ bool CLocalPath::SetPath(std::wstring const& path, wxString* file)
 					return false;
 				}
 				in++;
-				if (((*in >= 'a' && *in <= 'z') || (*in >= 'A' || *in <= 'Z')) && *(in+1) == ':') {
+				if (((*in >= 'a' && *in <= 'z') || (*in >= 'A' && *in <= 'Z')) && *(in+1) == ':') {
 					// It's \\?\c:\foo\bar
 					goto parse_regular;
 				}
 				wchar_t const* in_end = in + path.size();
-				if (in_end - in < 5 || wxStrnicmp(in, _T("UNC\\"), 4)) {
+				if (in_end - in < 5 || fz::stricmp(std::wstring(in, in_end), L"UNC\\")) {
 					path_out.clear();
 					return false;
 				}
@@ -97,7 +104,7 @@ bool CLocalPath::SetPath(std::wstring const& path, wxString* file)
 
 			segments.push_back(out);
 		}
-		else if ((*in >= 'a' && *in <= 'z') || (*in >= 'A' || *in <= 'Z')) {
+		else if ((*in >= 'a' && *in <= 'z') || (*in >= 'A' && *in <= 'Z')) {
 parse_regular:
 			// Regular path
 			*out++ = *in++;
@@ -201,11 +208,12 @@ parse_regular:
 		}
 		else if (last == segment) {
 			if (file) {
-				*file = wxString(segments.back(), out);
+				*file = std::wstring(segments.back(), out);
 				out = segments.back();
 			}
-			else
+			else {
 				*out++ = path_separator;
+			}
 		}
 
 		path_out.resize(out - start);
@@ -226,19 +234,22 @@ void CLocalPath::clear()
 
 bool CLocalPath::IsWriteable() const
 {
-	if (m_path->empty())
+	if (m_path->empty()) {
 		return false;
+	}
 
 #ifdef FZ_WINDOWS
-	if (m_path == _T("\\"))
+	if (m_path == L"\\") {
 		// List of drives not writeable
 		return false;
+	}
 
-	if (m_path->substr(0, 2) == _T("\\\\")) {
+	if (m_path->substr(0, 2) == L"\\\\") {
 		auto pos = m_path->find('\\', 2);
-		if (pos == std::wstring::npos || pos + 3 >= m_path->size())
+		if (pos == std::wstring::npos || pos + 3 >= m_path->size()) {
 			// List of shares on a computer not writeable
 			return false;
+		}
 	}
 #endif
 
@@ -267,13 +278,15 @@ bool CLocalPath::HasParent() const
 bool CLocalPath::HasLogicalParent() const
 {
 #ifdef FZ_WINDOWS
-	if (m_path->size() == 3 && (*m_path)[0] != '\\') // Drive root
+	if (m_path->size() == 3 && (*m_path)[0] != '\\') {
+		// Drive root
 		return true;
+	}
 #endif
 	return HasParent();
 }
 
-CLocalPath CLocalPath::GetParent(wxString* last_segment) const
+CLocalPath CLocalPath::GetParent(std::wstring* last_segment) const
 {
 	CLocalPath parent;
 
@@ -283,7 +296,7 @@ CLocalPath CLocalPath::GetParent(wxString* last_segment) const
 		if (last_segment) {
 			last_segment->clear();
 		}
-		return CLocalPath(_T("\\"));
+		return CLocalPath(L"\\");
 	}
 
 	// C:\f\ has parent
@@ -306,14 +319,14 @@ CLocalPath CLocalPath::GetParent(wxString* last_segment) const
 	return CLocalPath();
 }
 
-bool CLocalPath::MakeParent(wxString* last_segment /*=0*/)
+bool CLocalPath::MakeParent(std::wstring* last_segment)
 {
 	std::wstring& path = m_path.get();
 
 #ifdef FZ_WINDOWS
 	if (path.size() == 3 && path[0] != '\\') {
 		// Drive root
-		path = _T("\\");
+		path = L"\\";
 		return true;
 	}
 
@@ -338,14 +351,14 @@ bool CLocalPath::MakeParent(wxString* last_segment /*=0*/)
 	return false;
 }
 
-void CLocalPath::AddSegment(const wxString& segment)
+void CLocalPath::AddSegment(std::wstring const& segment)
 {
 	std::wstring& path = m_path.get();
 
-	wxASSERT(!path.empty());
-	wxASSERT(segment.find(_T("/")) == std::wstring::npos);
+	assert(!path.empty());
+	assert(segment.find(L"/") == std::wstring::npos);
 #ifdef FZ_WINDOWS
-	wxASSERT(segment.find(_T("\\")) == std::wstring::npos);
+	assert(segment.find(L"\\") == std::wstring::npos);
 #endif
 
 	if (!segment.empty()) {
@@ -354,62 +367,65 @@ void CLocalPath::AddSegment(const wxString& segment)
 	}
 }
 
-bool CLocalPath::ChangePath(const wxString& new_path)
+bool CLocalPath::ChangePath(std::wstring const& new_path)
 {
 	if (new_path.empty()) {
 		return false;
 	}
 
 #ifdef FZ_WINDOWS
-	if (new_path == _T("\\") || new_path == _T("/")) {
-		m_path.get() = _T("\\");
+	if (new_path == L"\\" || new_path == L"/") {
+		m_path.get() = L"\\";
 		return true;
 	}
 
 	if (new_path.size() >= 2 && new_path[0] == '\\' && new_path[1] == '\\') {
 		// Absolute UNC
-		return SetPath(new_path.ToStdWstring());
+		return SetPath(new_path);
 	}
 	if (new_path.size() >= 2 && new_path[0] && new_path[1] == ':') {
 		// Absolute new_path
-		return SetPath(new_path.ToStdWstring());
+		return SetPath(new_path);
 	}
 
 	// Relative new_path
-	if (m_path->empty())
+	if (m_path->empty()) {
 		return false;
+	}
 
 	if (new_path.size() >= 2 && (new_path[0] == '\\' || new_path[0] == '/') && m_path->size() > 2 && (*m_path)[1] == ':') {
 		// Relative to drive root
-		return SetPath(m_path->substr(0, 2) + new_path.ToStdWstring());
+		return SetPath(m_path->substr(0, 2) + new_path);
 	}
 	else {
 		// Relative to current directory
-		return SetPath(*m_path + new_path.ToStdWstring());
+		return SetPath(*m_path + new_path);
 	}
 #else
 	if (!new_path.empty() && new_path[0] == path_separator) {
 		// Absolute new_path
-		return SetPath(new_path.ToStdWstring());
+		return SetPath(new_path);
 	}
 	else {
 		// Relative new_path
-		if (m_path->empty())
+		if (m_path->empty()) {
 			return false;
+		}
 
-		return SetPath(*m_path + new_path.ToStdWstring());
+		return SetPath(*m_path + new_path);
 	}
 #endif
 }
 
-bool CLocalPath::Exists(wxString *error /*=0*/) const
+bool CLocalPath::Exists(std::wstring *error) const
 {
-	wxASSERT(!m_path->empty());
-	if (m_path->empty())
+	assert(!m_path->empty());
+	if (m_path->empty()) {
 		return false;
+	}
 
 #ifdef FZ_WINDOWS
-	if (m_path == _T("\\")) {
+	if (m_path == L"\\") {
 		// List of drives always exists
 		return true;
 	}
@@ -438,56 +454,64 @@ bool CLocalPath::Exists(wxString *error /*=0*/) const
 	}
 	DWORD ret = ::GetFileAttributes(path.c_str());
 	if (ret == INVALID_FILE_ATTRIBUTES) {
-		if (!error)
+		if (!error) {
 			return false;
+		}
 
-		error->Printf(_("'%s' does not exist or cannot be accessed."), path);
+		*error = fz::sprintf(_("'%s' does not exist or cannot be accessed."), path);
 
-		if ((*m_path)[0] == '\\')
+		if ((*m_path)[0] == '\\') {
 			return false;
+		}
 
 		// Check for removable drive, display a more specific error message in that case
-		if (::GetLastError() != ERROR_NOT_READY)
+		if (::GetLastError() != ERROR_NOT_READY) {
 			return false;
+		}
 		int type = GetDriveType(m_path->substr(0, 3).c_str());
-		if (type == DRIVE_REMOVABLE || type == DRIVE_CDROM)
-			error->Printf(_("Cannot access '%s', no media inserted or drive not ready."), path);
+		if (type == DRIVE_REMOVABLE || type == DRIVE_CDROM) {
+			*error = fz::sprintf(_("Cannot access '%s', no media inserted or drive not ready."), path);
+		}
 		return false;
 	}
 	else if (!(ret & FILE_ATTRIBUTE_DIRECTORY)) {
-		if (error)
-			error->Printf(_("'%s' is not a directory."), path);
+		if (error) {
+			*error = fz::sprintf(_("'%s' is not a directory."), path);
+		}
 		return false;
 	}
 
 	return true;
 #else
-	wxString path = *m_path;
-	if (path.size() > 1)
-		path.RemoveLast();
-
-	const wxCharBuffer s = path.fn_str();
+	std::string path = fz::to_string(*m_path);
+	if (path.size() > 1) {
+		path.pop_back();
+	}
 
 	struct stat buf;
-	int result = stat(s, &buf);
+	int result = stat(path.c_str(), &buf);
 
 	if (!result) {
-		if (S_ISDIR(buf.st_mode))
+		if (S_ISDIR(buf.st_mode)) {
 			return true;
+		}
 
-		if (error)
-			error->Printf(_("'%s' is not a directory."), path);
+		if (error) {
+			*error = fz::sprintf(_("'%s' is not a directory."), *m_path);
+		}
 
 		return false;
 	}
 	else if (result == ENOTDIR) {
-		if (error)
-			error->Printf(_("'%s' is not a directory."), path);
+		if (error) {
+			*error = fz::sprintf(_("'%s' is not a directory."), *m_path);
+		}
 		return false;
 	}
 	else {
-		if (error)
-			error->Printf(_("'%s' does not exist or cannot be accessed."), path);
+		if (error) {
+			*error = fz::sprintf(_("'%s' does not exist or cannot be accessed."), *m_path);
+		}
 		return false;
 	}
 #endif
@@ -526,16 +550,18 @@ bool CLocalPath::IsParentOf(const CLocalPath &path) const
 		return false;
 	}
 
-	if (path.m_path->size() < m_path->size()) {
+	if (path.m_path->size() <= m_path->size()) {
 		return false;
 	}
 
 #ifdef FZ_WINDOWS
-	if (fz::stricmp(*m_path, path.m_path->substr(0, m_path->size())))
+	if (fz::stricmp(*m_path, path.m_path->substr(0, m_path->size()))) {
 		return false;
+	}
 #else
-	if (*m_path != path.m_path->substr(0, m_path->size()))
+	if (*m_path != path.m_path->substr(0, m_path->size())) {
 		return false;
+	}
 #endif
 
 	return true;
@@ -543,26 +569,12 @@ bool CLocalPath::IsParentOf(const CLocalPath &path) const
 
 bool CLocalPath::IsSubdirOf(const CLocalPath &path) const
 {
-	if (empty() || path.empty())
-		return false;
-
-	if (path.m_path->size() > m_path->size())
-		return false;
-
-#ifdef FZ_WINDOWS
-	if (fz::stricmp(*path.m_path, m_path->substr(0, path.m_path->size())))
-		return false;
-#else
-	if (*path.m_path != m_path->substr(0, path.m_path->size()))
-		return false;
-#endif
-
-	return true;
+	return path.IsParentOf(*this);
 }
 
-wxString CLocalPath::GetLastSegment() const
+std::wstring CLocalPath::GetLastSegment() const
 {
-	wxASSERT(HasParent());
+	assert(HasParent());
 
 #ifdef FZ_WINDOWS
 	// C:\f\ has parent
@@ -575,10 +587,52 @@ wxString CLocalPath::GetLastSegment() const
 #endif
 	for (int i = (int)m_path->size() - 2; i >= min; i--) {
 		if ((*m_path)[i] == path_separator) {
-			wxString last = m_path->substr(i + 1, m_path->size() - i - 2);
-			return last;
+			return m_path->substr(i + 1, m_path->size() - i - 2);
 		}
 	}
 
-	return wxString();
+	return std::wstring();
+}
+
+bool CLocalPath::Create(CLocalPath *last_successful)
+{
+	CLocalPath local_path(*this);
+
+	// Only go back as far as needed.
+	std::vector<std::wstring> segments;
+	while (!local_path.Exists() && local_path.HasParent()) {
+		std::wstring segment;
+		local_path.MakeParent(&segment);
+		segments.emplace_back(std::move(segment));
+	}
+
+	bool ret = true;
+	for (auto iter = segments.rbegin(); iter != segments.rend(); ++iter) {
+		local_path.AddSegment(*iter);
+
+	#ifdef FZ_WINDOWS
+		BOOL res = CreateDirectory(local_path.GetPath().c_str(), nullptr);
+		if (!res && GetLastError() != ERROR_ALREADY_EXISTS) {
+			ret = false;
+			break;
+		}
+	#else
+		fz::native_string s = fz::to_native(local_path.GetPath());
+		if (s.empty()) {
+			ret = false;
+			break;
+		}
+
+		int res = mkdir(s.c_str(), 0777);
+		if (res && errno != EEXIST) {
+			ret = false;
+			break;
+		}
+	#endif
+		if (last_successful) {
+			*last_successful = local_path;
+		}
+	}
+
+	return ret;
 }

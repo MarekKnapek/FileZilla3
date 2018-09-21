@@ -1,13 +1,13 @@
-#ifndef __OPTIONSPAGE_FILELISTS_H__
-#define __OPTIONSPAGE_FILELISTS_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_FILELISTS_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_FILELISTS_HEADER
 
-class COptionsPageFilelists : public COptionsPage
+class COptionsPageFilelists final : public COptionsPage
 {
 public:
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_FILELISTS"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
-	virtual bool Validate();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_FILELISTS"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
+	virtual bool Validate() override;
 };
 
-#endif //__OPTIONSPAGE_FILELISTS_H__
+#endif

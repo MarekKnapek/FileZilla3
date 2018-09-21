@@ -1,18 +1,17 @@
 #ifndef FZ_RTT_HEADER
 #define FZ_RTT_HEADER
 
-#include "socket.h"
+#include <libfilezilla/mutex.hpp>
+#include <libfilezilla/time.hpp>
 
 class CLatencyMeasurement final
 {
 public:
-	CLatencyMeasurement();
-
 	// Returns false if measurement cannot be started due to
 	// a measurement already running
 	bool Start();
 
-	// Returns fals if there was no measurement running
+	// Returns false if there was no measurement running
 	bool Stop();
 
 	// In ms, returns -1 if no data is available.

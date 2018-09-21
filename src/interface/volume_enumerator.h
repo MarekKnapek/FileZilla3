@@ -45,7 +45,7 @@ public:
 	static std::list<std::wstring> GetDrives();
 
 	static long GetDrivesToHide();
-	static bool IsHidden(wxChar const* drive, long noDrives);
+	static bool IsHidden(wchar_t const* drive, long noDrives);
 
 protected:
 	bool GetDriveLabels();
@@ -58,7 +58,7 @@ protected:
 
 	bool m_failure{};
 	bool m_stop{};
-	
+
 	std::list<t_VolumeInfo> m_volumeInfo;
 
 	fz::mutex sync_{false};

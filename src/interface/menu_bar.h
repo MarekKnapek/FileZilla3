@@ -1,11 +1,11 @@
-#ifndef __MENU_BAR_H__
-#define __MENU_BAR_H__
+#ifndef FILEZILLA_INTERFACE_MENU_BAR_HEADER
+#define FILEZILLA_INTERFACE_MENU_BAR_HEADER
 
 #include <option_change_event_handler.h>
 #include "state.h"
 
 class CMainFrame;
-class CMenuBar : public wxMenuBar, public CGlobalStateEventHandler, public COptionChangeEventHandler
+class CMenuBar final : public wxMenuBar, public CGlobalStateEventHandler, public COptionChangeEventHandler
 {
 public:
 	CMenuBar();
@@ -18,7 +18,7 @@ public:
 
 	void UpdateBookmarkMenu();
 
-	std::list<int> m_bookmark_menu_ids;
+	std::vector<int> m_bookmark_menu_ids;
 	std::map<int, wxString> m_bookmark_menu_id_map_global;
 	std::map<int, wxString> m_bookmark_menu_id_map_site;
 
@@ -39,4 +39,4 @@ protected:
 	std::map<wxMenu*, std::map<int, wxMenuItem*> > m_hidden_items;
 };
 
-#endif //__MENU_BAR_H__
+#endif

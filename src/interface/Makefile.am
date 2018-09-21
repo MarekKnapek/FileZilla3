@@ -30,6 +30,7 @@ filezilla_SOURCES = aboutdialog.cpp \
 		dragdropmanager.cpp \
 		drop_target_ex.cpp \
 		edithandler.cpp \
+		encoding_converter.cpp \
 		export.cpp \
 		fileexistsdlg.cpp \
 		filelistctrl.cpp \
@@ -47,6 +48,7 @@ filezilla_SOURCES = aboutdialog.cpp \
 		led.cpp \
 		listctrlex.cpp \
 		listingcomparison.cpp \
+		list_search_panel.cpp \
 		local_recursive_operation.cpp \
 		locale_initializer.cpp \
 		LocalListView.cpp \
@@ -55,8 +57,10 @@ filezilla_SOURCES = aboutdialog.cpp \
 		Mainfrm.cpp \
 		manual_transfer.cpp \
 		menu_bar.cpp \
+		msgbox.cpp \
 		netconfwizard.cpp \
 		Options.cpp \
+		password_crypto.cpp \
 		power_management.cpp \
 		queue.cpp \
 		queue_storage.cpp \
@@ -71,6 +75,7 @@ filezilla_SOURCES = aboutdialog.cpp \
 		RemoteListView.cpp \
 		RemoteTreeView.cpp \
 		search.cpp \
+		serverdata.cpp \
 		settings/optionspage.cpp \
 		settings/optionspage_connection.cpp \
 		settings/optionspage_connection_active.cpp \
@@ -88,6 +93,7 @@ filezilla_SOURCES = aboutdialog.cpp \
 		settings/optionspage_interface.cpp \
 		settings/optionspage_language.cpp \
 		settings/optionspage_logging.cpp \
+		settings/optionspage_passwords.cpp \
 		settings/optionspage_proxy.cpp \
 		settings/optionspage_sizeformatting.cpp \
 		settings/optionspage_themes.cpp \
@@ -97,6 +103,7 @@ filezilla_SOURCES = aboutdialog.cpp \
 		sftp_crypt_info_dlg.cpp \
 		sitemanager.cpp \
 		sitemanager_dialog.cpp \
+		sitemanager_site.cpp \
 		sizeformatting.cpp \
 		speedlimits_dialog.cpp \
 		splitter.cpp \
@@ -122,7 +129,6 @@ filezilla_SOURCES = aboutdialog.cpp \
 		wrapengine.cpp \
 		wxfilesystem_blob_handler.cpp \
 		xh_text_ex.cpp \
-		xh_toolb_ex.cpp \
 		xmlfunctions.cpp \
 		xrc_helper.cpp
 
@@ -151,6 +157,7 @@ noinst_HEADERS = aboutdialog.h \
 		 dragdropmanager.h \
 		 drop_target_ex.h \
 		 edithandler.h \
+		 encoding_converter.h \
 		 export.h \
 		 fileexistsdlg.h \
 		 filelistctrl.h \
@@ -169,6 +176,7 @@ noinst_HEADERS = aboutdialog.h \
 		 led.h \
 		 listctrlex.h \
 		 listingcomparison.h \
+		 list_search_panel.h \
 		 local_recursive_operation.h \
 		 locale_initializer.h \
 		 LocalListView.h \
@@ -177,8 +185,10 @@ noinst_HEADERS = aboutdialog.h \
 		 Mainfrm.h \
 		 manual_transfer.h \
 		 menu_bar.h \
+		 msgbox.h \
 		 netconfwizard.h \
 		 Options.h \
+		 password_crypto.h \
 		 power_management.h \
 		 prefix.h \
 		 queue.h \
@@ -194,6 +204,7 @@ noinst_HEADERS = aboutdialog.h \
 		 RemoteListView.h \
 		 RemoteTreeView.h \
 		 search.h \
+		 serverdata.h \
 		 settings/optionspage.h \
 		 settings/optionspage_connection.h \
 		 settings/optionspage_connection_active.h \
@@ -211,6 +222,7 @@ noinst_HEADERS = aboutdialog.h \
 		 settings/optionspage_interface.h \
 		 settings/optionspage_language.h \
 		 settings/optionspage_logging.h \
+		 settings/optionspage_passwords.h \
 		 settings/optionspage_proxy.h \
 		 settings/optionspage_sizeformatting.h \
 		 settings/optionspage_themes.h \
@@ -220,6 +232,7 @@ noinst_HEADERS = aboutdialog.h \
 		 sftp_crypt_info_dlg.h \
 		 sitemanager.h \
 		 sitemanager_dialog.h \
+		 sitemanager_site.h \
 		 sizeformatting.h \
 		 speedlimits_dialog.h \
 		 splitter.h \
@@ -245,9 +258,18 @@ noinst_HEADERS = aboutdialog.h \
 		 wrapengine.h \
 		 wxfilesystem_blob_handler.h \
 		 xh_text_ex.h \
-		 xh_toolb_ex.h \
 		 xmlfunctions.h \
 		 xrc_helper.h
+
+if ENABLE_STORJ
+filezilla_SOURCES += \
+		overlay.cpp \
+		storj_key_interface.cpp
+
+noinst_HEADERS += \
+		 overlay.h \
+		 storj_key_interface.h
+endif
 
 if USE_RESOURCEFILE
 RESOURCEFILE = resources/filezilla.o
@@ -264,7 +286,7 @@ filezilla_CFLAGS = $(WX_CFLAGS_ONLY)
 
 filezilla_LDFLAGS = ../engine/libengine.a $(LIBFILEZILLA_LIBS)
 filezilla_LDFLAGS += $(PUGIXML_LIBS)
-filezilla_LDFLAGS += $(NETTLE_LIBS)
+filezilla_LDFLAGS += $(NETTLE_LIBS) $(HOGWEED_LIBS)
 filezilla_LDFLAGS += $(LIBGNUTLS_LIBS)
 
 if HAVE_DBUS
@@ -300,6 +322,14 @@ dist_noinst_DATA = interface.vcxproj
 
 if MACAPPBUNDLE
 noinst_DATA = $(top_builddir)/FileZilla.app/Contents/MacOS/filezilla$(EXEEXT)
+
+if USE_MAC_SANDBOX
+filezilla_SOURCES += osx_sandbox_userdirs.cpp
+noinst_HEADERS += osx_sandbox_userdirs.h
+endif
+
+filezilla_SOURCES += file_utils_osx.m power_management_osx.m
+
 endif
 
 $(top_builddir)/FileZilla.app/Contents/MacOS/filezilla$(EXEEXT): filezilla

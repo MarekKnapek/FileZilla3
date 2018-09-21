@@ -13,6 +13,24 @@
 
 #include <libfilezilla/local_filesys.hpp>
 
+#include <algorithm>
+
+bool CStateFilterManager::FilenameFiltered(std::wstring const& name, const wxString& path, bool dir, int64_t size, bool local, int attributes, fz::datetime const& date) const
+{
+	if (local) {
+		if (m_localFilter && FilenameFilteredByFilter(m_localFilter, name, path, dir, size, attributes, date)) {
+			return true;
+		}
+	}
+	else {
+		if (m_remoteFilter && FilenameFilteredByFilter(m_remoteFilter, name, path, dir, size, attributes, date)) {
+			return true;
+		}
+	}
+
+	return CFilterManager::FilenameFiltered(name, path, dir, size, local, attributes, date);
+}
+
 CContextManager CContextManager::m_the_context_manager;
 
 CContextManager::CContextManager()
@@ -39,15 +57,18 @@ CState* CContextManager::CreateState(CMainFrame &mainFrame)
 void CContextManager::DestroyState(CState* pState)
 {
 	for (unsigned int i = 0; i < m_contexts.size(); ++i) {
-		if (m_contexts[i] != pState)
+		if (m_contexts[i] != pState) {
 			continue;
+		}
 
 		m_contexts.erase(m_contexts.begin() + i);
-		if ((int)i < m_current_context)
-			m_current_context--;
+		if ((int)i < m_current_context) {
+			--m_current_context;
+		}
 		else if ((int)i == m_current_context) {
-			if (i >= m_contexts.size())
-				m_current_context--;
+			if (i >= m_contexts.size()) {
+				--m_current_context;
+			}
 			NotifyHandlers(GetCurrentContext(), STATECHANGE_CHANGEDCONTEXT, _T(""), 0);
 		}
 
@@ -60,12 +81,14 @@ void CContextManager::DestroyState(CState* pState)
 
 void CContextManager::SetCurrentContext(CState* pState)
 {
-	if (GetCurrentContext() == pState)
+	if (GetCurrentContext() == pState) {
 		return;
+	}
 
 	for (unsigned int i = 0; i < m_contexts.size(); ++i) {
-		if (m_contexts[i] != pState)
+		if (m_contexts[i] != pState) {
 			continue;
+		}
 
 		m_current_context = i;
 		NotifyHandlers(GetCurrentContext(), STATECHANGE_CHANGEDCONTEXT, _T(""), 0);
@@ -143,8 +166,9 @@ void CContextManager::NotifyHandlers(CState* pState, t_statechange_notifications
 
 	auto const& handlers = m_handlers[notification];
 	for (auto const& handler : handlers) {
-		if (handler.current_only && pState != GetCurrentContext())
+		if (handler.current_only && pState != GetCurrentContext()) {
 			continue;
+		}
 
 		handler.pHandler->OnStateChange(pState, notification, data, data2);
 	}
@@ -152,16 +176,18 @@ void CContextManager::NotifyHandlers(CState* pState, t_statechange_notifications
 
 CState* CContextManager::GetCurrentContext()
 {
-	if (m_current_context == -1)
+	if (m_current_context == -1) {
 		return 0;
+	}
 
 	return m_contexts[m_current_context];
 }
 
 void CContextManager::NotifyAllHandlers(t_statechange_notifications notification, wxString const& data, void const* data2)
 {
-	for (unsigned int i = 0; i < m_contexts.size(); i++)
-		m_contexts[i]->NotifyHandlers(notification, data, data2);
+	for (auto const& context : m_contexts) {
+		context->NotifyHandlers(notification, data, data2);
+	}
 }
 
 void CContextManager::NotifyGlobalHandlers(t_statechange_notifications notification, wxString const& data, void const* data2)
@@ -169,6 +195,18 @@ void CContextManager::NotifyGlobalHandlers(t_statechange_notifications notificat
 	auto const& handlers = m_handlers[notification];
 	for (auto const& handler : handlers) {
 		handler.pHandler->OnStateChange(0, notification, data, data2);
+	}
+}
+
+void CContextManager::ProcessDirectoryListing(CServer const& server, std::shared_ptr<CDirectoryListing> const& listing, CState const* exempt)
+{
+	for (auto state : m_contexts) {
+		if (state == exempt) {
+			continue;
+		}
+		if (state->GetServer() && state->GetServer().server == server) {
+			state->SetRemoteDir(listing, false);
+		}
 	}
 }
 
@@ -195,7 +233,7 @@ CState::~CState()
 
 	// Unregister all handlers
 	for (int i = 0; i < STATECHANGE_MAX; ++i) {
-		wxASSERT(m_handlers[i].empty());
+		wxASSERT(m_handlers[i].handlers.empty());
 	}
 }
 
@@ -205,28 +243,29 @@ CLocalPath CState::GetLocalDir() const
 }
 
 
-bool CState::SetLocalDir(const wxString& dir, wxString *error, bool rememberPreviousSubdir)
+bool CState::SetLocalDir(std::wstring const& dir, std::wstring *error, bool rememberPreviousSubdir)
 {
 	CLocalPath p(m_localDir);
 #ifdef __WXMSW__
-	if (dir == _T("..") && !p.HasParent() && p.HasLogicalParent())
-	{
+	if (dir == _T("..") && !p.HasParent() && p.HasLogicalParent()) {
 		// Parent of C:\ is drive list
-		if (!p.MakeParent())
+		if (!p.MakeParent()) {
 			return false;
+		}
 	}
 	else
 #endif
-	if (!p.ChangePath(dir))
+	if (!p.ChangePath(dir)) {
 		return false;
+	}
 
 	return SetLocalDir(p, error, rememberPreviousSubdir);
 }
 
-bool CState::SetLocalDir(CLocalPath const& dir, wxString *error, bool rememberPreviousSubdir)
+bool CState::SetLocalDir(CLocalPath const& dir, std::wstring *error, bool rememberPreviousSubdir)
 {
 	if (m_changeDirFlags.syncbrowse) {
-		wxMessageBoxEx(_T("Cannot change directory, there already is a synchronized browsing operation in progress."), _("Synchronized browsing"));
+		wxMessageBoxEx(_("Cannot change directory, there already is a synchronized browsing operation in progress."), _("Synchronized browsing"));
 		return false;
 	}
 
@@ -235,20 +274,22 @@ bool CState::SetLocalDir(CLocalPath const& dir, wxString *error, bool rememberPr
 	}
 
 	if (!m_sync_browse.local_root.empty()) {
-		wxASSERT(m_site.m_server);
+		wxASSERT(m_site.server_);
 
 		if (dir != m_sync_browse.local_root && !dir.IsSubdirOf(m_sync_browse.local_root)) {
 			wxString msg = wxString::Format(_("The local directory '%s' is not below the synchronization root (%s).\nDisable synchronized browsing and continue changing the local directory?"),
 					dir.GetPath(),
 					m_sync_browse.local_root.GetPath());
-			if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES)
+			if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES) {
 				return false;
+			}
 			SetSyncBrowse(false);
 		}
 		else if (!IsRemoteIdle(true)) {
 			wxString msg(_("A remote operation is in progress and synchronized browsing is enabled.\nDisable synchronized browsing and continue changing the local directory?"));
-			if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES)
+			if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES) {
 				return false;
+			}
 			SetSyncBrowse(false);
 		}
 		else {
@@ -281,33 +322,32 @@ bool CState::SetLocalDir(CLocalPath const& dir, wxString *error, bool rememberPr
 #endif
 			m_previouslyVisitedLocalSubdir = m_localDir.GetLastSegment();
 	}
-	else
-		m_previouslyVisitedLocalSubdir = _T("");
+	else {
+		m_previouslyVisitedLocalSubdir.clear();
+	}
 
 
 	m_localDir = dir;
-
-	COptions::Get()->SetOption(OPTION_LASTLOCALDIR, m_localDir.GetPath());
 
 	NotifyHandlers(STATECHANGE_LOCAL_DIR);
 
 	return true;
 }
 
-bool CState::SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryListing, bool modified)
+bool CState::SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryListing, bool primary)
 {
 	if (!pDirectoryListing) {
 		m_changeDirFlags.compare = false;
 		SetSyncBrowse(false);
-		if (modified) {
+		if (!primary) {
 			return false;
 		}
 
 		if (m_pDirectoryListing) {
 			m_pDirectoryListing = 0;
-			NotifyHandlers(STATECHANGE_REMOTE_DIR, wxString(), &modified);
+			NotifyHandlers(STATECHANGE_REMOTE_DIR, wxString(), &primary);
 		}
-		m_previouslyVisitedRemoteSubdir = _T("");
+		m_previouslyVisitedRemoteSubdir.clear();
 		return true;
 	}
 
@@ -319,10 +359,10 @@ bool CState::SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryLi
 		m_previouslyVisitedRemoteSubdir = m_pDirectoryListing->path.GetLastSegment();
 	}
 	else {
-		m_previouslyVisitedRemoteSubdir = _T("");
+		m_previouslyVisitedRemoteSubdir.clear();
 	}
 
-	if (modified) {
+	if (!primary) {
 		if (!m_pDirectoryListing || m_pDirectoryListing->path != pDirectoryListing->path) {
 			// We aren't interested in these listings
 			return true;
@@ -341,14 +381,14 @@ bool CState::SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryLi
 
 	m_pDirectoryListing = pDirectoryListing;
 
-	NotifyHandlers(STATECHANGE_REMOTE_DIR, wxString(), &modified);
+	NotifyHandlers(STATECHANGE_REMOTE_DIR, wxString(), &primary);
 
 	bool compare = m_changeDirFlags.compare;
-	if (!modified) {
+	if (primary) {
 		m_changeDirFlags.compare = false;
 	}
 
-	if (m_changeDirFlags.syncbrowse && !modified) {
+	if (m_changeDirFlags.syncbrowse && primary) {
 		m_changeDirFlags.syncbrowse = false;
 		if (m_pDirectoryListing->path != m_sync_browse.remote_root && !m_pDirectoryListing->path.IsSubdirOf(m_sync_browse.remote_root, false)) {
 			SetSyncBrowse(false);
@@ -367,7 +407,7 @@ bool CState::SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryLi
 				compare = false;
 			}
 			else {
-				wxString error;
+				std::wstring error;
 				if (!local_path.Exists(&error)) {
 					SetSyncBrowse(false);
 					wxString msg = error + _T("\n") + _("Synchronized browsing has been disabled.");
@@ -376,8 +416,6 @@ bool CState::SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryLi
 				}
 				else {
 					m_localDir = local_path;
-
-					COptions::Get()->SetOption(OPTION_LASTLOCALDIR, m_localDir.GetPath());
 
 					NotifyHandlers(STATECHANGE_LOCAL_DIR);
 				}
@@ -399,8 +437,9 @@ std::shared_ptr<CDirectoryListing> CState::GetRemoteDir() const
 
 const CServerPath CState::GetRemotePath() const
 {
-	if (!m_pDirectoryListing)
+	if (!m_pDirectoryListing) {
 		return CServerPath();
+	}
 
 	return m_pDirectoryListing->path;
 }
@@ -410,23 +449,25 @@ void CState::RefreshLocal()
 	NotifyHandlers(STATECHANGE_LOCAL_DIR);
 }
 
-void CState::RefreshLocalFile(wxString file)
+void CState::RefreshLocalFile(std::wstring const& file)
 {
-	wxString file_name;
+	std::wstring file_name;
 	CLocalPath path(file, &file_name);
-	if (path.empty())
+	if (path.empty()) {
 		return;
+	}
 
-	if (file_name.empty())
-	{
-		if (!path.HasParent())
+	if (file_name.empty()) {
+		if (!path.HasParent()) {
 			return;
+		}
 		path.MakeParent(&file_name);
 		wxASSERT(!file_name.empty());
 	}
 
-	if (path != m_localDir)
+	if (path != m_localDir) {
 		return;
+	}
 
 	NotifyHandlers(STATECHANGE_LOCAL_REFRESH_FILE, file_name);
 }
@@ -453,29 +494,29 @@ void CState::LocalDirCreated(const CLocalPath& path)
 
 void CState::SetSite(Site const& site, CServerPath const& path)
 {
-	if (m_site.m_server) {
-		if (site.m_server && site.m_server == m_site.m_server &&
-			site.m_server.GetName() == m_site.m_server.GetName() &&
-			site.m_server.MaximumMultipleConnections() == m_site.m_server.MaximumMultipleConnections())
+	if (m_site.server_) {
+		if (site.server_ && site.server_ == m_site.server_ &&
+			site.server_.server.GetName() == m_site.server_.server.GetName() &&
+			site.server_.server.MaximumMultipleConnections() == m_site.server_.server.MaximumMultipleConnections())
 		{
 			// Nothing changes
 			return;
 		}
 
-		SetRemoteDir(0);
+		SetRemoteDir(nullptr, true);
 		m_pCertificate.reset();
 		m_pSftpEncryptionInfo.reset();
 	}
-	if (site.m_server) {
+	if (site.server_) {
 		if (!path.empty()) {
 			m_last_path = path;
 		}
-		else if (m_last_site.m_server != site.m_server) {
+		else if (m_last_site.server_ != site.server_) {
 			m_last_path.clear();
 		}
 		m_last_site = site;
 	}
-	
+
 	m_site = site;
 
 	UpdateTitle();
@@ -490,9 +531,9 @@ Site const& CState::GetSite() const
 	return m_site;
 }
 
-CServer const* CState::GetServer() const
+ServerWithCredentials const& CState::GetServer() const
 {
-	return m_site.m_server ? &m_site.m_server : 0;
+	return m_site.server_;
 }
 
 wxString CState::GetTitle() const
@@ -502,7 +543,7 @@ wxString CState::GetTitle() const
 
 bool CState::Connect(Site const& site, CServerPath const& path, bool compare)
 {
-	if (!site.m_server) {
+	if (!site.server_) {
 		return false;
 	}
 	if (!m_pEngine) {
@@ -514,8 +555,8 @@ bool CState::Connect(Site const& site, CServerPath const& path, bool compare)
 	m_pRemoteRecursiveOperation->StopRecursiveOperation();
 	SetSyncBrowse(false);
 
-	m_pCommandQueue->ProcessCommand(new CConnectCommand(site.m_server));
-	m_pCommandQueue->ProcessCommand(new CListCommand(path, _T(""), LIST_FLAG_FALLBACK_CURRENT));
+	m_pCommandQueue->ProcessCommand(new CConnectCommand(site.server_.server, site.server_.credentials));
+	m_pCommandQueue->ProcessCommand(new CListCommand(path, std::wstring(), LIST_FLAG_FALLBACK_CURRENT));
 
 	SetSite(site, path);
 
@@ -547,8 +588,9 @@ bool CState::Disconnect()
 bool CState::CreateEngine()
 {
 	wxASSERT(!m_pEngine);
-	if (m_pEngine)
+	if (m_pEngine) {
 		return true;
+	}
 
 	m_pEngine = new CFileZillaEngine(m_mainFrame.GetEngineContext(), m_mainFrame);
 
@@ -569,28 +611,30 @@ void CState::RegisterHandler(CStateEventHandler* pHandler, t_statechange_notific
 {
 	wxASSERT(pHandler);
 	wxASSERT(&pHandler->m_state == this);
-	if (!pHandler || &pHandler->m_state != this)
+	if (!pHandler || &pHandler->m_state != this) {
 		return;
+	}
 	wxASSERT(notification != STATECHANGE_MAX && notification != STATECHANGE_NONE);
 	wxASSERT(pHandler != insertBefore);
 
-	
-	auto &handlers = m_handlers[notification];
-	auto insertionPoint = handlers.end();
 
-	for (auto it = handlers.begin(); it != handlers.end(); ++it) {
-		if (it->pHandler == insertBefore) {
+	auto &handlers = m_handlers[notification];
+
+	wxASSERT(!insertBefore || !handlers.inNotify_);
+
+	auto insertionPoint = handlers.handlers.end();
+
+	for (auto it = handlers.handlers.begin(); it != handlers.handlers.end(); ++it) {
+		if (*it == insertBefore) {
 			insertionPoint = it;
 		}
-		if (it->pHandler == pHandler) {
-			wxASSERT(insertionPoint == handlers.end());
+		if (*it == pHandler) {
+			wxASSERT(insertionPoint == handlers.handlers.end());
 			return;
 		}
 	}
 
-	t_handler handler;
-	handler.pHandler = pHandler;
-	handlers.insert(insertionPoint, handler);
+	handlers.handlers.insert(insertionPoint, pHandler);
 }
 
 void CState::UnregisterHandler(CStateEventHandler* pHandler, t_statechange_notifications notification)
@@ -601,9 +645,15 @@ void CState::UnregisterHandler(CStateEventHandler* pHandler, t_statechange_notif
 	if (notification == STATECHANGE_NONE) {
 		for (int i = 0; i < STATECHANGE_MAX; ++i) {
 			auto &handlers = m_handlers[i];
-			for (auto iter = handlers.begin(); iter != handlers.end(); ++iter) {
-				if (iter->pHandler == pHandler) {
-					handlers.erase(iter);
+			for (auto iter = handlers.handlers.begin(); iter != handlers.handlers.end(); ++iter) {
+				if (*iter == pHandler) {
+					if (handlers.inNotify_) {
+						handlers.compact_ = true;
+						*iter = 0;
+					}
+					else {
+						handlers.handlers.erase(iter);
+					}
 					break;
 				}
 			}
@@ -611,9 +661,15 @@ void CState::UnregisterHandler(CStateEventHandler* pHandler, t_statechange_notif
 	}
 	else {
 		auto &handlers = m_handlers[notification];
-		for (auto iter = handlers.begin(); iter != handlers.end(); ++iter) {
-			if (iter->pHandler == pHandler) {
-				handlers.erase(iter);
+		for (auto iter = handlers.handlers.begin(); iter != handlers.handlers.end(); ++iter) {
+			if (*iter == pHandler) {
+				if (handlers.inNotify_) {
+					handlers.compact_ = true;
+					*iter = 0;
+				}
+				else {
+					handlers.handlers.erase(iter);
+				}
 				return;
 			}
 		}
@@ -624,10 +680,24 @@ void CState::NotifyHandlers(t_statechange_notifications notification, const wxSt
 {
 	wxASSERT(notification != STATECHANGE_NONE && notification != STATECHANGE_MAX);
 
-	auto const& handlers = m_handlers[notification];
-	for (auto const& handler : handlers) {
-		handler.pHandler->OnStateChange(notification, data, data2);
+	auto & handlers = m_handlers[notification];
+
+	wxASSERT(!handlers.inNotify_);
+
+	handlers.inNotify_ = true;
+	// Can't use iterators as inserting a handler might invalidate them
+	for (size_t i = 0; i < handlers.handlers.size(); ++i) {
+		if (handlers.handlers[i]) {
+			handlers.handlers[i]->OnStateChange(notification, data, data2);
+		}
 	}
+
+	if (handlers.compact_) {
+		handlers.handlers.erase(std::remove(handlers.handlers.begin(), handlers.handlers.end(), nullptr), handlers.handlers.end());
+		handlers.compact_ = false;
+	}
+
+	handlers.inNotify_ = false;
 
 	CContextManager::Get()->NotifyHandlers(this, notification, data, data2);
 }
@@ -649,22 +719,24 @@ CGlobalStateEventHandler::~CGlobalStateEventHandler()
 
 void CState::UploadDroppedFiles(const wxFileDataObject* pFileDataObject, const wxString& subdir, bool queueOnly)
 {
-	if (!m_site.m_server || !m_pDirectoryListing) {
+	if (!m_site.server_ || !m_pDirectoryListing) {
 		return;
 	}
 
 	CServerPath path = m_pDirectoryListing->path;
-	if (subdir == _T("..") && path.HasParent())
+	if (subdir == _T("..") && path.HasParent()) {
 		path = path.GetParent();
-	else if (!subdir.empty())
-		path.AddSegment(subdir);
+	}
+	else if (!subdir.empty()) {
+		path.AddSegment(subdir.ToStdWstring());
+	}
 
 	UploadDroppedFiles(pFileDataObject, path, queueOnly);
 }
 
 void CState::UploadDroppedFiles(const wxFileDataObject* pFileDataObject, const CServerPath& path, bool queueOnly)
 {
-	if (!m_site.m_server) {
+	if (!m_site.server_) {
 		return;
 	}
 
@@ -678,22 +750,22 @@ void CState::UploadDroppedFiles(const wxFileDataObject* pFileDataObject, const C
 		return;
 	}
 
-	const wxArrayString& files = pFileDataObject->GetFilenames();
+	wxArrayString const& files = pFileDataObject->GetFilenames();
 
 	for (unsigned int i = 0; i < files.Count(); ++i) {
 		int64_t size;
 		bool is_link;
 		fz::local_filesys::type type = fz::local_filesys::get_file_info(fz::to_native(files[i]), is_link, &size, 0, 0);
 		if (type == fz::local_filesys::file) {
-			wxString localFile;
-			const CLocalPath localPath(files[i], &localFile);
-			m_mainFrame.GetQueue()->QueueFile(queueOnly, false, localFile, wxEmptyString, localPath, path, m_site.m_server, size);
+			std::wstring localFile;
+			const CLocalPath localPath(files[i].ToStdWstring(), &localFile);
+			m_mainFrame.GetQueue()->QueueFile(queueOnly, false, localFile, wxEmptyString, localPath, path, m_site.server_, size);
 			m_mainFrame.GetQueue()->QueueFile_Finish(!queueOnly);
 		}
 		else if (type == fz::local_filesys::dir) {
-			CLocalPath localPath(files[i]);
+			CLocalPath localPath(files[i].ToStdWstring());
 			if (localPath.HasParent()) {
-				
+
 				CServerPath remotePath = path;
 				if (!remotePath.ChangePath(localPath.GetLastSegment())) {
 					continue;
@@ -713,8 +785,9 @@ void CState::UploadDroppedFiles(const wxFileDataObject* pFileDataObject, const C
 void CState::HandleDroppedFiles(const wxFileDataObject* pFileDataObject, const CLocalPath& path, bool copy)
 {
 	const wxArrayString &files = pFileDataObject->GetFilenames();
-	if (!files.Count())
+	if (!files.Count()) {
 		return;
+	}
 
 #ifdef __WXMSW__
 	int len = 1;
@@ -749,45 +822,53 @@ void CState::HandleDroppedFiles(const wxFileDataObject* pFileDataObject, const C
 #else
 	wxString error;
 	for (unsigned int i = 0; i < files.Count(); ++i) {
-		wxString const& file(files[i]);
+		std::wstring const file(files[i].ToStdWstring());
 
 		int64_t size;
 		bool is_link;
 		fz::local_filesys::type type = fz::local_filesys::get_file_info(fz::to_native(file), is_link, &size, 0, 0);
 		if (type == fz::local_filesys::file) {
-			wxString name;
+			std::wstring name;
 			CLocalPath sourcePath(file, &name);
-			if (name.empty())
+			if (name.empty()) {
 				continue;
+			}
 			wxString target = path.GetPath() + name;
-			if (file == target)
+			if (file == target) {
 				continue;
+			}
 
-			if (copy)
+			if (copy) {
 				wxCopyFile(file, target);
-			else
+			}
+			else {
 				wxRenameFile(file, target);
+			}
 		}
 		else if (type == fz::local_filesys::dir) {
 			CLocalPath sourcePath(file);
-			if (sourcePath == path || sourcePath.GetParent() == path)
+			if (sourcePath == path || sourcePath.GetParent() == path) {
 				continue;
+			}
 			if (sourcePath.IsParentOf(path)) {
 				error = _("A directory cannot be dragged into one of its subdirectories.");
 				continue;
 			}
 
-			if (copy)
+			if (copy) {
 				RecursiveCopy(sourcePath, path);
+			}
 			else {
-				if (!sourcePath.HasParent())
+				if (!sourcePath.HasParent()) {
 					continue;
+				}
 				wxRenameFile(file, path.GetPath() + sourcePath.GetLastSegment());
 			}
 		}
 	}
-	if (!error.empty())
+	if (!error.empty()) {
 		wxMessageBoxEx(error, _("Could not complete operation"));
+	}
 #endif
 
 	RefreshLocal();
@@ -795,34 +876,42 @@ void CState::HandleDroppedFiles(const wxFileDataObject* pFileDataObject, const C
 
 bool CState::RecursiveCopy(CLocalPath source, const CLocalPath& target)
 {
-	if (source.empty() || target.empty())
+	if (source.empty() || target.empty()) {
 		return false;
+	}
 
-	if (source == target)
+	if (source == target) {
 		return false;
+	}
 
-	if (source.IsParentOf(target))
+	if (source.IsParentOf(target)) {
 		return false;
+	}
 
-	if (!source.HasParent())
+	if (!source.HasParent()) {
 		return false;
+	}
 
-	wxString last_segment;
-	if (!source.MakeParent(&last_segment))
+	std::wstring last_segment;
+	if (!source.MakeParent(&last_segment)) {
 		return false;
+	}
 
-	std::list<wxString> dirsToVisit;
+	std::list<std::wstring> dirsToVisit;
 	dirsToVisit.push_back(last_segment + CLocalPath::path_separator);
+
+	fz::native_string const nsource = fz::to_native(source.GetPath());
 
 	// Process any subdirs which still have to be visited
 	while (!dirsToVisit.empty()) {
-		wxString dirname = dirsToVisit.front();
+		std::wstring dirname = dirsToVisit.front();
 		dirsToVisit.pop_front();
 		wxMkdir(target.GetPath() + dirname);
 
 		fz::local_filesys fs;
-		if (!fs.begin_find_files(fz::to_native(source.GetPath() + dirname), false))
+		if (!fs.begin_find_files(nsource + fz::to_native(dirname), false)) {
 			continue;
+		}
 
 		bool is_dir, is_link;
 		fz::native_string file;
@@ -833,14 +922,16 @@ bool CState::RecursiveCopy(CLocalPath source, const CLocalPath& target)
 			}
 
 			if (is_dir) {
-				if (is_link)
+				if (is_link) {
 					continue;
+				}
 
-				const wxString subDir = dirname + file + CLocalPath::path_separator;
+				std::wstring const subDir = dirname + fz::to_wstring(file) + CLocalPath::path_separator;
 				dirsToVisit.push_back(subDir);
 			}
-			else
+			else {
 				wxCopyFile(source.GetPath() + dirname + file, target.GetPath() + dirname + file);
+			}
 		}
 	}
 
@@ -851,33 +942,39 @@ bool CState::DownloadDroppedFiles(const CRemoteDataObject* pRemoteDataObject, co
 {
 	bool hasDirs = false;
 	bool hasFiles = false;
-	const std::list<CRemoteDataObject::t_fileInfo>& files = pRemoteDataObject->GetFiles();
-	for (std::list<CRemoteDataObject::t_fileInfo>::const_iterator iter = files.begin(); iter != files.end(); ++iter) {
-		if (iter->dir)
+	std::vector<CRemoteDataObject::t_fileInfo> const& files = pRemoteDataObject->GetFiles();
+	for (auto const& fileInfo : files) {
+		if (fileInfo.dir) {
 			hasDirs = true;
-		else
+		}
+		else {
 			hasFiles = true;
+		}
 	}
 
 	if (hasDirs) {
-		if (!IsRemoteConnected() || !IsRemoteIdle())
+		if (!IsRemoteConnected() || !IsRemoteIdle()) {
 			return false;
+		}
 	}
 
-	if (hasFiles)
+	if (hasFiles) {
 		m_mainFrame.GetQueue()->QueueFiles(queueOnly, path, *pRemoteDataObject);
+	}
 
-	if (!hasDirs)
+	if (!hasDirs) {
 		return true;
+	}
 
 	recursion_root root(pRemoteDataObject->GetServerPath(), false);
-	for (std::list<CRemoteDataObject::t_fileInfo>::const_iterator iter = files.begin(); iter != files.end(); ++iter) {
-		if (!iter->dir)
+	for (auto const& fileInfo : files) {
+		if (!fileInfo.dir) {
 			continue;
+		}
 
 		CLocalPath newPath(path);
-		newPath.AddSegment(CQueueView::ReplaceInvalidCharacters(iter->name));
-		root.add_dir_to_visit(pRemoteDataObject->GetServerPath(), iter->name, newPath, iter->link);
+		newPath.AddSegment(CQueueView::ReplaceInvalidCharacters(fileInfo.name));
+		root.add_dir_to_visit(pRemoteDataObject->GetServerPath(), fileInfo.name, newPath, fileInfo.link);
 	}
 
 	if (!root.empty()) {
@@ -892,27 +989,31 @@ bool CState::DownloadDroppedFiles(const CRemoteDataObject* pRemoteDataObject, co
 
 bool CState::IsRemoteConnected() const
 {
-	if (!m_pEngine)
+	if (!m_pEngine) {
 		return false;
+	}
 
-	return static_cast<bool>(m_site.m_server);
+	return static_cast<bool>(m_site.server_);
 }
 
 bool CState::IsRemoteIdle(bool ignore_recursive) const
 {
-	if (!ignore_recursive && m_pRemoteRecursiveOperation && m_pRemoteRecursiveOperation->GetOperationMode() != CRecursiveOperation::recursive_none)
+	if (!ignore_recursive && m_pRemoteRecursiveOperation && m_pRemoteRecursiveOperation->GetOperationMode() != CRecursiveOperation::recursive_none) {
 		return false;
+	}
 
-	if (!m_pCommandQueue)
+	if (!m_pCommandQueue) {
 		return true;
+	}
 
 	return m_pCommandQueue->Idle(ignore_recursive ? CCommandQueue::normal : CCommandQueue::any);
 }
 
 bool CState::IsLocalIdle(bool ignore_recursive) const
 {
-	if (!ignore_recursive && m_pLocalRecursiveOperation && m_pLocalRecursiveOperation->GetOperationMode() != CRecursiveOperation::recursive_none)
+	if (!ignore_recursive && m_pLocalRecursiveOperation && m_pLocalRecursiveOperation->GetOperationMode() != CRecursiveOperation::recursive_none) {
 		return false;
+	}
 
 	return true;
 }
@@ -947,6 +1048,9 @@ void CState::ListingFailed(int)
 				SetLocalDir(local);
 			}
 		}
+		else {
+			m_changeDirFlags.syncbrowse = false;
+		}
 	}
 }
 
@@ -958,9 +1062,9 @@ void CState::LinkIsNotDir(const CServerPath& path, const wxString& subdir)
 	NotifyHandlers(STATECHANGE_REMOTE_LINKNOTDIR, subdir, &path);
 }
 
-bool CState::ChangeRemoteDir(CServerPath const& path, wxString const& subdir, int flags, bool ignore_busy, bool compare)
+bool CState::ChangeRemoteDir(CServerPath const& path, std::wstring const& subdir, int flags, bool ignore_busy, bool compare)
 {
-	if (!m_site.m_server || !m_pCommandQueue) {
+	if (!m_site.server_ || !m_pCommandQueue) {
 		return false;
 	}
 
@@ -976,8 +1080,9 @@ bool CState::ChangeRemoteDir(CServerPath const& path, wxString const& subdir, in
 			wxString msg = wxString::Format(_("The remote directory '%s' is not below the synchronization root (%s).\nDisable synchronized browsing and continue changing the remote directory?"),
 					p.GetPath(),
 					m_sync_browse.remote_root.GetPath());
-			if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES)
+			if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES) {
 				return false;
+			}
 			SetSyncBrowse(false);
 		}
 		else if (!IsRemoteIdle(true) && !ignore_busy) {
@@ -986,13 +1091,14 @@ bool CState::ChangeRemoteDir(CServerPath const& path, wxString const& subdir, in
 			return false;
 		}
 		else {
-			wxString error;
+			std::wstring error;
 			CLocalPath local_path = GetSynchronizedDirectory(p);
 			if (local_path.empty()) {
 				wxString msg = wxString::Format(_("Could not obtain corresponding local directory for the remote directory '%s'.\nDisable synchronized browsing and continue changing the remote directory?"),
 					p.GetPath());
-				if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES)
+				if (wxMessageBoxEx(msg, _("Synchronized browsing"), wxICON_QUESTION | wxYES_NO) != wxYES) {
 					return false;
+				}
 				SetSyncBrowse(false);
 			}
 			else if (!local_path.Exists(&error)) {
@@ -1091,17 +1197,19 @@ bool CState::SetSyncBrowse(bool enable, CServerPath const& assumed_remote_root)
 
 CLocalPath CState::GetSynchronizedDirectory(CServerPath remote_path)
 {
-	std::list<wxString> segments;
+	std::list<std::wstring> segments;
 	while (remote_path.HasParent() && remote_path != m_sync_browse.remote_root) {
 		segments.push_front(remote_path.GetLastSegment());
 		remote_path = remote_path.GetParent();
 	}
-	if (remote_path != m_sync_browse.remote_root)
+	if (remote_path != m_sync_browse.remote_root) {
 		return CLocalPath();
+	}
 
 	CLocalPath local_path = m_sync_browse.local_root;
-	for (std::list<wxString>::const_iterator iter = segments.begin(); iter != segments.end(); ++iter)
-		local_path.AddSegment(*iter);
+	for (auto const& segment : segments) {
+		local_path.AddSegment(segment);
+	}
 
 	return local_path;
 }
@@ -1109,29 +1217,33 @@ CLocalPath CState::GetSynchronizedDirectory(CServerPath remote_path)
 
 CServerPath CState::GetSynchronizedDirectory(CLocalPath local_path)
 {
-	std::list<wxString> segments;
+	std::list<std::wstring> segments;
 	while (local_path.HasParent() && local_path != m_sync_browse.local_root) {
-		wxString last;
+		std::wstring last;
 		local_path.MakeParent(&last);
 		segments.push_front(last);
 	}
-	if (local_path != m_sync_browse.local_root)
+	if (local_path != m_sync_browse.local_root) {
 		return CServerPath();
+	}
 
 	CServerPath remote_path = m_sync_browse.remote_root;
-	for (std::list<wxString>::const_iterator iter = segments.begin(); iter != segments.end(); ++iter)
-		remote_path.AddSegment(*iter);
+	for (auto const& segment : segments) {
+		remote_path.AddSegment(segment);
+	}
 
 	return remote_path;
 }
 
 bool CState::RefreshRemote()
 {
-	if (!m_pCommandQueue)
+	if (!m_pCommandQueue) {
 		return false;
+	}
 
-	if (!IsRemoteConnected() || !IsRemoteIdle(true))
+	if (!IsRemoteConnected() || !IsRemoteIdle(true)) {
 		return false;
+	}
 
 	return ChangeRemoteDir(GetRemotePath(), _T(""), LIST_FLAG_REFRESH);
 }
@@ -1164,21 +1276,21 @@ void CState::SetSecurityInfo(CSftpEncryptionNotification const& info)
 
 void CState::UpdateSite(wxString const& oldPath, Site const& newSite)
 {
-	if (newSite.m_path.empty() || !newSite.m_server) {
+	if (newSite.m_path.empty() || !newSite.server_) {
 		return;
 	}
 
 	bool changed = false;
-	if (m_site.m_server && m_site != newSite) {
-		if (m_site.m_path == oldPath && m_site.m_server.EqualsNoPass(newSite.m_server)) {
+	if (m_site.server_ && m_site != newSite) {
+		if (m_site.m_path == oldPath && m_site.server_ == newSite.server_) {
 			m_site = newSite;
 			changed = true;
 		}
 	}
-	if (m_last_site.m_server && m_last_site != newSite) {
-		if (m_last_site.m_path == oldPath && m_last_site.m_server.EqualsNoPass(newSite.m_server)) {
+	if (m_last_site.server_ && m_last_site != newSite) {
+		if (m_last_site.m_path == oldPath && m_last_site.server_ == newSite.server_) {
 			m_last_site = newSite;
-			if (!m_site.m_server) {
+			if (!m_site.server_) {
 				// Active site has precedence over historic data
 				changed = true;
 			}
@@ -1192,13 +1304,13 @@ void CState::UpdateSite(wxString const& oldPath, Site const& newSite)
 
 void CState::UpdateTitle()
 {
-	if (m_site.m_server) {
-		wxString const& name = m_site.m_server.GetName();
+	if (m_site.server_) {
+		wxString const& name = m_site.server_.server.GetName();
 		m_title.clear();
 		if (!name.empty()) {
 			m_title = name + _T(" - ");
 		}
-		m_title += m_site.m_server.Format(ServerFormat::with_user_and_optional_port);
+		m_title += m_site.server_.Format(ServerFormat::with_user_and_optional_port);
 	}
 	else {
 		m_title = _("Not connected");

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<resource version="2.3.0.1" xmlns="http://www.wxwindows.org/wxxrc">
+<resource xmlns="http://www.wxwindows.org/wxxrc" version="2.3.0.1">
   <object class="wxDialog" name="ID_FILEEXISTSDLG">
     <style>wxCAPTION|wxSYSTEM_MENU|wxCLOSE_BOX</style>
     <exstyle>wxWS_EX_BLOCK_EVENTS</exstyle>
@@ -35,10 +35,7 @@
                   <object class="sizeritem">
                     <flag>wxALIGN_CENTER_VERTICAL|wxLEFT</flag>
                     <border>10</border>
-                    <object class="wxStaticBitmap" name="ID_FILE2_ICON">
-                      <bitmap stock_id="ART_FILE"/>
-                      <size>32,32</size>
-                    </object>
+                    <object class="wxStaticBitmap" name="ID_FILE2_ICON"/>
                   </object>
                   <object class="sizeritem">
                     <flag>wxBOTTOM|wxLEFT|wxRIGHT|wxALIGN_CENTRE_VERTICAL</flag>
@@ -79,10 +76,7 @@
                   <object class="sizeritem">
                     <flag>wxALIGN_CENTER_VERTICAL|wxLEFT</flag>
                     <border>10</border>
-                    <object class="wxStaticBitmap" name="ID_FILE1_ICON">
-                      <bitmap stock_id="ART_FILE"/>
-                      <size>32,32</size>
-                    </object>
+                    <object class="wxStaticBitmap" name="ID_FILE1_ICON"/>
                   </object>
                   <object class="sizeritem">
                     <flag>wxBOTTOM|wxLEFT|wxRIGHT|wxALIGN_CENTRE_VERTICAL</flag>
@@ -283,7 +277,7 @@
             </object>
           </object>
           <object class="sizeritem">
-            <object class="wxStaticText" name="ID_NAME" />
+            <object class="wxStaticText" name="ID_NAME"/>
           </object>
           <object class="sizeritem">
             <object class="wxStaticText">
@@ -291,7 +285,7 @@
             </object>
           </object>
           <object class="sizeritem">
-            <object class="wxStaticText" name="ID_HOST" />
+            <object class="wxStaticText" name="ID_HOST"/>
           </object>
           <object class="sizeritem">
             <object class="wxStaticText" name="ID_OLD_USER_LABEL">
@@ -299,7 +293,7 @@
             </object>
           </object>
           <object class="sizeritem">
-            <object class="wxStaticText" name="ID_OLD_USER" />
+            <object class="wxStaticText" name="ID_OLD_USER"/>
           </object>
           <vgap>5</vgap>
           <hgap>5</hgap>
@@ -341,7 +335,6 @@
             </object>
             <flag>wxALIGN_CENTRE_VERTICAL</flag>
           </object>
-          <cols>2</cols>
           <object class="sizeritem">
             <object class="wxTextCtrl" name="ID_PASSWORD">
               <size>150,-1</size>
@@ -349,6 +342,20 @@
               <focused>1</focused>
             </object>
           </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_ENCRYPTIONKEY_LABEL">
+              <label>Encryption &amp;key:</label>
+              <hidden>1</hidden>
+            </object>
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+          </object>
+          <object class="sizeritem">
+            <object class="wxTextCtrl" name="ID_ENCRYPTIONKEY">
+              <size>150,-1</size>
+              <hidden>1</hidden>
+            </object>
+          </object>
+          <cols>2</cols>
           <vgap>5</vgap>
           <hgap>5</hgap>
         </object>
@@ -383,6 +390,184 @@
           </object>
         </object>
         <flag>wxALIGN_CENTRE_HORIZONTAL</flag>
+      </object>
+    </object>
+  </object>
+  <object class="wxDialog" name="ID_ENTERMASTERPASSWORD">
+    <title>Enter master password</title>
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <object class="wxStaticText" name="ID_HEADER_PASS">
+          <label>Please enter your master password to decrypt the password for this server:</label>
+        </object>
+        <flag>wxTOP|wxLEFT|wxRIGHT</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxFlexGridSizer">
+          <cols>2</cols>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_NAMELABEL">
+              <label>Name:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_NAME"/>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Host:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_HOST"/>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_OLD_USER_LABEL">
+              <label>User:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_OLD_USER"/>
+          </object>
+          <vgap>5</vgap>
+          <hgap>5</hgap>
+        </object>
+        <flag>wxALL</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxFlexGridSizer">
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Key identifier:</label>
+            </object>
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_KEY_IDENTIFIER">
+              <label>&lt;12345678&gt;</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Master &amp;Password:</label>
+            </object>
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+          </object>
+          <cols>2</cols>
+          <object class="sizeritem">
+            <object class="wxTextCtrl" name="ID_PASSWORD">
+              <size>150,-1</size>
+              <style>wxTE_PASSWORD</style>
+              <focused>1</focused>
+            </object>
+          </object>
+          <vgap>5</vgap>
+          <hgap>5</hgap>
+        </object>
+        <flag>wxALL</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxCheckBox" name="ID_REMEMBER">
+          <label>&amp;Remember master password until FileZilla is closed</label>
+          <checked>1</checked>
+        </object>
+        <flag>wxALL</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxBoxSizer">
+          <orient>wxHORIZONTAL</orient>
+          <object class="sizeritem">
+            <object class="wxButton" name="wxID_OK">
+              <label>&amp;OK</label>
+              <default>1</default>
+            </object>
+            <flag>wxALL|wxGROW</flag>
+            <border>5</border>
+          </object>
+          <object class="sizeritem">
+            <object class="wxButton" name="wxID_CANCEL">
+              <label>&amp;Cancel</label>
+            </object>
+            <flag>wxALL| wxGROW</flag>
+            <border>5</border>
+          </object>
+        </object>
+        <flag>wxALIGN_CENTRE_HORIZONTAL</flag>
+      </object>
+    </object>
+  </object>
+  <object class="wxDialog" name="ID_ENTEROLDMASTERPASSWORD">
+    <title>Enter master password</title>
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <object class="wxStaticText" name="ID_HEADER_PASS">
+          <label>Please enter your current master password to change the password settings.</label>
+        </object>
+        <flag>wxTOP|wxLEFT|wxRIGHT</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxFlexGridSizer">
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Key identifier:</label>
+            </object>
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText" name="ID_KEY_IDENTIFIER">
+              <label>&lt;12345678&gt;</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Master &amp;Password:</label>
+            </object>
+            <flag>wxALIGN_CENTRE_VERTICAL</flag>
+          </object>
+          <object class="sizeritem">
+            <object class="wxTextCtrl" name="ID_PASSWORD">
+              <size>150,-1</size>
+              <style>wxTE_PASSWORD</style>
+              <focused>1</focused>
+            </object>
+          </object>
+          <cols>2</cols>
+          <vgap>5</vgap>
+          <hgap>5</hgap>
+        </object>
+        <flag>wxALL</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxCheckBox" name="ID_FORGOT">
+          <label>I &amp;forgot my master password. Delete all passwords stored with this key.</label>
+        </object>
+        <flag>wxALL</flag>
+        <border>5</border>
+      </object>
+      <object class="sizeritem">
+        <object class="wxStdDialogButtonSizer">
+          <object class="button">
+            <object class="wxButton" name="wxID_OK">
+              <label>OK</label>
+              <default>1</default>
+            </object>
+          </object>
+          <object class="button">
+            <object class="wxButton" name="wxID_CANCEL">
+              <label>Cancel</label>
+            </object>
+          </object>
+        </object>
+        <flag>wxALL|wxGROW</flag>
+        <border>5</border>
       </object>
     </object>
   </object>
@@ -589,10 +774,7 @@
             <object class="wxBoxSizer">
               <orient>wxVERTICAL</orient>
               <object class="sizeritem">
-                <object class="wxStaticBitmap">
-                  <bitmap stock_id="ART_FILEZILLA"/>
-                  <size>48,48</size>
-                </object>
+                <object class="wxStaticBitmap" name="ID_FILEZILLA_LOGO"/>
                 <flag>wxALL</flag>
                 <border>10</border>
               </object>
@@ -608,7 +790,7 @@
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText" name="ID_COPYRIGHT">
-                  <label>&lt;Copyright 2004-2016&gt;</label>
+                  <label>&lt;Copyright 2004-2018&gt;</label>
                 </object>
                 <flag>wxTOP|wxBOTTOM</flag>
                 <border>5</border>
@@ -654,7 +836,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="ID_HOST" />
+                <object class="wxStaticText" name="ID_HOST"/>
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText" name="ID_BUILD_DESC">
@@ -662,7 +844,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="ID_BUILD" />
+                <object class="wxStaticText" name="ID_BUILD"/>
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText" name="ID_BUILDDATE_DESC">
@@ -670,7 +852,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="ID_BUILDDATE" />
+                <object class="wxStaticText" name="ID_BUILDDATE"/>
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText" name="ID_COMPILEDWITH_DESC">
@@ -678,7 +860,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="ID_COMPILEDWITH" />
+                <object class="wxStaticText" name="ID_COMPILEDWITH"/>
               </object>
               <object class="sizeritem">
                 <object class="wxStaticText" name="ID_CFLAGS_DESC">
@@ -686,7 +868,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxStaticText" name="ID_CFLAGS" />
+                <object class="wxStaticText" name="ID_CFLAGS"/>
               </object>
               <vgap>3</vgap>
               <hgap>5</hgap>
@@ -865,12 +1047,22 @@
                       </object>
                       <object class="sizeritem">
                         <object class="wxStaticText">
-                          <label>Fingerprint:</label>
+                          <label>Hostkey algorithm:</label>
+                        </object>
+                      </object>
+                      <object class="sizeritem">
+                        <object class="wxStaticText" name="ID_HOSTKEYALGO">
+                          <label>Unknown</label>
+                        </object>
+                      </object>
+                      <object class="sizeritem">
+                        <object class="wxStaticText">
+                          <label>Fingerprints:</label>
                         </object>
                       </object>
                       <object class="sizeritem">
                         <object class="wxStaticText" name="ID_FINGERPRINT">
-                          <label>&lt;fingerprint&gt;</label>
+                          <label>Unknown</label>
                         </object>
                       </object>
                       <vgap>2</vgap>
@@ -976,12 +1168,22 @@
                       </object>
                       <object class="sizeritem">
                         <object class="wxStaticText">
-                          <label>Fingerprint:</label>
+                          <label>Hostkey algorithm:</label>
+                        </object>
+                      </object>
+                      <object class="sizeritem">
+                        <object class="wxStaticText" name="ID_HOSTKEYALGO">
+                          <label>Unknown</label>
+                        </object>
+                      </object>
+                      <object class="sizeritem">
+                        <object class="wxStaticText">
+                          <label>Fingerprints:</label>
                         </object>
                       </object>
                       <object class="sizeritem">
                         <object class="wxStaticText" name="ID_FINGERPRINT">
-                          <label>&lt;fingerprint&gt;</label>
+                          <label>Unknown</label>
                         </object>
                       </object>
                       <vgap>2</vgap>
@@ -1305,8 +1507,10 @@
                 <border>5</border>
               </object>
               <object class="sizeritem">
-                <object class="wxScrolledWindow" name="ID_CONDITIONS">
+                <object class="wxScrolledWindow" name="ID_CONDITIONS" subclass="wxCustomHeightListCtrl">
                   <size>350,200</size>
+                  <style>wxVSCROLL|wxSUNKEN_BORDER|wxTAB_TRAVERSAL</style>
+                  <bg>wxSYS_COLOUR_WINDOW</bg>
                 </object>
                 <option>1</option>
                 <flag>wxGROW</flag>
@@ -1912,7 +2116,7 @@
         <object class="wxFlexGridSizer">
           <object class="sizeritem">
             <object class="wxStaticText">
-              <label>The following files are currently being edited:</label>
+              <label>The &amp;following files are currently being edited:</label>
             </object>
           </object>
           <object class="sizeritem">
@@ -1954,7 +2158,7 @@
               <hgap>5</hgap>
               <object class="sizeritem">
                 <object class="wxButton" name="ID_EDIT">
-                  <label>O&amp;pen file</label>
+                  <label>Op&amp;en file</label>
                 </object>
                 <flag>wxGROW</flag>
               </object>
@@ -2033,14 +2237,40 @@
                       <label>&lt;kexmac&gt;</label>
                     </object>
                   </object>
+                  <vgap>3</vgap>
+                  <hgap>3</hgap>
+                </object>
+                <flag>wxALL</flag>
+                <border>4</border>
+              </object>
+            </object>
+            <flag>wxGROW</flag>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticBoxSizer">
+              <label>Server host key</label>
+              <orient>wxVERTICAL</orient>
+              <object class="sizeritem">
+                <object class="wxFlexGridSizer">
+                  <cols>2</cols>
                   <object class="sizeritem">
                     <object class="wxStaticText">
-                      <label>Host key fingerprint:</label>
+                      <label>Algorithm:</label>
+                    </object>
+                  </object>
+                  <object class="sizeritem">
+                    <object class="wxStaticText" name="ID_HOSTKEYALGO">
+                      <label>Unknown</label>
+                    </object>
+                  </object>
+                  <object class="sizeritem">
+                    <object class="wxStaticText">
+                      <label>Fingerprints:</label>
                     </object>
                   </object>
                   <object class="sizeritem">
                     <object class="wxStaticText" name="ID_FINGERPRINT">
-                      <label>&lt;fingerprint&gt;</label>
+                      <label>Unknown</label>
                     </object>
                   </object>
                   <vgap>3</vgap>
@@ -2151,7 +2381,7 @@
                   <object class="sizeritem">
                     <object class="wxFlexGridSizer">
                       <object class="sizeritem">
-                        <object class="wxCheckListBox" name="ID_ACTIVE" />
+                        <object class="wxCheckListBox" name="ID_ACTIVE"/>
                         <flag>wxGROW</flag>
                       </object>
                       <object class="sizeritem">
@@ -3075,7 +3305,7 @@
             </object>
             <flag>wxALIGN_CENTRE_VERTICAL</flag>
           </object>
-          <object class="spacer" />
+          <object class="spacer"/>
           <cols>3</cols>
           <vgap>7</vgap>
           <hgap>5</hgap>
@@ -3087,8 +3317,10 @@
       <object class="sizeritem">
         <object class="wxFlexGridSizer">
           <object class="sizeritem">
-            <object class="wxScrolledWindow" name="ID_CONDITIONS">
+            <object class="wxScrolledWindow" name="ID_CONDITIONS" subclass="wxCustomHeightListCtrl">
               <size>350,120</size>
+              <style>wxVSCROLL|wxSUNKEN_BORDER|wxTAB_TRAVERSAL</style>
+              <bg>wxSYS_COLOUR_WINDOW</bg>
             </object>
             <flag>wxGROW</flag>
           </object>
@@ -3409,203 +3641,6 @@
       </object>
     </object>
   </object>
-  <object class="wxDialog" name="ID_WELCOME">
-    <object class="wxBoxSizer">
-      <orient>wxVERTICAL</orient>
-      <object class="sizeritem">
-        <object class="wxFlexGridSizer">
-          <object class="sizeritem">
-            <object class="wxBoxSizer">
-              <object class="sizeritem">
-                <object class="wxBoxSizer">
-                  <object class="sizeritem">
-                    <object class="wxStaticText" name="ID_FZVERSION">
-                      <label>&lt;FZ version&gt;</label>
-                      <font>
-                        <weight>bold</weight>
-                      </font>
-                    </object>
-                    <flag>wxBOTTOM</flag>
-                    <border>2</border>
-                  </object>
-                  <object class="sizeritem">
-                    <object class="wxStaticText">
-                      <label>The free open source FTP solution</label>
-                    </object>
-                  </object>
-                  <orient>wxVERTICAL</orient>
-                </object>
-                <flag>wxALIGN_CENTRE_VERTICAL</flag>
-              </object>
-              <object class="spacer">
-                <size>20, -1</size>
-                <option>1</option>
-              </object>
-              <object class="sizeritem">
-                <object class="wxStaticBitmap">
-                  <size>48,48</size>
-                  <bitmap stock_id="ART_FILEZILLA"/>
-                </object>
-                <flag>wxALIGN_CENTRE_VERTICAL</flag>
-              </object>
-              <orient>wxHORIZONTAL</orient>
-            </object>
-            <flag>wxGROW</flag>
-          </object>
-          <object class="sizeritem">
-            <object class="wxStaticLine"/>
-            <flag>wxGROW</flag>
-          </object>
-          <object class="sizeritem">
-            <flag>wxALIGN_CENTRE_HORIZONTAL</flag>
-            <object class="wxPanel" name="ID_HEADERMESSAGE_PANEL" />
-            <hidden>1</hidden>
-          </object>
-          <object class="sizeritem">
-            <object class="wxBoxSizer">
-              <object class="sizeritem">
-                <object class="wxStaticText" name="ID_HEADING_NEWS">
-                  <label>What's new</label>
-                  <font>
-                    <weight>bold</weight>
-                  </font>
-                </object>
-                <flag>wxTOP|wxBOTTOM</flag>
-                <border>2</border>
-              </object>
-              <orient>wxVERTICAL</orient>
-              <object class="sizeritem">
-                <object class="wxFlexGridSizer">
-                  <object class="sizeritem">
-                    <object class="wxHyperlinkCtrl" name="ID_LINK_NEWS">
-                      <label>&lt;news&gt;</label>
-                      <url>http://</url>
-                    </object>
-                  </object>
-                  <cols>1</cols>
-                  <vgap>2</vgap>
-                </object>
-                <flag>wxLEFT</flag>
-                <border>20</border>
-              </object>
-            </object>
-            <flag>wxTOP</flag>
-            <border>3</border>
-          </object>
-          <object class="sizeritem">
-            <object class="wxBoxSizer">
-              <object class="sizeritem">
-                <object class="wxStaticText">
-                  <label>Getting help</label>
-                  <font>
-                    <weight>bold</weight>
-                  </font>
-                </object>
-                <flag>wxTOP|wxBOTTOM</flag>
-                <border>2</border>
-              </object>
-              <object class="sizeritem">
-                <object class="wxFlexGridSizer">
-                  <object class="sizeritem">
-                    <object class="wxHyperlinkCtrl" name="ID_SUPPORT_FORUM">
-                      <label>Asking questions in the FileZilla forums</label>
-                      <url>http://</url>
-                    </object>
-                  </object>
-                  <object class="sizeritem">
-                    <object class="wxHyperlinkCtrl" name="ID_SUPPORT_MORE">
-                      <label>Reporting bugs and feature requests</label>
-                      <url>http://</url>
-                    </object>
-                  </object>
-                  <cols>1</cols>
-                  <vgap>2</vgap>
-                </object>
-                <flag>wxLEFT</flag>
-                <border>20</border>
-              </object>
-              <orient>wxVERTICAL</orient>
-            </object>
-            <flag>wxTOP</flag>
-            <border>3</border>
-          </object>
-          <object class="sizeritem">
-            <object class="wxBoxSizer">
-              <object class="sizeritem">
-                <object class="wxStaticText">
-                  <label>Documentation</label>
-                  <font>
-                    <weight>bold</weight>
-                  </font>
-                </object>
-                <flag>wxTOP|wxBOTTOM</flag>
-                <border>2</border>
-              </object>
-              <object class="sizeritem">
-                <object class="wxFlexGridSizer">
-                  <object class="sizeritem">
-                    <object class="wxHyperlinkCtrl" name="ID_DOCUMENTATION_BASIC">
-                      <label>Basic usage instructions</label>
-                      <url>http://</url>
-                    </object>
-                  </object>
-                  <object class="sizeritem">
-                    <object class="wxHyperlinkCtrl" name="ID_DOCUMENTATION_NETWORK">
-                      <label>Configuring FileZilla and your network</label>
-                      <url>http://</url>
-                    </object>
-                  </object>
-                  <object class="sizeritem">
-                    <object class="wxHyperlinkCtrl" name="ID_DOCUMENTATION_MORE">
-                      <label>Further documentation</label>
-                      <url>http://</url>
-                    </object>
-                  </object>
-                  <cols>1</cols>
-                  <vgap>2</vgap>
-                </object>
-                <flag>wxLEFT</flag>
-                <border>20</border>
-              </object>
-              <orient>wxVERTICAL</orient>
-            </object>
-            <flag>wxTOP</flag>
-            <border>3</border>
-          </object>
-          <object class="sizeritem">
-            <object class="wxStaticText">
-              <label>You can always open this dialog again through the help menu.</label>
-            </object>
-            <flag>wxTOP</flag>
-            <border>5</border>
-          </object>
-          <object class="sizeritem">
-            <flag>wxALIGN_CENTRE_HORIZONTAL</flag>
-            <object class="wxPanel" name="ID_FOOTERMESSAGE_PANEL" />
-            <hidden>1</hidden>
-          </object>
-          <object class="sizeritem">
-            <object class="wxStaticLine"/>
-            <flag>wxGROW|wxTOP|wxBOTTOM</flag>
-            <border>2</border>
-          </object>
-          <object class="sizeritem">
-            <object class="wxButton" name="wxID_OK">
-              <focused>1</focused>
-              <label>OK</label>
-              <default>1</default>
-            </object>
-            <flag>wxALIGN_RIGHT</flag>
-          </object>
-          <cols>1</cols>
-          <vgap>5</vgap>
-        </object>
-        <flag>wxALL</flag>
-        <border>5</border>
-      </object>
-    </object>
-    <title>Welcome to FileZilla</title>
-  </object>
   <object class="wxDialog" name="ID_ALREADYCONNECTED">
     <title>Already connected</title>
     <object class="wxBoxSizer">
@@ -3683,10 +3718,7 @@
           <object class="sizeritem">
             <object class="wxFlexGridSizer">
               <object class="sizeritem">
-                <object class="wxStaticBitmap">
-                  <size>48,48</size>
-                  <bitmap stock_id="ART_SPEEDLIMITS"/>
-                </object>
+                <object class="wxStaticBitmap" name="ID_SPEEDLIMITS_ICON"/>
               </object>
               <object class="spacer">
                 <size>5,-1</size>
@@ -3786,7 +3818,7 @@
       <object class="sizeritem">
         <object class="wxFlexGridSizer">
           <cols>1</cols>
-          <vgap>7</vgap>
+          <vgap>3d</vgap>
           <object class="sizeritem">
             <object class="wxStaticText">
               <label>Would you like FileZilla to remember passwords?</label>
@@ -3794,20 +3826,66 @@
           </object>
           <object class="sizeritem">
             <object class="wxStaticText">
-              <label>When allowing FileZilla to remember passwords, you can reconnnect without having to re-enter a password after restarting FileZilla.</label>
+              <label>When allowing FileZilla to remember passwords, you can reconnect without having to re-enter a password after restarting FileZilla.</label>
             </object>
           </object>
           <object class="spacer"/>
           <object class="sizeritem">
-            <object class="wxRadioButton" name="ID_REMEMBER_YES">
-              <label>&amp;Remember passwords</label>
+            <object class="wxRadioButton" name="ID_PASSWORDS_SAVE">
               <style>wxRB_GROUP</style>
+              <label>Sav&amp;e passwords</label>
             </object>
           </object>
           <object class="sizeritem">
-            <object class="wxRadioButton" name="ID_REMEMBER_NO">
-              <label>&amp;Do not remember passwords (recommended)</label>
+            <object class="wxRadioButton" name="ID_PASSWORDS_NOSAVE">
+              <label>D&amp;o not save passwords</label>
             </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxRadioButton" name="ID_PASSWORDS_USEMASTERPASSWORD">
+              <label>Sa&amp;ve passwords protected by a master password</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxFlexGridSizer">
+              <growablecols>1</growablecols>
+              <cols>2</cols>
+              <vgap>3d</vgap>
+              <hgap>3d</hgap>
+              <object class="sizeritem">
+                <object class="wxStaticText">
+                  <label>Master password:</label>
+                </object>
+                <flag>wxALIGN_CENTER_VERTICAL</flag>
+              </object>
+              <object class="sizeritem">
+                <object class="wxTextCtrl" name="ID_MASTERPASSWORD">
+                  <style>wxTE_PASSWORD</style>
+                </object>
+                <flag>wxGROW</flag>
+              </object>
+              <object class="sizeritem">
+                <object class="wxStaticText">
+                  <label>Repeat password:</label>
+                </object>
+                <flag>wxALIGN_CENTER_VERTICAL</flag>
+              </object>
+              <object class="sizeritem">
+                <object class="wxTextCtrl" name="ID_MASTERPASSWORD_REPEAT">
+                  <style>wxTE_PASSWORD</style>
+                </object>
+                <flag>wxGROW</flag>
+              </object>
+            </object>
+            <border>10d</border>
+            <flag>wxGROW|wxLEFT</flag>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>A lost master password cannot be recovered! Please thoroughly memorize your password.</label>
+            </object>
+            <border>10d</border>
+            <flag>wxLEFT</flag>
           </object>
           <object class="sizeritem">
             <object class="wxStaticLine"/>
@@ -3857,7 +3935,7 @@
           <object class="sizeritem">
             <object class="wxFlexGridSizer">
               <object class="sizeritem">
-                <object class="wxStaticText" name="ID_SYNCBROWSE_NONEXISTING_LABEL" />
+                <object class="wxStaticText" name="ID_SYNCBROWSE_NONEXISTING_LABEL"/>
               </object>
               <object class="sizeritem">
                 <object class="wxRadioButton" name="ID_SYNCBROWSE_CREATE">
@@ -3866,7 +3944,7 @@
                 </object>
               </object>
               <object class="sizeritem">
-                <object class="wxRadioButton" name="ID_SYNCBROWSE_DISABLE" />
+                <object class="wxRadioButton" name="ID_SYNCBROWSE_DISABLE"/>
               </object>
               <cols>1</cols>
               <vgap>5</vgap>
@@ -3893,5 +3971,74 @@
         <border>5</border>
       </object>
     </object>
+  </object>
+  <object class="wxDialog" name="ID_OSX_SANDBOX_USERDIRS">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <flag>wxALL</flag>
+        <border>5d</border>
+        <object class="wxFlexGridSizer">
+          <cols>1</cols>
+          <vgap>3d</vgap>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>You need to grant FileZilla access to the directories you want to download files into or to upload files from.</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Please add the local directories you want to use FileZilla with.</label>
+            </object>
+          </object>
+          <object class="spacer">
+            <size>0,5d</size>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStaticText">
+              <label>Directories:</label>
+            </object>
+          </object>
+          <object class="sizeritem">
+            <object class="wxListBox" name="ID_DIRS">
+            </object>
+            <flag>wxGROW</flag>
+            <minsize>-1,100d</minsize>
+          </object>
+          <object class="sizeritem">
+            <object class="wxGridSizer">
+              <cols>2</cols>
+              <object class="sizeritem">
+                <object class="wxButton" name="ID_ADD">
+                  <label>&amp;Add directory...</label>
+                </object>
+              </object>
+              <object class="sizeritem">
+                <object class="wxButton" name="ID_REMOVE">
+                  <label>&amp;Remove selected</label>
+                </object>
+              </object>
+              <hgap>3d</hgap>
+            </object>
+            <flag>wxALIGN_CENTRE_HORIZONTAL</flag>
+          </object>
+          <object class="spacer">
+            <size>0,5d</size>
+          </object>
+          <object class="sizeritem">
+            <object class="wxStdDialogButtonSizer">
+              <object class="button">
+                <object class="wxButton" name="wxID_OK">
+                  <label>OK</label>
+                  <default>1</default>
+                </object>
+              </object>
+            </object>
+            <flag>wxGROW</flag>
+          </object>
+        </object>
+      </object>
+    </object>
+    <title>Directory access permissions</title>
   </object>
 </resource>

@@ -1,12 +1,12 @@
-#ifndef __OPTIONSPAGE_CONNECTION_FTP_H__
-#define __OPTIONSPAGE_CONNECTION_FTP_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_CONNECTION_FTP_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_CONNECTION_FTP_HEADER
 
-class COptionsPageConnectionFTP : public COptionsPage
+class COptionsPageConnectionFTP final : public COptionsPage
 {
 public:
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_CONNECTION_FTP"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_CONNECTION_FTP"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
 };
 
-#endif //__OPTIONSPAGE_CONNECTION_FTP_H__
+#endif

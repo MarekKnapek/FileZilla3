@@ -1,11 +1,13 @@
-#ifndef __OPTIONSBASE_H__
-#define __OPTIONSBASE_H__
+#ifndef FILEZILLA_ENGINE_OPTIONSBASE_HEADER
+#define FILEZILLA_ENGINE_OPTIONSBASE_HEADER
 
 // The engine of FileZilla 3 can be configured using a few settings.
 // In order to read and set the settings, the engine has to be passed
 // a pointer to a COptionsBase object.
 // Since COptionsBase is virtual, the user of the engine has to create a
 // derived class which handles settings-reading and writing.
+
+#include <memory>
 
 enum engineOptions
 {
@@ -31,6 +33,7 @@ enum engineOptions
 	OPTION_LOGGING_RAWLISTING,
 
 	OPTION_FZSFTP_EXECUTABLE,	// full path to fzsftp executable
+	OPTION_FZSTORJ_EXECUTABLE,
 
 	OPTION_ALLOW_TRANSFERMODEFALLBACK, // If PORT fails, allow PASV and vice versa
 
@@ -78,8 +81,15 @@ enum engineOptions
 
 	OPTION_TCP_KEEPALIVE_INTERVAL,
 
+	OPTION_CACHE_TTL,
+
 	OPTIONS_ENGINE_NUM
 };
+
+namespace pugi {
+class xml_document;
+class xml_node;
+}
 
 class COptionsBase
 {
@@ -87,9 +97,12 @@ public:
 	inline virtual ~COptionsBase() {};
 	virtual int GetOptionVal(unsigned int nID) = 0;
 	virtual std::wstring GetOption(unsigned int nID) = 0;
+	virtual std::unique_ptr<pugi::xml_document> GetOptionXml(unsigned int nID) = 0;
 
 	virtual bool SetOption(unsigned int nID, int value) = 0;
 	virtual bool SetOption(unsigned int nID, std::wstring const& value) = 0;
+	virtual bool SetOptionXml(unsigned int nID, pugi::xml_node const& value) = 0;
+	virtual bool SetOptionXml(unsigned int nID, pugi::xml_document const& value) = 0;
 };
 
 #endif

@@ -1,8 +1,9 @@
-#ifndef __STATE_H__
-#define __STATE_H__
+#ifndef FILEZILLA_INTERFACE_STATE_HEADER
+#define FILEZILLA_INTERFACE_STATE_HEADER
 
 #include "local_path.h"
 #include "sitemanager.h"
+#include "filter.h"
 
 #include <memory>
 
@@ -39,6 +40,10 @@ enum t_statechange_notifications
 	STATECHANGE_NEWCONTEXT, /* New context created */
 	STATECHANGE_CHANGEDCONTEXT, /* Currently active context changed */
 	STATECHANGE_REMOVECONTEXT, /* Right before deleting a context */
+	STATECHANGE_GLOBALBOOKMARKS,
+	STATECHANGE_REWRITE_CREDENTIALS,
+
+	STATECHANGE_QUITNOW,
 
 	STATECHANGE_MAX
 };
@@ -53,6 +58,22 @@ class CStateEventHandler;
 class CRemoteDataObject;
 class CRemoteRecursiveOperation;
 class CComparisonManager;
+
+class CStateFilterManager final : public CFilterManager
+{
+public:
+	virtual bool FilenameFiltered(std::wstring const& name, const wxString& path, bool dir, int64_t size, bool local, int attributes, fz::datetime const& date) const override;
+
+	CFilter const& GetLocalFilter() const { return m_localFilter; }
+	void SetLocalFilter(CFilter const& filter) { m_localFilter = filter; }
+
+	CFilter const& GetRemoteFilter() const { return m_remoteFilter; }
+	void SetRemoteFilter(CFilter const& filter) { m_remoteFilter = filter; }
+
+private:
+	CFilter m_localFilter;
+	CFilter m_remoteFilter;
+};
 
 class CState;
 class CContextManager final
@@ -79,6 +100,8 @@ public:
 	void NotifyGlobalHandlers(t_statechange_notifications notification, wxString const& data = wxString(), void const* data2 = 0);
 
 	void SetCurrentContext(CState* pState);
+
+	void ProcessDirectoryListing(CServer const& server, std::shared_ptr<CDirectoryListing> const& listing, CState const* exempt);
 
 protected:
 	CContextManager();
@@ -112,23 +135,23 @@ public:
 	void DestroyEngine();
 
 	CLocalPath GetLocalDir() const;
-	bool SetLocalDir(CLocalPath const& dir, wxString *error = 0, bool rememberPreviousSubdir = true);
-	bool SetLocalDir(const wxString& dir, wxString *error = 0, bool rememberPreviousSubdir = true);
+	bool SetLocalDir(CLocalPath const& dir, std::wstring *error = 0, bool rememberPreviousSubdir = true);
+	bool SetLocalDir(std::wstring const& dir, std::wstring *error = 0, bool rememberPreviousSubdir = true);
 
 	bool Connect(Site const& site, const CServerPath& path = CServerPath(), bool compare = false);
 	bool Disconnect();
 
-	bool ChangeRemoteDir(const CServerPath& path, const wxString& subdir = _T(""), int flags = 0, bool ignore_busy = false, bool compare = false);
-	bool SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryListing, bool modified = false);
+	bool ChangeRemoteDir(CServerPath const& path, std::wstring const& subdir = std::wstring(), int flags = 0, bool ignore_busy = false, bool compare = false);
+	bool SetRemoteDir(std::shared_ptr<CDirectoryListing> const& pDirectoryListing, bool primary);
 	std::shared_ptr<CDirectoryListing> GetRemoteDir() const;
 	const CServerPath GetRemotePath() const;
 
 	Site const& GetSite() const;
-	CServer const* GetServer() const;
+	ServerWithCredentials const& GetServer() const;
 	wxString GetTitle() const;
 
 	void RefreshLocal();
-	void RefreshLocalFile(wxString file);
+	void RefreshLocalFile(std::wstring const& file);
 	void LocalDirCreated(const CLocalPath& path);
 
 	bool RefreshRemote();
@@ -179,10 +202,12 @@ public:
 	// returns the relative name of the subdirectory.
 	wxString GetPreviouslyVisitedLocalSubdir() const { return m_previouslyVisitedLocalSubdir; }
 	wxString GetPreviouslyVisitedRemoteSubdir() const { return m_previouslyVisitedRemoteSubdir; }
-	void ClearPreviouslyVisitedLocalSubdir() { m_previouslyVisitedLocalSubdir = _T(""); }
-	void ClearPreviouslyVisitedRemoteSubdir() { m_previouslyVisitedRemoteSubdir = _T(""); }
+	void ClearPreviouslyVisitedLocalSubdir() { m_previouslyVisitedLocalSubdir.clear(); }
+	void ClearPreviouslyVisitedRemoteSubdir() { m_previouslyVisitedRemoteSubdir.clear(); }
 
 	void UpdateSite(wxString const& oldPath, Site const& newSite);
+
+	CStateFilterManager& GetStateFilterManager() { return m_stateFilterManager; }
 
 protected:
 	void SetSite(Site const& site, CServerPath const& path = CServerPath());
@@ -193,7 +218,7 @@ protected:
 	std::shared_ptr<CDirectoryListing> m_pDirectoryListing;
 
 	Site m_site;
-	
+
 	wxString m_title;
 	bool m_successful_connect{};
 
@@ -206,12 +231,17 @@ protected:
 	CRemoteRecursiveOperation* m_pRemoteRecursiveOperation;
 
 	CComparisonManager* m_pComparisonManager;
-
-	struct t_handler
+	
+	CStateFilterManager m_stateFilterManager;
+	
+	struct t_handlersForNotification
 	{
-		CStateEventHandler* pHandler;
+		std::vector<CStateEventHandler*> handlers;
+		bool compact_{};
+		bool inNotify_{};
 	};
-	std::vector<t_handler> m_handlers[STATECHANGE_MAX];
+
+	t_handlersForNotification m_handlers[STATECHANGE_MAX];
 
 	CLocalPath GetSynchronizedDirectory(CServerPath remote_path);
 	CServerPath GetSynchronizedDirectory(CLocalPath local_path);

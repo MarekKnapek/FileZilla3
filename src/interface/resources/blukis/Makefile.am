@@ -8,6 +8,7 @@ dist_resources_DATA = theme.xml
 dist_resources16_DATA = 16x16/ascii.png \
 		16x16/auto.png \
 		16x16/binary.png \
+		16x16/bookmark.png \
 		16x16/bookmarks.png \
 		16x16/cancel.png \
 		16x16/compare.png \
@@ -40,6 +41,7 @@ dist_resources16_DATA = 16x16/ascii.png \
 dist_resources32_DATA = 32x32/ascii.png \
 		32x32/auto.png \
 		32x32/binary.png \
+		32x32/bookmark.png \
 		32x32/bookmarks.png \
 		32x32/cancel.png \
 		32x32/compare.png \
@@ -61,6 +63,7 @@ dist_resources32_DATA = 32x32/ascii.png \
 		32x32/reconnect.png \
 		32x32/refresh.png \
 		32x32/remotetreeview.png \
+		32x32/server.png \
 		32x32/showhidden.png \
 		32x32/sitemanager.png \
 		32x32/speedlimits.png \
@@ -71,6 +74,7 @@ dist_resources32_DATA = 32x32/ascii.png \
 dist_resources48_DATA = 48x48/ascii.png \
 		48x48/auto.png \
 		48x48/binary.png \
+		48x48/bookmark.png \
 		48x48/bookmarks.png \
 		48x48/cancel.png \
 		48x48/compare.png \
@@ -92,6 +96,7 @@ dist_resources48_DATA = 48x48/ascii.png \
 		48x48/reconnect.png \
 		48x48/refresh.png \
 		48x48/remotetreeview.png \
+		48x48/server.png \
 		48x48/showhidden.png \
 		48x48/sitemanager.png \
 		48x48/speedlimits.png \

@@ -1,14 +1,16 @@
-#ifndef __PROXY_H__
-#define __PROXY_H__
+#ifndef FILEZILLA_ENGINE_PROXY_HEADER
+#define FILEZILLA_ENGINE_PROXY_HEADER
 
 #include "backend.h"
 #include "socket.h"
+
+#include <libfilezilla/buffer.hpp>
 
 class CControlSocket;
 class CProxySocket final : protected fz::event_handler, public CBackend
 {
 public:
-	CProxySocket(event_handler* pEvtHandler, CSocket* pSocket, CControlSocket* pOwner);
+	CProxySocket(event_handler* pEvtHandler, fz::socket* pSocket, CControlSocket* pOwner);
 	virtual ~CProxySocket();
 
 	enum ProxyState {
@@ -33,20 +35,20 @@ public:
 
 	// Past the initial handshake, proxies are transparent.
 	// Class users should detach socket and use a normal socket backend instead.
-	virtual void OnRateAvailable(CRateLimiter::rate_direction) {};
-	virtual int Read(void *buffer, unsigned int size, int& error);
-	virtual int Peek(void *buffer, unsigned int size, int& error);
-	virtual int Write(const void *buffer, unsigned int size, int& error);
+	virtual void OnRateAvailable(CRateLimiter::rate_direction) override {};
+	virtual int Read(void *buffer, unsigned int size, int& error) override;
+	virtual int Peek(void *buffer, unsigned int size, int& error) override;
+	virtual int Write(const void *buffer, unsigned int size, int& error) override;
 
 	void Detach();
-	bool Detached() const { return m_pSocket == 0; }
+	bool Detached() const { return socket_ == nullptr; }
 
 	ProxyType GetProxyType() const { return m_proxyType; }
 	std::wstring GetUser() const;
 	std::wstring GetPass() const;
 
 protected:
-	CSocket* m_pSocket;
+	fz::socket* socket_;
 	CControlSocket* m_pOwner;
 
 	ProxyType m_proxyType{unknown};
@@ -59,16 +61,15 @@ protected:
 
 	int m_handshakeState{};
 
-	char* m_pSendBuffer{};
-	int m_sendBufferLen{};
+	fz::buffer sendBuffer_;
 
 	char* m_pRecvBuffer{};
 	int m_recvBufferPos{};
 	int m_recvBufferLen{};
 
-	virtual void operator()(fz::event_base const& ev);
-	void OnSocketEvent(CSocketEventSource* source, SocketEventType t, int error);
-	void OnHostAddress(CSocketEventSource* source, std::string const& address);
+	virtual void operator()(fz::event_base const& ev) override;
+	void OnSocketEvent(socket_event_source* source, fz::socket_event_flag t, int error);
+	void OnHostAddress(socket_event_source* source, std::string const& address);
 
 	void OnReceive();
 	void OnSend();
@@ -77,4 +78,4 @@ protected:
 	bool m_can_read{};
 };
 
-#endif //__PROXY_H__
+#endif

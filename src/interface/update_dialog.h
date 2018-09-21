@@ -10,7 +10,7 @@ class wxWindow;
 
 class wxHyperlinkEvent;
 
-class CUpdateDialog : public wxDialogEx, protected CUpdateHandler
+class CUpdateDialog final : public wxDialogEx, protected CUpdateHandler
 {
 public:
 	CUpdateDialog(wxWindow* parent, CUpdater& updater);
@@ -39,6 +39,7 @@ protected:
 	void OnInstall(wxCommandEvent& ev);
 	void OnTimer(wxTimerEvent& ev);
 	void ShowDetails(wxHyperlinkEvent& ev);
+	void ShowDetailsDl(wxHyperlinkEvent& ev);
 	void Retry(wxHyperlinkEvent& ev);
 	void OnDebugLog(wxCommandEvent&);
 };

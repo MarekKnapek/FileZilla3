@@ -23,7 +23,8 @@ COptions* COptions::m_theOptions = 0;
 enum Type
 {
 	string,
-	number
+	number,
+	xml
 };
 
 enum Flags
@@ -36,7 +37,7 @@ enum Flags
 
 struct t_Option
 {
-	const char name[30];
+	const char name[40];
 	const Type type;
 	const std::wstring defaultValue; // Default values are stored as string even for numerical options
 	const Flags flags; // internal items won't get written to settings file nor loaded from there
@@ -75,12 +76,13 @@ static const t_Option options[OPTIONS_NUM] =
 	{ "Logging Debug Level", number, _T("0"), normal },
 	{ "Logging Raw Listing", number, _T("0"), normal },
 	{ "fzsftp executable", string, _T(""), internal },
+	{ "fzstorj executable", string, _T(""), internal },
 	{ "Allow transfermode fallback", number, _T("1"), normal },
 	{ "Reconnect count", number, _T("2"), normal },
 	{ "Reconnect delay", number, _T("5"), normal },
 	{ "Enable speed limits", number, _T("0"), normal },
-	{ "Speedlimit inbound", number, _T("100"), normal },
-	{ "Speedlimit outbound", number, _T("20"), normal },
+	{ "Speedlimit inbound", number, _T("1000"), normal },
+	{ "Speedlimit outbound", number, _T("100"), normal },
 	{ "Speedlimit burst tolerance", number, _T("0"), normal },
 	{ "Preallocate space", number, _T("0"), normal },
 	{ "View hidden files", number, _T("0"), normal },
@@ -108,16 +110,15 @@ static const t_Option options[OPTIONS_NUM] =
 	{ "Size thousands separator", number, _T("1"), normal },
 	{ "Size decimal places", number, _T("1"), normal },
 	{ "TCP Keepalive Interval", number, _T("15"), normal },
+	{ "Cache TTL", number, _T("600"), normal },
 
 	// Interface settings
 	{ "Number of Transfers", number, _T("2"), normal },
 	{ "Ascii Binary mode", number, _T("0"), normal },
-	{ "Auto Ascii files", string, _T("am|asp|bat|c|cfm|cgi|conf|cpp|css|dhtml|diz|h|hpp|htm|html|in|inc|java|js|jsp|lua|m4|mak|md5|nfo|nsi|pas|patch|php|phtml|pl|po|py|qmail|sh|sha1|sha256|sha512|shtml|sql|svg|tcl|tpl|txt|vbs|xhtml|xml|xrc"), normal },
+	{ "Auto Ascii files", string, _T("am|asp|bat|c|cfm|cgi|conf|cpp|css|dhtml|diz|h|hpp|htm|html|in|inc|java|js|jsp|lua|m4|mak|md5|nfo|nsi|pas|patch|pem|php|phtml|pl|po|py|qmail|sh|sha1|sha256|sha512|shtml|sql|svg|tcl|tpl|txt|vbs|xhtml|xml|xrc"), normal },
 	{ "Auto Ascii no extension", number, _T("1"), normal },
 	{ "Auto Ascii dotfiles", number, _T("1"), normal },
-	{ "Theme", string, _T("opencrystal/"), normal },
 	{ "Language Code", string, _T(""), normal },
-	{ "Last Server Path", string, _T(""), normal },
 	{ "Concurrent download limit", number, _T("0"), normal },
 	{ "Concurrent upload limit", number, _T("0"), normal },
 	{ "Update Check", number, _T("1"), normal },
@@ -137,7 +138,6 @@ static const t_Option options[OPTIONS_NUM] =
 	{ "Show Tree Remote", number, _T("1"), normal },
 	{ "File Pane Layout", number, _T("0"), normal },
 	{ "File Pane Swap", number, _T("0"), normal },
-	{ "Last local directory", string, _T(""), normal },
 	{ "Filelist directory sort", number, _T("0"), normal },
 	{ "Filelist name sort", number, DEFAULT_FILENAME_SORT, normal },
 	{ "Queue successful autoclear", number, _T("0"), normal },
@@ -159,7 +159,8 @@ static const t_Option options[OPTIONS_NUM] =
 	{ "Comparison mode", number, _T("1"), normal },
 	{ "Comparison threshold", number, _T("1"), normal },
 	{ "Site Manager position", string, _T(""), normal },
-	{ "Theme icon size", string, _T(""), normal },
+	{ "Icon theme", string, _T("default"), normal },
+	{ "Icon scale", number, _T("125"), normal },
 	{ "Timestamp in message log", number, _T("0"), normal },
 	{ "Sitemanager last selected", string, _T(""), normal },
 	{ "Local filelist shown columns", string, _T(""), normal },
@@ -170,9 +171,8 @@ static const t_Option options[OPTIONS_NUM] =
 	{ "Filter toggle state", number, _T("0"), normal },
 	{ "Show quickconnect bar", number, _T("1"), normal },
 	{ "Messagelog position", number, _T("0"), normal },
-	{ "Last connected site", string, _T(""), normal },
-	{ "File doubleclock action", number, _T("0"), normal },
-	{ "Dir doubleclock action", number, _T("0"), normal },
+	{ "File doubleclick action", number, _T("0"), normal },
+	{ "Dir doubleclick action", number, _T("0"), normal },
 	{ "Minimize to tray", number, _T("0"), normal },
 	{ "Search column widths", string, _T(""), normal },
 	{ "Search column shown", string, _T(""), normal },
@@ -190,18 +190,21 @@ static const t_Option options[OPTIONS_NUM] =
 	{ "Display current speed", number, _T("0"), normal },
 	{ "Toolbar hidden", number, _T("0"), normal },
 	{ "Strip VMS revisions", number, _T("0"), normal },
-	{ "Show Site Manager on startup", number, _T("0"), normal },
-	{ "Prompt password change", number, _T("0"), normal },
+	{ "Startup action", number, _T("0"), normal },
+	{ "Prompt password save", number, _T("0"), normal },
 	{ "Persistent Choices", number, _T("0"), normal },
 	{ "Queue completion action", number, _T("1"), normal },
 	{ "Queue completion command", string, _T(""), normal },
 	{ "Drag and Drop disabled", number, _T("0"), normal },
 	{ "Disable update footer", number, _T("0"), normal },
+	{ "Master password encryptor", string, _T(""), normal },
+	{ "Tab data", xml, std::wstring(), normal },
 
 	// Default/internal options
 	{ "Config Location", string, _T(""), default_only },
 	{ "Kiosk mode", number, _T("0"), default_priority },
-	{ "Disable update check", number, _T("0"), default_only }
+	{ "Disable update check", number, _T("0"), default_only },
+	{ "Cache directory", string, _T(""), default_priority },
 };
 
 BEGIN_EVENT_TABLE(COptions, wxEvtHandler)
@@ -222,11 +225,17 @@ t_OptionsCache& t_OptionsCache::operator=(int v)
 	return *this;
 }
 
+t_OptionsCache& t_OptionsCache::operator=(std::unique_ptr<pugi::xml_document> const& v)
+{
+	xmlValue = std::make_unique<pugi::xml_document>();
+	xmlValue->append_copy(v->first_child());
+
+	return *this;
+}
+
 COptions::COptions()
 {
 	m_theOptions = this;
-	m_pXmlFile = 0;
-	m_pLastServer = 0;
 
 	SetDefaultValues();
 
@@ -238,15 +247,15 @@ COptions::COptions()
 	CLocalPath const dir = InitSettingsDir();
 
 	CInterProcessMutex mutex(MUTEX_OPTIONS);
-	m_pXmlFile = new CXmlFile(dir.GetPath() + _T("filezilla.xml"));
-	if (!m_pXmlFile->Load()) {
-		wxString msg = m_pXmlFile->GetError() + _T("\n\n") + _("For this session the default settings will be used. Any changes to the settings will not be saved.");
+	xmlFile_ = std::make_unique<CXmlFile>(dir.GetPath() + _T("filezilla.xml"));
+	if (!xmlFile_->Load()) {
+		wxString msg = xmlFile_->GetError() + _T("\n\n") + _("For this session the default settings will be used. Any changes to the settings will not be saved.");
 		wxMessageBoxEx(msg, _("Error loading xml file"), wxICON_ERROR);
-		delete m_pXmlFile;
-		m_pXmlFile = 0;
+		xmlFile_.reset();
 	}
-	else
+	else {
 		CreateSettingsXmlElement();
+	}
 
 	LoadOptions(nameOptionMap);
 }
@@ -255,8 +264,9 @@ std::map<std::string, unsigned int> COptions::GetNameOptionMap() const
 {
 	std::map<std::string, unsigned int> ret;
 	for (unsigned int i = 0; i < OPTIONS_NUM; ++i) {
-		if (options[i].flags != internal)
+		if (options[i].flags != internal) {
 			ret.insert(std::make_pair(std::string(options[i].name), i));
+		}
 	}
 	return ret;
 }
@@ -264,9 +274,6 @@ std::map<std::string, unsigned int> COptions::GetNameOptionMap() const
 COptions::~COptions()
 {
 	COptionChangeEventHandler::UnregisterAllHandlers();
-
-	delete m_pLastServer;
-	delete m_pXmlFile;
 }
 
 int COptions::GetOptionVal(unsigned int nID)
@@ -287,6 +294,18 @@ std::wstring COptions::GetOption(unsigned int nID)
 
 	fz::scoped_lock l(m_sync_);
 	return m_optionsCache[nID].strValue;
+}
+
+std::unique_ptr<pugi::xml_document> COptions::GetOptionXml(unsigned int nID)
+{
+	if (nID >= OPTIONS_NUM) {
+		return nullptr;
+	}
+
+	auto value = std::make_unique<pugi::xml_document>();
+	value->append_copy(m_optionsCache[nID].xmlValue->first_child());
+
+	return std::move(value);
 }
 
 bool COptions::SetOption(unsigned int nID, int value)
@@ -317,6 +336,31 @@ bool COptions::SetOption(unsigned int nID, std::wstring const& value)
 	return true;
 }
 
+bool COptions::SetOptionXml(unsigned int nID, pugi::xml_document const& value)
+{
+	return SetOptionXml(nID, value.first_child());
+}
+
+bool COptions::SetOptionXml(unsigned int nID, pugi::xml_node const& value)
+{
+	if (nID >= OPTIONS_NUM) {
+		return false;
+	}
+
+	if (options[nID].type != xml) {
+		return false;
+	}
+
+	auto doc = std::make_unique<pugi::xml_document>();
+	if (value) {
+		doc->append_copy(value);
+	}
+
+	ContinueSetOption(nID, doc);
+
+	return true;
+}
+
 template<typename T>
 void COptions::ContinueSetOption(unsigned int nID, T const& value)
 {
@@ -339,8 +383,9 @@ void COptions::ContinueSetOption(unsigned int nID, T const& value)
 	if (options[nID].flags == normal || options[nID].flags == default_priority) {
 		SetXmlValue(nID, validated);
 
-		if (!m_save_timer.IsRunning())
+		if (!m_save_timer.IsRunning()) {
 			m_save_timer.Start(15000, true);
+		}
 	}
 
 	if (changedOptions_.none()) {
@@ -359,8 +404,9 @@ void COptions::NotifyChangedOptions()
 
 bool COptions::OptionFromFzDefaultsXml(unsigned int nID)
 {
-	if (nID >= OPTIONS_NUM)
+	if (nID >= OPTIONS_NUM) {
 		return false;
+	}
 
 	fz::scoped_lock l(m_sync_);
 	return m_optionsCache[nID].from_default;
@@ -368,10 +414,11 @@ bool COptions::OptionFromFzDefaultsXml(unsigned int nID)
 
 pugi::xml_node COptions::CreateSettingsXmlElement()
 {
-	if (!m_pXmlFile)
+	if (!xmlFile_) {
 		return pugi::xml_node();
+	}
 
-	auto element = m_pXmlFile->GetElement();
+	auto element = xmlFile_->GetElement();
 	if (!element) {
 		return element;
 	}
@@ -385,6 +432,9 @@ pugi::xml_node COptions::CreateSettingsXmlElement()
 	for (int i = 0; i < OPTIONS_NUM; ++i) {
 		if (options[i].type == string) {
 			SetXmlValue(i, GetOption(i));
+		}
+		else if (options[i].type == xml) {
+			SetXmlValue(i, GetOptionXml(i));
 		}
 		else {
 			SetXmlValue(i, GetOptionVal(i));
@@ -401,7 +451,7 @@ void COptions::SetXmlValue(unsigned int nID, int value)
 
 void COptions::SetXmlValue(unsigned int nID, std::wstring const& value)
 {
-	if (!m_pXmlFile) {
+	if (!xmlFile_) {
 		return;
 	}
 
@@ -413,16 +463,48 @@ void COptions::SetXmlValue(unsigned int nID, std::wstring const& value)
 		pugi::xml_node setting;
 		for (setting = settings.child("Setting"); setting; setting = setting.next_sibling("Setting")) {
 			const char *attribute = setting.attribute("name").value();
-			if (!attribute)
+			if (!attribute) {
 				continue;
-			if (!strcmp(attribute, options[nID].name))
+			}
+			if (!strcmp(attribute, options[nID].name)) {
 				break;
+			}
 		}
 		if (!setting) {
 			setting = settings.append_child("Setting");
 			SetTextAttribute(setting, "name", options[nID].name);
 		}
 		setting.text() = utf8.c_str();
+	}
+}
+
+void COptions::SetXmlValue(unsigned int nID, std::unique_ptr<pugi::xml_document> const& value)
+{
+	if (!xmlFile_) {
+		return;
+	}
+
+	auto settings = CreateSettingsXmlElement();
+	if (settings) {
+		pugi::xml_node setting;
+		for (setting = settings.child("Setting"); setting; setting = setting.next_sibling("Setting")) {
+			const char *attribute = setting.attribute("name").value();
+			if (!attribute) {
+				continue;
+			}
+			if (!strcmp(attribute, options[nID].name)) {
+				break;
+			}
+		}
+		if (setting) {
+			settings.remove_child(setting);
+		}
+		if (value && value->first_child()) {
+			setting = settings.append_child("Setting");
+			SetTextAttribute(setting, "name", options[nID].name);
+
+			setting.append_copy(value->first_child());
+		}
 	}
 }
 
@@ -524,6 +606,14 @@ int COptions::Validate(unsigned int nID, int value)
 			value = 9999;
 		}
 		break;
+	case OPTION_CACHE_TTL:
+		if (value < 30) {
+			value = 30;
+		}
+		else if (value > 60*60*24) {
+			value = 60 * 60 * 24;
+		}
+		break;
 	}
 	return value;
 }
@@ -538,112 +628,12 @@ std::wstring COptions::Validate(unsigned int nID, std::wstring const& value)
 	return value;
 }
 
-void COptions::SetServer(std::wstring path, const CServer& server)
+std::unique_ptr<pugi::xml_document> COptions::Validate(unsigned int, std::unique_ptr<pugi::xml_document> const& value)
 {
-	if (!m_pXmlFile) {
-		return;
-	}
-
-	if (path.empty()) {
-		return;
-	}
-
-	auto element = m_pXmlFile->GetElement();
-
-	while (!path.empty()) {
-		std::wstring sub;
-		size_t pos = path.find('/');
-		if (pos != std::wstring::npos) {
-			sub = path.substr(0, pos);
-			path = path.substr(pos + 1);
-		}
-		else {
-			sub = path;
-			path.clear();
-		}
-
-		std::string utf8 = fz::to_utf8(sub);
-		auto newElement = element.child(utf8.c_str());
-		if (newElement) {
-			element = newElement;
-		}
-		else {
-			element = element.append_child(utf8.c_str());
-		}
-	}
-
-	::SetServer(element, server);
-
-	if (GetOptionVal(OPTION_DEFAULT_KIOSKMODE) == 2) {
-		return;
-	}
-
-	CInterProcessMutex mutex(MUTEX_OPTIONS);
-	m_pXmlFile->Save(true);
-}
-
-bool COptions::GetServer(std::wstring path, CServer& server)
-{
-	if (path.empty()) {
-		return false;
-	}
-
-	if (!m_pXmlFile) {
-		return false;
-	}
-	auto element = m_pXmlFile->GetElement();
-
-	while (!path.empty()) {
-		std::wstring sub;
-		size_t pos = path.find('/');
-		if (pos != std::wstring::npos) {
-			sub = path.substr(0, pos);
-			path = path.substr(pos + 1);
-		}
-		else {
-			sub = path;
-			path = _T("");
-		}
-		std::string utf8 = fz::to_utf8(sub);
-		element = element.child(utf8.c_str());
-		if (!element) {
-			return false;
-		}
-	}
-
-	bool res = ::GetServer(element, server);
+	auto res = std::make_unique<pugi::xml_document>();
+	res->append_copy(value->first_child());
 
 	return res;
-}
-
-void COptions::SetLastServer(const CServer& server)
-{
-	if (!m_pLastServer) {
-		m_pLastServer = new CServer(server);
-	}
-	else {
-		*m_pLastServer = server;
-	}
-	SetServer(_T("Settings/LastServer"), server);
-}
-
-bool COptions::GetLastServer(CServer& server)
-{
-	if (!m_pLastServer) {
-		bool res = GetServer(_T("Settings/LastServer"), server);
-		if (res) {
-			m_pLastServer = new CServer(server);
-		}
-		return res;
-	}
-	else {
-		server = *m_pLastServer;
-		if (server == CServer()) {
-			return false;
-		}
-
-		return true;
-	}
 }
 
 void COptions::Init()
@@ -693,14 +683,16 @@ void COptions::LoadOptions(std::map<std::string, unsigned int> const& nameOption
 void COptions::LoadOptionFromElement(pugi::xml_node option, std::map<std::string, unsigned int> const& nameOptionMap, bool allowDefault)
 {
 	const char* name = option.attribute("name").value();
-	if (!name)
+	if (!name) {
 		return;
+	}
 
 	auto const iter = nameOptionMap.find(name);
 	if (iter != nameOptionMap.end()) {
-		if (!allowDefault && options[iter->second].flags == default_only)
+		if (!allowDefault && options[iter->second].flags == default_only) {
 			return;
-		std::wstring value = GetTextElement(option).ToStdWstring();
+		}
+		std::wstring value = GetTextElement(option);
 		if (options[iter->second].flags == default_priority) {
 			if (allowDefault) {
 				fz::scoped_lock l(m_sync_);
@@ -708,8 +700,9 @@ void COptions::LoadOptionFromElement(pugi::xml_node option, std::map<std::string
 			}
 			else {
 				fz::scoped_lock l(m_sync_);
-				if (m_optionsCache[iter->second].from_default)
+				if (m_optionsCache[iter->second].from_default) {
 					return;
+				}
 			}
 		}
 
@@ -719,10 +712,17 @@ void COptions::LoadOptionFromElement(pugi::xml_node option, std::map<std::string
 			fz::scoped_lock l(m_sync_);
 			m_optionsCache[iter->second] = numValue;
 		}
-		else {
+		else if (options[iter->second].type == string) {
 			value = Validate(iter->second, value);
 			fz::scoped_lock l(m_sync_);
 			m_optionsCache[iter->second] = value;
+		}
+		else {
+			fz::scoped_lock l(m_sync_);
+			if (!option.first_child().empty()) {
+				m_optionsCache[iter->second].xmlValue = std::make_unique<pugi::xml_document>();
+				m_optionsCache[iter->second].xmlValue->append_copy(option.first_child());
+			}
 		}
 	}
 }
@@ -730,20 +730,23 @@ void COptions::LoadOptionFromElement(pugi::xml_node option, std::map<std::string
 void COptions::LoadGlobalDefaultOptions(std::map<std::string, unsigned int> const& nameOptionMap)
 {
 	CLocalPath const defaultsDir = wxGetApp().GetDefaultsDir();
-	if (defaultsDir.empty())
+	if (defaultsDir.empty()) {
 		return;
-
+	}
 	CXmlFile file(defaultsDir.GetPath() + _T("fzdefaults.xml"));
-	if (!file.Load())
+	if (!file.Load()) {
 		return;
+	}
 
 	auto element = file.GetElement();
-	if (!element)
+	if (!element) {
 		return;
+	}
 
 	element = element.child("Settings");
-	if (!element)
+	if (!element) {
 		return;
+	}
 
 	for (auto setting = element.child("Setting"); setting; setting = setting.next_sibling("Setting")) {
 		LoadOptionFromElement(setting, nameOptionMap, true);
@@ -757,20 +760,75 @@ void COptions::OnTimer(wxTimerEvent&)
 
 void COptions::Save()
 {
-	if (GetOptionVal(OPTION_DEFAULT_KIOSKMODE) == 2)
+	if (GetOptionVal(OPTION_DEFAULT_KIOSKMODE) == 2) {
 		return;
+	}
 
-	if (!m_pXmlFile)
+	if (!xmlFile_) {
 		return;
+	}
 
 	CInterProcessMutex mutex(MUTEX_OPTIONS);
-	m_pXmlFile->Save(true);
+	xmlFile_->Save(true);
+}
+
+bool COptions::Cleanup()
+{
+	bool ret = false;
+
+	needsCleanup_ = false;
+	auto element = xmlFile_->GetElement();
+	auto child = element.first_child();
+
+	// Remove all but the one settings element
+	while (child) {
+		auto next = child.next_sibling();
+
+		if (child.name() == std::string("Settings")) {
+			break;
+		}
+		element.remove_child(child);
+		child = next;
+		ret = true;
+	}
+
+	pugi::xml_node next;
+	while ((next = child.next_sibling())) {
+		element.remove_child(next);
+	}
+
+	auto settings = child;
+	child = settings.first_child();
+
+	auto const nameOptionMap = GetNameOptionMap();
+
+	// Remove unknown settings
+	while (child) {
+		auto next = child.next_sibling();
+
+		if (child.name() == std::string("Setting")) {
+			if (nameOptionMap.find(child.attribute("name").value()) == nameOptionMap.cend()) {
+				settings.remove_child(child);
+				ret = true;
+			}
+		}
+		else {
+			settings.remove_child(child);
+			ret = true;
+		}
+		child = next;
+	}
+
+	return ret;
 }
 
 void COptions::SaveIfNeeded()
 {
-	if (!m_save_timer.IsRunning())
-		return;
+	bool save = m_save_timer.IsRunning();
+
+	if (needsCleanup_) {
+		save |= Cleanup();
+	}
 
 	m_save_timer.Stop();
 	Save();
@@ -781,14 +839,14 @@ namespace {
 std::wstring TryDirectory(wxString path, wxString const& suffix, bool check_exists)
 {
 	if (!path.empty() && path[0] == '/') {
-		if( path[path.size() - 1] != '/' ) {
+		if (path[path.size() - 1] != '/') {
 			path += '/';
 		}
 
 		path += suffix;
 
-		if( check_exists ) {
-			if( !wxFileName::DirExists(path) ) {
+		if (check_exists) {
+			if (!wxFileName::DirExists(path)) {
 				path.clear();
 			}
 		}
@@ -802,7 +860,7 @@ std::wstring TryDirectory(wxString path, wxString const& suffix, bool check_exis
 wxString GetEnv(wxString const& env)
 {
 	wxString ret;
-	if( !wxGetEnv(env, &ret) ) {
+	if (!wxGetEnv(env, &ret)) {
 		ret.clear();
 	}
 	return ret;
@@ -824,11 +882,12 @@ CLocalPath COptions::GetUnadjustedSettingsDir()
 		}
 		ret = tmp;
 	}
-	else {
+
+	if (ret.empty()) {
 		// Fall back to directory where the executable is
 		DWORD c = GetModuleFileName(0, buffer, MAX_PATH * 2);
 		if (c && c < MAX_PATH * 2) {
-			wxString tmp;
+			std::wstring tmp;
 			ret.SetPath(buffer, &tmp);
 		}
 	}
@@ -851,6 +910,40 @@ CLocalPath COptions::GetUnadjustedSettingsDir()
 	}
 	ret.SetPath(cfg);
 #endif
+	return ret;
+}
+
+CLocalPath COptions::GetCacheDirectory()
+{
+	CLocalPath ret;
+
+	std::wstring dir(GetOption(OPTION_DEFAULT_CACHE_DIR));
+	if (!dir.empty()) {
+		dir = ExpandPath(dir);
+		ret.SetPath(wxGetApp().GetDefaultsDir().GetPath());
+		if (!ret.ChangePath(dir)) {
+			ret.clear();
+		}
+	}
+	else {
+#ifdef FZ_WINDOWS
+		wchar_t buffer[MAX_PATH * 2 + 1];
+
+		if (SUCCEEDED(SHGetFolderPath(0, CSIDL_LOCAL_APPDATA, 0, SHGFP_TYPE_CURRENT, buffer))) {
+			ret.SetPath(buffer);
+			if (!ret.empty()) {
+				ret.AddSegment(L"FileZilla");
+			}
+		}
+#else
+		std::wstring cfg = TryDirectory(GetEnv(_T("XDG_CACHE_HOME")), _T("filezilla/"), false);
+		if (cfg.empty()) {
+			cfg = TryDirectory(wxGetHomeDir(), _T(".cache/filezilla/"), false);
+		}
+		ret.SetPath(cfg);
+#endif
+	}
+
 	return ret;
 }
 
@@ -881,7 +974,19 @@ void COptions::SetDefaultValues()
 {
 	fz::scoped_lock l(m_sync_);
 	for (int i = 0; i < OPTIONS_NUM; ++i) {
-		m_optionsCache[i] = options[i].defaultValue;
 		m_optionsCache[i].from_default = false;
+		if (options[i].type == xml) {
+			m_optionsCache[i].xmlValue = std::make_unique<pugi::xml_document>();
+			m_optionsCache[i].xmlValue->load_string(fz::to_string(options[i].defaultValue).c_str());
+		}
+		else {
+			m_optionsCache[i] = options[i].defaultValue;
+		}
 	}
+}
+
+
+void COptions::RequireCleanup()
+{
+	needsCleanup_ = true;
 }

@@ -23,7 +23,7 @@ public:
 		}
 
 		CLogmsgNotification *notification = new CLogmsgNotification(nMessageType);
-		notification->msg = to_wstring(fz::sprintf(std::forward<String>(msgFormat), std::forward<Args>(args)...));
+		notification->msg = fz::to_wstring(fz::sprintf(std::forward<String>(msgFormat), std::forward<Args>(args)...));
 
 		LogToFile(nMessageType, notification->msg);
 		engine_.AddLogNotification(notification);
@@ -36,40 +36,12 @@ public:
 			return;
 		}
 
-		CLogmsgNotification *notification = new CLogmsgNotification(nMessageType, std::forward<String>(msg));
+		CLogmsgNotification *notification = new CLogmsgNotification(nMessageType, fz::to_wstring(std::forward<String>(msg)));
 
 		LogToFile(nMessageType, notification->msg);
 		engine_.AddLogNotification(notification);
 	}
-
-	template<typename String, typename String2, typename...Args>
-	void LogMessage(String&& sourceFile, int nSourceLine, void *pInstance, MessageType nMessageType
-					, String2&& msgFormat, Args&& ...args) const
-	{
-		if (!ShouldLog(nMessageType)) {
-			return;
-		}
-
-		std::wstring source(sourceFile);
-		auto pos = source.rfind('\\');
-		if (pos != std::wstring::npos) {
-			source = source.substr(pos + 1);
-		}
-
-		pos = source.rfind('/');
-		if (pos != std::wstring::npos) {
-			source = source.substr(pos + 1);
-		}
-
-		auto const text = fz::sprintf(std::forward<String2>(msgFormat), std::forward<Args>(args)...);
-
-		CLogmsgNotification *notification = new CLogmsgNotification(nMessageType);
-		notification->msg = fz::sprintf(L"%s(%d): %s   caller=%p", source, nSourceLine, text, pInstance);
-
-		LogToFile(nMessageType, notification->msg);
-		engine_.AddLogNotification(notification);
-	}
-
+	
 	bool ShouldLog(MessageType nMessageType) const;
 
 	// Only affects calling thread
@@ -96,10 +68,6 @@ private:
 
 	static fz::mutex mutex_;
 
-#if HAVE_NO_THREAD_LOCAL
-	// Fixme: Get rid of this once OS X's clang supports it.
-	#define thread_local __thread
-#endif
 	static thread_local int debug_level_;
 	static thread_local int raw_listing_;
 };

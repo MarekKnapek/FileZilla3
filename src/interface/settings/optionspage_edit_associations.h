@@ -1,13 +1,13 @@
-#ifndef __OPTIONSPAGE_EDIT_ASSOCIATIONS_H__
-#define __OPTIONSPAGE_EDIT_ASSOCIATIONS_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_EDIT_ASSOCIATIONS_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_EDIT_ASSOCIATIONS_HEADER
 
-class COptionsPageEditAssociations : public COptionsPage
+class COptionsPageEditAssociations final : public COptionsPage
 {
 public:
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_EDIT_ASSOCIATIONS"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
-	virtual bool Validate();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_EDIT_ASSOCIATIONS"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
+	virtual bool Validate() override;
 };
 
-#endif //__OPTIONSPAGE_EDIT_ASSOCIATIONS_H__
+#endif

@@ -6,8 +6,8 @@ Installation instructions
 ---------------
 
 FileZilla depends on the following libraries:
-- libfilezilla 0.7.0 or greater
-- wxWidgets 3.0.2 or greater
+- libfilezilla 0.13.0 or greater
+- wxWidgets 3.0.4 or greater of the 3.0.x branch
 - libidn (only if not on Windows and not having gettaddrinfo with AI_IDN support)
 - Nettle 3.1 or greater
 - GnuTLS 3.4.15 or greater
@@ -22,7 +22,7 @@ To compile FileZilla 3, the following tools need to be installed:
 Optional tools:
 - recent automake, autoconf if you plan to change configure.in or any of the
   Makefile.am files
-- CppUnit if you want to run the tests
+- CppUnit >= 1.13.0 if you want to run the tests, which you want.
 - NSIS if you want to create the Windows installer
 
 If crosscompiling, a native wxrc tool, which is part of wxWidgets, has to

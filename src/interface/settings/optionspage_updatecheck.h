@@ -1,15 +1,15 @@
-#ifndef __OPTIONSPAGE_UPDATECHECK_H__
-#define __OPTIONSPAGE_UPDATECHECK_H__
+#ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_UPDATECHECK_HEADER
+#define FILEZILLA_INTERFACE_OPTIONSPAGE_UPDATECHECK_HEADER
 
 #if FZ_MANUALUPDATECHECK && FZ_AUTOUPDATECHECK
 
-class COptionsPageUpdateCheck : public COptionsPage
+class COptionsPageUpdateCheck final : public COptionsPage
 {
 public:
-	virtual wxString GetResourceName() { return _T("ID_SETTINGS_UPDATECHECK"); }
-	virtual bool LoadPage();
-	virtual bool SavePage();
-	virtual bool Validate();
+	virtual wxString GetResourceName() const override { return _T("ID_SETTINGS_UPDATECHECK"); }
+	virtual bool LoadPage() override;
+	virtual bool SavePage() override;
+	virtual bool Validate() override;
 
 protected:
 	void OnRunUpdateCheck(wxCommandEvent&);
@@ -17,6 +17,6 @@ protected:
 	DECLARE_EVENT_TABLE()
 };
 
-#endif //FZ_MANUALUPDATECHECK && FZ_AUTOUPDATECHECK
+#endif
 
-#endif //__OPTIONSPAGE_UPDATECHECK_H__
+#endif

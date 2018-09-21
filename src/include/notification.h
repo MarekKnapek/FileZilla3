@@ -1,5 +1,5 @@
-#ifndef __NOTIFICATION_H__
-#define __NOTIFICATION_H__
+#ifndef FILEZILLA_ENGINE_NOTIFICATION_HEADER
+#define FILEZILLA_ENGINE_NOTIFICATION_HEADER
 
 // Notification overview
 // ---------------------
@@ -53,14 +53,16 @@ enum RequestId
 	reqId_interactiveLogin, // gives a challenge prompt for a password
 	reqId_hostkey,			// used only by SSH/SFTP to indicate new host key
 	reqId_hostkeyChanged,	// used only by SSH/SFTP to indicate changed host key
-	reqId_certificate		// sent after a successful TLS handshake to allow certificate
+	reqId_certificate,		// sent after a successful TLS handshake to allow certificate
 							// validation
+	reqId_insecure_ftp		// If using opportunistic FTP over TLS, ask user whether he really wants
+							// to use plaintext FTP
 };
 
 class CNotification
 {
 public:
-	virtual ~CNotification() {}; // TODO: One GCC >= 4.8 is in Debian Stable (Jessie by then), make default and add testcase to configure.
+	virtual ~CNotification() = default;
 	virtual NotificationId GetID() const = 0;
 
 protected:
@@ -111,17 +113,20 @@ public:
 // You get this type of notification everytime a directory listing has been
 // requested explicitely or when a directory listing was retrieved implicitely
 // during another operation, e.g. file transfers.
+//
+// Primary notifications are those resulting from a CListCommand, other ones
+// can happen spontanously through other actions.
 class CDirectoryListing;
 class CDirectoryListingNotification final : public CNotificationHelper<nId_listing>
 {
 public:
-	explicit CDirectoryListingNotification(const CServerPath& path, const bool modified = false, const bool failed = false);
-	bool Modified() const { return m_modified; }
+	explicit CDirectoryListingNotification(CServerPath const& path, bool const primary, bool const failed = false);
+	bool Primary() const { return primary_; }
 	bool Failed() const { return m_failed; }
 	const CServerPath GetPath() const { return m_path; }
 
 protected:
-	bool m_modified{};
+	bool const primary_{};
 	bool m_failed{};
 	CServerPath m_path;
 };
@@ -145,11 +150,11 @@ public:
 
 	bool download{};
 
-	wxString localFile;
+	std::wstring localFile;
 	int64_t localSize{-1};
 	fz::datetime localTime;
 
-	wxString remoteFile;
+	std::wstring remoteFile;
 	CServerPath remotePath;
 	int64_t remoteSize{-1};
 	fz::datetime remoteTime;
@@ -179,7 +184,7 @@ public:
 
 	// Set to new filename if overwriteAction is rename. Might trigger further
 	// file exists notifications if new target file exists as well.
-	wxString newName;
+	std::wstring newName;
 };
 
 class CInteractiveLoginNotification final : public CAsyncRequestNotification
@@ -190,16 +195,16 @@ public:
 		keyfile
 	};
 
-	CInteractiveLoginNotification(type t, const wxString& challenge, bool repeated);
+	CInteractiveLoginNotification(type t, std::wstring const& challenge, bool repeated);
 	virtual RequestId GetRequestID() const;
 
 	// Set to true if you have set a password
 	bool passwordSet{};
 
-	// Set password by calling server.SetUser
 	CServer server;
+	Credentials credentials;
 
-	const wxString& GetChallenge() const { return m_challenge; }
+	std::wstring const& GetChallenge() const { return m_challenge; }
 
 	type GetType() const { return m_type; }
 
@@ -207,7 +212,7 @@ public:
 
 protected:
 	// Password prompt string as given by the server
-	wxString const m_challenge;
+	std::wstring const m_challenge;
 
 	type const m_type;
 
@@ -248,7 +253,7 @@ public:
 
 	// True on download notifications iff currentOffset != startOffset.
 	// True on FTP upload notifications iff currentOffset != startOffset
-	// AND after the first accepted data after the first wxSOCKET_WOULDBLOCK.
+	// AND after the first accepted data after the first EWOULDBLOCK.
 	// SFTP uploads: Set to true if currentOffset >= startOffset + 65536.
 	bool madeProgress{};
 
@@ -267,17 +272,34 @@ protected:
 	CTransferStatus const status_;
 };
 
-// Notification about new or changed hostkeys, only used by SSH/SFTP transfers.
-// GetRequestID() returns either reqId_hostkey or reqId_hostkeyChanged
-class CHostKeyNotification final : public CAsyncRequestNotification
+class CSftpEncryptionDetails
 {
 public:
-	CHostKeyNotification(wxString host, int port, wxString fingerprint, bool changed = false);
+	virtual ~CSftpEncryptionDetails() = default;
+
+	std::wstring hostKeyAlgorithm;
+	std::wstring hostKeyFingerprintMD5;
+	std::wstring hostKeyFingerprintSHA256;
+	std::wstring kexAlgorithm;
+	std::wstring kexHash;
+	std::wstring kexCurve;
+	std::wstring cipherClientToServer;
+	std::wstring cipherServerToClient;
+	std::wstring macClientToServer;
+	std::wstring macServerToClient;
+};
+
+// Notification about new or changed hostkeys, only used by SSH/SFTP transfers.
+// GetRequestID() returns either reqId_hostkey or reqId_hostkeyChanged
+class CHostKeyNotification final : public CAsyncRequestNotification, public CSftpEncryptionDetails
+{
+public:
+	CHostKeyNotification(std::wstring const& host, int port, CSftpEncryptionDetails const& details, bool changed = false);
+
 	virtual RequestId GetRequestID() const;
 
-	wxString GetHost() const;
+	std::wstring GetHost() const;
 	int GetPort() const;
-	wxString GetFingerprint() const;
 
 	// Set to true if you trust the server
 	bool m_trust{};
@@ -288,9 +310,8 @@ public:
 
 protected:
 
-	const wxString m_host;
+	const std::wstring m_host;
 	const int m_port;
-	const wxString m_fingerprint;
 	const bool m_changed;
 };
 
@@ -310,88 +331,106 @@ protected:
 class CCertificate final
 {
 public:
+	class SubjectName final
+	{
+	public:
+		std::wstring name;
+		bool isDns{};
+	};
+
 	CCertificate() = default;
+	CCertificate(CCertificate const& op) = default;
+
 	CCertificate(
-		unsigned char const* rawData, unsigned int len,
+		std::vector<uint8_t> const& rawData,
 		fz::datetime const& activationTime, fz::datetime const& expirationTime,
-		wxString const& serial,
-		wxString const& pkalgoname, unsigned int bits,
-		wxString const& signalgoname,
-		wxString const& fingerprint_sha256,
-		wxString const& fingerprint_sha1,
-		wxString const& issuer,
-		wxString const& subject,
-		std::vector<wxString> const& altSubjectNames);
+		std::wstring const& serial,
+		std::wstring const& pkalgoname, unsigned int bits,
+		std::wstring const& signalgoname,
+		std::wstring const& fingerprint_sha256,
+		std::wstring const& fingerprint_sha1,
+		std::wstring const& issuer,
+		std::wstring const& subject,
+		std::vector<SubjectName> const& altSubjectNames);
 
-	CCertificate(CCertificate const& op);
-	~CCertificate();
+	CCertificate(
+		std::vector<uint8_t> && rawdata,
+		fz::datetime const& activationTime, fz::datetime const& expirationTime,
+		std::wstring const& serial,
+		std::wstring const& pkalgoname, unsigned int bits,
+		std::wstring const& signalgoname,
+		std::wstring const& fingerprint_sha256,
+		std::wstring const& fingerprint_sha1,
+		std::wstring const& issuer,
+		std::wstring const& subject,
+		std::vector<SubjectName> && altSubjectNames);
 
-	const unsigned char* GetRawData(unsigned int& len) const { len = m_len; return m_rawData; }
+
+	std::vector<uint8_t> GetRawData() const { return m_rawData; }
 	fz::datetime GetActivationTime() const { return m_activationTime; }
 	fz::datetime GetExpirationTime() const { return m_expirationTime; }
 
-	const wxString& GetSerial() const { return m_serial; }
-	const wxString& GetPkAlgoName() const { return m_pkalgoname; }
+	std::wstring const& GetSerial() const { return m_serial; }
+	std::wstring const& GetPkAlgoName() const { return m_pkalgoname; }
 	unsigned int GetPkAlgoBits() const { return m_pkalgobits; }
 
-	const wxString& GetSignatureAlgorithm() const { return m_signalgoname; }
+	std::wstring const& GetSignatureAlgorithm() const { return m_signalgoname; }
 
-	const wxString& GetFingerPrintSHA256() const { return m_fingerprint_sha256; }
-	const wxString& GetFingerPrintSHA1() const { return m_fingerprint_sha1; }
+	std::wstring const& GetFingerPrintSHA256() const { return m_fingerprint_sha256; }
+	std::wstring const& GetFingerPrintSHA1() const { return m_fingerprint_sha1; }
 
-	const wxString& GetSubject() const { return m_subject; }
-	const wxString& GetIssuer() const { return m_issuer; }
+	std::wstring const& GetSubject() const { return m_subject; }
+	std::wstring const& GetIssuer() const { return m_issuer; }
 
-	CCertificate& operator=(CCertificate const& op);
-
-	std::vector<wxString> const& GetAltSubjectNames() const { return m_altSubjectNames; }
+	std::vector<SubjectName> const& GetAltSubjectNames() const { return m_altSubjectNames; }
 
 private:
 	fz::datetime m_activationTime;
 	fz::datetime m_expirationTime;
 
-	unsigned char* m_rawData{};
-	unsigned int m_len{};
+	std::vector<uint8_t> m_rawData{};
 
-	wxString m_serial;
-	wxString m_pkalgoname;
+	std::wstring m_serial;
+	std::wstring m_pkalgoname;
 	unsigned int m_pkalgobits{};
 
-	wxString m_signalgoname;
+	std::wstring m_signalgoname;
 
-	wxString m_fingerprint_sha256;
-	wxString m_fingerprint_sha1;
+	std::wstring m_fingerprint_sha256;
+	std::wstring m_fingerprint_sha1;
 
-	wxString m_issuer;
-	wxString m_subject;
+	std::wstring m_issuer;
+	std::wstring m_subject;
 
-	std::vector<wxString> m_altSubjectNames;
+	std::vector<SubjectName> m_altSubjectNames;
 };
 
 class CCertificateNotification final : public CAsyncRequestNotification
 {
 public:
-	CCertificateNotification(const wxString& host, unsigned int port,
-		const wxString& protocol,
-		const wxString& keyExchange,
-		const wxString& sessionCipher,
-		const wxString& sessionMac,
+	CCertificateNotification(std::wstring const& host, unsigned int port,
+		std::wstring const& protocol,
+		std::wstring const& keyExchange,
+		std::wstring const& sessionCipher,
+		std::wstring const& sessionMac,
 		int algorithmWarnings,
-		std::vector<CCertificate> && certificates);
+		std::vector<CCertificate> && certificates,
+		bool systemTrust,
+		bool hostnameMismatch);
 	virtual RequestId GetRequestID() const { return reqId_certificate; }
 
-	const wxString& GetHost() const { return m_host; }
+	std::wstring const& GetHost() const { return m_host; }
 	unsigned int GetPort() const { return m_port; }
 
-	const wxString& GetSessionCipher() const { return m_sessionCipher; }
-	const wxString& GetSessionMac() const { return m_sessionMac; }
+	std::wstring const& GetSessionCipher() const { return m_sessionCipher; }
+	std::wstring const& GetSessionMac() const { return m_sessionMac; }
 
 	bool m_trusted{};
 
 	const std::vector<CCertificate> GetCertificates() const { return m_certificates; }
 
-	const wxString& GetProtocol() const { return m_protocol; }
-	const wxString& GetKeyExchange() const { return m_keyExchange; }
+	std::wstring const& GetProtocol() const { return m_protocol; }
+	std::wstring const& GetKeyExchange() const { return m_keyExchange; }
 
 	enum algorithm_warnings_t
 	{
@@ -403,36 +442,43 @@ public:
 
 	int GetAlgorithmWarnings() const { return m_algorithmWarnings; }
 
+	bool SystemTrust() const { return systemTrust_; }
+	bool MismatchedHostname() const { return hostnameMismatch_; }
+
 private:
-	wxString m_host;
+	std::wstring m_host;
 	unsigned int m_port{};
 
-	wxString m_protocol;
-	wxString m_keyExchange;
-	wxString m_sessionCipher;
-	wxString m_sessionMac;
+	std::wstring m_protocol;
+	std::wstring m_keyExchange;
+	std::wstring m_sessionCipher;
+	std::wstring m_sessionMac;
 	int m_algorithmWarnings{};
 
 	std::vector<CCertificate> m_certificates;
+
+	bool systemTrust_{};
+	bool hostnameMismatch_{};
 };
 
-class CSftpEncryptionNotification : public CNotificationHelper<nId_sftp_encryption>
+class CSftpEncryptionNotification final : public CNotificationHelper<nId_sftp_encryption>, public CSftpEncryptionDetails
 {
-public:
-	wxString hostKey;
-	wxString kexAlgorithm;
-	wxString kexHash;
-	wxString kexCurve;
-	wxString cipherClientToServer;
-	wxString cipherServerToClient;
-	wxString macClientToServer;
-	wxString macServerToClient;
 };
 
-class CLocalDirCreatedNotification : public CNotificationHelper<nId_local_dir_created>
+class CLocalDirCreatedNotification final : public CNotificationHelper<nId_local_dir_created>
 {
 public:
 	CLocalPath dir;
+};
+
+class CInsecureFTPNotification final : public CAsyncRequestNotification
+{
+public:
+	CInsecureFTPNotification(CServer const& server);
+	virtual RequestId GetRequestID() const { return reqId_insecure_ftp; }
+
+	CServer const server_;
+	bool allow_{};
 };
 
 #endif

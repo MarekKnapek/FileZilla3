@@ -4,6 +4,7 @@
 #include <wx/dcbuffer.h>
 #include "Options.h"
 #include "sizeformatting.h"
+#include "themeprovider.h"
 
 #include <algorithm>
 
@@ -16,8 +17,7 @@ END_EVENT_TABLE()
 int CStatusLineCtrl::m_fieldOffsets[4];
 wxCoord CStatusLineCtrl::m_textHeight;
 bool CStatusLineCtrl::m_initialized = false;
-
-#define PROGRESSBAR_WIDTH 102
+int CStatusLineCtrl::m_barWidth = 102;
 
 CStatusLineCtrl::CStatusLineCtrl(CQueueView* pParent, const t_EngineData* const pEngineData, const wxRect& initialPosition)
 	: m_pParent(pParent)
@@ -41,36 +41,42 @@ CStatusLineCtrl::CStatusLineCtrl(CQueueView* pParent, const t_EngineData* const 
 
 void CStatusLineCtrl::InitFieldOffsets()
 {
-	if (m_initialized)
+	if (m_initialized) {
 		return;
+	}
 	m_initialized = true;
 
 	// Calculate field widths so that the contents fit under every language.
 	wxClientDC dc(this);
 	dc.SetFont(GetFont());
 
+	double scale = CThemeProvider::GetUIScaleFactor();
+	m_barWidth *= scale;
+
 	wxCoord w, h;
 	wxTimeSpan elapsed(100, 0, 0);
 	// @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
 	dc.GetTextExtent(elapsed.Format(_("%H:%M:%S elapsed")), &w, &h);
 	m_textHeight = h;
-	m_fieldOffsets[0] = 50 + w;
+	m_fieldOffsets[0] = scale * 50 + w;
 
 	// @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
 	dc.GetTextExtent(elapsed.Format(_("%H:%M:%S left")), &w, &h);
-	m_fieldOffsets[1] = m_fieldOffsets[0] + 20 + w;
+	m_fieldOffsets[1] = m_fieldOffsets[0] + scale * 20 + w;
 
-	m_fieldOffsets[2] = m_fieldOffsets[1] + 20;
-	m_fieldOffsets[3] = m_fieldOffsets[2] + PROGRESSBAR_WIDTH + 20;
+	m_fieldOffsets[2] = m_fieldOffsets[1] + scale * 20;
+	m_fieldOffsets[3] = m_fieldOffsets[2] + scale * 20 + m_barWidth;
 }
 
 CStatusLineCtrl::~CStatusLineCtrl()
 {
-	if (!status_.empty() && status_.totalSize >= 0)
+	if (!status_.empty() && status_.totalSize >= 0) {
 		m_pEngineData->pItem->SetSize(status_.totalSize);
+	}
 
-	if (m_transferStatusTimer.IsRunning())
+	if (m_transferStatusTimer.IsRunning()) {
 		m_transferStatusTimer.Stop();
+	}
 }
 
 void CStatusLineCtrl::OnPaint(wxPaintEvent&)
@@ -82,11 +88,15 @@ void CStatusLineCtrl::OnPaint(wxPaintEvent&)
 	int refresh = 0;
 	if (!m_data.IsOk() || rect.GetWidth() != m_data.GetWidth() || rect.GetHeight() != m_data.GetHeight()) {
 		m_mdc.reset();
-		m_data = wxBitmap(rect.GetWidth(), rect.GetHeight());
+
+		double sf = dc.GetContentScaleFactor();
+		m_data.CreateScaled(rect.width, rect.height, -1, sf);
+
 		m_mdc = std::make_unique<wxMemoryDC>(m_data);
 		// Use same layout direction as the DC which bitmap is drawn on.
 		// This avoids problem with mirrored characters on RTL locales.
 		m_mdc->SetLayoutDirection(dc.GetLayoutDirection());
+
 		refresh = 31;
 	}
 
@@ -168,14 +178,17 @@ void CStatusLineCtrl::OnPaint(wxPaintEvent&)
 		}
 
 		if (status_.totalSize > 0) {
-			bar_split = static_cast<int>(status_.currentOffset * (PROGRESSBAR_WIDTH - 2) / status_.totalSize);
-			if (bar_split > (PROGRESSBAR_WIDTH - 2))
-				bar_split = PROGRESSBAR_WIDTH - 2;
+			bar_split = static_cast<int>(status_.currentOffset * (m_barWidth - 2) / status_.totalSize);
+			if (bar_split > (m_barWidth - 2)) {
+				bar_split = m_barWidth - 2;
+			}
 
-			if (status_.currentOffset > status_.totalSize)
+			if (status_.currentOffset > status_.totalSize) {
 				permill = 1001;
-			else
+			}
+			else {
 				permill = static_cast<int>(status_.currentOffset * 1000 / status_.totalSize);
+			}
 		}
 
 		if (m_last_bar_split != bar_split || m_last_permill != permill) {
@@ -195,27 +208,28 @@ void CStatusLineCtrl::OnPaint(wxPaintEvent&)
 		wxCoord h = (rect.GetHeight() - m_textHeight) / 2;
 
 		if (refresh & 1) {
-			m_mdc->DrawRectangle(0, 0, m_fieldOffsets[0], rect.GetHeight());
+			m_mdc->DrawRectangle(0, 0, m_fieldOffsets[0], rect.GetHeight() + 1);
 			DrawRightAlignedText(*m_mdc, wxTimeSpan::Milliseconds(elapsed.get_milliseconds()).Format(_("%H:%M:%S elapsed")), m_fieldOffsets[0], h);
 		}
 		if (refresh & 2) {
-			m_mdc->DrawRectangle(m_fieldOffsets[0], 0, m_fieldOffsets[1] - m_fieldOffsets[0], rect.GetHeight());
+			m_mdc->DrawRectangle(m_fieldOffsets[0], 0, m_fieldOffsets[1] - m_fieldOffsets[0], rect.GetHeight() + 1);
 			if (left != -1) {
 				wxTimeSpan timeLeft(0, 0, left);
 				DrawRightAlignedText(*m_mdc, timeLeft.Format(_("%H:%M:%S left")), m_fieldOffsets[1], h);
 			}
-			else
+			else {
 				DrawRightAlignedText(*m_mdc, _("--:--:-- left"), m_fieldOffsets[1], h);
+			}
 		}
 		if (refresh & 8) {
-			m_mdc->DrawRectangle(m_fieldOffsets[3], 0, rect.GetWidth() - m_fieldOffsets[3], rect.GetHeight());
+			m_mdc->DrawRectangle(m_fieldOffsets[3], 0, rect.GetWidth() - m_fieldOffsets[3], rect.GetHeight() + 1);
 			m_mdc->DrawText(bytes_and_rate, m_fieldOffsets[3], h);
 		}
 		if (refresh & 16) {
-			m_mdc->DrawRectangle(m_fieldOffsets[1], 0, m_fieldOffsets[2] - m_fieldOffsets[1], rect.GetHeight());
+			m_mdc->DrawRectangle(m_fieldOffsets[1], 0, m_fieldOffsets[2] - m_fieldOffsets[1], rect.GetHeight() + 1);
 		}
 		if (refresh & 4) {
-			m_mdc->DrawRectangle(m_fieldOffsets[2], 0, m_fieldOffsets[3] - m_fieldOffsets[2], rect.GetHeight());
+			m_mdc->DrawRectangle(m_fieldOffsets[2], 0, m_fieldOffsets[3] - m_fieldOffsets[2], rect.GetHeight() + 1);
 			if (bar_split != -1)
 				DrawProgressBar(*m_mdc, m_fieldOffsets[2], 1, rect.GetHeight() - 2, bar_split, permill);
 		}
@@ -296,7 +310,7 @@ void CStatusLineCtrl::OnTimer(wxTimerEvent&)
 		m_transferStatusTimer.Stop();
 }
 
-void CStatusLineCtrl::DrawRightAlignedText(wxDC& dc, wxString text, int x, int y)
+void CStatusLineCtrl::DrawRightAlignedText(wxDC& dc, wxString const& text, int x, int y)
 {
 	wxCoord w, h;
 	dc.GetTextExtent(text, &w, &h);
@@ -318,13 +332,13 @@ void CStatusLineCtrl::DrawProgressBar(wxDC& dc, int x, int y, int height, int ba
 	// Draw right part
 	dc.SetPen(*wxTRANSPARENT_PEN);
 	dc.SetBrush(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE));
-	dc.DrawRectangle(x + 1 + bar_split, y + 1, PROGRESSBAR_WIDTH - bar_split - 1, height - 2);
+	dc.DrawRectangle(x + 1 + bar_split, y + 1, m_barWidth - bar_split - 1, height - 2);
 
 	if (bar_split && height > 2) {
 		// Draw pretty gradient
 
-		int greenmin = 128;
-		int greenmax = 255;
+		int greenmin = 160;
+		int greenmax = 223;
 		int colourCount = ((height + 1) / 2);
 
 		for (int i = 0; i < colourCount; ++i) {
@@ -335,9 +349,9 @@ void CStatusLineCtrl::DrawProgressBar(wxDC& dc, int x, int y, int height, int ba
 		}
 	}
 
-	dc.SetPen(*wxBLACK_PEN);
+	dc.SetPen(wxSystemSettings::GetColour(wxSYS_COLOUR_BTNSHADOW));
 	dc.SetBrush(*wxTRANSPARENT_BRUSH);
-	dc.DrawRectangle(x, y, PROGRESSBAR_WIDTH, height);
+	dc.DrawRectangle(x, y, m_barWidth, height);
 
 	// Draw percentage-done text
 	wxString text;
@@ -350,13 +364,14 @@ void CStatusLineCtrl::DrawProgressBar(wxDC& dc, int x, int y, int height, int ba
 
 	wxCoord w, h;
 	dc.GetTextExtent(text, &w, &h);
-	dc.DrawText(text, x + PROGRESSBAR_WIDTH / 2 - w / 2, y + height / 2 - h / 2);
+	dc.DrawText(text, x + m_barWidth / 2 - w / 2, y + height / 2 - h / 2);
 }
 
 wxFileOffset CStatusLineCtrl::GetAverageSpeed(int elapsed_milli_seconds)
 {
-	if (status_.empty())
+	if (status_.empty()) {
 		return -1;
+	}
 
 	if (elapsed_milli_seconds <= 0) {
 		return -1;
@@ -422,8 +437,9 @@ bool CStatusLineCtrl::Show(bool show)
 			m_transferStatusTimer.Start(100);
 		}
 	}
-	else
+	else {
 		m_transferStatusTimer.Stop();
+	}
 
 	return wxWindow::Show(show);
 }

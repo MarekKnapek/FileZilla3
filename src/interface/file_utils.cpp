@@ -173,7 +173,7 @@ wxString GetSystemOpenCommand(wxString file, bool &program_exists)
 
 bool UnquoteCommand(wxString& command, wxString& arguments, bool is_dde)
 {
-	arguments = _T("");
+	arguments.clear();
 
 	if (command.empty())
 		return true;
@@ -271,8 +271,9 @@ bool PathExpand(wxString& cmd)
 
 bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 {
-	if (dir.Right(1) != _T("\\") && dir.Right(1) != _T("/"))
+	if (dir.Right(1) != _T("\\") && dir.Right(1) != _T("/")) {
 		dir += wxFileName::GetPathSeparator();
+	}
 
 #ifdef __WXMSW__
 	to = to.Left(255);
@@ -303,7 +304,17 @@ bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 	op.hwnd = (HWND)parent->GetHandle();
 	op.wFunc = FO_RENAME;
 	op.fFlags = FOF_ALLOWUNDO;
-	return SHFileOperation(&op) == 0;
+
+	wxWindow * focused = wxWindow::FindFocus();
+
+	bool res = SHFileOperation(&op) == 0;
+
+	if (focused) {
+		// Microsoft introduced a bug in Windows 10 1803: Calling SHFileOperation resets focus.
+		focused->SetFocus();
+	}
+	
+	return res;
 #else
 	if ((to.Find('/') != -1) ||
 		(to.Find('*') != -1) ||
@@ -322,6 +333,8 @@ bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 
 #ifdef __WXMSW__
 extern "C" typedef HRESULT (WINAPI *tSHGetKnownFolderPath)(const GUID& rfid, DWORD dwFlags, HANDLE hToken, PWSTR *ppszPath);
+#elif defined __WXMAC__
+extern "C" char const* GetDownloadDirImpl();
 #else
 wxString ShellUnescape( wxString const& path )
 {
@@ -351,22 +364,29 @@ CLocalPath GetDownloadDir()
 		PWSTR path;
 		HRESULT result = pSHGetKnownFolderPath(FOLDERID_Downloads, 0, 0, &path);
 		if(result == S_OK) {
-			wxString dir = path;
+			std::wstring dir = path;
 			CoTaskMemFree(path);
 			return CLocalPath(dir);
 		}
 	}
-#elif !defined(__WXMAC__)
+#elif defined(__WXMAC__)
+	CLocalPath ret;
+	char const* url = GetDownloadDirImpl();
+	ret.SetPath(fz::to_wstring_from_utf8(url));
+	return ret;
+#else
 	// Code copied from wx, but for downloads directory.
 	// Also, directory is now unescaped.
 	{
 		wxLogNull logNull;
 		wxString homeDir = wxFileName::GetHomeDir();
 		wxString configPath;
-		if (wxGetenv(wxT("XDG_CONFIG_HOME")))
+		if (wxGetenv(wxT("XDG_CONFIG_HOME"))) {
 			configPath = wxGetenv(wxT("XDG_CONFIG_HOME"));
-		else
+		}
+		else {
 			configPath = homeDir + wxT("/.config");
+		}
 		wxString dirsFile = configPath + wxT("/user-dirs.dirs");
 		if (wxFileExists(dirsFile)) {
 			wxTextFile textFile;
@@ -379,7 +399,7 @@ CLocalPath GetDownloadDir()
 						wxString value = line.AfterFirst(wxT('='));
 						value = ShellUnescape(value);
 						if (!value.empty() && wxDirExists(value))
-							return CLocalPath(value);
+							return CLocalPath(value.ToStdWstring());
 						else
 							break;
 					}
@@ -388,5 +408,5 @@ CLocalPath GetDownloadDir()
 		}
 	}
 #endif
-	return CLocalPath(wxStandardPaths::Get().GetDocumentsDir());
+	return CLocalPath(wxStandardPaths::Get().GetDocumentsDir().ToStdWstring());
 }

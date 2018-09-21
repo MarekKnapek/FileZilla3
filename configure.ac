@@ -1,4 +1,4 @@
-AC_INIT([FileZilla],[3.22.0],[tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
+AC_INIT([FileZilla],[3.37.0],[tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
 AC_CONFIG_HEADERS([src/include/config.h])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_AUX_DIR(config)
@@ -12,6 +12,9 @@ AC_PROG_INSTALL
 
 LT_INIT
 LT_LANG([C++])
+
+# Todo: Use sub-configure for OSX specific code
+_AM_DEPENDENCIES(OBJC)
 
 AC_CACHE_SAVE
 
@@ -35,9 +38,25 @@ fi
 if ! test "$localesonly" = "yes"; then
 
   if test "X$GCC" = Xyes; then
-    CFLAGS="$CFLAGS -Wall -g"
-    CXXFLAGS="$CXXFLAGS -Wall -g"
+    AX_APPEND_FLAG(-Wall, CFLAGS)
+    AX_APPEND_FLAG(-g, CFLAGS)
+    AX_APPEND_FLAG(-Wall, CXXFLAGS)
+    AX_APPEND_FLAG(-g, CXXFLAGS)
   fi
+
+  # Do this early: Compiler and linker flags to work around a nasty bug in Xcode.
+  AX_CHECK_COMPILE_FLAG([-Werror=partial-availability], [
+    # This warning should be on by default yet it's not even enabled by -Wall. Apple screwed up big time.
+    AX_APPEND_FLAG(-Werror=partial-availability, CFLAGS)
+    AX_APPEND_FLAG(-Werror=partial-availability, CXXFLAGS)
+  ])
+
+  AX_CHECK_LINK_FLAG([-Wl,-no_weak_imports], [
+    # If the programmer wants weak symbols he would just used dlopen/dlsym
+    # But not so on Apple systems where even basic functions like clock_gettime can
+    # be randomly missing at runtime.
+    AX_APPEND_FLAG([-Wl,-no_weak_imports], LFDLAGS)
+  ])
 
   # Check for C++14 support
   CXX_COMPILE_STDCXX_14([],[mandatory])
@@ -129,22 +148,21 @@ if test "$buildmain" = "yes"; then
   if test -z "$PKG_CONFIG"; then
     AC_MSG_ERROR([pkg-config not found. pkg-config is required to check for some dependencies.])
   fi
-  
+
   # Find libfilezilla
   # -----------------
-  PKG_CHECK_MODULES(LIBFILEZILLA, [libfilezilla >= 0.7.0],, [
-	AC_MSG_ERROR([libfilezilla not found. You can download it from https://lib.filezilla-project.org/])
+  PKG_CHECK_MODULES(LIBFILEZILLA, [libfilezilla >= 0.13.1],, [
+	AC_MSG_ERROR([libfilezilla not found: $LIBFILEZILLA_PKG_ERRORS. You can download it from https://lib.filezilla-project.org/])
   ])
   AC_SUBST(LIBFILEZILLA_CFLAGS)
   AC_SUBST(LIBFILEZILLA_LIBS)
-
 
   # Detect wxWidgets
   # ----------------
 
   AM_OPTIONS_WXCONFIG
 
-  MIN_WX_VERSION="3.0.2"
+  MIN_WX_VERSION="3.0.4" # Do not downgrade this. wx 3.0.3 and older have too many known and fixed bugs affecting FileZilla.
   AM_PATH_WXCONFIG([$MIN_WX_VERSION], [wxWin=1], , [aui,xrc,adv,core,xml,base], [--unicode=yes --universal=no])
   if test "$wxWin" != 1; then
     AC_MSG_ERROR([
@@ -161,6 +179,11 @@ if test "$buildmain" = "yes"; then
         equivalent variable and wxWidgets version is $MIN_WX_VERSION or above.
     ])
   fi
+  if test "${WX_VERSION_MAJOR}.${WX_VERSION_MINOR}" = "3.1"; then
+    AC_MSG_ERROR([You must use wxWidgets 3.0.x, development versions of wxWidgets are not supported.])
+  elif test "${WX_VERSION_MAJOR}.${WX_VERSION_MINOR}" != "3.0"; then
+    AC_MSG_ERROR([You must use wxWidgets 3.0.x, wxWidgets 3.2 or higher is not yet supported.])
+  fi
 
   # --universal=no doesn't work correctly, it still accepts universal builds. Reject it manually here.
   if echo "$WX_CPPFLAGS" | grep __WXUNIVERSAL__ > /dev/null; then
@@ -172,6 +195,7 @@ if test "$buildmain" = "yes"; then
   CXXFLAGS_OLD="$CXXFLAGS"
   CPPFLAGS="$CPPFLAGS $WX_CPPFLAGS"
   CXXFLAGS="$CXXFLAGS $WX_CXXFLAGS_ONLY"
+
   AC_MSG_CHECKING([positional printf argument support in wxWidgets])
   AC_COMPILE_IFELSE(
     [AC_LANG_PROGRAM([[
@@ -186,6 +210,22 @@ if test "$buildmain" = "yes"; then
         AC_MSG_FAILURE([Positional printf argument support in wxWidgets is required by FileZilla. Please rebuild wxWidgets and pass --enable-printfposparam to its configure script.])
       ]
     )
+
+  AC_MSG_CHECKING([GUI support in wxWidgets])
+  AC_COMPILE_IFELSE(
+    [AC_LANG_PROGRAM([[
+          #include <wx/wx.h>
+          #if !wxUSE_GUI
+            #error wx compiled without wxUSE_GUI
+          #endif
+        ]])],
+      AC_MSG_RESULT([yes]),
+      [
+        AC_MSG_RESULT([no])
+        AC_MSG_FAILURE([GUI support in wxWidgets is required by FileZilla. Please rebuild wxWidgets and pass --enable-gui to its configure script.])
+      ]
+    )
+
   CPPFLAGS="$CPPFLAGS_OLD"
   CXXFLAGS="$CXXFLAGS_OLD"
   AC_LANG_POP
@@ -323,26 +363,23 @@ if test "$buildmain" = "yes"; then
   # Enable DEP and ASLR linker flags
   # --------------------------------
 
-  AX_CHECK_LINK_FLAG([-Wl,--dynamicbase], [LDFLAGS="$LDFLAGS -Wl,--dynamicbase"])
-  AX_CHECK_LINK_FLAG([-Wl,--nxcompat], [LDFLAGS="$LDFLAGS -Wl,--nxcompat"])
+  AX_CHECK_LINK_FLAG([-Wl,--dynamicbase], [AX_APPEND_FLAG([-Wl,--dynamicbase], LDFLAGS)])
+  AX_CHECK_LINK_FLAG([-Wl,--nxcompat], [AX_APPEND_FLAG([-Wl,--nxcompat], LDFLAGS)])
 
   # Set Windows-specific linker flags
   # ---------------------------------
   if echo $host_os | grep "cygwin\|mingw" > /dev/null 2>&1; then
     # We currently require Vista minimum.
-    AX_CHECK_LINK_FLAG([-Wl,--major-subsystem-version -Wl,6], [LDFLAGS="$LDFLAGS -Wl,--major-subsystem-version -Wl,6"])
-    AX_CHECK_LINK_FLAG([-Wl,--minor-subsystem-version -Wl,0], [LDFLAGS="$LDFLAGS -Wl,--minor-subsystem-version -Wl,0"])
-    AX_CHECK_LINK_FLAG([-Wl,--major-os-version -Wl,6], [LDFLAGS="$LDFLAGS -Wl,--major-os-version -Wl,6"])
-    AX_CHECK_LINK_FLAG([-Wl,--minor-os-version -Wl,0], [LDFLAGS="$LDFLAGS -Wl,--minor-os-version -Wl,0"])
+    AX_CHECK_LINK_FLAG([-Wl,--major-subsystem-version -Wl,6], [AX_APPEND_FLAG([-Wl,--major-subsystem-version -Wl,6], LDFLAGS)])
+    AX_CHECK_LINK_FLAG([-Wl,--minor-subsystem-version -Wl,0], [AX_APPEND_FLAG([-Wl,--minor-subsystem-version -Wl,0], LDFLAGS)])
+    AX_CHECK_LINK_FLAG([-Wl,--major-os-version -Wl,6], [AX_APPEND_FLAG([-Wl,--major-os-version -Wl,6], LDFLAGS)])
+    AX_CHECK_LINK_FLAG([-Wl,--minor-os-version -Wl,0], [AX_APPEND_FLAG([-Wl,--minor-os-version -Wl,0], LDFLAGS)])
 
     # Set the Large Address Aware flag on 32bit Windows
     if ! echo $host_cpu | grep "x86_64" > /dev/null 2>&1; then
-      AX_CHECK_LINK_FLAG([-Wl,--large-address-aware], [LDFLAGS="$LDFLAGS -Wl,--large-address-aware"])
+      AX_CHECK_LINK_FLAG([-Wl,--large-address-aware], [AX_APPEND_FLAG([-Wl,--large-address-aware], LDFLAGS)])
     fi
   fi
-fi
-
-if test "$buildmain" = "yes"; then
 
   # Mac OS X specific checks
   # ------------------------
@@ -352,6 +389,21 @@ if test "$buildmain" = "yes"; then
     macappbundle="yes"
   else
     macappbundle="no"
+  fi
+
+  AC_ARG_ENABLE(mac-sandbox, AS_HELP_STRING([--enable-mac-sandbox],[Enables use of OS X's App Sandbox.]),
+    [use_mac_sandbox="$enableval"], [use_mac_sandbox="no"])
+  if test "$use_mac_sandbox" == "yes"; then
+    AC_DEFINE([USE_MAC_SANDBOX], [1],
+       [Define to 1 if the App Sandbox on OS X should be used.])
+    CFBUNDLEIDSUFFIX=".sandbox"
+  else
+    CFBUNDLEIDSUFFIX=""
+  fi
+  AC_SUBST(CFBUNDLEIDSUFFIX)
+
+  if test "$macappbundle" = "yes"; then
+    AC_PROG_OBJC
   fi
 
   # Installer creation under Windows
@@ -462,7 +514,7 @@ if test "$buildmain" = "yes"; then
   # CppUnit tests
   # -------------
 
-  AM_PATH_CPPUNIT([1.10.2], [has_cppunit="yes"])
+  PKG_CHECK_MODULES(CPPUNIT, [cppunit >= 1.13.0], [has_cppunit="yes"], [:])
 
   # Updatecheck related flags
   # -------------------------
@@ -497,6 +549,13 @@ if test "$buildmain" = "yes"; then
   AC_SUBST(NETTLE_LIBS)
   AC_SUBST(NETTLE_CFLAGS)
 
+  PKG_CHECK_MODULES([HOGWEED], [hogweed >= 3.1],, [
+    AC_MSG_ERROR([hogweed 3.1 greater was not found. You can get it from https://www.lysator.liu.se/~nisse/nettle/])
+  ])
+
+  AC_SUBST(HOGWEED_LIBS)
+  AC_SUBST(HOGWEED_CFLAGS)
+
   # GnuTLS
   # ------
 
@@ -513,7 +572,7 @@ if test "$buildmain" = "yes"; then
   if test "$gnutlssystemciphers" = "yes"; then
     AC_DEFINE(FZ_USE_GNUTLS_SYSTEM_CIPHERS, 1, [Set to 1 to use ciphers defined in system policy.])
   fi
- 
+
   # pugixml
   # ------
 
@@ -590,14 +649,12 @@ if test "$buildmain" = "yes"; then
   # Some platforms, e.g. OS X, lack posix_fadvise
   AC_CHECK_FUNCS(posix_fadvise)
 
-  # Some platforms have no d_type entry in their dirent structure
-  gl_CHECK_TYPE_STRUCT_DIRENT_D_TYPE
-
   CHECK_THREADSAFE_LOCALTIME
   CHECK_THREADSAFE_GMTIME
   CHECK_INVERSE_GMTIME
 
-  AC_CHECK_FUNCS([clock_gettime])
+  # Must be done after setting linker flags
+  CHECK_CLOCK_GETTIME
   AC_CHECK_DECLS([pthread_condattr_setclock], [], [], [[#include <pthread.h>]])
 
   # SQLite3
@@ -619,6 +676,30 @@ if test "$buildmain" = "yes"; then
   AC_SUBST(LIBSQLITE3_LIBS)
   AC_SUBST(LIBSQLITE3_CFLAGS)
 
+  # Find libstorj
+  # -----------------
+
+  AC_ARG_ENABLE(storj, AS_HELP_STRING([--enable-storj@<:@=ARG@:>@],[Enable support for the Storj decentralized cloud storage provider. Default: no]),
+    [
+    ],
+    [
+      enable_storj="no"
+    ])
+
+  if test "$enable_storj" != "no"; then
+    PKG_CHECK_MODULES(LIBSTORJ, [libstorj >= 1.0],[
+      AC_DEFINE([ENABLE_STORJ], [1], [Define if building with Storj support.])
+      enable_storj="yes"
+    ], [
+      if test "$enable_storj" = "yes"; then
+  	AC_MSG_ERROR([libstorj not found: $LIBSTORJ_PKG_ERRORS. You can download it from https://github.com/Storj/libstorj])
+      else
+        enable_storj="no"
+      fi
+    ])
+    AC_SUBST(LIBSTORJ_CFLAGS)
+    AC_SUBST(LIBSTORJ_LIBS)
+  fi
 fi
 
 # Everything translation related
@@ -697,21 +778,25 @@ AM_CONDITIONAL(SFTP_MINGW, [test "$sftpbuild" = "mingw"])
 AM_CONDITIONAL(SFTP_UNIX, [test "$sftpbuild" = "unix"])
 AM_CONDITIONAL(USE_RESOURCEFILE, test "$use_resourcefile" = "true")
 AM_CONDITIONAL(MACAPPBUNDLE, [test "$macappbundle" = "yes"])
+AM_CONDITIONAL(USE_MAC_SANDBOX, [test "$use_mac_sandbox" = "yes"])
 AM_CONDITIONAL(MAKENSISSCRIPT, [test "$makensisscript" = "yes"])
 AM_CONDITIONAL(USE_BINRELOC, test "$use_binreloc" = "yes")
 AM_CONDITIONAL(ENABLE_PRECOMP, test "x$use_precomp" = "xyes")
 AM_CONDITIONAL(HAS_CPPUNIT, [test "$has_cppunit" = "yes"])
 AM_CONDITIONAL(HAVE_LIBPUGIXML, [test "x$with_pugixml" = "xsystem"])
 AM_CONDITIONAL(HAVE_DBUS, [test "x$with_dbus" = "xyes"])
+AM_CONDITIONAL(ENABLE_STORJ, [test "x$enable_storj" = "xyes"])
 
 AC_CONFIG_FILES(Makefile src/Makefile src/engine/Makefile src/pugixml/Makefile
 src/dbus/Makefile
 src/interface/Makefile src/interface/resources/Makefile src/include/Makefile
-locales/Makefile src/interface/resources/16x16/Makefile
-src/interface/resources/32x32/Makefile data/Makefile
+locales/Makefile
+data/Makefile
+src/interface/resources/classic/Makefile
 src/interface/resources/cyril/Makefile
 src/interface/resources/cyril/16x16/Makefile
 src/interface/resources/blukis/Makefile
+src/interface/resources/default/Makefile
 src/interface/resources/flatzilla/Makefile
 src/interface/resources/lone/Makefile
 src/interface/resources/minimal/Makefile
@@ -721,6 +806,7 @@ src/interface/resources/tango/Makefile
 src/putty/Makefile
 src/putty/unix/Makefile
 src/putty/windows/Makefile
+src/storj/Makefile
 tests/Makefile
 src/interface/resources/version.rc
 src/interface/resources/MacInfo.plist

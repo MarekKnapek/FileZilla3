@@ -1,13 +1,11 @@
-#ifndef __DEFAULTFILEEXISTSDLG_H__
-#define __DEFAULTFILEEXISTSDLG_H__
+#ifndef FILEZILLA_INTERFACE_DEFAULTFILEEXISTSDLG_HEADER
+#define FILEZILLA_INTERFACE_DEFAULTFILEEXISTSDLG_HEADER
 
 #include "dialogex.h"
 
-class CDefaultFileExistsDlg : protected wxDialogEx
+class CDefaultFileExistsDlg final : protected wxDialogEx
 {
 public:
-	CDefaultFileExistsDlg();
-
 	bool Load(wxWindow *parent, bool fromQueue);
 
 	static CFileExistsNotification::OverwriteAction GetDefault(bool download);
@@ -21,4 +19,4 @@ protected:
 	static CFileExistsNotification::OverwriteAction m_defaults[2];
 };
 
-#endif //__DEFAULTFILEEXISTSDLG_H__
+#endif

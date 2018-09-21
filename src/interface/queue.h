@@ -1,12 +1,12 @@
-#ifndef __QUEUE_H__
-#define __QUEUE_H__
+#ifndef FILEZILLA_INTERFACE_QUEUE_HEADER
+#define FILEZILLA_INTERFACE_QUEUE_HEADER
 
 #include "aui_notebook_ex.h"
 #include "listctrlex.h"
 #include "edithandler.h"
 #include <libfilezilla/optional.hpp>
 
-enum class QueuePriority : char {
+enum class QueuePriority : unsigned char {
 	lowest,
 	low,
 	normal,
@@ -78,14 +78,15 @@ private:
 };
 
 class CFileItem;
-class CServerItem : public CQueueItem
+class CServerItem final : public CQueueItem
 {
 public:
-	CServerItem(const CServer& server);
+	CServerItem(ServerWithCredentials const& server);
 	virtual ~CServerItem();
 	virtual QueueItemType GetType() const { return QueueItemType::Server; }
 
-	const CServer& GetServer() const;
+	ServerWithCredentials const& GetServer() const;
+	ProtectedCredentials& GetCredentials() {return server_.credentials; }
 	wxString GetName() const;
 
 	virtual void AddChild(CQueueItem* pItem);
@@ -116,11 +117,13 @@ public:
 
 	const std::vector<CQueueItem*>& GetChildren() const { return m_children; }
 
+	void Sort(int col, bool reverse);
+
 protected:
 	void AddFileItemToList(CFileItem* pItem);
 	void RemoveFileItemFromList(CFileItem* pItem, bool forward);
 
-	CServer m_server;
+	ServerWithCredentials server_;
 
 	// array of item lists, sorted by priority. Used by scheduler to find
 	// next file to transfer
@@ -146,8 +149,8 @@ class CFileItem : public CQueueItem
 {
 public:
 	CFileItem(CServerItem* parent, bool queued, bool download,
-		const wxString& sourceFile, const wxString& targetFile,
-		const CLocalPath& localPath, const CServerPath& remotePath, int64_t size);
+		std::wstring const& sourceFile, std::wstring const& targetFile,
+		CLocalPath const& localPath, CServerPath const& remotePath, int64_t size);
 
 	virtual ~CFileItem();
 
@@ -168,19 +171,23 @@ public:
 	inline bool queued() const { return (flags & flag_queued) != 0; }
 	inline void set_queued(bool q)
 	{
-		if (q)
+		if (q) {
 			flags |= flag_queued;
-		else
+		}
+		else {
 			flags &= ~flag_queued;
+		}
 	}
 
 	inline bool pending_remove() const { return (flags & flag_remove) != 0; }
 	inline void set_pending_remove(bool remove)
 	{
-		if (remove)
+		if (remove) {
 			flags |= flag_remove;
-		else
+		}
+		else {
 			flags &= ~flag_remove;
+		}
 	}
 
 	virtual QueueItemType GetType() const { return QueueItemType::File; }
@@ -195,7 +202,7 @@ public:
 
 	void SetTargetFile(wxString const& file);
 
-	enum Status : char {
+	enum class Status : unsigned char {
 		none,
 		incorrect_password,
 		timeout,
@@ -241,10 +248,12 @@ public:
 	inline bool made_progress() const { return (flags & flag_made_progress) != 0; }
 	inline void set_made_progress(bool made_progress)
 	{
-		if (made_progress)
+		if (made_progress) {
 			flags |= flag_made_progress;
-		else
+		}
+		else {
 			flags &= ~flag_made_progress;
+		}
 	}
 
 	bool Ascii() const { return (flags & flag_ascii) != 0; }
@@ -267,11 +276,11 @@ protected:
 	int64_t m_size{};
 };
 
-class CFolderItem : public CFileItem
+class CFolderItem final : public CFileItem
 {
 public:
-	CFolderItem(CServerItem* parent, bool queued, const CLocalPath& localPath);
-	CFolderItem(CServerItem* parent, bool queued, const CServerPath& remotePath, const wxString& remoteFile);
+	CFolderItem(CServerItem* parent, bool queued, CLocalPath const& localPath);
+	CFolderItem(CServerItem* parent, bool queued, CServerPath const& remotePath, std::wstring const& remoteFile);
 
 	virtual QueueItemType GetType() const { return QueueItemType::Folder; }
 
@@ -282,11 +291,11 @@ public:
 	virtual bool TryRemoveAll() { return true; }
 };
 
-class CStatusItem : public CQueueItem
+class CStatusItem final : public CQueueItem
 {
 public:
-	CStatusItem() {}
-	virtual ~CStatusItem() {}
+	CStatusItem() = default;
+	virtual ~CStatusItem() = default;
 
 	virtual QueueItemType GetType() const { return QueueItemType::Status; }
 
@@ -314,7 +323,7 @@ public:
 	virtual ~CQueueViewBase();
 
 	// Gets item for given server or creates new if it doesn't exist
-	CServerItem* CreateServerItem(const CServer& server);
+	CServerItem* CreateServerItem(ServerWithCredentials const& server);
 
 	virtual void InsertItem(CServerItem* pServerItem, CQueueItem* pItem);
 	virtual bool RemoveItem(CQueueItem* pItem, bool destroy, bool updateItemCount = true, bool updateSelections = true, bool forward = true);
@@ -331,11 +340,11 @@ public:
 
 protected:
 
-	void CreateColumns(std::list<ColumnId> const& extraColumns = std::list<ColumnId>());
+	void CreateColumns(std::vector<ColumnId> const& extraColumns = std::vector<ColumnId>());
 	void AddQueueColumn(ColumnId id);
 
 	// Gets item for given server
-	CServerItem* GetServerItem(const CServer& server);
+	CServerItem* GetServerItem(ServerWithCredentials const& server);
 
 	// Gets item with given index
 	CQueueItem* GetQueueItem(unsigned int item) const;
@@ -352,11 +361,11 @@ protected:
 	void DisplayNumberQueuedFiles();
 
 	// Position at which insertions start and number of insertions
-	int m_insertionStart;
-	unsigned int m_insertionCount;
+	int m_insertionStart{-1};
+	unsigned int m_insertionCount{};
 
-	int m_fileCount;
-	bool m_fileCountChanged;
+	int m_fileCount{};
+	bool m_fileCountChanged{};
 
 	// Selection management.
 	void UpdateSelections_ItemAdded(int added);
@@ -364,8 +373,8 @@ protected:
 	void UpdateSelections_ItemRemoved(int removed);
 	void UpdateSelections_ItemRangeRemoved(int removed, int count);
 
-	int m_itemCount;
-	bool m_allowBackgroundErase;
+	int m_itemCount{};
+	bool m_allowBackgroundErase{true};
 
 	std::vector<CServerItem*> m_serverList;
 
@@ -394,7 +403,7 @@ class CQueueViewSuccessful;
 
 class CMainFrame;
 class CAsyncRequestQueue;
-class CQueue : public wxAuiNotebookEx
+class CQueue final : public wxAuiNotebookEx
 {
 public:
 	CQueue(wxWindow* parent, CMainFrame* pMainFrame, CAsyncRequestQueue* pAsyncRequestQueue);
@@ -407,11 +416,11 @@ public:
 	virtual void SetFocus();
 protected:
 
-	CQueueView* m_pQueueView;
-	CQueueViewFailed* m_pQueueView_Failed;
-	CQueueViewSuccessful* m_pQueueView_Successful;
+	CQueueView* m_pQueueView{};
+	CQueueViewFailed* m_pQueueView_Failed{};
+	CQueueViewSuccessful* m_pQueueView_Successful{};
 };
 
 #include "QueueView.h"
 
-#endif //__QUEUE_H__
+#endif

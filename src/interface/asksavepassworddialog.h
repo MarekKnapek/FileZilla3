@@ -1,17 +1,16 @@
-#ifndef __ASKSAVEPASSWORDDIALOG_H__
-#define __ASKSAVEPASSWORDDIALOG_H__
+#ifndef FILEZILLA_INTERFACE_ASKSAVEPASSWORDDIALOG_HEADER
+#define FILEZILLA_INTERFACE_ASKSAVEPASSWORDDIALOG_HEADER
 
 #include "dialogex.h"
 
-class CAskSavePasswordDialog : public wxDialogEx
+class CAskSavePasswordDialog final : public wxDialogEx
 {
 public:
 	static bool Run(wxWindow* parent);
 private:
 	bool Create(wxWindow* parent);
 
-	DECLARE_EVENT_TABLE()
-	void OnRadioButtonChanged(wxCommandEvent& event);
+	void OnOk(wxCommandEvent& event);
 };
 
 #endif

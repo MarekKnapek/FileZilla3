@@ -1,25 +1,44 @@
-#ifndef __BUILDINFO_H__
-#define __BUILDINFO_H__
+#ifndef FILEZILLA_BUILDINFO_HEADER
+#define FILEZILLA_BUILDINFO_HEADER
 
-class CBuildInfo
+#include <string>
+
+enum class gui_lib_dependency
 {
-protected:
-	CBuildInfo() {}
+	wxwidgets,
+	sqlite,
+	count
+};
+
+class CBuildInfo final
+{
+public:
+	CBuildInfo() = delete;
 
 public:
 
-	static wxString GetVersion();
-	static int64_t ConvertToVersionNumber(const wxChar* version);
-	static wxString GetBuildDateString();
-	static wxString GetBuildTimeString();
+	static std::wstring GetVersion();
+	static int64_t ConvertToVersionNumber(wchar_t const* version);
+	static std::wstring GetBuildDateString();
+	static std::wstring GetBuildTimeString();
 	static fz::datetime GetBuildDate();
-	static wxString GetBuildType();
-	static wxString GetCompiler();
-	static wxString GetCompilerFlags();
-	static wxString GetHostname();
-	static wxString GetBuildSystem();
+	static std::wstring GetBuildType();
+	static std::wstring GetCompiler();
+	static std::wstring GetCompilerFlags();
+	static std::wstring GetHostname();
+	static std::wstring GetBuildSystem();
 	static bool IsUnstable(); // Returns true on beta or rc releases.
-	static wxString GetCPUCaps(char separator = ',');
+	static std::wstring GetCPUCaps(char separator = ',');
 };
 
-#endif //__BUILDINFO_H__
+std::wstring GetDependencyName(gui_lib_dependency d);
+std::wstring GetDependencyVersion(gui_lib_dependency d);
+
+// Microsoft, in its insane stupidity, has decided to make GetVersion(Ex) useless, starting with Windows 8.1,
+// this function no longer returns the operating system version but instead some arbitrary and random value depending
+// on the phase of the moon.
+// This function instead returns the actual Windows version. On non-Windows systems, it's equivalent to
+// wxGetOsVersion
+bool GetRealOsVersion(int& major, int& minor);
+
+#endif

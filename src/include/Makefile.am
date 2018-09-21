@@ -6,11 +6,11 @@ noinst_HEADERS = \
 	engine_context.h \
 	externalipresolver.h \
 	FileZillaEngine.h \
+	httpheaders.h \
 	libfilezilla_engine.h \
 	local_path.h \
 	logging.h \
 	misc.h \
-	msgbox.h \
 	notification.h \
 	optionsbase.h \
 	option_change_event_handler.h \
@@ -18,5 +18,7 @@ noinst_HEADERS = \
 	serverpath.h \
 	setup.h \
 	sizeformatting_base.h \
-	socket.h
-
+	socket.h \
+	socket_errors.h \
+	xmlutils.h \
+	xml_string_writer.h

@@ -11,6 +11,7 @@
 #include "LocalTreeView.h"
 #include "Options.h"
 #include "queue.h"
+#include "themeprovider.h"
 
 #include <libfilezilla/local_filesys.hpp>
 
@@ -19,6 +20,10 @@
 #include <shlobj.h>
 #include <dbt.h>
 #include "volume_enumerator.h"
+#endif
+
+#ifdef USE_MAC_SANDBOX
+#include "osx_sandbox_userdirs.h"
 #endif
 
 #include <algorithm>
@@ -30,7 +35,7 @@ public:
 	std::wstring m_known_subdir;
 };
 
-class CLocalTreeViewDropTarget : public CScrollableDropTarget<wxTreeCtrlEx>
+class CLocalTreeViewDropTarget final : public CScrollableDropTarget<wxTreeCtrlEx>
 {
 public:
 	CLocalTreeViewDropTarget(CLocalTreeView* pLocalTreeView)
@@ -59,8 +64,9 @@ public:
 		const wxString& dir = m_pLocalTreeView->GetDirFromItem(item);
 
 #ifdef __WXMSW__
-		if (dir == _T("/"))
+		if (dir == _T("/")) {
 			return wxString();
+		}
 #endif
 
 		return dir;
@@ -71,8 +77,9 @@ public:
 		int flags = 0;
 		wxTreeItemId hit = m_pLocalTreeView->HitTest(point, flags);
 
-		if (flags & (wxTREE_HITTEST_ABOVE | wxTREE_HITTEST_BELOW | wxTREE_HITTEST_NOWHERE | wxTREE_HITTEST_TOLEFT | wxTREE_HITTEST_TORIGHT))
+		if (flags & (wxTREE_HITTEST_ABOVE | wxTREE_HITTEST_BELOW | wxTREE_HITTEST_NOWHERE | wxTREE_HITTEST_TOLEFT | wxTREE_HITTEST_TORIGHT)) {
 			return wxTreeItemId();
+		}
 
 		return hit;
 	}
@@ -88,38 +95,41 @@ public:
 		}
 
 		wxTreeItemId hit = GetHit(wxPoint(x, y));
-		if (!hit)
+		if (!hit) {
 			return wxDragNone;
+		}
 
-		const CLocalPath path(GetDirFromItem(hit));
-		if (path.empty() || !path.IsWriteable())
+		const CLocalPath path(GetDirFromItem(hit).ToStdWstring());
+		if (path.empty() || !path.IsWriteable()) {
 			return wxDragNone;
+		}
 
-		if (!GetData())
+		if (!GetData()) {
 			return wxDragError;
+		}
 
 		CDragDropManager* pDragDropManager = CDragDropManager::Get();
-		if (pDragDropManager)
+		if (pDragDropManager) {
 			pDragDropManager->pDropTarget = m_pLocalTreeView;
+		}
 
-		if (m_pDataObject->GetReceivedFormat() == m_pFileDataObject->GetFormat())
+		if (m_pDataObject->GetReceivedFormat() == m_pFileDataObject->GetFormat()) {
 			m_pLocalTreeView->m_state.HandleDroppedFiles(m_pFileDataObject, path, def == wxDragCopy);
-		else
-		{
-			if (m_pRemoteDataObject->GetProcessId() != (int)wxGetProcessId())
-			{
+		}
+		else {
+			if (m_pRemoteDataObject->GetProcessId() != (int)wxGetProcessId()) {
 				wxMessageBoxEx(_("Drag&drop between different instances of FileZilla has not been implemented yet."));
 				return wxDragNone;
 			}
 
-			if (!m_pLocalTreeView->m_state.GetServer() || !m_pRemoteDataObject->GetServer().EqualsNoPass(*m_pLocalTreeView->m_state.GetServer()))
-			{
+			if (!m_pLocalTreeView->m_state.GetServer() || m_pRemoteDataObject->GetServer().server != m_pLocalTreeView->m_state.GetServer().server) {
 				wxMessageBoxEx(_("Drag&drop between different servers has not been implemented yet."));
 				return wxDragNone;
 			}
 
-			if (!m_pLocalTreeView->m_state.DownloadDroppedFiles(m_pRemoteDataObject, path))
+			if (!m_pLocalTreeView->m_state.DownloadDroppedFiles(m_pRemoteDataObject, path)) {
 				return wxDragNone;
+			}
 		}
 
 		return def;
@@ -134,12 +144,14 @@ public:
 		ClearDropHighlight();
 
 		wxTreeItemId hit = GetHit(wxPoint(x, y));
-		if (!hit)
+		if (!hit) {
 			return false;
+		}
 
-		const wxString dir = GetDirFromItem(hit);
-		if (dir.empty() || !CLocalPath(dir).IsWriteable())
+		std::wstring const dir = GetDirFromItem(hit).ToStdWstring();
+		if (dir.empty() || !CLocalPath(dir).IsWriteable()) {
 			return false;
+		}
 
 		return true;
 	}
@@ -211,8 +223,6 @@ protected:
 	wxDataObjectComposite* m_pDataObject;
 };
 
-IMPLEMENT_CLASS(CLocalTreeView, wxTreeCtrlEx)
-
 BEGIN_EVENT_TABLE(CLocalTreeView, wxTreeCtrlEx)
 EVT_TREE_ITEM_EXPANDING(wxID_ANY, CLocalTreeView::OnItemExpanding)
 #ifdef __WXMSW__
@@ -239,11 +249,11 @@ END_EVENT_TABLE()
 
 CLocalTreeView::CLocalTreeView(wxWindow* parent, wxWindowID id, CState& state, CQueueView *pQueueView)
 	: wxTreeCtrlEx(parent, id, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL | wxTR_EDIT_LABELS | wxTR_LINES_AT_ROOT | wxTR_HAS_BUTTONS | wxNO_BORDER),
-	CSystemImageList(16),
+	CSystemImageList(CThemeProvider::GetIconSize(iconSizeSmall).x),
 	CStateEventHandler(state),
 	m_pQueueView(pQueueView)
 {
-	wxGetApp().AddStartupProfileRecord(_T("CLocalTreeView::CLocalTreeView"));
+	wxGetApp().AddStartupProfileRecord("CLocalTreeView::CLocalTreeView");
 #ifdef __WXMAC__
 	SetFont(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT));
 #endif
@@ -268,6 +278,13 @@ CLocalTreeView::CLocalTreeView(wxWindow* parent, wxWindowID id, CState& state, C
 	SetItemImage(root, GetIconIndex(iconType::dir), wxTreeItemIcon_Expanded);
 	SetItemImage(root, GetIconIndex(iconType::opened_dir), wxTreeItemIcon_SelectedExpanded);
 
+#if USE_MAC_SANDBOX
+	auto userDirs = OSXSandboxUserdirs::Get().GetDirs();
+	for (auto const& dir : userDirs) {
+		SetDir(dir);
+	}
+#endif
+
 	SetDir(_T("/"));
 #endif
 
@@ -283,26 +300,23 @@ CLocalTreeView::~CLocalTreeView()
 #endif
 }
 
-void CLocalTreeView::SetDir(wxString localDir)
+void CLocalTreeView::SetDir(wxString const& localDir)
 {
-	if (m_currentDir == localDir)
-	{
+	if (m_currentDir == localDir) {
 		RefreshListing();
 		return;
 	}
 
-	if (localDir.Left(2) == _T("\\\\"))
-	{
+	if (localDir.Left(2) == _T("\\\\")) {
 		// TODO: UNC path, don't display it yet
-		m_currentDir = _T("");
+		m_currentDir.clear();
 		SafeSelectItem(wxTreeItemId());
 		return;
 	}
 	m_currentDir = localDir;
 
 #ifdef __WXMSW__
-	if (localDir == _T("\\"))
-	{
+	if (localDir == _T("\\")) {
 		SafeSelectItem(m_drives);
 		return;
 	}
@@ -310,20 +324,19 @@ void CLocalTreeView::SetDir(wxString localDir)
 
 	wxString subDirs = localDir;
 	wxTreeItemId parent = GetNearestParent(subDirs);
-	if (!parent)
-	{
+	if (!parent) {
 		SafeSelectItem(wxTreeItemId());
 		return;
 	}
 
-	if (subDirs.empty())
-	{
+	if (subDirs.empty()) {
 		SafeSelectItem(parent);
 		return;
 	}
 	wxTreeItemId item = MakeSubdirs(parent, localDir.Left(localDir.Length() - subDirs.Length()), subDirs);
-	if (!item)
+	if (!item) {
 		return;
+	}
 
 	SafeSelectItem(item);
 }
@@ -402,7 +415,7 @@ wxTreeItemId CLocalTreeView::GetSubdir(wxTreeItemId parent, const wxString& subD
 
 bool CLocalTreeView::DisplayDrives(wxTreeItemId parent)
 {
-	wxGetApp().AddStartupProfileRecord(_T("CLocalTreeView::DisplayDrives"));
+	wxGetApp().AddStartupProfileRecord("CLocalTreeView::DisplayDrives");
 
 	std::list<std::wstring> drives = CVolumeDescriptionEnumeratorThread::GetDrives();
 
@@ -422,7 +435,7 @@ bool CLocalTreeView::DisplayDrives(wxTreeItemId parent)
 	}
 	SortChildren(parent);
 
-	wxGetApp().AddStartupProfileRecord(_T("CLocalTreeView::DisplayDrives adding drives done"));
+	wxGetApp().AddStartupProfileRecord("CLocalTreeView::DisplayDrives adding drives done");
 
 	return true;
 }
@@ -438,8 +451,9 @@ void CLocalTreeView::DisplayDir(wxTreeItemId parent, const wxString& dirname, st
 		if (!local_filesys.begin_find_files(fz::to_native(dirname), true)) {
 			if (!knownSubdir.empty()) {
 				wxTreeItemId item = GetSubdir(parent, knownSubdir);
-				if (item != wxTreeItemId())
+				if (item != wxTreeItemId()) {
 					return;
+				}
 
 				const wxString fullName = dirname + knownSubdir;
 				item = AppendItem(parent, knownSubdir, GetIconIndex(iconType::dir, fullName),
@@ -451,20 +465,19 @@ void CLocalTreeView::DisplayDir(wxTreeItemId parent, const wxString& dirname, st
 					);
 				CheckSubdirStatus(item, fullName);
 			}
-			else
-			{
-				m_setSelection = true;
+			else {
+				++m_setSelection;
 				DeleteChildren(parent);
-				m_setSelection = false;
+				--m_setSelection;
 			}
 			return;
 		}
 	}
 
 	wxASSERT(parent);
-	m_setSelection = true;
+	++m_setSelection;
 	DeleteChildren(parent);
-	m_setSelection = false;
+	--m_setSelection;
 
 	CFilterManager filter;
 
@@ -478,11 +491,11 @@ void CLocalTreeView::DisplayDir(wxTreeItemId parent, const wxString& dirname, st
 	fz::datetime date;
 	while (local_filesys.get_next_file(file, wasLink, is_dir, 0, &date, &attributes)) {
 		wxASSERT(is_dir);
-		if (file.empty()) {
+		std::wstring wfile = fz::to_wstring(file);
+		if (file.empty() || wfile.empty()) {
 			wxGetApp().DisplayEncodingWarning();
 			continue;
 		}
-		std::wstring wfile = fz::to_wstring(file);
 
 		std::wstring fullName = dirname.ToStdWstring() + wfile;
 #ifdef __WXMSW__
@@ -545,12 +558,12 @@ wxString CLocalTreeView::HasSubdir(const wxString& dirname)
 	fz::datetime date;
 	while (local_filesys.get_next_file(file, wasLink, is_dir, 0, &date, &attributes)) {
 		wxASSERT(is_dir);
-		if (file.empty()) {
+		std::wstring wfile = fz::to_wstring(file);
+		if (file.empty() || wfile.empty()) {
 			wxGetApp().DisplayEncodingWarning();
 			continue;
 		}
 
-		std::wstring wfile = fz::to_wstring(file);
 		if (filter.FilenameFiltered(wfile, dirname, true, size, true, attributes, date)) {
 			continue;
 		}
@@ -565,12 +578,16 @@ wxTreeItemId CLocalTreeView::MakeSubdirs(wxTreeItemId parent, wxString dirname, 
 {
 	const wxString& separator = wxFileName::GetPathSeparator();
 
+	wxString segment;
 	while (!subDir.empty()) {
 		int pos = subDir.Find(separator);
-		wxString segment;
-		if (pos == -1) {
+		if (!pos) {
+			subDir = subDir.Mid(1);
+			continue;
+		}
+		else if (pos == -1) {
 			segment = subDir;
-			subDir = _T("");
+			subDir.clear();
 		}
 		else {
 			segment = subDir.Left(pos);
@@ -598,8 +615,10 @@ void CLocalTreeView::OnItemExpanding(wxTreeEvent& event)
 
 	wxTreeItemIdValue value;
 	wxTreeItemId child = GetFirstChild(item, value);
-	if (child && GetItemText(child).empty())
+	if (child && GetItemText(child).empty()) {
+		wxCHECK_RET(!m_setSelection, "OnItemExpanding called on an item with empty child during item selection of one of its children.");
 		DisplayDir(item, GetDirFromItem(item));
+	}
 }
 
 wxString CLocalTreeView::GetDirFromItem(wxTreeItemId item)
@@ -705,10 +724,10 @@ void CLocalTreeView::RefreshListing()
 		}
 	}
 #else
-	t_dir dir;
-	dir.dir = separator;
-	dir.item = GetRootItem();
-	dirsToCheck.push_back(dir);
+	t_dir root_dir;
+	root_dir.dir = separator;
+	root_dir.item = GetRootItem();
+	dirsToCheck.push_back(root_dir);
 #endif
 
 	CFilterManager filter;
@@ -733,7 +752,7 @@ void CLocalTreeView::RefreshListing()
 		}
 
 		// Step 2: Enumerate subdirectories on disk and sort them
-		std::vector<wxString> dirs;
+		std::vector<std::wstring> dirs;
 
 		fz::native_string file;
 		static int64_t const size(-1);
@@ -742,17 +761,17 @@ void CLocalTreeView::RefreshListing()
 		int attributes;
 		fz::datetime date;
 		while (local_filesys.get_next_file(file, was_link, is_dir, 0, &date, &attributes)) {
-			if (file.empty()) {
+			std::wstring wfile = fz::to_wstring(file);
+			if (file.empty() || wfile.empty()) {
 				wxGetApp().DisplayEncodingWarning();
 				continue;
 			}
 
-			std::wstring wfile = fz::to_wstring(file);
 			if (filter.FilenameFiltered(wfile, dir.dir, true, size, true, attributes, date)) {
 				continue;
 			}
 
-			dirs.push_back(wfile);
+			dirs.emplace_back(std::move(wfile));
 		}
 		auto const& sortFunc = CFileListCtrlSortBase::GetCmpFunction(m_nameSortMode);
 		std::sort(dirs.begin(), dirs.end(), [&](auto const& lhs, auto const& rhs) { return sortFunc(lhs, rhs) < 0; });
@@ -840,20 +859,23 @@ void CLocalTreeView::OnSelectionChanged(wxTreeEvent& event)
 	}
 
 	wxTreeItemId item = event.GetItem();
-	if (!item)
+	if (!item) {
 		return;
+	}
 
-	wxString dir = GetDirFromItem(item);
+	std::wstring dir = GetDirFromItem(item).ToStdWstring();
 
-	wxString error;
+	std::wstring error;
 	if (!m_state.SetLocalDir(dir, &error)) {
-		if (!error.empty())
+		if (!error.empty()) {
 			wxMessageBoxEx(error, _("Failed to change directory"), wxICON_INFORMATION);
-		else
+		}
+		else {
 			wxBell();
-		m_setSelection = true;
+		}
+		++m_setSelection;
 		SelectItem(event.GetOldItem());
-		m_setSelection = false;
+		--m_setSelection;
 	}
 }
 
@@ -935,12 +957,16 @@ wxString CLocalTreeView::GetSpecialFolder(int folder, int &iconIndex, int &openI
 	if (SHGetSpecialFolderLocation((HWND)GetHandle(), folder, &list) == S_OK) {
 		SHFILEINFO shFinfo{};
 		if (SHGetFileInfo((LPCTSTR)list, 0, &shFinfo, sizeof(shFinfo), SHGFI_PIDL | SHGFI_ICON | SHGFI_SMALLICON) != 0) {
-			DestroyIcon(shFinfo.hIcon);
+			if (shFinfo.hIcon) {
+				DestroyIcon(shFinfo.hIcon);
+			}
 			iconIndex = shFinfo.iIcon;
 		}
 
 		if (SHGetFileInfo((LPCTSTR)list, 0, &shFinfo, sizeof(shFinfo), SHGFI_PIDL | SHGFI_ICON | SHGFI_SMALLICON | SHGFI_OPENICON | SHGFI_DISPLAYNAME) != 0) {
-			DestroyIcon(shFinfo.hIcon);
+			if (shFinfo.hIcon) {
+				DestroyIcon(shFinfo.hIcon);
+			}
 			openIconIndex = shFinfo.iIcon;
 			name = shFinfo.szDisplayName;
 		}
@@ -1030,14 +1056,30 @@ void CLocalTreeView::OnVolumesEnumerated(wxCommandEvent& event)
 void CLocalTreeView::OnContextMenu(wxTreeEvent& event)
 {
 	m_contextMenuItem = event.GetItem();
-	if (!m_contextMenuItem.IsOk())
+	if (!m_contextMenuItem.IsOk()) {
 		return;
+	}
 
-	wxMenu* pMenu = wxXmlResource::Get()->LoadMenu(_T("ID_MENU_LOCALTREE"));
-	if (!pMenu)
-		return;
+	wxMenu menu;
+	auto item = new wxMenuItem(&menu, XRCID("ID_UPLOAD"), _("&Upload"), _("Upload selected directory"));
+	item->SetBitmap(wxArtProvider::GetBitmap(_T("ART_UPLOAD"), wxART_MENU));
+	menu.Append(item);
+	item = new wxMenuItem(&menu, XRCID("ID_ADDTOQUEUE"), _("&Add to queue"), _("Add selected directory to the transfer queue"));
+	item->SetBitmap(wxArtProvider::GetBitmap(_T("ART_UPLOADADD"), wxART_MENU));
+	menu.Append(item);
 
-	const CLocalPath path(GetDirFromItem(m_contextMenuItem));
+	menu.AppendSeparator();
+	menu.Append(XRCID("ID_OPEN"), _("&Open"), _("Open directory in system's file manager"));
+
+	menu.AppendSeparator();
+	menu.Append(XRCID("ID_MKDIR"), _("&Create directory"), _("Create a new subdirectory in the current directory"));
+	menu.Append(XRCID("ID_MKDIR_CHGDIR"), _("Create director&y and enter it"), _("Create a new subdirectory in the current directory and change into it"));
+
+	menu.AppendSeparator();
+	menu.Append(XRCID("ID_DELETE"), _("&Delete"), _("Delete selected directory"));
+	menu.Append(XRCID("ID_RENAME"), _("&Rename"), _("Rename selected directory"));
+
+	CLocalPath const path(GetDirFromItem(m_contextMenuItem).ToStdWstring());
 
 	const bool hasParent = path.HasParent();
 	const bool writeable = path.IsWriteable();
@@ -1046,14 +1088,13 @@ void CLocalTreeView::OnContextMenu(wxTreeEvent& event)
 
 	bool const idle = m_state.GetLocalRecursiveOperation() && !m_state.GetLocalRecursiveOperation()->IsActive();
 
-	pMenu->Enable(XRCID("ID_UPLOAD"), hasParent && remoteConnected && idle);
-	pMenu->Enable(XRCID("ID_ADDTOQUEUE"), hasParent && remoteConnected && idle);
-	pMenu->Enable(XRCID("ID_MKDIR"), writeable);
-	pMenu->Enable(XRCID("ID_DELETE"), writeable && hasParent);
-	pMenu->Enable(XRCID("ID_RENAME"), writeable && hasParent);
+	menu.Enable(XRCID("ID_UPLOAD"), hasParent && remoteConnected && idle);
+	menu.Enable(XRCID("ID_ADDTOQUEUE"), hasParent && remoteConnected && idle);
+	menu.Enable(XRCID("ID_MKDIR"), writeable);
+	menu.Enable(XRCID("ID_DELETE"), writeable && hasParent);
+	menu.Enable(XRCID("ID_RENAME"), writeable && hasParent);
 
-	PopupMenu(pMenu);
-	delete pMenu;
+	PopupMenu(&menu);
 }
 
 void CLocalTreeView::OnMenuUpload(wxCommandEvent& event)
@@ -1063,29 +1104,38 @@ void CLocalTreeView::OnMenuUpload(wxCommandEvent& event)
 		return;
 	}
 
-	if (!m_contextMenuItem.IsOk())
+	if (!m_contextMenuItem.IsOk()) {
 		return;
+	}
 
-	CLocalPath path(GetDirFromItem(m_contextMenuItem));
+	CLocalPath path(GetDirFromItem(m_contextMenuItem).ToStdWstring());
 
-	if (!path.HasParent())
+	if (!path.HasParent()) {
 		return;
+	}
 
-	if (!m_state.IsRemoteConnected())
+	if (!m_state.IsRemoteConnected()) {
 		return;
+	}
 
-	const CServer server = *m_state.GetServer();
+	ServerWithCredentials const& server = m_state.GetServer();
+	if (!server) {
+		return;
+	}
+
 	CServerPath remotePath = m_state.GetRemotePath();
-	if (remotePath.empty())
+	if (remotePath.empty()) {
 		return;
+	}
 
-	if (!remotePath.ChangePath(GetItemText(m_contextMenuItem)))
+	if (!remotePath.ChangePath(GetItemText(m_contextMenuItem).ToStdWstring())) {
 		return;
+	}
 
 	local_recursion_root root;
 	root.add_dir_to_visit(path, remotePath);
 	recursiveOperation->AddRecursionRoot(std::move(root));
-	
+
 	bool const queue_only = event.GetId() == XRCID("ID_ADDTOQUEUE");
 
 	CFilterManager filter;
@@ -1105,19 +1155,20 @@ void CLocalTreeView::OnMenuMkdir(wxCommandEvent&)
 // Create a new Directory and enter the new Directory
 void CLocalTreeView::OnMenuMkdirChgDir(wxCommandEvent&)
 {
-	wxString newdir = MenuMkdir();
+	std::wstring newdir = MenuMkdir().ToStdWstring();
 	if (newdir.empty()) {
 		return;
 	}
 
 	// OnMenuEnter
-	wxString error;
-	if (!m_state.SetLocalDir(newdir, &error))
-	{
-		if (!error.empty())
+	std::wstring error;
+	if (!m_state.SetLocalDir(newdir, &error)) {
+		if (!error.empty()) {
 			wxMessageBoxEx(error, _("Failed to change directory"), wxICON_INFORMATION);
-		else
+		}
+		else {
 			wxBell();
+		}
 	}
 }
 
@@ -1125,33 +1176,35 @@ void CLocalTreeView::OnMenuMkdirChgDir(wxCommandEvent&)
 // Returns the name of the new directory
 wxString CLocalTreeView::MenuMkdir()
 {
-	if (!m_contextMenuItem.IsOk())
+	if (!m_contextMenuItem.IsOk()) {
 		return wxString();
+	}
 
-	wxString path = GetDirFromItem(m_contextMenuItem);
-	if (path.Last() != wxFileName::GetPathSeparator())
+	std::wstring path = GetDirFromItem(m_contextMenuItem).ToStdWstring();
+	if (!path.empty() && path.back() != wxFileName::GetPathSeparator()) {
 		path += wxFileName::GetPathSeparator();
+	}
 
-	if (!CLocalPath(path).IsWriteable())
-	{
+	if (!CLocalPath(path).IsWriteable()) {
 		wxBell();
 		return wxString();
 	}
 
 	CInputDialog dlg;
-	if (!dlg.Create(this, _("Create directory"), _("Please enter the name of the directory which should be created:")))
+	if (!dlg.Create(this, _("Create directory"), _("Please enter the name of the directory which should be created:"))) {
 		return wxString();
+	}
 
 	wxString newName = _("New directory");
 	dlg.SetValue(path + newName);
-	dlg.SelectText(path.Len(), path.Len() + newName.Len());
+	dlg.SelectText(path.size(), path.size() + newName.size());
 
-	if (dlg.ShowModal() != wxID_OK)
+	if (dlg.ShowModal() != wxID_OK) {
 		return wxString();
+	}
 
 	wxFileName fn(dlg.GetValue(), _T(""));
-	if (!fn.Normalize(wxPATH_NORM_ALL, path))
-	{
+	if (!fn.Normalize(wxPATH_NORM_ALL, path)) {
 		wxBell();
 		return wxString();
 	}
@@ -1182,7 +1235,7 @@ void CLocalTreeView::OnMenuRename(wxCommandEvent&)
 	}
 #endif
 
-	CLocalPath path(GetDirFromItem(m_contextMenuItem));
+	CLocalPath path(GetDirFromItem(m_contextMenuItem).ToStdWstring());
 	if (!path.HasParent() || !path.IsWriteable()) {
 		wxBell();
 		return;
@@ -1193,37 +1246,45 @@ void CLocalTreeView::OnMenuRename(wxCommandEvent&)
 
 void CLocalTreeView::OnMenuDelete(wxCommandEvent&)
 {
-	if (!m_contextMenuItem.IsOk())
+	if (!m_contextMenuItem.IsOk()) {
 		return;
+	}
 
-	wxString path = GetDirFromItem(m_contextMenuItem);
+	std::wstring path = GetDirFromItem(m_contextMenuItem).ToStdWstring();
 
 	CLocalPath local_path(path);
-	if (!local_path.HasParent() || !local_path.IsWriteable())
+	if (!local_path.HasParent() || !local_path.IsWriteable()) {
 		return;
+	}
 
 	gui_recursive_remove rmd(this);
 	rmd.remove(fz::to_native(path));
 
 	wxTreeItemId item = GetSelection();
-	while (item && item != m_contextMenuItem)
+	while (item && item != m_contextMenuItem) {
 		item = GetItemParent(item);
+	}
 
 	if (!item) {
-		if (GetItemParent(m_contextMenuItem) == GetSelection())
+		if (GetItemParent(m_contextMenuItem) == GetSelection()) {
 			m_state.RefreshLocal();
-		else
+		}
+		else {
 			RefreshListing();
+		}
 		return;
 	}
 
-	if (!path.empty() && path.Last() == wxFileName::GetPathSeparator())
-		path.RemoveLast();
-	int pos = path.Find(wxFileName::GetPathSeparator(), true);
-	if (pos < 1)
+	if (!path.empty() && path.back() == wxFileName::GetPathSeparator()) {
+		path.pop_back();
+	}
+	size_t pos = path.rfind(wxFileName::GetPathSeparator());
+	if (pos == std::wstring::npos || !pos) {
 		path = _T("/");
-	else
-		path = path.Left(pos);
+	}
+	else {
+		path = path.substr(0, pos);
+	}
 
 	m_state.SetLocalDir(path);
 	RefreshListing();
@@ -1242,7 +1303,7 @@ void CLocalTreeView::OnBeginLabelEdit(wxTreeEvent& event)
 	}
 #endif
 
-	CLocalPath path(GetDirFromItem(item));
+	CLocalPath path(GetDirFromItem(item).ToStdWstring());
 
 	if (!path.HasParent() || !path.IsWriteable())
 	{
@@ -1269,7 +1330,7 @@ void CLocalTreeView::OnEndLabelEdit(wxTreeEvent& event)
 	}
 #endif
 
-	wxString path = GetDirFromItem(item);
+	std::wstring path = GetDirFromItem(item).ToStdWstring();
 
 	CLocalPath local_path(path);
 	if (!local_path.HasParent() || !local_path.IsWriteable()) {
@@ -1278,16 +1339,17 @@ void CLocalTreeView::OnEndLabelEdit(wxTreeEvent& event)
 		return;
 	}
 
-	if (!path.empty() && path.Last() == wxFileName::GetPathSeparator())
-		path.RemoveLast();
+	if (!path.empty() && path.back() == wxFileName::GetPathSeparator()) {
+		path.pop_back();
+	}
 
-	int pos = path.Find(wxFileName::GetPathSeparator(), true);
-	wxASSERT(pos != -1);
+	size_t pos = path.rfind(wxFileName::GetPathSeparator());
+	wxASSERT(pos != std::wstring::npos);
 
-	wxString parent = path.Left(pos + 1);
+	std::wstring parent = path.substr(0, pos + 1);
 
 	const wxString& oldName = GetItemText(item);
-	const wxString& newName = event.GetLabel();
+	std::wstring const newName = event.GetLabel().ToStdWstring();
 	if (newName.empty()) {
 		wxBell();
 		event.Veto();
@@ -1296,8 +1358,9 @@ void CLocalTreeView::OnEndLabelEdit(wxTreeEvent& event)
 
 	wxASSERT(parent + oldName == path);
 
-	if (oldName == newName)
+	if (oldName == newName) {
 		return;
+	}
 
 	if (!RenameFile(this, parent, oldName, newName)) {
 		event.Veto();
@@ -1321,11 +1384,11 @@ void CLocalTreeView::OnEndLabelEdit(wxTreeEvent& event)
 		return;
 	}
 
-	wxString sub;
+	std::wstring sub;
 
 	wxTreeItemId tmp = currentSel;
 	while (tmp != GetRootItem() && tmp != item) {
-		sub = wxFileName::GetPathSeparator() + GetItemText(tmp) + sub;
+		sub = (wxFileName::GetPathSeparator() + GetItemText(tmp) + sub).ToStdWstring();
 		tmp = GetItemParent(tmp);
 	}
 
@@ -1376,8 +1439,9 @@ bool CLocalTreeView::CheckSubdirStatus(wxTreeItemId& item, const wxString& path)
 #endif
 
 	if (child) {
-		if (!GetItemText(child).empty())
+		if (!GetItemText(child).empty()) {
 			return false;
+		}
 
 		CTreeItemData* pData = (CTreeItemData*)GetItemData(child);
 		if (pData) {
@@ -1385,10 +1449,12 @@ bool CLocalTreeView::CheckSubdirStatus(wxTreeItemId& item, const wxString& path)
 			int attributes;
 			fz::local_filesys::type type;
 			fz::datetime date;
-			if (!path.empty() && path.Last() == fz::local_filesys::path_separator)
+			if (!path.empty() && path.Last() == fz::local_filesys::path_separator) {
 				type = fz::local_filesys::get_file_info(fz::to_native(path + pData->m_known_subdir), wasLink, 0, &date, &attributes);
-			else
+			}
+			else {
 				type = fz::local_filesys::get_file_info(fz::to_native(path + fz::local_filesys::path_separator + pData->m_known_subdir), wasLink, 0, &date, &attributes);
+			}
 			if (type == fz::local_filesys::dir) {
 				CFilterManager filter;
 				if (!filter.FilenameFiltered(pData->m_known_subdir, path, true, size, true, attributes, date))
