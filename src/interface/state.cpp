@@ -296,7 +296,7 @@ bool CState::DoSetLocalDir(CLocalPath & dir, std::wstring *error, bool rememberP
 			break;
 		}
 
-		if (!dir.ChangePath(fz::to_native(fz::local_filesys::get_link_target(fz::to_native(dir.GetPath()))))) {
+		if (!dir.ChangePath(fz::to_wstring(fz::local_filesys::get_link_target(fz::to_native(dir.GetPath()))))) {
 			return false;
 		}
 	}
