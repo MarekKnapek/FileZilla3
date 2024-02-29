@@ -51,7 +51,6 @@ static std::vector<ServerProtocol> const defaultProtocols = {
 	SFTP,
 #endif
 #if ENABLE_FTP
-	FTP,
 	FTPS,
 	FTPES,
 	INSECURE_FTP,
