@@ -3,8 +3,9 @@
 
 #include "filezillaapp.h"
 #include "Options.h"
+#include "dialogex.h"
+#include "sitemanager.h"
 #include "sitemanager_controls.h"
-#include "sitemanager_dialog.h"
 #include "textctrlex.h"
 #include "xrc_helper.h"
 
@@ -21,9 +22,8 @@
 #include "commctrl.h"
 #endif
 
-CSiteManagerSite::CSiteManagerSite(CSiteManagerDialog & sitemanager, COptionsBase & options)
-    : sitemanager_(sitemanager)
-	, options_(options)
+CSiteManagerSite::CSiteManagerSite(COptionsBase & options)
+	: options_(options)
 {
 }
 
@@ -54,11 +54,12 @@ bool CSiteManagerSite::Load(wxWindow* parent)
 		auto row = lay.createFlex(0, 1);
 		main->Add(row);
 		row->Add(new wxStaticText(generalPage_, -1, _("&Background color:")), lay.valign);
-		auto colors = new wxChoice(generalPage_, XRCID("ID_COLOR"));
-		row->Add(colors, lay.valign);
+		color_ = new wxChoice(generalPage_, nullID);
+		row->Add(color_, lay.valign);
 
 		main->Add(new wxStaticText(generalPage_, -1, _("Co&mments:")));
-		main->Add(new wxTextCtrlEx(generalPage_, XRCID("ID_COMMENTS"), L"", wxDefaultPosition, wxSize(-1, lay.dlgUnits(43)), wxTE_MULTILINE), 1, wxGROW);
+		comments_ = new wxTextCtrlEx(generalPage_, nullID, L"", wxDefaultPosition, wxSize(-1, lay.dlgUnits(43)), wxTE_MULTILINE);
+		main->Add(comments_, 1, wxGROW);
 		main->AddGrowableRow(main->GetEffectiveRowsCount() - 1);
 
 		for (int i = 0; ; ++i) {
@@ -66,7 +67,7 @@ bool CSiteManagerSite::Load(wxWindow* parent)
 			if (name.empty()) {
 				break;
 			}
-			colors->AppendString(wxGetTranslation(name));
+			color_->AppendString(wxGetTranslation(name));
 		}
 	}
 
@@ -246,8 +247,8 @@ bool CSiteManagerSite::UpdateSite(Site &site, bool silent)
 		}
 	}
 
-	site.comments_ = xrc_call(*this, "ID_COMMENTS", &wxTextCtrl::GetValue).ToStdWstring();
-	site.m_colour = CSiteManager::GetColourFromIndex(xrc_call(*this, "ID_COLOR", &wxChoice::GetSelection));
+	site.comments_ = comments_->GetValue().ToStdWstring();
+	site.m_colour = CSiteManager::GetColourFromIndex(color_->GetSelection());
 
 	return true;
 }
@@ -265,8 +266,8 @@ void CSiteManagerSite::SetSite(Site const& site, bool predefined)
 		SetControlVisibility(FTP, logonType);
 	}
 
-	xrc_call(*this, "ID_COLOR", &wxWindow::Enable, !predefined);
-	xrc_call(*this, "ID_COMMENTS", &wxWindow::Enable, !predefined);
+	color_->Enable(!predefined);
+	comments_->Enable(!predefined);
 
 	for (auto & controls : controls_) {
 		controls->SetSite(site);
@@ -274,11 +275,11 @@ void CSiteManagerSite::SetSite(Site const& site, bool predefined)
 	}
 
 	if (!site) {
-		xrc_call(*this, "ID_COMMENTS", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(*this, "ID_COLOR", &wxChoice::Select, 0);
+		comments_->ChangeValue(wxString());
+		color_->Select(0);
 	}
 	else {
-		xrc_call(*this, "ID_COMMENTS", &wxTextCtrl::ChangeValue, site.comments_);
-		xrc_call(*this, "ID_COLOR", &wxChoice::Select, CSiteManager::GetColourIndex(site.m_colour));
+		comments_->ChangeValue(site.comments_);
+		color_->Select(CSiteManager::GetColourIndex(site.m_colour));
 	}
 }

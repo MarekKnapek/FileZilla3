@@ -4,13 +4,14 @@
 #include <wx/notebook.h>
 
 class Site;
-class CSiteManagerDialog;
 class SiteControls;
 class COptionsBase;
+class wxChoice;
+class wxTextCtrlEx;
 class CSiteManagerSite : public wxNotebook
 {
 public:
-	CSiteManagerSite(CSiteManagerDialog & sitemanager, COptionsBase & options);
+	CSiteManagerSite(COptionsBase & options);
 
 	bool Load(wxWindow * parent);
 
@@ -20,7 +21,6 @@ public:
 private:
 	void SetControlVisibility(ServerProtocol protocol, LogonType type);
 
-	CSiteManagerDialog & sitemanager_;
 	COptionsBase & options_;
 
 	wxNotebookPage *generalPage_{};
@@ -30,6 +30,9 @@ private:
 	wxNotebookPage *s3Page_{};
 	wxNotebookPage *dropboxPage_{};
 	wxNotebookPage *swiftPage_{};
+
+	wxTextCtrlEx* comments_{};
+	wxChoice* color_{};
 
 	std::vector<std::unique_ptr<SiteControls>> controls_;
 	wxString m_charsetPageText;

@@ -363,7 +363,7 @@ bool CSiteManagerDialog::Create(wxWindow* parent, std::vector<_connected_site>* 
 	auto right = new wxBoxSizer(wxVERTICAL);
 	sides->Add(right, 1, wxLEFT|wxGROW, lay.gap);
 
-	m_pNotebook_Site = new CSiteManagerSite(*this, options_);
+	m_pNotebook_Site = new CSiteManagerSite(options_);
 	if (!m_pNotebook_Site->Load(this)) {
 		return false;
 	}
