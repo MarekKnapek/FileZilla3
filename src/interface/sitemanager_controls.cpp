@@ -87,8 +87,8 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 
 	lay.gbNewRow(bag);
 	lay.gbAdd(bag, new wxStaticText(&parent, nullID, _("Pro&tocol:")), lay.valign);
-	auto protocols = new wxChoice(&parent, XRCID("ID_PROTOCOL"));
-	lay.gbAdd(bag, protocols, lay.valigng);
+	protocol_choice_ = new wxChoice(&parent, nullID);
+	lay.gbAdd(bag, protocol_choice_, lay.valigng);
 
 	lay.gbNewRow(bag);
 	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_HOST_DESC"), _("&Host:")), lay.valign);
@@ -102,10 +102,12 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 	row->Add(port, lay.valign);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_ENCRYPTION_DESC"), _("&Encryption:")), lay.valign);
+	encryption_desc_ = new wxStaticText(&parent, nullID, _("&Encryption:"));
+	lay.gbAdd(bag, encryption_desc_, lay.valign);
 	auto brow = new wxBoxSizer(wxHORIZONTAL);
 	lay.gbAdd(bag, brow, lay.valigng);
-	brow->Add(new wxChoice(&parent, XRCID("ID_ENCRYPTION")), 1);
+	encryption_ = new wxChoice(&parent, nullID);
+	brow->Add(encryption_, 1);
 	brow->Add(new wxHyperlinkCtrl(&parent, XRCID("ID_DOCS"), _("Docs"), L"https://docs.storj.io/how-tos/set-up-filezilla-for-decentralized-file-transfer"), 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, lay.dlgUnits(2))->Show(false);
 	brow->Add(new wxHyperlinkCtrl(&parent, XRCID("ID_SIGNUP"), _("Signup"), L"https://storj.io/signup/?partner=filezilla"), lay.valign)->Show(false);
 	brow->AddSpacer(0);
@@ -163,14 +165,14 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 		auto const entry = findGroup(proto);
 		if (entry.first != protocolGroups().cend()) {
 			if (entry.second == entry.first->protocols.cbegin()) {
-				mainProtocolListIndex_[proto] = protocols->Append(entry.first->name);
+				mainProtocolListIndex_[proto] = protocol_choice_->Append(entry.first->name);
 			}
 			else {
 				mainProtocolListIndex_[proto] = mainProtocolListIndex_[entry.first->protocols.front().first];
 			}
 		}
 		else {
-			mainProtocolListIndex_[proto] = protocols->Append(CServer::GetProtocolName(proto));
+			mainProtocolListIndex_[proto] = protocol_choice_->Append(CServer::GetProtocolName(proto));
 		}
 	}
 
@@ -178,7 +180,7 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 		logonTypes->Append(GetNameFromLogonType(static_cast<LogonType>(i)));
 	}
 
-	protocols->Bind(wxEVT_CHOICE, [this](wxEvent const&) {
+	protocol_choice_->Bind(wxEVT_CHOICE, [this](wxEvent const&) {
 		auto p = GetProtocol();
 		SetProtocol(p);
 		if (changeHandler_) {
@@ -317,8 +319,8 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 	auto const group = findGroup(protocol);
 	bool const isFtp = group.first != protocolGroups().cend() && group.first->protocols.front().first == FTP;
 
-	xrc_call(parent_, "ID_ENCRYPTION_DESC", &wxStaticText::Show, group.first != protocolGroups().cend());
-	xrc_call(parent_, "ID_ENCRYPTION", &wxChoice::Show, group.first != protocolGroups().cend());
+	encryption_desc_->Show(group.first != protocolGroups().cend());
+	encryption_->Show(group.first != protocolGroups().cend());
 
 	xrc_call(parent_, "ID_DOCS", &wxControl::Show, protocol == STORJ || protocol == STORJ_GRANT);
 	xrc_call(parent_, "ID_SIGNUP", &wxControl::Show, protocol == STORJ || protocol == STORJ_GRANT);
@@ -519,7 +521,7 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 		++it;
 	}
 
-	auto encSizer = xrc_call(parent_, "ID_ENCRYPTION", &wxWindow::GetContainingSizer);
+	auto encSizer = encryption_->GetContainingSizer();
 	encSizer->Show(encSizer->GetItemCount() - 1, paramIt[ParameterSection::host] == extraParameters_[ParameterSection::host].cbegin());
 
 	for (int i = 0; i < ParameterSection::section_count; ++i) {
@@ -782,13 +784,10 @@ void GeneralSiteControls::SetProtocol(ServerProtocol protocol)
 	if (protocol == UNKNOWN) {
 		protocol = FTP;
 	}
-	wxChoice* pProtocol = XRCCTRL(parent_, "ID_PROTOCOL", wxChoice);
-	wxChoice* pEncryption = XRCCTRL(parent_, "ID_ENCRYPTION", wxChoice);
-	wxStaticText* pEncryptionDesc = XRCCTRL(parent_, "ID_ENCRYPTION_DESC", wxStaticText);
 
 	auto const entry = findGroup(protocol);
 	if (entry.first != protocolGroups().cend()) {
-		pEncryption->Clear();
+		encryption_->Clear();
 		for (auto const& prot : entry.first->protocols) {
 			std::wstring name = prot.second;
 			if (!CServer::ProtocolHasFeature(prot.first, ProtocolFeature::Security)) {
@@ -796,44 +795,44 @@ void GeneralSiteControls::SetProtocol(ServerProtocol protocol)
 				name += 0x26a0; // Unicode's warning emoji
 				name += 0xfe0f; // Variant selector, makes it colorful
 			}
-			pEncryption->AppendString(name);
+			encryption_->AppendString(name);
 		}
-		pEncryption->Show();
-		pEncryptionDesc->Show();
-		pEncryption->SetSelection(entry.second - entry.first->protocols.cbegin());
+		encryption_->Show();
+		encryption_desc_->Show();
+		encryption_->SetSelection(entry.second - entry.first->protocols.cbegin());
 	}
 	else {
-		pEncryption->Hide();
-		pEncryptionDesc->Hide();
+		encryption_->Hide();
+		encryption_desc_->Hide();
 	}
 
 	auto const protoIt = mainProtocolListIndex_.find(protocol);
 	if (protoIt != mainProtocolListIndex_.cend()) {
-		pProtocol->SetSelection(protoIt->second);
+		protocol_choice_->SetSelection(protoIt->second);
 	}
 	else if (protocol != ServerProtocol::UNKNOWN) {
 		auto const entry = findGroup(protocol);
 		if (entry.first != protocolGroups().cend()) {
-			mainProtocolListIndex_[protocol] = pProtocol->Append(entry.first->name);
+			mainProtocolListIndex_[protocol] = protocol_choice_->Append(entry.first->name);
 			for (auto const& sub : entry.first->protocols) {
 				mainProtocolListIndex_[sub.first] = mainProtocolListIndex_[protocol];
 			}
 		}
 		else {
-			mainProtocolListIndex_[protocol] = pProtocol->Append(CServer::GetProtocolName(protocol));
+			mainProtocolListIndex_[protocol] = protocol_choice_->Append(CServer::GetProtocolName(protocol));
 		}
 
-		pProtocol->SetSelection(mainProtocolListIndex_[protocol]);
+		protocol_choice_->SetSelection(mainProtocolListIndex_[protocol]);
 	}
 	else {
-		pProtocol->SetSelection(mainProtocolListIndex_[FTP]);
+		protocol_choice_->SetSelection(mainProtocolListIndex_[FTP]);
 	}
 	UpdateHostFromDefaults(GetProtocol());
 }
 
 ServerProtocol GeneralSiteControls::GetProtocol() const
 {
-	int const sel = xrc_call(parent_, "ID_PROTOCOL", &wxChoice::GetSelection);
+	int const sel = protocol_choice_->GetSelection();
 
 	ServerProtocol protocol = UNKNOWN;
 	for (auto const it : mainProtocolListIndex_) {
@@ -845,7 +844,7 @@ ServerProtocol GeneralSiteControls::GetProtocol() const
 
 	auto const group = findGroup(protocol);
 	if (group.first != protocolGroups().cend()) {
-		int encSel = xrc_call(parent_, "ID_ENCRYPTION", &wxChoice::GetSelection);
+		int encSel = encryption_->GetSelection();
 		if (encSel < 0 || encSel >= static_cast<int>(group.first->protocols.size())) {
 			encSel = 0;
 		}
@@ -873,8 +872,8 @@ void GeneralSiteControls::SetControlState()
 {
 	xrc_call(parent_, "ID_HOST", &wxWindow::Enable, !predefined_);
 	xrc_call(parent_, "ID_PORT", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_PROTOCOL", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_ENCRYPTION", &wxWindow::Enable, !predefined_);
+	protocol_choice_->Enable(!predefined_);
+	encryption_->Enable(!predefined_);
 	xrc_call(parent_, "ID_LOGONTYPE", &wxWindow::Enable, !predefined_);
 
 	xrc_call(parent_, "ID_USER", &wxTextCtrl::Enable, !predefined_ && logonType_ != LogonType::anonymous);
@@ -888,6 +887,30 @@ void GeneralSiteControls::SetControlState()
 			std::get<2>(param)->Enable(!predefined_);
 		}
 	}
+}
+
+void GeneralSiteControls::UpdateWidth(int width)
+{
+	wxSize const descSize = encryption_desc_->GetSize();
+	wxSize const encSize = encryption_->GetSize();
+
+	int dataWidth = std::max(encSize.GetWidth(), protocol_choice_->GetSize().GetWidth());
+
+	auto generalSizer = static_cast<wxGridBagSizer*>(protocol_choice_->GetContainingSizer());
+	width = std::max(width, static_cast<int>(descSize.GetWidth() * 2 + dataWidth + generalSizer->GetHGap() * 3));
+
+	wxSize page_min_size = parent_.GetSizer()->GetMinSize();
+	if (page_min_size.x < width) {
+		page_min_size.x = width;
+		parent_.GetSizer()->SetMinSize(page_min_size);
+	}
+
+	// Set min height of general page sizer
+	generalSizer->SetMinSize(generalSizer->GetMinSize());
+
+	// Set min height of encryption row
+	auto encSizer = encryption_->GetContainingSizer();
+	encSizer->GetItem(encSizer->GetItemCount() - 1)->SetMinSize(0, std::max(descSize.GetHeight(), encSize.GetHeight()));
 }
 
 AdvancedSiteControls::AdvancedSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer)

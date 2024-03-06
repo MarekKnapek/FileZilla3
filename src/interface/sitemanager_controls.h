@@ -42,6 +42,8 @@ public:
 
 	virtual bool UpdateSite(Site & site, bool silent) override;
 
+	void UpdateWidth(int width);
+
 private:
 	void SetProtocol(ServerProtocol protocol);
 	ServerProtocol GetProtocol() const;
@@ -58,6 +60,10 @@ private:
 	std::vector<Parameter> extraParameters_[ParameterSection::section_count];
 
 	std::function<void(ServerProtocol protocol, LogonType logon_type)> const changeHandler_;
+
+	wxChoice* protocol_choice_{};
+	wxStaticText* encryption_desc_{};
+	wxChoice* encryption_{};
 };
 
 class AdvancedSiteControls final : public SiteControls

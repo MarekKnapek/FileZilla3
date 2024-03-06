@@ -7,14 +7,12 @@
 #include "sitemanager.h"
 #include "sitemanager_controls.h"
 #include "textctrlex.h"
-#include "xrc_helper.h"
 
 #include "../include/s3sse.h"
 
 #include <libfilezilla/translate.hpp>
 
 #include <wx/dcclient.h>
-#include <wx/gbsizer.h>
 #include <wx/statline.h>
 #include <wx/wupdlock.h>
 
@@ -149,26 +147,7 @@ bool CSiteManagerSite::Load(wxWindow* parent)
 	}
 #endif
 
-	wxSize const descSize = XRCCTRL(*this, "ID_ENCRYPTION_DESC", wxWindow)->GetSize();
-	wxSize const encSize = XRCCTRL(*this, "ID_ENCRYPTION", wxWindow)->GetSize();
-
-	int dataWidth = std::max(encSize.GetWidth(), XRCCTRL(*this, "ID_PROTOCOL", wxWindow)->GetSize().GetWidth());
-
-	auto generalSizer = static_cast<wxGridBagSizer*>(xrc_call(*this, "ID_PROTOCOL", &wxWindow::GetContainingSizer));
-	width = std::max(width, static_cast<int>(descSize.GetWidth() * 2 + dataWidth + generalSizer->GetHGap() * 3));
-
-	wxSize page_min_size = GetPage(0)->GetSizer()->GetMinSize();
-	if (page_min_size.x < width) {
-		page_min_size.x = width;
-		GetPage(0)->GetSizer()->SetMinSize(page_min_size);
-	}
-
-	// Set min height of general page sizer
-	generalSizer->SetMinSize(generalSizer->GetMinSize());
-
-	// Set min height of encryption row
-	auto encSizer = xrc_call(*this, "ID_ENCRYPTION", &wxWindow::GetContainingSizer);
-	encSizer->GetItem(encSizer->GetItemCount() - 1)->SetMinSize(0, std::max(descSize.GetHeight(), encSize.GetHeight()));
+	static_cast<GeneralSiteControls&>(*controls_[0]).UpdateWidth(width);
 
 	return true;
 }
