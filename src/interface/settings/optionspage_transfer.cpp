@@ -96,6 +96,7 @@ bool COptionsPageTransfer::CreateControls(wxWindow* parent)
 		impl_->burst_tolerance_->AppendString(_("Normal"));
 		impl_->burst_tolerance_->AppendString(_("High"));
 		impl_->burst_tolerance_->AppendString(_("Very high"));
+		impl_->burst_tolerance_->Select(0);
 		innermost->Add(impl_->burst_tolerance_, lay.valign);
 
 		impl_->limit_->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent const& ev) {

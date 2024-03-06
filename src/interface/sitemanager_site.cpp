@@ -67,6 +67,7 @@ bool CSiteManagerSite::Load(wxWindow* parent)
 			}
 			color_->AppendString(wxGetTranslation(name));
 		}
+		color_->Select(0);
 	}
 
 	{

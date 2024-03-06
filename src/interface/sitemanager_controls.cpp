@@ -175,6 +175,9 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 			mainProtocolListIndex_[proto] = protocol_choice_->Append(CServer::GetProtocolName(proto));
 		}
 	}
+	if (protocol_choice_->GetCount()) {
+		protocol_choice_->Select(0);
+	}
 
 	for (int i = 0; i < static_cast<int>(LogonType::count); ++i) {
 		logonTypes->Append(GetNameFromLogonType(static_cast<LogonType>(i)));
@@ -931,6 +934,7 @@ AdvancedSiteControls::AdvancedSiteControls(wxWindow & parent, DialogLayout const
 	for (int i = 0; i < SERVERTYPE_MAX; ++i) {
 		types->Append(CServer::GetNameFromServerType(static_cast<ServerType>(i)));
 	}
+	types->Select(0);
 
 	sizer.AddSpacer(0);
 	sizer.Add(new wxCheckBox(&parent, XRCID("ID_BYPASSPROXY"), _("B&ypass proxy")));
