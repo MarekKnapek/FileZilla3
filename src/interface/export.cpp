@@ -3,7 +3,6 @@
 #include "filezillaapp.h"
 #include "xmlfunctions.h"
 #include "queue.h"
-#include "xrc_helper.h"
 
 #include "../commonui/ipcmutex.h"
 
@@ -16,18 +15,35 @@ CExportDialog::CExportDialog(wxWindow* parent, CQueueView* pQueueView)
 
 void CExportDialog::Run()
 {
-	if (!Load(m_parent, _T("ID_EXPORT"))) {
+	if (!Create(m_parent, nullID, _("Export settings"))) {
 		return;
 	}
+
+	auto & lay = layout();
+	auto main = lay.createMain(this, 1);
+
+	main->Add(new wxStaticText(this, nullID, _("Select the categories to export:")));
+	auto cbsitemanager = new wxCheckBox(this, nullID, _("&Export Site Manager entries"));
+	main->Add(cbsitemanager);
+	auto cbsettings = new wxCheckBox(this, nullID, _("Export &Settings"));
+	main->Add(cbsettings);
+	auto cbqueue = new wxCheckBox(this, nullID, _("Export &Queue"));
+	main->Add(cbqueue);
+	auto cbfilters = new wxCheckBox(this, nullID, _("Export &Filters"));
+	main->Add(cbfilters);
+
+	lay.createButtonSizerButtons(this, main, false);
+
+	GetSizer()->Fit(this);
 
 	if (ShowModal() != wxID_OK) {
 		return;
 	}
 
-	bool sitemanager = xrc_call(*this, "ID_SITEMANAGER", &wxCheckBox::GetValue);
-	bool settings = xrc_call(*this, "ID_SETTINGS", &wxCheckBox::GetValue);
-	bool queue = xrc_call(*this, "ID_QUEUE", &wxCheckBox::GetValue);
-	bool filters = xrc_call(*this, "ID_FILTERS", &wxCheckBox::GetValue);
+	bool sitemanager = cbsitemanager->GetValue();
+	bool settings = cbsettings->GetValue();
+	bool queue = cbqueue->GetValue();
+	bool filters = cbfilters->GetValue();
 
 	if (!sitemanager && !settings && !queue && !filters) {
 		wxMessageBoxEx(_("No category to export selected"), _("Error exporting settings"), wxICON_ERROR, m_parent);

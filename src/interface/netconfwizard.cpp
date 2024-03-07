@@ -239,7 +239,7 @@ bool CNetConfWizard::CreatePages()
 
 bool CNetConfWizard::Load()
 {
-	if (!Create(m_parent, wxID_ANY, _("Firewall and router configuration wizard"), wxNullBitmap, wxPoint(0, 0))) {
+	if (!Create(m_parent, nullID, _("Firewall and router configuration wizard"), wxNullBitmap, wxPoint(0, 0))) {
 		return false;
 	}
 

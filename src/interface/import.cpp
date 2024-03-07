@@ -5,7 +5,6 @@
 #include "xmlfunctions.h"
 #include "Options.h"
 #include "queue.h"
-#include "xrc_helper.h"
 
 #include "../commonui/ipcmutex.h"
 
@@ -38,28 +37,50 @@ void CImportDialog::Run(XmlOptions & options)
 	CXmlFile fz3(dlg.GetPath().ToStdWstring());
 	auto fz3Root = fz3.Load();
 	if (fz3Root) {
+		bool sites = fz3Root.child("Servers") != 0;
 		bool settings = fz3Root.child("Settings") != 0;
 		bool queue = fz3Root.child("Queue") != 0;
-		bool sites = fz3Root.child("Servers") != 0;
 		bool filters = fz3Root.child("Filters") != 0;
 
 		if (settings || queue || sites || filters) {
-			if (!Load(m_parent, _T("ID_IMPORT"))) {
-				wxBell();
+			if (!Create(m_parent, nullID, _("Import Settings"))) {
 				return;
 			}
-			if (!queue) {
-				xrc_call(*this, "ID_QUEUE", &wxCheckBox::Hide);
+
+			auto & lay = layout();
+			auto main = lay.createMain(this, 1);
+
+			main->Add(new wxStaticText(this, nullID, _("The selected file contains importable data for the following categories:")));
+
+			wxCheckBox *cbsites{};
+			if (sites) {
+				cbsites = new wxCheckBox(this, nullID, _("Site &Manager entries"));
+				cbsites->SetValue(1);
+				main->Add(cbsites);
 			}
-			if (!sites) {
-				xrc_call(*this, "ID_SITEMANAGER", &wxCheckBox::Hide);
+			wxCheckBox *cbsettings{};
+			if (settings) {
+				cbsettings = new wxCheckBox(this, nullID, _("&Settings"));
+				cbsettings->SetValue(1);
+				main->Add(cbsettings);
 			}
-			if (!settings) {
-				xrc_call(*this, "ID_SETTINGS", &wxCheckBox::Hide);
+			wxCheckBox *cbqueue{};
+			if (queue) {
+				cbqueue = new wxCheckBox(this, nullID, _("&Queue"));
+				cbqueue->SetValue(1);
+				main->Add(cbqueue);
 			}
-			if (!filters) {
-				xrc_call(*this, "ID_FILTERS", &wxCheckBox::Hide);
+			wxCheckBox *cbfilters{};
+			if (filters) {
+				cbfilters = new wxCheckBox(this, nullID, _("&Filters"));
+				cbfilters->SetValue(1);
+				main->Add(cbfilters);
 			}
+
+			main->Add(new wxStaticText(this, nullID, _("Please select the categories you would like to import.")));
+
+			lay.createButtonSizerButtons(this, main, false);
+
 			GetSizer()->Fit(this);
 
 			if (ShowModal() != wxID_OK) {
@@ -73,21 +94,21 @@ void CImportDialog::Run(XmlOptions & options)
 				}
 			}
 
-			if (queue && xrc_call(*this, "ID_QUEUE", &wxCheckBox::IsChecked)) {
+			if (cbqueue && cbqueue->IsChecked()) {
 				m_pQueueView->ImportQueue(fz3Root.child("Queue"), true);
 			}
 
-			if (sites && xrc_call(*this, "ID_SITEMANAGER", &wxCheckBox::IsChecked)) {
+			if (cbsites && cbsites->IsChecked()) {
 				CSiteManager::ImportSites(fz3Root.child("Servers"));
 			}
 
-			if (settings && xrc_call(*this, "ID_SETTINGS", &wxCheckBox::IsChecked)) {
+			if (cbsettings && cbsettings->IsChecked()) {
 				auto settings = fz3Root.child("Settings");
 				options.Import(settings);
 				wxMessageBoxEx(_("The settings have been imported. You have to restart FileZilla for all settings to have effect."), _("Import successful"), wxOK, this);
 			}
 
-			if (filters && xrc_call(*this, "ID_FILTERS", &wxCheckBox::IsChecked)) {
+			if (cbfilters && cbfilters->IsChecked()) {
 				CFilterManager::Import(fz3Root);
 			}
 
