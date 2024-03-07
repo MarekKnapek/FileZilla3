@@ -1102,17 +1102,34 @@ void CState::ListingFailed(int)
 
 	if (m_changeDirFlags.syncbrowse && !m_sync_browse.target_path.empty()) {
 		wxDialogEx dlg;
-		if (!dlg.Load(0, _T("ID_SYNCBROWSE_NONEXISTING"))) {
+		if (!dlg.Create(nullptr, nullID, _("Synchronized browsing"))) {
 			SetSyncBrowse(false);
 			return;
 		}
 
-		xrc_call(dlg, "ID_SYNCBROWSE_NONEXISTING_LABEL", &wxStaticText::SetLabel, wxString::Format(_("The remote directory '%s' does not exist."), m_sync_browse.target_path.GetPath()));
-		xrc_call(dlg, "ID_SYNCBROWSE_CREATE", &wxRadioButton::SetLabel, _("Create &missing remote directory and enter it"));
-		xrc_call(dlg, "ID_SYNCBROWSE_DISABLE", &wxRadioButton::SetLabel, _("&Disable synchronized browsing and continue changing the local directory"));
+		auto & lay = dlg.layout();
+		auto top = lay.createMain(&dlg, 2);
+
+		top->Add(new wxStaticBitmap(&dlg, nullID, wxArtProvider::GetBitmap(wxART_QUESTION, wxART_OTHER, wxSize(32, 32))), 0, wxALL, lay.dlgUnits(2));
+
+		auto main = lay.createFlex(1);
+		top->Add(main);
+
+		main->Add(new wxStaticText(&dlg, nullID, wxString::Format(_("The remote directory '%s' does not exist."), LabelEscape(m_sync_browse.target_path.GetPath()))));
+
+		auto create = new wxRadioButton(&dlg, nullID, _("Create &missing remote directory and enter it"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
+		main->Add(create);
+		create->SetFocus();
+		auto disable = new wxRadioButton(&dlg, nullID, _("&Disable synchronized browsing and continue changing the local directory"));
+		main->Add(disable);
+
+		lay.createButtonSizerButtons(&dlg, main, false);
+
 		dlg.GetSizer()->Fit(&dlg);
+		dlg.GetSizer()->SetSizeHints(&dlg);
+
 		if (dlg.ShowModal() == wxID_OK) {
-			if (xrc_call(dlg, "ID_SYNCBROWSE_CREATE", &wxRadioButton::GetValue)) {
+			if (create->GetValue()) {
 				transfer_flags const flags = GetMkdirFlags(m_site.server, m_mainFrame.GetOptions(), m_sync_browse.target_path);
 				m_pCommandQueue->ProcessCommand(new CMkdirCommand(m_sync_browse.target_path, flags));
 				m_pCommandQueue->ProcessCommand(new CListCommand(m_sync_browse.target_path));
@@ -1180,21 +1197,37 @@ bool CState::ChangeRemoteDir(CServerPath const& path, std::wstring const& subdir
 				SetSyncBrowse(false);
 			}
 			else if (!local_path.Exists(&error)) {
-				wxString msg = error + _T("\n") + _("Disable synchronized browsing and continue changing the remote directory?");
-
 				wxDialogEx dlg;
-				if (!dlg.Load(0, _T("ID_SYNCBROWSE_NONEXISTING"))) {
+				if (!dlg.Create(nullptr, nullID, _("Synchronized browsing"))) {
 					return false;
 				}
-				xrc_call(dlg, "ID_SYNCBROWSE_NONEXISTING_LABEL", &wxStaticText::SetLabel, wxString::Format(_("The local directory '%s' does not exist."), local_path.GetPath()));
-				xrc_call(dlg, "ID_SYNCBROWSE_CREATE", &wxRadioButton::SetLabel, _("Create &missing local directory and enter it"));
-				xrc_call(dlg, "ID_SYNCBROWSE_DISABLE", &wxRadioButton::SetLabel, _("&Disable synchronized browsing and continue changing the remote directory"));
+
+				auto & lay = dlg.layout();
+				auto top = lay.createMain(&dlg, 2);
+
+				top->Add(new wxStaticBitmap(&dlg, nullID, wxArtProvider::GetBitmap(wxART_QUESTION, wxART_OTHER, wxSize(32, 32))), 0, wxALL, lay.dlgUnits(2));
+
+				auto main = lay.createFlex(1);
+				top->Add(main);
+
+				main->Add(new wxStaticText(&dlg, nullID, wxString::Format(_("The local directory '%s' does not exist."), LabelEscape(local_path.GetPath()))));
+
+				auto create = new wxRadioButton(&dlg, nullID, _("Create &missing local directory and enter it"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
+				main->Add(create);
+				create->SetFocus();
+				auto disable = new wxRadioButton(&dlg, nullID, _("&Disable synchronized browsing and continue changing the remote directory"));
+				main->Add(disable);
+
+				lay.createButtonSizerButtons(&dlg, main, false);
+
 				dlg.GetSizer()->Fit(&dlg);
+				dlg.GetSizer()->SetSizeHints(&dlg);
+
 				if (dlg.ShowModal() != wxID_OK) {
 					return false;
 				}
 
-				if (xrc_call(dlg, "ID_SYNCBROWSE_CREATE", &wxRadioButton::GetValue)) {
+				if (create->GetValue()) {
 					{
 						wxLogNull log;
 						wxMkdir(local_path.GetPath());

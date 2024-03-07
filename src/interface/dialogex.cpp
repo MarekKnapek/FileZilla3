@@ -298,6 +298,37 @@ wxStdDialogButtonSizer * DialogLayout::createButtonSizer(wxWindow* parent, wxSiz
 	return btns;
 }
 
+std::tuple<wxStdDialogButtonSizer*, wxButton*, wxButton*> DialogLayout::createButtonSizerButtons(wxWindow* parent, wxSizer * sizer, bool hline, bool okcancel, bool realize) const
+{
+	auto buttons = createButtonSizer(parent, sizer, hline);
+
+	wxButton* ok{};
+	wxButton* cancel{};
+	if (okcancel) {
+		ok = new wxButton(parent, wxID_OK, _("&OK"));
+		ok->SetDefault();
+		buttons->AddButton(ok);
+
+		cancel = new wxButton(parent, wxID_CANCEL, _("Cancel"));
+		buttons->AddButton(cancel);
+	}
+	else {
+		ok = new wxButton(parent, wxID_YES, _("&Yes"));
+		ok->SetDefault();
+		buttons->AddButton(ok);
+
+		cancel = new wxButton(parent, wxID_NO, _("&No"));
+		buttons->AddButton(cancel);
+	}
+	ok->SetDefault();
+
+	if (realize) {
+		buttons->Realize();
+	}
+
+	return {buttons, ok, cancel};
+}
+
 wxSizerItem* DialogLayout::gbAddRow(wxGridBagSizer * gb, wxWindow* wnd, wxSizerFlags const& flags) const
 {
 	int row = gb->GetRows();

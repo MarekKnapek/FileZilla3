@@ -25,6 +25,7 @@ public:
 	wxGridSizer* createGrid(int cols, int rows = 0) const;
 	wxGridBagSizer* createGridBag(int cols, int rows = 0) const;
 	wxStdDialogButtonSizer* createButtonSizer(wxWindow* parent, wxSizer * sizer, bool hline) const;
+	std::tuple<wxStdDialogButtonSizer*, wxButton*, wxButton*> createButtonSizerButtons(wxWindow* parent, wxSizer * sizer, bool hline, bool okcancel = true, bool realize = true) const;
 
 	std::tuple<wxStaticBox*, wxFlexGridSizer*> createStatBox(wxSizer* parent, wxString const& title, int cols, int rows = 0) const;
 

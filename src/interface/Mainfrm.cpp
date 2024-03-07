@@ -2138,16 +2138,7 @@ bool CMainFrame::ConnectToSite(Site & data, Bookmark const& bookmark, CState* pS
 				newtab->SetFocus();
 			}
 
-			auto buttons = lay.createButtonSizer(&dlg, main, false);
-
-			auto ok = new wxButton(&dlg, wxID_OK, _("&OK"));
-			ok->SetDefault();
-			buttons->AddButton(ok);
-
-			auto cancel = new wxButton(&dlg, wxID_CANCEL, _("Cancel"));
-			buttons->AddButton(cancel);
-
-			buttons->Realize();
+			lay.createButtonSizerButtons(&dlg, main, false);
 
 			dlg.GetSizer()->Fit(&dlg);
 			dlg.GetSizer()->SetSizeHints(&dlg);
