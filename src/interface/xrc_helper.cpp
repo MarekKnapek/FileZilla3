@@ -13,11 +13,13 @@
 #include <wx/xrc/xh_stbox.h>
 #include <wx/xrc/xh_stlin.h>
 #include <wx/xrc/xh_sttxt.h>
+#include <wx/xrc/xh_hyperlink.h>
+#include <wx/xrc/xh_stbmp.h>
 #include "xh_text_ex.h"
 
 #include <unordered_set>
 
-void InitHandlers(wxXmlResource& res)
+void InitHandlers(wxXmlResource& res, bool extra)
 {
 	res.AddHandler(new wxSizerXmlHandler);
 	res.AddHandler(new wxStaticTextXmlHandler);
@@ -30,6 +32,10 @@ void InitHandlers(wxXmlResource& res)
 	res.AddHandler(new wxDialogXmlHandler);
 	res.AddHandler(new wxPanelXmlHandler);
 	res.AddHandler(new wxStaticLineXmlHandler);
+	if (extra) {
+		res.AddHandler(new wxHyperlinkCtrlXmlHandler);
+		res.AddHandler(new wxStaticBitmap);
+	}
 }
 
 namespace {
