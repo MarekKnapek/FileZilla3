@@ -45,7 +45,7 @@ void LoadXrcFile(std::wstring const& file)
 }
 }
 
-void InitXrc(std::wstring const& file)
+void InitXrc()
 {
 	static bool initialized = false;
 	if (!initialized) {
@@ -60,12 +60,5 @@ void InitXrc(std::wstring const& file)
 		InitHandlers(*pResource);
 	}
 
-	fz::local_filesys fs;
-	std::wstring dir = wxGetApp().GetResourceDir().GetPath() + L"xrc/";
-	if (file.empty()) {
-		LoadXrcFile(L"dialogs.xrc");
-	}
-	else {
-		LoadXrcFile(file);
-	}
+	LoadXrcFile(L"dialogs.xrc");
 }

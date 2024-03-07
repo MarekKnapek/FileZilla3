@@ -66,11 +66,11 @@ void wxDialogEx::OnChar(wxKeyEvent& event)
 	}
 }
 
-bool wxDialogEx::Load(wxWindow* pParent, wxString const& name, std::wstring const& file)
+bool wxDialogEx::Load(wxWindow* pParent, wxString const& name)
 {
 	SetParent(pParent);
 
-	InitXrc(file);
+	InitXrc();
 	if (!wxXmlResource::Get()->LoadDialog(this, pParent, name)) {
 		return false;
 	}

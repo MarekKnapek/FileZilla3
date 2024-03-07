@@ -9,8 +9,7 @@ dist_resources_DATA = \
 
 xrcdir = $(pkgdatadir)/resources/xrc
 dist_xrc_DATA = \
-	xrc/dialogs.xrc \
-	xrc/netconfwizard.xrc
+	xrc/dialogs.xrc
 
 resources16dir = $(pkgdatadir)/resources/16x16
 dist_resources16_DATA = \

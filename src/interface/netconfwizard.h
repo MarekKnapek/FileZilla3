@@ -41,7 +41,7 @@ protected:
 	DECLARE_EVENT_TABLE()
 	void OnPageChanging(wxWizardEvent& event);
 	void OnPageChanged(wxWizardEvent& event);
-	void OnRestart(wxCommandEvent& event);
+	void OnRestart();
 	void OnFinish(wxWizardEvent& event);
 	void OnTimer(wxTimerEvent& event);
 	void OnExternalIPAddress2(wxCommandEvent&);
@@ -106,6 +106,9 @@ protected:
 	fz::buffer sendBuffer_;
 
 	wxTimer m_timer;
+
+	struct impl;
+	std::unique_ptr<impl> impl_;
 };
 
 #endif
