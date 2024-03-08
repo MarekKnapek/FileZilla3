@@ -5,7 +5,6 @@
 #include <libfilezilla/local_filesys.hpp>
 
 #include <wx/xrc/xh_bttn.h>
-#include <wx/xrc/xh_chckb.h>
 #include <wx/xrc/xh_dlg.h>
 #include <wx/xrc/xh_panel.h>
 #include <wx/xrc/xh_radbt.h>
@@ -26,13 +25,12 @@ void InitHandlers(wxXmlResource& res, bool extra)
 	res.AddHandler(new wxButtonXmlHandler);
 	res.AddHandler(new wxRadioButtonXmlHandler);
 	res.AddHandler(new wxTextCtrlXmlHandlerEx);
-	res.AddHandler(new wxCheckBoxXmlHandler);
 	res.AddHandler(new wxStaticBoxXmlHandler);
 	res.AddHandler(new wxStdDialogButtonSizerXmlHandler);
 	res.AddHandler(new wxDialogXmlHandler);
-	res.AddHandler(new wxPanelXmlHandler);
 	res.AddHandler(new wxStaticLineXmlHandler);
 	if (extra) {
+		res.AddHandler(new wxPanelXmlHandler);
 		res.AddHandler(new wxHyperlinkCtrlXmlHandler);
 		res.AddHandler(new wxStaticBitmapXmlHandler);
 	}
