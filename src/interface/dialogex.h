@@ -43,8 +43,6 @@ protected:
 class wxDialogEx : public wxDialog, public CWrapEngine
 {
 public:
-	bool Load(wxWindow *pParent, wxString const& name);
-
 	bool SetChildLabel(int id, const wxString& label, unsigned long maxLength = 0);
 	bool SetChildLabel(char const* id, const wxString& label, unsigned long maxLength = 0);
 	wxString GetChildLabel(int id);

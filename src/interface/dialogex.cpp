@@ -66,18 +66,6 @@ void wxDialogEx::OnChar(wxKeyEvent& event)
 	}
 }
 
-bool wxDialogEx::Load(wxWindow* pParent, wxString const& name)
-{
-	SetParent(pParent);
-
-	InitXrc();
-	if (!wxXmlResource::Get()->LoadDialog(this, pParent, name)) {
-		return false;
-	}
-
-	return true;
-}
-
 bool wxDialogEx::SetChildLabel(int id, const wxString& label, unsigned long maxLength)
 {
 	wxWindow* pText = FindWindow(id);

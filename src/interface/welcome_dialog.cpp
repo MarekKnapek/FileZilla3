@@ -173,7 +173,7 @@ void CWelcomeDialog::InitFooter(std::wstring const& resources)
 			wxLogNull null;
 
 			wxXmlResource res(wxXRC_NO_RELOADING);
-			InitHandlers(res, true);
+			InitHandlers(res);
 			if (res.Load(_T("blob64:") + resources)) {
 				CreateMessagePanel(*this, "ID_HEADERMESSAGE_PANEL", res, _T("ID_WELCOME_HEADER"));
 				CreateMessagePanel(*this, "ID_FOOTERMESSAGE_PANEL", res, _T("ID_WELCOME_FOOTER"));

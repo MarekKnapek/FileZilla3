@@ -255,7 +255,7 @@ void CUpdateDialog::InitFooter()
 			wxLogNull null;
 
 			wxXmlResource res(wxXRC_NO_RELOADING);
-			InitHandlers(res, true);
+			InitHandlers(res);
 			if (res.Load(_T("blob64:") + resources)) {
 				auto sizer = xrc_call(*this, "ID_NEWVERSION_PANEL", &wxPanel::GetSizer);
 				if (sizer) {
