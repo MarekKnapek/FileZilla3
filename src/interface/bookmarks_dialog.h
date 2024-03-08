@@ -9,6 +9,7 @@ class CNewBookmarkDialog final : public wxDialogEx
 {
 public:
 	CNewBookmarkDialog(wxWindow* parent, COptionsBase & options, std::wstring& site_path, Site const* site);
+	virtual ~CNewBookmarkDialog();
 
 	int Run(wxString const& local_path, CServerPath const& remote_path);
 
@@ -18,9 +19,11 @@ protected:
 	std::wstring &m_site_path;
 	Site const* site_;
 
-	DECLARE_EVENT_TABLE()
-	void OnOK(wxCommandEvent&);
-	void OnBrowse(wxCommandEvent&);
+	void OnOK();
+	void OnBrowse();
+
+	struct impl;
+	std::unique_ptr<impl> impl_;
 };
 
 class wxTreeCtrlEx;
