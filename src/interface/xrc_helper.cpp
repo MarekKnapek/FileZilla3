@@ -34,7 +34,7 @@ void InitHandlers(wxXmlResource& res, bool extra)
 	res.AddHandler(new wxStaticLineXmlHandler);
 	if (extra) {
 		res.AddHandler(new wxHyperlinkCtrlXmlHandler);
-		res.AddHandler(new wxStaticBitmap);
+		res.AddHandler(new wxStaticBitmapXmlHandler);
 	}
 }
 
