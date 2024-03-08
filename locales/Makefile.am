@@ -1,4 +1,4 @@
-CLEANFILES = *.po.new *.mo resources.h filezilla.pot filezilla.pot.new filezilla.pot~
+CLEANFILES = *.po.new *.mo filezilla.pot filezilla.pot.new filezilla.pot~
 
 dist_noinst_DATA = filezilla.pot @FILEZILLA_LINGUAS_PO@
 
@@ -61,28 +61,11 @@ XGETTEXT_ARGS=-C -k_ -kfztranslate:1,1t -kfztranslate:1,2,3t -kfztranslate_mark:
 # touch file so that timestamp is newer than that of filezilla.pot
 	@touch $@;
 
-# generate resources.h from the xrc files. We have to do this since
-# xgettext cannot handle xrc files. So export all translatable strings from
-# the resource files into resources.h using wxrc.
-resources.h: $(srcdir)/../src/interface/resources/xrc/*.xrc
-	@if [ -f $@~ ]; then rm $@~; fi
-
-	@WXRC@ -g -e $(srcdir)/../src/interface/resources/xrc/*.xrc > "$@~" || exit 1
-
-# strip strings not marked for translation (enclosed in <>)
-	cat $@~ | sed "s/_(\"<.*>\")\;//" > $@~~ || exit 1
-	@mv $@~~ $@~
-
-# In resource files we have no format specifiers
-	cat $@~ | sed -e '/%/ s/$$/ \/\/xgettext:no-c-format/' > $@ || exit 1
-
-	@if [ -f $@~ ]; then rm $@~; fi
-
-filezilla.pot: resources.h $(srcdir)/../src/include/*.h $(srcdir)/../src/engine/*.h $(srcdir)/../src/interface/*.h  $(srcdir)/../src/engine/*.cpp $(srcdir)/../src/interface/*.cpp
+filezilla.pot: $(srcdir)/../src/include/*.h $(srcdir)/../src/engine/*.h $(srcdir)/../src/interface/*.h  $(srcdir)/../src/engine/*.cpp $(srcdir)/../src/interface/*.cpp
 	@rm -f $@.new
 	@touch $@.new
 
-	FILES="resources.h `find $(srcdir)/../src -name '*.h' -o -name '*.cpp'`"; \
+	FILES="`find $(srcdir)/../src -name '*.h' -o -name '*.cpp'`"; \
 	$(XGETTEXT) $(XGETTEXT_ARGS) -o $@.new $$FILES || exit 1
 
 # change charset declaration in template file to UTF-8

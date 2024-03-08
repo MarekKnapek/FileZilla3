@@ -1289,9 +1289,13 @@ public:
 	{
 		download_ = download;
 
-		if (!Load(parent, download ? L"ID_SEARCH_DOWNLOAD" : L"ID_SEARCH_UPLOAD")) {
+		if (!Create(parent, nullID, download ? _("Download search results") : _("Download search results"))) {
 			return false;
 		}
+
+		auto & lay = layout();
+		auto main = lay.createMain(this, 1);
+		main->AddGrowableCol(0);
 
 		std::wstring desc;
 		if (!count_dirs) {
@@ -1305,14 +1309,39 @@ public:
 			std::wstring dirs = fz::sprintf(fztranslate("%d directory with its contents", "%d directories with their contents", count_dirs), count_dirs);
 			desc = fz::sprintf(fztranslate("Selected %s and %s for transfer."), files, dirs);
 		}
-		XRCCTRL(*this, "ID_DESC", wxStaticText)->SetLabel(desc);
+		main->Add(new wxStaticText(this, nullID, desc));
+		main->Add(new wxStaticText(this, nullID, download ? _("&Download to:") : _("&Upload to:")));
 
-		if (download) {
-			XRCCTRL(*this, "ID_LOCALPATH", wxTextCtrl)->ChangeValue(path);
-		}
-		else {
-			XRCCTRL(*this, "ID_REMOTEPATH", wxTextCtrl)->ChangeValue(path);
-		}
+		auto row = lay.createFlex(2);
+		row->AddGrowableCol(0);
+		main->Add(row, lay.grow);
+		path_ = new wxTextCtrlEx(this, nullID, path);
+		row->Add(path_, lay.grow);
+
+		auto browse = new wxButton(this, nullID, _("&Browse..."));
+		row->Add(browse);
+		browse->Bind(wxEVT_BUTTON, [&](wxCommandEvent&){ OnBrowse(); });
+
+		main->Add(new wxStaticText(this, nullID, download ? _("Remote path handling:") : _("Local path handling:")));
+
+		auto keep = new wxRadioButton(this, nullID, download ?_("&Keep remote path structure relative to search root") : _("&Keep local path structure relative to search root"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
+		keep->SetValue(true);
+		main->Add(keep);
+		flatten_ = new wxRadioButton(this, nullID, download ?_("&Flatten remote paths, download all contained files directly into target directory") : _("&Flatten local paths, upload all contained files directly into target directory"));
+		main->Add(flatten_);
+
+		main->Add(new wxStaticText(this, nullID, _("Queueing:")));
+
+		auto start = new wxRadioButton(this, nullID, _("&Start transfer immediately"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
+		start->SetValue(true);
+		main->Add(start);
+		queue_ = new wxRadioButton(this, nullID, _("Add files to &queue only"));
+		main->Add(queue_);
+
+		auto [buttons, ok, cancel] = lay.createButtonSizerButtons(this, main, true);
+		ok->Bind(wxEVT_BUTTON, [&](wxCommandEvent&){ OnOK(); });
+
+		GetSizer()->Fit(this);
 
 		if (ShowModal() != wxID_OK) {
 			return false;
@@ -1321,38 +1350,33 @@ public:
 		return true;
 	}
 
+	std::wstring GetPath() const { return path_ ? path_->GetValue().ToStdWstring() : std::wstring(); }
+	bool Flatten() const { return flatten_ && flatten_->GetValue(); }
+	bool Queue() const { return queue_ && queue_->GetValue(); }
+
 protected:
 	bool download_{};
 
-	DECLARE_EVENT_TABLE()
-	void OnBrowse(wxCommandEvent& event);
-	void OnOK(wxCommandEvent& event);
+	wxTextCtrlEx* path_{};
+	wxRadioButton* flatten_{};
+	wxRadioButton* queue_{};
+
+	void OnBrowse();
+	void OnOK();
 };
 
-BEGIN_EVENT_TABLE(CSearchTransferDialog, wxDialogEx)
-EVT_BUTTON(XRCID("ID_BROWSE"), CSearchTransferDialog::OnBrowse)
-EVT_BUTTON(XRCID("wxID_OK"), CSearchTransferDialog::OnOK)
-END_EVENT_TABLE()
-
-void CSearchTransferDialog::OnBrowse(wxCommandEvent&)
+void CSearchTransferDialog::OnBrowse()
 {
-	wxTextCtrl *pText = XRCCTRL(*this, "ID_LOCALPATH", wxTextCtrl);
-	if (!pText) {
-		return;
-	}
-
-	wxDirDialog dlg(this, _("Select target download directory"), pText->GetValue(), wxDD_NEW_DIR_BUTTON);
+	wxDirDialog dlg(this, _("Select target download directory"), path_->GetValue(), wxDD_NEW_DIR_BUTTON);
 	if (dlg.ShowModal() == wxID_OK) {
-		pText->ChangeValue(dlg.GetPath());
+		path_->ChangeValue(dlg.GetPath());
 	}
 }
 
-void CSearchTransferDialog::OnOK(wxCommandEvent&)
+void CSearchTransferDialog::OnOK()
 {
 	if (download_) {
-		wxTextCtrl *pText = XRCCTRL(*this, "ID_LOCALPATH", wxTextCtrl);
-
-		CLocalPath path(pText->GetValue().ToStdWstring());
+		CLocalPath path(path_->GetValue().ToStdWstring());
 		if (path.empty()) {
 			wxMessageBoxEx(_("You have to enter a local directory."), _("Download search results"), wxICON_EXCLAMATION);
 			return;
@@ -1364,9 +1388,7 @@ void CSearchTransferDialog::OnOK(wxCommandEvent&)
 		}
 	}
 	else {
-		wxTextCtrl *pText = XRCCTRL(*this, "ID_REMOTEPATH", wxTextCtrl);
-
-		CServerPath path(pText->GetValue().ToStdWstring());
+		CServerPath path(path_->GetValue().ToStdWstring());
 		if (path.empty()) {
 			wxMessageBoxEx(_("You have to enter a remote directory."), _("Upload search results"), wxICON_EXCLAMATION);
 			return;
@@ -1470,9 +1492,7 @@ void CSearchDialog::OnDownload(wxCommandEvent&)
 		return;
 	}
 
-	wxTextCtrl *pText = XRCCTRL(dlg, "ID_LOCALPATH", wxTextCtrl);
-
-	CLocalPath path(pText->GetValue().ToStdWstring());
+	CLocalPath path(dlg.GetPath());
 	if (path.empty() || !path.IsWriteable()) {
 		wxBell();
 		return;
@@ -1484,14 +1504,11 @@ void CSearchDialog::OnDownload(wxCommandEvent&)
 		return;
 	}
 
-	bool start = XRCCTRL(dlg, "ID_QUEUE_START", wxRadioButton)->GetValue();
-	bool flatten = XRCCTRL(dlg, "ID_PATHS_FLATTEN", wxRadioButton)->GetValue();
-
 	for (auto const& sel : selected_files) {
 		CRemoteSearchFileData const& entry = results->remoteFileData_[sel];
 
 		CLocalPath target_path = path;
-		if (!flatten) {
+		if (!dlg.Flatten()) {
 			// Append relative path to search root to local target path
 			CServerPath remote_path = entry.path;
 			std::list<std::wstring> segments;
@@ -1509,17 +1526,17 @@ void CSearchDialog::OnDownload(wxCommandEvent&)
 		if (!entry.is_dir() && remote_path.GetType() == VMS && options_.get_int(OPTION_STRIP_VMS_REVISION))
 			localName = StripVMSRevision(localName);
 
-		m_pQueue->QueueFile(!start, true,
+		m_pQueue->QueueFile(dlg.Queue(), true,
 			entry.name, (localName != entry.name) ? localName : std::wstring(),
 			target_path, remote_path, site, entry.size);
 	}
-	m_pQueue->QueueFile_Finish(start);
+	m_pQueue->QueueFile_Finish(!dlg.Queue());
 
-	auto const mode = flatten ? recursive_operation::recursive_transfer_flatten : recursive_operation::recursive_transfer;
+	auto const mode = dlg.Flatten() ? recursive_operation::recursive_transfer_flatten : recursive_operation::recursive_transfer;
 
 	for (auto const& dir : selected_dirs) {
 		CLocalPath target_path = path;
-		if (!flatten && dir.HasParent()) {
+		if (!dlg.Flatten() && dir.HasParent()) {
 			target_path.AddSegment(dir.GetLastSegment());
 		}
 
@@ -1528,7 +1545,7 @@ void CSearchDialog::OnDownload(wxCommandEvent&)
 		m_state.GetRemoteRecursiveOperation()->AddRecursionRoot(std::move(root));
 	}
 	ActiveFilters const filters; // Empty, recurse into everything
-	m_state.GetRemoteRecursiveOperation()->StartRecursiveOperation(mode, filters, start);
+	m_state.GetRemoteRecursiveOperation()->StartRecursiveOperation(mode, filters, !dlg.Queue());
 }
 
 void CSearchDialog::OnUpload(wxCommandEvent&)
@@ -1551,9 +1568,7 @@ void CSearchDialog::OnUpload(wxCommandEvent&)
 		return;
 	}
 
-	wxTextCtrl *pText = XRCCTRL(dlg, "ID_REMOTEPATH", wxTextCtrl);
-
-	CServerPath path(pText->GetValue().ToStdWstring());
+	CServerPath path(dlg.GetPath());
 	if (path.empty()) {
 		wxBell();
 		return;
@@ -1565,14 +1580,11 @@ void CSearchDialog::OnUpload(wxCommandEvent&)
 		return;
 	}
 
-	bool start = XRCCTRL(dlg, "ID_QUEUE_START", wxRadioButton)->GetValue();
-	bool flatten = XRCCTRL(dlg, "ID_PATHS_FLATTEN", wxRadioButton)->GetValue();
-
 	for (auto const& sel : selected_files) {
 		CLocalSearchFileData const& entry = m_results->localFileData_[sel];
 
 		CServerPath target_path = path;
-		if (!flatten) {
+		if (!dlg.Flatten()) {
 			// Append relative path to search root to local target path
 			CLocalPath local_path = entry.path;
 			std::list<std::wstring> segments;
@@ -1588,17 +1600,17 @@ void CSearchDialog::OnUpload(wxCommandEvent&)
 		CLocalPath local_path = entry.path;
 		std::wstring localName = CQueueView::ReplaceInvalidCharacters(options_, entry.name);
 
-		m_pQueue->QueueFile(!start, false,
+		m_pQueue->QueueFile(dlg.Queue(), false,
 			entry.name, (localName != entry.name) ? localName : std::wstring(),
 			local_path, target_path, site, entry.size);
 	}
-	m_pQueue->QueueFile_Finish(start);
+	m_pQueue->QueueFile_Finish(!dlg.Queue());
 
-	auto const mode = flatten ? recursive_operation::recursive_transfer_flatten : recursive_operation::recursive_transfer;
+	auto const mode = dlg.Flatten() ? recursive_operation::recursive_transfer_flatten : recursive_operation::recursive_transfer;
 
 	for (auto const& dir : selected_dirs) {
 		CServerPath target_path = path;
-		if (!flatten && dir.HasParent()) {
+		if (!dlg.Flatten() && dir.HasParent()) {
 			target_path.AddSegment(dir.GetLastSegment());
 		}
 
@@ -1607,7 +1619,7 @@ void CSearchDialog::OnUpload(wxCommandEvent&)
 		m_state.GetLocalRecursiveOperation()->AddRecursionRoot(std::move(root));
 	}
 	ActiveFilters const filters; // Empty, recurse into everything
-	m_state.GetLocalRecursiveOperation()->StartRecursiveOperation(mode, filters, start);
+	m_state.GetLocalRecursiveOperation()->StartRecursiveOperation(mode, filters, !dlg.Queue());
 }
 
 void CSearchDialog::OnEdit(wxCommandEvent&)

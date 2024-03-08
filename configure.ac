@@ -747,14 +747,6 @@ if test "$locales" = "yes"; then
   done
 
   AC_MSG_RESULT([$FILEZILLA_LINGUAS])
-
-  AC_PATH_PROG([WXRC], [wxrc --version])
-  if test "x$WXRC" = "x"; then
-    AC_MSG_ERROR([
-      wxrc could not be found. This program gets build together with wxWidgets.
-      Please make sure wxrc is within your path.
-    ])
-  fi
 fi
 
 AC_SUBST(FILEZILLA_LINGUAS)
