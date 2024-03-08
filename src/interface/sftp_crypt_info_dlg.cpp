@@ -1,45 +1,57 @@
 #include "filezilla.h"
 #include "sftp_crypt_info_dlg.h"
 #include "dialogex.h"
-#include "xrc_helper.h"
+
+#include <wx/statbox.h>
 
 void CSftpEncryptioInfoDialog::ShowDialog(CSftpEncryptionNotification* pNotification)
 {
 	wxDialogEx dlg;
-	if (!dlg.Load(0, _T("ID_SFTP_ENCRYPTION"))) {
-		wxBell();
+	if (!dlg.Create(nullptr, nullID, _("Encryption details"))) {
 		return;
 	}
 
-	SetLabel(dlg, XRCID("ID_KEXALGO"), pNotification->kexAlgorithm);
-	SetLabel(dlg, XRCID("ID_KEXHASH"), pNotification->kexHash);
-	if (!pNotification->kexCurve.empty()) {
-		SetLabel(dlg, XRCID("ID_KEXCURVE"), pNotification->kexCurve);
+	auto & lay = dlg.layout();
+	auto main = lay.createMain(&dlg, 1);
+
+	{
+		auto [box, inner] = lay.createStatBox(main, _("Key exchange"), 2);
+		inner->Add(new wxStaticText(box, nullID, _("Algorithm:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->kexAlgorithm)));
+		if (!pNotification->kexCurve.empty()) {
+			inner->Add(new wxStaticText(box, nullID, _("Curve:")));
+			inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->kexCurve)));
+		}
+		inner->Add(new wxStaticText(box, nullID, _("Hash:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->kexHash)));
 	}
-	else {
-		xrc_call(dlg, "ID_KEXCURVE_LABEL", &wxWindow::Show, false);
-		xrc_call(dlg, "ID_KEXCURVE", &wxWindow::Show, false);
+	{
+		auto [box, inner] = lay.createStatBox(main, _("Server host key"), 2);
+		inner->Add(new wxStaticText(box, nullID, _("Algorithm:")));
+		inner->Add(new wxStaticText(box, nullID, pNotification->hostKeyAlgorithm.empty() ? _("Unknown") : LabelEscape(pNotification->hostKeyAlgorithm)));
+		inner->Add(new wxStaticText(box, nullID, _("Fingerprints:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->hostKeyFingerprint)));
+	}
+	{
+		auto [box, inner] = lay.createStatBox(main, _("Encryption"), 2);
+		inner->Add(new wxStaticText(box, nullID, _("Client to server cipher:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->cipherClientToServer)));
+		inner->Add(new wxStaticText(box, nullID, _("Client to server MAC:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->macClientToServer)));
+		inner->Add(new wxStaticText(box, nullID, _("Server to client cipher:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->cipherServerToClient)));
+		inner->Add(new wxStaticText(box, nullID, _("Server to client MAC:")));
+		inner->Add(new wxStaticText(box, nullID, LabelEscape(pNotification->macServerToClient)));
 	}
 
-	if (!pNotification->hostKeyAlgorithm.empty()) {
-		SetLabel(dlg, XRCID("ID_HOSTKEYALGO"), pNotification->hostKeyAlgorithm);
-	}
-	SetLabel(dlg, XRCID("ID_FINGERPRINT"), pNotification->hostKeyFingerprint);
-	SetLabel(dlg, XRCID("ID_C2S_CIPHER"), pNotification->cipherClientToServer);
-	SetLabel(dlg, XRCID("ID_C2S_MAC"), pNotification->macClientToServer);
-	SetLabel(dlg, XRCID("ID_S2C_CIPHER"), pNotification->cipherServerToClient);
-	SetLabel(dlg, XRCID("ID_S2C_MAC"), pNotification->macServerToClient);
+	auto buttons = lay.createButtonSizer(&dlg, main, false);
+	auto ok = new wxButton(&dlg, wxID_OK, _("OK"));
+	ok->SetDefault();
+	buttons->AddButton(ok);
+	buttons->Realize();
 
 	dlg.GetSizer()->Fit(&dlg);
 	dlg.GetSizer()->SetSizeHints(&dlg);
 
 	dlg.ShowModal();
-}
-
-void CSftpEncryptioInfoDialog::SetLabel(wxDialogEx & dlg, int id, const wxString& text)
-{
-	if (text.empty())
-		dlg.SetChildLabel(id, _("unknown"));
-	else
-		dlg.SetChildLabel(id, text);
 }
