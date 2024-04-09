@@ -98,9 +98,9 @@ public:
 	}
 
 protected:
-	CCommandHelper<Derived, id>() = default;
-	CCommandHelper<Derived, id>(CCommandHelper<Derived, id> const&) = default;
-	CCommandHelper<Derived, id>& operator=(CCommandHelper<Derived, id> const&) = default;
+	CCommandHelper() = default;
+	CCommandHelper(CCommandHelper const&) = default;
+	CCommandHelper& operator=(CCommandHelper const&) = default;
 };
 
 template<Command id>
