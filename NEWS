@@ -10,6 +10,12 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+3.67.0 (2024-04-15)
+
+! SFTP: Fixed PuTTY ECDSA NIST P-521 private key recovery vulnerability (CVE-2024-31497). If you use NIST P-521 keys to connect to SSH/SFTP servers, you should regenerate them and revoke the previous ones.
+! Official binaries are now built against GnuTLS 3.8.4
+- Updated to libfilezilla 0.47.0
+
 3.66.5 (2024-02-07)
 
 ! Official binaries are now built againt GnuTLS 3.8.3
