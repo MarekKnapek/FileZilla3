@@ -11,6 +11,7 @@ libfzputtycommon_a_SOURCES = \
 			memory.c \
 			misc.c \
 			mpint.c \
+			rfc6979.c \
 			sshaes.c \
 			sshargon2.c \
 			sshauxcrypt.c \
