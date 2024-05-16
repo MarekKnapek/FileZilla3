@@ -3,6 +3,8 @@
 #include "../directorycache.h"
 #include "mkd.h"
 
+using namespace std::literals;
+
 enum mkdStates
 {
 	mkd_init = 0,
@@ -78,6 +80,38 @@ int CFtpMkdirOpData::Send()
 	return FZ_REPLY_INTERNALERROR;
 }
 
+namespace {
+bool IsAlreadyExistsResponse(std::wstring const& raw_response, CServerPath const& raw_path)
+{
+	// This isn't an error if the error message is "already exists".
+	// Case 1: Full response a known "already exists" message.
+	// Case 2: Substring of response contains "already exists". path may not
+	//         contain this substring as the path might be returned in the reply.
+	// Case 3: Substring of response contains "file exists". path may not
+	//         contain this substring as the path might be returned in the reply.
+
+	std::wstring const response = fz::str_tolower_ascii(std::wstring_view(raw_response).substr(4));
+	std::wstring const p = fz::str_tolower_ascii(raw_path.GetPath());
+	if (response == L"directory already exists"sv || response == L"file or directory already exists"sv) {
+		return true;
+	}
+
+	if (p.find(L"already exists"sv) == std::wstring::npos && response.find(L"already exists"sv) != std::wstring::npos) {
+		return true;
+	}
+
+	if (p.find(L"file exists"sv) == std::wstring::npos && response.find(L"file exists"sv) != std::wstring::npos) {
+		return true;
+	}
+
+	if (p.find(L"directory exists"sv) == std::wstring::npos && response.find(L"directory exists"sv) != std::wstring::npos) {
+		return true;
+	}
+
+	return false;
+}
+}
+
 int CFtpMkdirOpData::ParseResponse()
 {
 	int code = controlSocket_.GetReplyCode();
@@ -100,56 +134,34 @@ int CFtpMkdirOpData::ParseResponse()
 		}
 		return FZ_REPLY_CONTINUE;
 	case mkd_mkdsub:
+		if (segments_.empty()) {
+			log(logmsg::debug_warning, L"  segments is empty");
+			return FZ_REPLY_INTERNALERROR;
+		}
+
 		if (code != 2 && code != 3) {
-			// Don't fall back to using the full path if the error message
-			// is "already exists".
-			// Case 1: Full response a known "already exists" message.
-			// Case 2: Substring of response contains "already exists". path may not
-			//         contain this substring as the path might be returned in the reply.
-			// Case 3: Substring of response contains "file exists". path may not
-			//         contain this substring as the path might be returned in the reply.
-			std::wstring const response = fz::str_tolower_ascii(controlSocket_.m_Response.substr(4));
-			std::wstring const p = fz::str_tolower_ascii(path_.GetPath());
-			if (response != L"directory already exists" &&
-				(p.find(L"already exists") != std::wstring::npos ||
-					response.find(L"already exists") == std::wstring::npos) &&
-					(p.find(L"file exists") != std::wstring::npos ||
-						response.find(L"file exists") == std::wstring::npos)
-				)
-			{
-				opState = mkd_tryfull;
-				break;
+			if (!IsAlreadyExistsResponse(controlSocket_.m_Response, path_)) {
+				return FZ_REPLY_ERROR;
+			}
+
+			CDirentry entry;
+			bool tmp;
+			if (engine_.GetDirectoryCache().LookupFile(entry, currentServer_, currentMkdPath_, segments_.back(), tmp, tmp) && !entry.is_dir()) {
+				return FZ_REPLY_ERROR;
 			}
 		}
 
-		{
-			if (segments_.empty()) {
-				log(logmsg::debug_warning, L"  segments is empty");
-				return FZ_REPLY_INTERNALERROR;
-			}
+		engine_.GetDirectoryCache().UpdateFile(currentServer_, currentMkdPath_, segments_.back(), true, CDirectoryCache::dir);
+		controlSocket_.SendDirectoryListingNotification(currentMkdPath_, false);
 
-			// If entry did exist and is a file instead of a directory, report failure.
-			int result = FZ_REPLY_OK;
-			if (code != 2 && code != 3) {
-				CDirentry entry;
-				bool tmp;
-				if (engine_.GetDirectoryCache().LookupFile(entry, currentServer_, currentMkdPath_, segments_.back(), tmp, tmp) && !entry.is_dir()) {
-					result = FZ_REPLY_ERROR;
-				}
-			}
+		currentMkdPath_.AddSegment(segments_.back());
+		segments_.pop_back();
 
-			engine_.GetDirectoryCache().UpdateFile(currentServer_, currentMkdPath_, segments_.back(), true, CDirectoryCache::dir);
-			controlSocket_.SendDirectoryListingNotification(currentMkdPath_, false);
-
-			currentMkdPath_.AddSegment(segments_.back());
-			segments_.pop_back();
-
-			if (segments_.empty() || result != FZ_REPLY_OK) {
-				return result;
-			}
-			else {
-				opState = mkd_cwdsub;
-			}
+		if (segments_.empty()) {
+			return FZ_REPLY_OK;
+		}
+		else {
+			opState = mkd_cwdsub;
 		}
 		return FZ_REPLY_CONTINUE;
 	case mkd_cwdsub:
