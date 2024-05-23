@@ -14,7 +14,6 @@ CCommandLine::CCommandLine(int argc, wxChar** argv)
 #ifdef __WXMSW__
 	m_parser.AddSwitch(_T(""), _T("close"), _("Close all running instances of FileZilla"));
 #endif
-	m_parser.AddSwitch(_T(""), _T("verbose"), _("Verbose log messages from wxWidgets"));
 	m_parser.AddSwitch(_T("v"), _T("version"), _("Print version information to stdout and exit"));
 	m_parser.AddSwitch(_T(""), _T("debug-startup"), _("Print diagnostic information related to startup of FileZilla"));
 	wxString str = _T("<");
@@ -105,10 +104,6 @@ bool CCommandLine::Parse()
 			wxMessageBoxEx(_("Logontype has to be either 'ask' or 'interactive' (without the quotes)."), _("Syntax error in command line"));
 			return false;
 		}
-	}
-
-	if (m_parser.Found(_T("verbose"))) {
-		wxLog::SetVerbose(true);
 	}
 
 	return true;
