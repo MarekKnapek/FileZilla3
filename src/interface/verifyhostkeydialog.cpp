@@ -60,7 +60,7 @@ void CVerifyHostkeyDialog::ShowVerificationDialog(wxWindow* parent, CHostKeyNoti
 	inner->Add(new wxStaticText(box, nullID, _("Host:")));
 	inner->Add(new wxStaticText(box, nullID, LabelEscape(host)));
 	inner->Add(new wxStaticText(box, nullID, _("Hostkey algorithm:")));
-	inner->Add(new wxStaticText(box, nullID, notification.hostKeyAlgorithm.empty() ? _("Unknown") : LabelEscape(notification.hostKeyAlgorithm)));
+	inner->Add(new wxStaticText(box, nullID, notification.hostKeyAlgorithm.empty() ? _("Unknown") : wxString(LabelEscape(notification.hostKeyAlgorithm))));
 	inner->Add(new wxStaticText(box, nullID, _("Fingerprints:")));
 	inner->Add(new wxStaticText(box, nullID, LabelEscape(notification.hostKeyFingerprint)));
 
