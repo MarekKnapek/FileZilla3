@@ -12,7 +12,11 @@
 #include <wx/textfile.h>
 #endif
 
+#include <wx/evtloop.h>
+
 #include "Options.h"
+
+#include <libfilezilla/local_filesys.hpp>
 
 bool OpenInFileManager(std::wstring const& dir)
 {
@@ -319,6 +323,30 @@ bool ProgramExists(std::wstring const& editor)
 	return false;
 }
 
+int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op)
+{
+	int res{};
+
+	wxWindow * focused = wxWindow::FindFocus();
+
+	{
+		// SHFileOperation shows non-modal dialogs. Force them to be modal by using a new modal event loop
+		wxWindow dummy(parent, -1, parent ? parent->GetPosition() : wxDefaultPosition, parent ? parent->GetSize() : wxDefaultSize, wxTRANSPARENT_WINDOW);
+		wxModalEventLoop loop(&dummy);
+		dummy.CallAfter([&]() {
+	  		res = SHFileOperation(&op) == 0;
+			loop.Exit();
+		});
+		loop.Run();
+	}
+
+	if (focused) {
+		// Microsoft introduced a bug in Windows 10 1803: Calling SHFileOperation resets focus.
+		focused->SetFocus();
+	}
+	return res;
+}
+
 bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 {
 	if (dir.Right(1) != _T("\\") && dir.Right(1) != _T("/")) {
@@ -342,6 +370,12 @@ bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 		return false;
 	}
 
+	auto t = fz::local_filesys::get_file_type((dir + to).ToStdWstring());
+	if (t != fz::local_filesys::unknown) {
+		wxMessageBoxEx(_("Target filename already exists!"), _("Invalid filename"), wxICON_EXCLAMATION, parent);
+		return false;
+	}
+
 	SHFILEOPSTRUCT op;
 	memset(&op, 0, sizeof(op));
 
@@ -351,20 +385,11 @@ bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 	to = dir + to + _T(" ");
 	to.SetChar(to.Length()-1, '\0');
 	op.pTo = to.wc_str();
-	op.hwnd = (HWND)parent->GetHandle();
+	op.hwnd = parent ? (HWND)parent->GetHandle() : nullptr;
 	op.wFunc = FO_RENAME;
 	op.fFlags = FOF_ALLOWUNDO;
 
-	wxWindow * focused = wxWindow::FindFocus();
-
-	bool res = SHFileOperation(&op) == 0;
-
-	if (focused) {
-		// Microsoft introduced a bug in Windows 10 1803: Calling SHFileOperation resets focus.
-		focused->SetFocus();
-	}
-
-	return res;
+	return CallSHFileOperation(parent, op) == 0;
 #else
 	if ((to.Find('/') != -1) ||
 		(to.Find('*') != -1) ||

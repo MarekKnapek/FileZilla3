@@ -9,6 +9,7 @@
 #include "remote_recursive_operation.h"
 #include "listingcomparison.h"
 #include "xrc_helper.h"
+#include "file_utils.h"
 
 #include "../commonui/misc.h"
 
@@ -878,7 +879,7 @@ void DoHandleDroppedFiles(CState & state, CMainFrame & mainFrame, T const& files
 	op.pTo = to;
 	op.wFunc = copy ? FO_COPY : FO_MOVE;
 	op.hwnd = (HWND)mainFrame.GetHandle();
-	SHFileOperation(&op);
+	CallSHFileOperation(&mainFrame, op);
 
 	delete[] to;
 	delete[] from;

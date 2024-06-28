@@ -50,4 +50,6 @@ private:
 	wxWindow* parent_;
 };
 
+int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op);
+
 #endif
