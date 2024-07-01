@@ -347,7 +347,37 @@ int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op)
 	}
 	return res;
 }
+
 #endif
+
+#ifdef FZ_WINDOWS
+void gui_recursive_remove::adjust_shfileop(SHFILEOPSTRUCT & op)
+{
+	op.hwnd = parent_ ? (HWND)parent_->GetHandle() : 0;
+	if (parent_) {
+		// Move to trash if shift is not pressed, else delete
+		op.fFlags = wxGetKeyState(WXK_SHIFT) ? 0 : FOF_ALLOWUNDO;
+	}
+	else {
+		recursive_remove::adjust_shfileop(op);
+	}
+}
+
+bool gui_recursive_remove::call_shfileop(SHFILEOPSTRUCT & op)
+{
+	return CallSHFileOperation(parent_, op) == 0;
+}
+#endif
+
+bool gui_recursive_remove::confirm() const
+{
+	if (parent_) {
+		if (wxMessageBoxEx(_("Really delete all selected files and/or directories from your computer?"), _("Confirmation needed"), wxICON_QUESTION | wxYES_NO, parent_) != wxYES) {
+			 return false;
+		}
+	}
+	return true;
+}
 
 bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 {
@@ -356,6 +386,23 @@ bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 	}
 
 #ifdef __WXMSW__
+/*	IFileOperation* ifop{};
+
+	if (CoCreateInstance(CLSID_FileOperation, nullptr,
+		  CLSCTX_LOCAL_SERVER, IID_PPV_ARGS(&ifop)) != S_OK) {
+		return false;
+	}
+	IShellItem* source{};
+	SHCreateItemFromParsingName(dir + from, nullptr, IID_PPV_ARGS(&source));
+	ifop->RenameItem(source, to.wc_str(), nullptr);
+
+	bool res = ifop->PerformOperations() == S_OK;
+
+	source->Release();
+	
+	ifop->Release();
+
+	return res;*/
 	to = to.Left(255);
 
 	if ((to.Find('/') != -1) ||

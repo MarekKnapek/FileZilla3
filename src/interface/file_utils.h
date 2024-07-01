@@ -17,6 +17,10 @@ bool OpenInFileManager(std::wstring const& dir);
 
 bool RenameFile(wxWindow* pWnd, wxString dir, wxString from, wxString to);
 
+#if FZ_WINDOWS
+class wxModalEventLoop;
+#endif
+
 class gui_recursive_remove final : public fz::recursive_remove
 {
 public:
@@ -25,26 +29,11 @@ public:
 	{}
 
 #ifdef FZ_WINDOWS
-	virtual void adjust_shfileop(SHFILEOPSTRUCT & op)
-	{
-		op.hwnd = parent_ ? (HWND)parent_->GetHandle() : 0;
-		if (parent_) {
-			// Move to trash if shift is not pressed, else delete
-			op.fFlags = wxGetKeyState(WXK_SHIFT) ? 0 : FOF_ALLOWUNDO;
-		}
-		else {
-			recursive_remove::adjust_shfileop(op);
-		}
-	}
+	virtual void adjust_shfileop(SHFILEOPSTRUCT & op) override;
+	virtual bool call_shfileop(SHFILEOPSTRUCT & op) override;
 #endif
 
-	virtual bool confirm() const {
-		if (parent_) {
-			if (wxMessageBoxEx(_("Really delete all selected files and/or directories from your computer?"), _("Confirmation needed"), wxICON_QUESTION | wxYES_NO, parent_) != wxYES)
-				return false;
-		}
-		return true;
-	}
+	virtual bool confirm() const;
 
 private:
 	wxWindow* parent_;
