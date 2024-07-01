@@ -386,23 +386,6 @@ bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 	}
 
 #ifdef __WXMSW__
-/*	IFileOperation* ifop{};
-
-	if (CoCreateInstance(CLSID_FileOperation, nullptr,
-		  CLSCTX_LOCAL_SERVER, IID_PPV_ARGS(&ifop)) != S_OK) {
-		return false;
-	}
-	IShellItem* source{};
-	SHCreateItemFromParsingName(dir + from, nullptr, IID_PPV_ARGS(&source));
-	ifop->RenameItem(source, to.wc_str(), nullptr);
-
-	bool res = ifop->PerformOperations() == S_OK;
-
-	source->Release();
-	
-	ifop->Release();
-
-	return res;*/
 	to = to.Left(255);
 
 	if ((to.Find('/') != -1) ||
