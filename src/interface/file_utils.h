@@ -50,6 +50,8 @@ private:
 	wxWindow* parent_;
 };
 
+#ifdef FZ_WINDOWS
 int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op);
+#endif
 
 #endif

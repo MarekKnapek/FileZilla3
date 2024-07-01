@@ -323,6 +323,7 @@ bool ProgramExists(std::wstring const& editor)
 	return false;
 }
 
+#ifdef FZ_WINDOWS
 int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op)
 {
 	int res{};
@@ -346,6 +347,7 @@ int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op)
 	}
 	return res;
 }
+#endif
 
 bool RenameFile(wxWindow* parent, wxString dir, wxString from, wxString to)
 {
