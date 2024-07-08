@@ -12,6 +12,22 @@
 
 #include <assert.h>
 
+namespace {
+enum filetransferStates
+{
+        filetransfer_init = 0,
+        filetransfer_waitcwd,
+        filetransfer_waitlist,
+        filetransfer_size,
+        filetransfer_mdtm,
+        filetransfer_resumetest,
+        filetransfer_transfer,
+        filetransfer_waittransfer,
+        filetransfer_waitresumetest,
+        filetransfer_mfmt
+};
+}
+
 CFtpFileTransferOpData::CFtpFileTransferOpData(CFtpControlSocket& controlSocket, CFileTransferCommand const& cmd)
 	: CFileTransferOpData(L"CFtpFileTransferOpData", cmd)
 	, CFtpOpData(controlSocket)

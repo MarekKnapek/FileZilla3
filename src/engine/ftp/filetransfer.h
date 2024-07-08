@@ -3,20 +3,6 @@
 
 #include "ftpcontrolsocket.h"
 
-enum filetransferStates
-{
-	filetransfer_init = 0,
-	filetransfer_waitcwd,
-	filetransfer_waitlist,
-	filetransfer_size,
-	filetransfer_mdtm,
-	filetransfer_resumetest,
-	filetransfer_transfer,
-	filetransfer_waittransfer,
-	filetransfer_waitresumetest,
-	filetransfer_mfmt
-};
-
 class CFtpFileTransferOpData final : public CFileTransferOpData, public CFtpTransferOpData, public CFtpOpData
 {
 public:

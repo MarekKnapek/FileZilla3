@@ -7,6 +7,7 @@
 #include <libfilezilla/local_filesys.hpp>
 #include <libfilezilla/process.hpp>
 
+namespace {
 enum FileTransferStates
 {
 	filetransfer_init,
@@ -15,6 +16,7 @@ enum FileTransferStates
 	filetransfer_delete,
 	filetransfer_transfer
 };
+}
 
 CStorjFileTransferOpData::~CStorjFileTransferOpData()
 {

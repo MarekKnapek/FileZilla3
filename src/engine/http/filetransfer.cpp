@@ -7,12 +7,14 @@
 #include <assert.h>
 #include <string.h>
 
+namespace {
 enum filetransferStates
 {
 	filetransfer_init = 0,
 	filetransfer_transfer,
 	filetransfer_waittransfer
 };
+}
 
 CHttpFileTransferOpData::CHttpFileTransferOpData(CHttpControlSocket & controlSocket, CFileTransferCommand const& cmd)
 	: CFileTransferOpData(L"CHttpFileTransferOpData", cmd)

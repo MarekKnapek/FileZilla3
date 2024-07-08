@@ -10,6 +10,7 @@
 
 #include <assert.h>
 
+namespace {
 enum filetransferStates
 {
 	filetransfer_init = 0,
@@ -19,6 +20,7 @@ enum filetransferStates
 	filetransfer_transfer,
 	filetransfer_chmtime
 };
+}
 
 CSftpFileTransferOpData::~CSftpFileTransferOpData()
 {

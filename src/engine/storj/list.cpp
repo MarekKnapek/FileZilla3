@@ -3,12 +3,14 @@
 #include "../directorycache.h"
 #include "list.h"
 
+namespace {
 enum listStates
 {
 	list_init = 0,
 	list_waitlock,
 	list_list
 };
+}
 
 int CStorjListOpData::Send()
 {

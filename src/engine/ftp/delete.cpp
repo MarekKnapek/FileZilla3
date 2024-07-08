@@ -3,12 +3,14 @@
 #include "delete.h"
 #include "../directorycache.h"
 
+namespace {
 enum rmdStates
 {
 	del_init,
 	del_waitcwd,
 	del_del
 };
+}
 
 int CFtpDeleteOpData::Send()
 {

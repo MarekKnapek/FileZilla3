@@ -5,6 +5,7 @@
 
 #include <assert.h>
 
+namespace {
 enum listStates
 {
 	list_init = 0,
@@ -12,6 +13,7 @@ enum listStates
 	list_waitlock,
 	list_list
 };
+}
 
 int CSftpListOpData::Send()
 {

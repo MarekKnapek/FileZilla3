@@ -9,6 +9,15 @@
 #include <assert.h>
 
 namespace {
+enum listStates
+{
+        list_init,
+        list_waitcwd,
+        list_waitlock,
+        list_waittransfer,
+        list_mdtm
+};
+
 // Some servers are broken. Instead of an empty listing, some MVS servers
 // for example they return "550 no members found"
 // Other servers return "550 No files found."

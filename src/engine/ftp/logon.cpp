@@ -10,6 +10,7 @@
 #include "../../include/engine_options.h"
 
 using namespace std::literals;
+using namespace ftpLogonStates;
 
 CFtpLogonOpData::CFtpLogonOpData(CFtpControlSocket& controlSocket)
 	: COpData(Command::connect, L"CFtpLogonOpData")

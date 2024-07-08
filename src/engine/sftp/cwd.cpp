@@ -3,6 +3,7 @@
 #include "cwd.h"
 #include "../pathcache.h"
 
+namespace {
 enum cwdStates
 {
 	cwd_init = 0,
@@ -10,6 +11,7 @@ enum cwdStates
 	cwd_cwd,
 	cwd_cwd_subdir
 };
+}
 
 int CSftpChangeDirOpData::Send()
 {

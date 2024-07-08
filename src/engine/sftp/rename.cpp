@@ -4,12 +4,14 @@
 #include "../pathcache.h"
 #include "rename.h"
 
+namespace {
 enum renameStates
 {
 	rename_init,
 	rename_waitcwd,
 	rename_rename
 };
+}
 
 int CSftpRenameOpData::Send()
 {

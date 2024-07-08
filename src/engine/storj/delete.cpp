@@ -3,12 +3,14 @@
 #include "../directorycache.h"
 #include "delete.h"
 
+namespace {
 enum DeleteStates
 {
 	delete_init,
 	delete_resolve,
 	delete_delete
 };
+}
 
 int CStorjDeleteOpData::Send()
 {

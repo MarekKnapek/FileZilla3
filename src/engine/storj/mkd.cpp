@@ -3,12 +3,14 @@
 #include "../directorycache.h"
 #include "mkd.h"
 
+namespace {
 enum mkdStates
 {
 	mkd_init = 0,
 	mkd_mkbucket,
 	mkd_put
 };
+}
 
 int CStorjMkdirOpData::Send()
 {

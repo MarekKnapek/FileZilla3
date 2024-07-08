@@ -4,6 +4,7 @@
 #include "../directorycache.h"
 #include "../pathcache.h"
 
+namespace {
 enum renameStates
 {
 	rename_init,
@@ -11,6 +12,7 @@ enum renameStates
 	rename_rnfrom,
 	rename_rnto
 };
+}
 
 int CFtpRenameOpData::Send()
 {

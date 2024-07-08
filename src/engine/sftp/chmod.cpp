@@ -3,12 +3,14 @@
 #include "chmod.h"
 #include "../directorycache.h"
 
+namespace {
 enum chmodStates
 {
 	chmod_init,
 	chmod_waitcwd,
 	chmod_chmod
 };
+}
 
 int CSftpChmodOpData::Send()
 {

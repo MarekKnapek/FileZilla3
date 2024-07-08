@@ -7,7 +7,7 @@
 
 #include <libfilezilla/iputils.hpp>
 
-#include <assert.h>
+using namespace FtpRawTransferStates;
 
 int CFtpRawTransferOpData::Send()
 {
@@ -423,7 +423,6 @@ std::wstring CFtpRawTransferOpData::GetPassiveCommand()
 {
 	std::wstring ret = L"PASV";
 
-	assert(bPasv);
 	bTriedPasv = true;
 
 	if (controlSocket_.proxy_layer_) {

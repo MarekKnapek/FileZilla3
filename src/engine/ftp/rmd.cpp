@@ -4,12 +4,14 @@
 #include "../directorycache.h"
 #include "../pathcache.h"
 
+namespace {
 enum rmdStates
 {
 	rmd_init,
 	rmd_waitcwd,
 	rmd_rmd
 };
+}
 
 int CFtpRemoveDirOpData::Send()
 {

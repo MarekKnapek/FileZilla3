@@ -5,13 +5,14 @@
 
 #include <assert.h>
 
+namespace {
 enum mkdStates
 {
 	rmd_init = 0,
 	rmd_rmbucket,
 	rmd_rmdir
 };
-
+}
 
 int CStorjRemoveDirOpData::Send()
 {

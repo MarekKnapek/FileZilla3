@@ -5,6 +5,7 @@
 
 using namespace std::literals;
 
+namespace {
 enum mkdStates
 {
 	mkd_init = 0,
@@ -13,6 +14,7 @@ enum mkdStates
 	mkd_cwdsub,
 	mkd_tryfull
 };
+}
 
 /* Directory creation works like this: First find a parent directory into
  * which we can CWD, then create the subdirs one by one. If either part

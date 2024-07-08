@@ -21,6 +21,7 @@
 #include <sys/mman.h>
 #endif
 
+namespace {
 enum connectStates
 {
 	connect_init,
@@ -28,6 +29,7 @@ enum connectStates
 	connect_keys,
 	connect_open
 };
+}
 
 int CSftpConnectOpData::Send()
 {

@@ -34,6 +34,9 @@
 
 #include <assert.h>
 
+using namespace ftpLogonStates;
+using namespace FtpRawTransferStates;
+
 CFtpControlSocket::CFtpControlSocket(CFileZillaEnginePrivate & engine)
 	: CRealControlSocket(engine)
 {
