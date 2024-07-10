@@ -28,6 +28,8 @@
 #include <unistd.h>
 #endif
 
+using namespace storjConnectStates;
+
 CStorjControlSocket::CStorjControlSocket(CFileZillaEnginePrivate & engine)
     : CControlSocket(engine, true)
 {

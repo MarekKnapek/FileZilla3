@@ -22,15 +22,7 @@
 #include <sys/mman.h>
 #endif
 
-namespace {
-enum connectStates
-{
-        connect_init,
-        connect_host,
-        connect_user,
-        connect_pass
-};
-}
+using namespace storjConnectStates;
 
 int CStorjConnectOpData::Send()
 {

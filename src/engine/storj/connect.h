@@ -3,6 +3,15 @@
 
 #include "storjcontrolsocket.h"
 
+namespace storjConnectStates {
+enum type {
+	connect_init,
+	connect_host,
+	connect_user,
+	connect_pass
+};
+}
+
 class CStorjConnectOpData final : public COpData, public CStorjOpData
 {
 public:
