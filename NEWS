@@ -10,6 +10,11 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+3.67.0 (2024-07-10)
+
+- MSW: Fixed an issue with confirmation dialogs for file deletion not being modal
+- Updated to libfilezilla 0.48.1
+
 3.67.1-rc1 (2024-06-27)
 
 - Fixed an issue migrating old queue files if several older versions have been skipped
