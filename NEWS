@@ -10,7 +10,7 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
-3.67.0 (2024-07-10)
+3.67.1 (2024-07-10)
 
 - MSW: Fixed an issue with confirmation dialogs for file deletion not being modal
 - Updated to libfilezilla 0.48.1
