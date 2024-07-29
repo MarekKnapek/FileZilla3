@@ -335,7 +335,7 @@ int CallSHFileOperation(wxWindow* parent, SHFILEOPSTRUCT & op)
 		wxWindow dummy(parent, -1, parent ? parent->GetPosition() : wxDefaultPosition, parent ? parent->GetSize() : wxDefaultSize, wxTRANSPARENT_WINDOW);
 		wxModalEventLoop loop(&dummy);
 		dummy.CallAfter([&]() {
-	  		res = SHFileOperation(&op) == 0;
+			res = SHFileOperation(&op);
 			loop.Exit();
 		});
 		loop.Run();
