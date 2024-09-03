@@ -399,7 +399,7 @@ std::wstring CServer::Format(ServerFormat formatType, Credentials const& credent
 				}
 			}
 			else {
-				server = fz::percent_encode_w(user) + L"@" + server;
+				server = user + L"@" + server;
 			}
 		}
 	}
