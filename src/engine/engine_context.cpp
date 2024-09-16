@@ -167,7 +167,7 @@ activity_logger& CFileZillaEngineContext::GetActivityLogger()
 	return impl_->activity_logger_;
 }
 
-logfile_writer & CFileZillaEngineContext::GetLogFileWiter()
+logfile_writer & CFileZillaEngineContext::GetLogFileWriter()
 {
 	return impl_->logfile_writer_;
 }

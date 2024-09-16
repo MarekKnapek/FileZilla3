@@ -13,7 +13,7 @@ public:
 	logfile_writer(COptionsBase & options, fz::event_loop & loop);
 	~logfile_writer();
 
-	void log(fz::logmsg::type type, std::wstring const& msg, fz::datetime const& now, size_t id = 0, fz::logger_interface * error_logger = nullptr);
+	void FZC_PUBLIC_SYMBOL log(fz::logmsg::type type, std::wstring const& msg, fz::datetime const& now, size_t id = 0, fz::logger_interface * error_logger = nullptr);
 
 private:
 	bool init(fz::scoped_lock & l, fz::logger_interface * error_logger);

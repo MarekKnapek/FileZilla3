@@ -46,7 +46,7 @@ public:
 	OpLockManager& GetOpLockManager();
 	fz::tls_system_trust_store& GetTlsSystemTrustStore();
 	activity_logger& GetActivityLogger();
-	logfile_writer & GetLogFileWiter();
+	logfile_writer & GetLogFileWriter();
 
 protected:
 	COptionsBase& options_;

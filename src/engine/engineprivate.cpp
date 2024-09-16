@@ -60,7 +60,7 @@ CFileZillaEnginePrivate::CFileZillaEnginePrivate(CFileZillaEngineContext& contex
 		m_engineList.push_back(this);
 	}
 
-	logger_ = std::make_unique<CLogging>(*this, context_.GetLogFileWiter());
+	logger_ = std::make_unique<CLogging>(*this, context_.GetLogFileWriter());
 
 	{
 		bool queue_logs = ShouldQueueLogsFromOptions();
