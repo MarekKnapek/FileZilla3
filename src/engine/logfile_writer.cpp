@@ -2,6 +2,7 @@
 #include "../include/engine_options.h"
 
 #include "../include/logging.h"
+#include "../include/misc.h"
 
 #include <libfilezilla/translate.hpp>
 #include <libfilezilla/util.hpp>
@@ -57,7 +58,7 @@ bool logfile_writer::rotate(fz::scoped_lock & l, fz::logger_interface * error_lo
 		}
 
 		fz::native_string name = fz::to_native(options_.get_string(OPTION_LOGGING_FILE));
-		if (!do_open(name)) {
+		if (!do_open(l, error_logger, name)) {
 			// Oh dear..
 			ReleaseMutex(hMutex);
 			CloseHandle(hMutex);
@@ -66,8 +67,7 @@ bool logfile_writer::rotate(fz::scoped_lock & l, fz::logger_interface * error_lo
 
 		bool ret{true};
 
-		DWORD err{};
-		if (file_.size()  > m_max_size) {
+		if (file_.size()  > max_size_) {
 			file_.close();
 
 			// MoveFileEx can fail if trying to access a deleted file for which another process still has
@@ -89,7 +89,7 @@ bool logfile_writer::rotate(fz::scoped_lock & l, fz::logger_interface * error_lo
 				}
 			}
 			MoveFileExW(name.c_str(), (name + L".1").c_str(), MOVEFILE_REPLACE_EXISTING);
-			ret = do_open(name, true);
+			ret = do_open(l, error_logger, name, true);
 		}
 
 		ReleaseMutex(hMutex);
@@ -145,8 +145,8 @@ bool logfile_writer::rotate(fz::scoped_lock & l, fz::logger_interface * error_lo
 		if (!ret) {
 			return false;
 		}
-#endif
 	}
+#endif
 	return true;
 }
 
