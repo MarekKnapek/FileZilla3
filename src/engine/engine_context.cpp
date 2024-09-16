@@ -3,6 +3,7 @@
 #include "../include/activity_logger.h"
 #include "../include/engine_context.h"
 #include "../include/engine_options.h"
+#include "../include/logfile_writer.h"
 
 #include "directorycache.h"
 #include "logging_private.h"
@@ -91,6 +92,7 @@ public:
 		: options_(options)
 		, rate_limit_mgr_(loop_)
 		, tlsSystemTrustStore_(pool_)
+		, logfile_writer_(options_, loop_)
 	{
 		directory_cache_.SetTtl(fz::duration::from_seconds(options.get_int(OPTION_CACHE_TTL)));
 		rate_limit_mgr_.add(&rate_limiter_);
@@ -99,7 +101,6 @@ public:
 	~Impl()
 	{
 	}
-
 
 	COptionsBase& options_;
 	fz::thread_pool pool_;
@@ -112,6 +113,7 @@ public:
 	OpLockManager opLockManager_;
 	fz::tls_system_trust_store tlsSystemTrustStore_;
 	activity_logger activity_logger_;
+	logfile_writer logfile_writer_;
 };
 
 CFileZillaEngineContext::CFileZillaEngineContext(COptionsBase & options, CustomEncodingConverterBase const& customEncodingConverter)
@@ -163,4 +165,9 @@ fz::tls_system_trust_store& CFileZillaEngineContext::GetTlsSystemTrustStore()
 activity_logger& CFileZillaEngineContext::GetActivityLogger()
 {
 	return impl_->activity_logger_;
+}
+
+logfile_writer & CFileZillaEngineContext::GetLogFileWiter()
+{
+	return impl_->logfile_writer_;
 }

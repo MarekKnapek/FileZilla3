@@ -10,6 +10,7 @@ noinst_HEADERS = \
 	FileZillaEngine.h \
 	libfilezilla_engine.h \
 	local_path.h \
+	logfile_writer.h \
 	logging.h \
 	misc.h \
 	notification.h \

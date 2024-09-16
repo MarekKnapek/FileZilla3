@@ -10,6 +10,7 @@ class CDirectoryCache;
 class COptionsBase;
 class CPathCache;
 class OpLockManager;
+class logfile_writer;
 
 namespace fz {
 class event_loop;
@@ -45,6 +46,7 @@ public:
 	OpLockManager& GetOpLockManager();
 	fz::tls_system_trust_store& GetTlsSystemTrustStore();
 	activity_logger& GetActivityLogger();
+	logfile_writer & GetLogFileWiter();
 
 protected:
 	COptionsBase& options_;

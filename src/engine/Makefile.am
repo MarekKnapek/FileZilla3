@@ -24,6 +24,7 @@ libfzclient_private_la_SOURCES = \
 		http/httpcontrolsocket.cpp \
 		http/request.cpp \
 		local_path.cpp \
+		logfile_writer.cpp \
 		logging.cpp \
 		lookup.cpp \
 		misc.cpp \

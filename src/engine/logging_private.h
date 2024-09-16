@@ -2,16 +2,14 @@
 #define FILEZILLA_ENGINE_LOGGING_PRIVATE_HEADER
 
 #include "engineprivate.h"
-#include <libfilezilla/format.hpp>
-#include <libfilezilla/mutex.hpp>
-#include <utility>
+#include "../include/logfile_writer.h"
 
 class CLoggingOptionsChanged;
 
 class CLogging : public fz::logger_interface
 {
 public:
-	explicit CLogging(CFileZillaEnginePrivate & engine);
+	explicit CLogging(CFileZillaEnginePrivate & engine, logfile_writer & writer);
 	virtual ~CLogging();
 
 	CLogging(CLogging const&) = delete;
@@ -19,7 +17,7 @@ public:
 
 	virtual void do_log(logmsg::type t, std::wstring&& msg) override final {
 		auto now = fz::datetime::now();
-		LogToFile(t, msg, now);
+		writer_.log(t, msg, now, engine_.GetEngineId(), this);
 		engine_.AddLogNotification(std::make_unique<CLogmsgNotification>(t, msg, now));
 	}
 	
@@ -27,26 +25,10 @@ public:
 
 private:
 	CFileZillaEnginePrivate & engine_;
-
-	bool InitLogFile(fz::scoped_lock& l);
-	void LogToFile(logmsg::type nMessageType, std::wstring const& msg, fz::datetime const& now);
-
-	static bool m_logfile_initialized;
-#ifdef FZ_WINDOWS
-	static HANDLE m_log_fd;
-#else
-	static int m_log_fd;
-#endif
-	static std::string m_prefixes[sizeof(logmsg::type) * 8];
-	static unsigned int m_pid;
-	static int m_max_size;
-	static fz::native_string m_file;
-
-	static int m_refcount;
-
-	static fz::mutex mutex_;
+	logfile_writer & writer_;
 
 	std::unique_ptr<CLoggingOptionsChanged> optionChangeHandler_;
+
 };
 
 #endif
