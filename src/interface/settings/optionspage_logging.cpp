@@ -65,7 +65,6 @@ bool COptionsPageLogging::CreateControls(wxWindow* parent)
 		row->Add(new wxStaticText(box, nullID, _("MiB")), lay.valign);
 
 		inner->Add(new wxStaticText(box, nullID, _("If the size of the logfile reaches the limit, it gets renamed by adding \".1\" to the end of the filename (possibly overwriting older logfiles) and a new file gets created.")), 0, wxLEFT, lay.indent * 2);
-		inner->Add(new wxStaticText(box, nullID, _("Changing logfile settings requires restart of FileZilla.")), 0, wxLEFT, lay.indent);
 
 		impl_->do_limit_->Bind(wxEVT_CHECKBOX, &COptionsPageLogging::OnCheck, this);
 		impl_->log_->Bind(wxEVT_CHECKBOX, &COptionsPageLogging::OnCheck, this);
@@ -86,7 +85,7 @@ bool COptionsPageLogging::LoadPage()
 	impl_->limit_->ChangeValue(fz::to_wstring(limit));
 
 	SetCtrlState();
-	
+
 	return true;
 }
 
