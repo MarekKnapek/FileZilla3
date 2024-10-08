@@ -26,6 +26,7 @@ struct COptionsPageInterface::impl
 	wxChoice* newconn_action_{};
 
 	wxCheckBox* momentary_speed_{};
+	wxCheckBox* ropListRefresh_{};
 };
 
 COptionsPageInterface::COptionsPageInterface()
@@ -99,6 +100,10 @@ bool COptionsPageInterface::CreateControls(wxWindow* parent)
 		impl_->newconn_action_->Append(_("Connect in new tab"));
 		impl_->newconn_action_->Append(_("Connect in current tab"));
 		inner->Add(impl_->newconn_action_);
+
+		inner->AddSpacer(0);
+		impl_->ropListRefresh_ = new wxCheckBox(box, nullID, _("&Force refresh of directory listings during remote recursive operations"));
+		inner->Add(impl_->ropListRefresh_);
 	}
 
 	{
@@ -151,6 +156,8 @@ bool COptionsPageInterface::LoadPage()
 	m_pOwner->RememberOldValue(OPTION_FILEPANE_LAYOUT);
 	m_pOwner->RememberOldValue(OPTION_FILEPANE_SWAP);
 
+	impl_->ropListRefresh_->SetValue(m_pOptions->get_bool(OPTION_REMOTE_ROP_LISTING_REFFRESH));
+
 	return true;
 }
 
@@ -187,6 +194,7 @@ bool COptionsPageInterface::SavePage()
 		action += 1;
 	}
 	m_pOptions->set(OPTION_ALREADYCONNECTED_CHOICE, action);
+	m_pOptions->set(OPTION_REMOTE_ROP_LISTING_REFFRESH, impl_->ropListRefresh_->GetValue());
 
 	return true;
 }

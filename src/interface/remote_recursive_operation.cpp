@@ -44,7 +44,8 @@ void CRemoteRecursiveOperation::OnStateChange(t_statechange_notifications notifi
 	}
 }
 
-void CRemoteRecursiveOperation::StartRecursiveOperation(OperationMode mode, ActiveFilters const& filters, bool immediate) {
+void CRemoteRecursiveOperation::StartRecursiveOperation(OperationMode mode, ActiveFilters const& filters, bool immediate)
+{
 	if (!m_state.IsRemoteConnected()) {
 		assert(!"StartRecursiveOperation while disconnected");
 		return;
@@ -53,10 +54,11 @@ void CRemoteRecursiveOperation::StartRecursiveOperation(OperationMode mode, Acti
 		return;
 	}
 	m_immediate = immediate;
-	remote_recursive_operation::start_recursive_operation(mode, filters);
+	remote_recursive_operation::start_recursive_operation(mode, filters, COptions::Get()->get_bool(OPTION_REMOTE_ROP_LISTING_REFFRESH));
 }
 
-void CRemoteRecursiveOperation::do_start_recursive_operation(OperationMode mode, ActiveFilters const& filters) {
+void CRemoteRecursiveOperation::do_start_recursive_operation(OperationMode mode, ActiveFilters const& filters)
+{
 	if ((mode == recursive_operation::recursive_transfer || mode == recursive_operation::recursive_transfer_flatten) && m_immediate) {
 		m_actionAfterBlocker = m_pQueue->GetActionAfterBlocker();
 	}
@@ -102,7 +104,8 @@ void CRemoteRecursiveOperation::handle_dir_listing_end()
 	m_state.NotifyHandlers(STATECHANGE_REMOTE_RECURSION_STATUS);
 }
 
-void CRemoteRecursiveOperation::handle_empty_directory(CLocalPath const& localPath) {
+void CRemoteRecursiveOperation::handle_empty_directory(CLocalPath const& localPath)
+{
 	if (m_immediate) {
 		fz::mkdir(fz::to_native(localPath.GetPath()), true);
 		m_state.RefreshLocalFile(localPath.GetPath());
@@ -140,5 +143,3 @@ void CRemoteRecursiveOperation::SetImmediate(bool immediate)
 		}
 	}
 }
-
-

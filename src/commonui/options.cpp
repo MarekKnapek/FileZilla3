@@ -45,8 +45,8 @@ unsigned int register_common_options()
 		{ "Auto Ascii files", L"ac|am|asp|bat|c|cfm|cgi|conf|cpp|css|dhtml|diff|diz|h|hpp|htm|html|in|inc|java|js|jsp|lua|m4|mak|md5|nfo|nsh|nsi|pas|patch|pem|php|phtml|pl|po|pot|py|qmail|sh|sha1|sha256|sha512|shtml|sql|svg|tcl|tpl|txt|vbs|xhtml|xml|xrc", option_flags::normal },
 		{ "Auto Ascii no extension", L"1", option_flags::normal },
 		{ "Auto Ascii dotfiles", true, option_flags::normal },
-
-		{ "Comparison threshold", 1, option_flags::normal, 0, 1440 }
+		{ "Comparison threshold", 1, option_flags::normal, 0, 1440 },
+		{ "Remote recursive operation list refresh",  false, option_flags::normal }
 	});
 
 	return value;

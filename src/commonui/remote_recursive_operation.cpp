@@ -49,7 +49,7 @@ void remote_recursive_operation::AddRecursionRoot(recursion_root && root)
 	}
 }
 
-void remote_recursive_operation::start_recursive_operation(OperationMode mode, ActiveFilters const& filters)
+void remote_recursive_operation::start_recursive_operation(OperationMode mode, ActiveFilters const& filters, bool refrshListings)
 {
 	if (m_operationMode != recursive_none) {
 		return;
@@ -66,6 +66,8 @@ void remote_recursive_operation::start_recursive_operation(OperationMode mode, A
 	m_processedDirectories = 0;
 
 	m_operationMode = mode;
+
+	listFlags_ = refrshListings ? LIST_FLAG_REFRESH : 0;
 
 	do_start_recursive_operation(mode, filters);
 }
@@ -93,7 +95,7 @@ bool remote_recursive_operation::NextOperation()
 				continue;
 			}
 
-			process_command(std::make_unique<CListCommand>(dirToVisit.parent, dirToVisit.subdir, dirToVisit.link ? LIST_FLAG_LINK : 0));
+			process_command(std::make_unique<CListCommand>(dirToVisit.parent, dirToVisit.subdir, listFlags_ | (dirToVisit.link ? LIST_FLAG_LINK : 0)));
 			return true;
 		}
 

@@ -68,7 +68,7 @@ public:
 	virtual ~remote_recursive_operation();
 
 	void AddRecursionRoot(recursion_root&& root);
-	void start_recursive_operation(OperationMode mode, ActiveFilters const& filters);
+	void start_recursive_operation(OperationMode mode, ActiveFilters const& filters, bool refresh_listings);
 
 	// Needed for recursive_chmod
 	void SetChmodData(std::unique_ptr<ChmodData>&& chmodData);
@@ -120,6 +120,8 @@ protected:
 
 	// Needed for recursive_chmod
 	std::unique_ptr<ChmodData> chmodData_;
+
+	int listFlags_{};
 };
 
 #endif

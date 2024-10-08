@@ -105,7 +105,7 @@ bool COptionsPageTransfer::CreateControls(wxWindow* parent)
 			impl_->burst_tolerance_->Enable(ev.IsChecked());
 		});
 	}
-	
+
 	{
 		auto [box, inner] = lay.createStatBox(main, _("Filter invalid characters in filenames"), 1);
 		impl_->enable_replace_ = new wxCheckBox(box, nullID, _("Enable invalid character &filtering"));

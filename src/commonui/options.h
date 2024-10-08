@@ -22,6 +22,8 @@ enum commonOptions : unsigned int {
 
 	OPTION_COMPARISON_THRESHOLD,
 
+	OPTION_REMOTE_ROP_LISTING_REFFRESH,
+
 	OPTIONS_COMMON_NUM
 };
 
