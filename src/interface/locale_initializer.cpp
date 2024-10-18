@@ -39,6 +39,7 @@ struct t_fallbacks fallbacks[] = {
 	{ "es", "es_ES" },
 	{ "et", "et_EE" },
 	{ "fr", "fr_FR" },
+	{ "ga", "ga_IE" },
 	{ "it", "it_IT" },
 	{ "nl", "nl_NL" },
 	{ "ru", "ru_RU" },
