@@ -25,12 +25,15 @@ public:
 
 	virtual void StopRecursiveOperation() = 0;
 
+	bool Failed() const { return m_failed; }
+
 protected:
 	uint64_t m_processedFiles{};
 	uint64_t m_processedDirectories{};
 
 	OperationMode m_operationMode{recursive_none};
 	ActiveFilters m_filters;
+	bool m_failed{};
 };
 
 #endif

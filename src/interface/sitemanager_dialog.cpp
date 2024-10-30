@@ -744,7 +744,7 @@ bool CSiteManagerDialog::Load()
 	}
 	CSiteManagerXmlHandler_Tree handler(tree_, treeId, lastSelection, false, options_.get_int(OPTION_DEFAULT_KIOSKMODE));
 
-	bool res = CSiteManager::Load(element, handler);
+	bool res = CSiteManager::Load(element, handler, file.GetVersion());
 
 	tree_->SortChildren(treeId);
 	tree_->Expand(treeId);
@@ -840,6 +840,13 @@ bool CSiteManagerDialog::SaveChild(pugi::xml_node element, wxTreeItemId child)
 			bookmarkData->m_bookmark->m_name = tree_->GetItemText(bookmarkChild).ToStdWstring();
 			data->m_site->m_bookmarks.push_back(*bookmarkData->m_bookmark);
 			bookmarkChild = tree_->GetNextChild(child, cookie);
+		}
+
+		if (data->m_site->server.GetProtocol() == ONEDRIVE) {
+			CSiteManager::UpdateOneDrivePath(data->m_site->m_default_bookmark.m_remoteDir);
+		}
+		else if (data->m_site->server.GetProtocol() == GOOGLE_DRIVE) {
+			CSiteManager::UpdateGoogleDrivePath(data->m_site->m_default_bookmark.m_remoteDir);
 		}
 
 		CSiteManager::Save(node, *data->m_site, CLoginManager::Get(), options_);
@@ -1533,7 +1540,7 @@ bool CSiteManagerDialog::LoadDefaultSites()
 	}
 	CSiteManagerXmlHandler_Tree handler(tree_, m_predefinedSites, lastSelection, true, options_.get_int(OPTION_DEFAULT_KIOSKMODE));
 
-	CSiteManager::Load(element, handler);
+	CSiteManager::Load(element, handler, file.GetVersion());
 
 	return true;
 }

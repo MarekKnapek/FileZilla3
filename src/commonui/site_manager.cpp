@@ -4,6 +4,8 @@
 
 #include "xmlfunctions.h"
 
+#include "../include/version.h"
+
 #include <libfilezilla/translate.hpp>
 
 #include <cstring>
@@ -101,10 +103,10 @@ bool site_manager::Load(std::wstring const& settings_file, CSiteManagerXmlHandle
 		return true;
 	}
 
-	return Load(element, handler);
+	return Load(element, handler, file.GetVersion());
 }
 
-bool site_manager::Load(pugi::xml_node element, CSiteManagerXmlHandler& handler)
+bool site_manager::Load(pugi::xml_node element, CSiteManagerXmlHandler& handler, int64_t version)
 {
 	if (!element) {
 		return false;
@@ -121,13 +123,13 @@ bool site_manager::Load(pugi::xml_node element, CSiteManagerXmlHandler& handler)
 			if (!handler.AddFolder(name.substr(0, 255), expand)) {
 				return false;
 			}
-			Load(child, handler);
+			Load(child, handler, version);
 			if (!handler.LevelUp()) {
 				return false;
 			}
 		}
 		else if (!strcmp(child.name(), "Server")) {
-			std::unique_ptr<Site> data = ReadServerElement(child);
+			std::unique_ptr<Site> data = ReadServerElement(child, version);
 
 			if (data) {
 				handler.AddSite(std::move(data));
@@ -181,6 +183,19 @@ void site_manager::UpdateGoogleDrivePath(CServerPath& path)
 	}
 }
 
+void site_manager::UpgradeCloudflareR2Host(CServer & server, int64_t version)
+{
+	// the first released version to support jurisdictions
+	auto newVersion = ConvertToVersionNumber(L"3.68-rc1");
+	if (version < newVersion) {
+		auto host = server.GetHost();
+		if (host != L"r2.cloudflarestorage.com" && host != L"eu.r2.cloudflarestorage.com" &&
+			host != L"fedram.r2.cloudflarestorage.com") {
+			server.SetHost(L"r2.cloudflarestorage.com", server.GetPort());
+		}
+	}
+}
+
 bool site_manager::ReadBookmarkElement(Bookmark & bookmark, pugi::xml_node element)
 {
 	bookmark.m_localDir = GetTextElement(element, "LocalDir");
@@ -207,7 +222,7 @@ site_colour site_manager::GetColourFromIndex(int i)
 	return site_colour(i);
 }
 
-std::unique_ptr<Site> site_manager::ReadServerElement(pugi::xml_node element)
+std::unique_ptr<Site> site_manager::ReadServerElement(pugi::xml_node element, int64_t version)
 {
 	auto data = std::make_unique<Site>();
 	if (!::GetServer(element, *data)) {
@@ -226,6 +241,9 @@ std::unique_ptr<Site> site_manager::ReadServerElement(pugi::xml_node element)
 	}
 	else if (data->server.GetProtocol() == GOOGLE_DRIVE) {
 		UpdateGoogleDrivePath(data->m_default_bookmark.m_remoteDir);
+	}
+	else if (data->server.GetProtocol() == CLOUDFLARE_R2) {
+		UpgradeCloudflareR2Host(data->server, version);
 	}
 
 	// Bookmarks
@@ -271,7 +289,7 @@ bool site_manager::LoadPredefined(CLocalPath const& defaults_dir, CSiteManagerXm
 		return false;
 	}
 
-	if (!Load(element, handler)) {
+	if (!Load(element, handler, file.GetVersion())) {
 		return false;
 	}
 
@@ -402,7 +420,9 @@ std::pair<std::unique_ptr<Site>, Bookmark> site_manager::GetSiteByPath(app_paths
 		segments.pop_back();
 	}
 
-	ret.first = ReadServerElement(child);
+	auto version = file.GetVersion();
+
+	ret.first = ReadServerElement(child, version);
 	if (!ret.first) {
 		error = fz::translate("Could not read server item.");
 	}

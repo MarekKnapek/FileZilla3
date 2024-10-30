@@ -112,7 +112,7 @@ fz::private_key login_manager::GetDecryptor(fz::public_key const& pub, bool * fo
 	return fz::private_key();
 }
 
-void login_manager::Remember(const fz::private_key &key, std::string_view const& pass)
+void login_manager::Remember(fz::private_key const& key, std::string_view const& pass)
 {
 	if (key) {
 		decryptors_[key.pubkey()] = key;
@@ -125,5 +125,12 @@ void login_manager::Remember(const fz::private_key &key, std::string_view const&
 			}
 		}
 		decryptorPasswords_.emplace_back(pass);
+	}
+}
+
+void login_manager::RememberAsForgotten(fz::public_key const& pub_key)
+{
+	if (pub_key) {
+		decryptors_.emplace(std::make_pair(pub_key, fz::private_key()));
 	}
 }

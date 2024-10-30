@@ -453,14 +453,15 @@ bool GetServer(pugi::xml_node node, Site & site)
 			}
 		}
 		else if (site.credentials.logonType_ == LogonType::key) {
-			if (user.empty()) {
-				return false;
+			if (site.server.GetProtocol() == SFTP) {
+				if (user.empty()) {
+					return false;
+				}
+				// password should be empty if we're using a key file
+				pass.clear();
 			}
 
 			key = GetTextElement(node, "Keyfile");
-
-			// password should be empty if we're using a key file
-			pass.clear();
 
 			site.credentials.keyFile_ = key;
 		}
@@ -597,4 +598,14 @@ bool CXmlFile::IsFromFutureVersion() const
 	}
 	std::wstring const version = GetTextAttribute(m_element, "version");
 	return ConvertToVersionNumber(ownVer.c_str()) < ConvertToVersionNumber(version.c_str());
+}
+
+int64_t CXmlFile::GetVersion() const
+{
+	if (!m_element) {
+		return -1;
+	}
+
+	auto const version = GetTextAttribute(m_element, "version");
+	return ConvertToVersionNumber(version.c_str());
 }

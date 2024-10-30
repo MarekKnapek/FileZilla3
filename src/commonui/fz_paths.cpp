@@ -164,10 +164,9 @@ std::wstring fromCFURLRef(CFURLRef url)
 }
 #endif
 
-std::wstring GetOwnExecutableDir()
+#if FZ_WINDOWS
+std::wstring GetOwnExecutable()
 {
-#ifdef FZ_WINDOWS
-	// Add executable path
 	std::wstring path;
 	path.resize(4095);
 	DWORD res;
@@ -185,6 +184,14 @@ std::wstring GetOwnExecutableDir()
 
 		path.resize(path.size() * 2 + 1);
 	}
+	return path;
+}
+#endif
+
+std::wstring GetOwnExecutableDir()
+{
+#ifdef FZ_WINDOWS
+	std::wstring const path = GetOwnExecutable();
 	size_t pos = path.find_last_of(L"\\/");
 	if (pos != std::wstring::npos) {
 		return path.substr(0, pos + 1);

@@ -206,6 +206,9 @@ void local_recursive_operation::thread_entry()
 					}
 				}
 			}
+			else {
+				on_listing_failed();
+			}
 
 			l.lock();
 			// Check for cancellation

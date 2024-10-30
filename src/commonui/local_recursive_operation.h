@@ -81,6 +81,9 @@ protected:
 	// called when there are new entries to be processed
 	virtual void on_listed_directory() = 0;
 
+	// called after non-recoverable listing failure
+	virtual void on_listing_failed() = 0;
+
 protected:
 	void EnqueueEnumeratedListing(fz::scoped_lock& l, listing&& d, bool recurse);
 

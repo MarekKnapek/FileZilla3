@@ -30,6 +30,7 @@ protected:
 	void handle_empty_directory(CLocalPath const& localPath) override;
 	void handle_invalid_dir_link(std::wstring const& sourceFile, CLocalPath const& localPath, CServerPath const& remotePath) override;
 	void handle_dir_listing_end() override;
+	void handle_listing_failed() override;
 
 	void OnStateChange(t_statechange_notifications notification, std::wstring const&, const void* data) override;
 

@@ -38,8 +38,9 @@ public:
 	static bool UnescapeSitePath(std::wstring path, std::vector<std::wstring>& result);
 	static std::wstring EscapeSegment(std::wstring segment);
 
-	static void UpdateOneDrivePath(CServerPath & bookmark);
-	static void UpdateGoogleDrivePath(CServerPath & bookmark);
+	static void UpdateOneDrivePath(CServerPath & path);
+	static void UpdateGoogleDrivePath(CServerPath & path);
+	static void UpgradeCloudflareR2Host(CServer & server, int64_t version);
 
 	static site_colour GetColourFromIndex(int i);
 
@@ -50,9 +51,9 @@ public:
 protected:
 	static bool ReadBookmarkElement(Bookmark& bookmark, pugi::xml_node element);
 
-	static bool Load(pugi::xml_node element, CSiteManagerXmlHandler& pHandler);
+	static bool Load(pugi::xml_node element, CSiteManagerXmlHandler& pHandler, int64_t version);
 
-	static std::unique_ptr<Site> ReadServerElement(pugi::xml_node element);
+	static std::unique_ptr<Site> ReadServerElement(pugi::xml_node element, int64_t version);
 
 	static pugi::xml_node GetElementByPath(pugi::xml_node node, std::vector<std::wstring> const& segments);
 	static std::wstring BuildPath(wchar_t root, std::vector<std::wstring> const& segments);

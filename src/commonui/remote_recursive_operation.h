@@ -100,6 +100,9 @@ protected:
 	// called after looping through directory (non-recursively) to allow status updates et al.
 	virtual void handle_dir_listing_end() = 0;
 
+	// called after non-recoverable listing failure
+	virtual void handle_listing_failed() = 0;
+
 	// Call this when engine indicates that link was tried to be listed as directory but is not one
 	void LinkIsNotDir(Site const& site);
 

@@ -173,6 +173,12 @@ public:
 		return get_xml(mapOption(opt));
 	}
 
+	template <typename T>
+	std::wstring_view get_mnemonic(T opt)
+	{
+		return get_mnemonic(mapOption(opt));
+	}
+
 	template<typename T>
 	bool predefined(T opt)
 	{
@@ -265,6 +271,7 @@ protected:
 
 	int get_int(optionsIndex opt);
 	pugi::xml_document get_xml(optionsIndex opt);
+	std::wstring_view get_mnemonic(optionsIndex opt);
 
 	bool validate(option_def const& def, int value);
 	bool validate(option_def const& def, std::wstring_view const& value);

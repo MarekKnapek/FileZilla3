@@ -25,7 +25,7 @@ CSiteManagerSite::CSiteManagerSite(COptionsBase & options)
 {
 }
 
-bool CSiteManagerSite::Load(wxWindow* parent)
+bool CSiteManagerSite::Load(wxWindow* parent, bool with_comments_and_color)
 {
 	Create(parent, -1);
 
@@ -47,27 +47,28 @@ bool CSiteManagerSite::Load(wxWindow* parent)
 		auto* main = lay.createMain(generalPage_, 1);
 		controls_.emplace_back(std::make_unique<GeneralSiteControls>(*generalPage_, lay, *main, options_, onChange));
 
-		main->Add(new wxStaticLine(generalPage_), lay.grow);
+		if (with_comments_and_color) {
+			main->Add(new wxStaticLine(generalPage_), lay.grow);
+			auto row = lay.createFlex(0, 1);
+			main->Add(row);
+			row->Add(new wxStaticText(generalPage_, -1, _("&Background color:")), lay.valign);
+			color_ = new wxChoice(generalPage_, nullID);
+			row->Add(color_, lay.valign);
 
-		auto row = lay.createFlex(0, 1);
-		main->Add(row);
-		row->Add(new wxStaticText(generalPage_, -1, _("&Background color:")), lay.valign);
-		color_ = new wxChoice(generalPage_, nullID);
-		row->Add(color_, lay.valign);
+			main->Add(new wxStaticText(generalPage_, -1, _("Co&mments:")));
+			comments_ = new wxTextCtrlEx(generalPage_, nullID, L"", wxDefaultPosition, wxSize(-1, lay.dlgUnits(43)), wxTE_MULTILINE);
+			main->Add(comments_, 1, wxGROW);
+			main->AddGrowableRow(main->GetEffectiveRowsCount() - 1);
 
-		main->Add(new wxStaticText(generalPage_, -1, _("Co&mments:")));
-		comments_ = new wxTextCtrlEx(generalPage_, nullID, L"", wxDefaultPosition, wxSize(-1, lay.dlgUnits(43)), wxTE_MULTILINE);
-		main->Add(comments_, 1, wxGROW);
-		main->AddGrowableRow(main->GetEffectiveRowsCount() - 1);
-
-		for (int i = 0; ; ++i) {
-			wxString name = CSiteManager::GetColourName(i);
-			if (name.empty()) {
-				break;
+			for (int i = 0; ; ++i) {
+				wxString name = CSiteManager::GetColourName(i);
+				if (name.empty()) {
+					break;
+				}
+				color_->AppendString(wxGetTranslation(name));
 			}
-			color_->AppendString(wxGetTranslation(name));
+			color_->Select(0);
 		}
-		color_->Select(0);
 	}
 
 	{
@@ -175,7 +176,7 @@ void CSiteManagerSite::SetControlVisibility(ServerProtocol protocol, LogonType t
 	}
 
 	if (s3Page_) {
-		if (protocol == S3) {
+		if (protocol == S3 || protocol == S3_SSO) {
 			if (FindPage(s3Page_) == wxNOT_FOUND) {
 				AddPage(s3Page_, L"S3");
 			}
@@ -227,8 +228,8 @@ bool CSiteManagerSite::UpdateSite(Site &site, bool silent)
 		}
 	}
 
-	site.comments_ = comments_->GetValue().ToStdWstring();
-	site.m_colour = CSiteManager::GetColourFromIndex(color_->GetSelection());
+	site.comments_ = comments_ ? comments_->GetValue().ToStdWstring() : std::wstring();
+	site.m_colour = color_ ? CSiteManager::GetColourFromIndex(color_->GetSelection()) : site_colour::none;
 
 	return true;
 }
@@ -246,20 +247,17 @@ void CSiteManagerSite::SetSite(Site const& site, bool predefined)
 		SetControlVisibility(FTP, logonType);
 	}
 
-	color_->Enable(!predefined);
-	comments_->Enable(!predefined);
+	if (color_) {
+		color_->Enable(!predefined);
+		color_->Select(site ? CSiteManager::GetColourIndex(site.m_colour) : 0);
+	}
+	if (comments_) {
+		comments_->Enable(!predefined);
+		comments_->ChangeValue(site ? site.comments_ : std::wstring());
+	}
 
 	for (auto & controls : controls_) {
 		controls->SetSite(site);
 		controls->SetControlState();
-	}
-
-	if (!site) {
-		comments_->ChangeValue(wxString());
-		color_->Select(0);
-	}
-	else {
-		comments_->ChangeValue(site.comments_);
-		color_->Select(CSiteManager::GetColourIndex(site.m_colour));
 	}
 }

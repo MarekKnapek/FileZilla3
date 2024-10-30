@@ -51,6 +51,8 @@ void remote_recursive_operation::AddRecursionRoot(recursion_root && root)
 
 void remote_recursive_operation::start_recursive_operation(OperationMode mode, ActiveFilters const& filters, bool refrshListings)
 {
+	m_failed = false;
+
 	if (m_operationMode != recursive_none) {
 		return;
 	}
@@ -295,6 +297,8 @@ void remote_recursive_operation::StopRecursiveOperation()
 
 void remote_recursive_operation::ListingFailed(int error)
 {
+	m_failed = true;
+
 	if (m_operationMode == recursive_none || recursion_roots_.empty()) {
 		return;
 	}
@@ -326,6 +330,9 @@ void remote_recursive_operation::ListingFailed(int error)
 			recursion_root::new_dir dir2 = dir;
 			dir2.doVisit = false;
 			root.m_dirsToVisit.push_front(dir2);
+		}
+		if (m_operationMode == recursive_list) {
+			handle_listing_failed();
 		}
 	}
 

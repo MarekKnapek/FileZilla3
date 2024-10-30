@@ -36,9 +36,9 @@ public:
 	static bool ImportSites(pugi::xml_node sites);
 
 protected:
-	static bool ImportSites(pugi::xml_node sitesToImport, pugi::xml_node existingSites);
+	static bool ImportSites(pugi::xml_node sitesToImport, pugi::xml_node existingSites, int64_t version);
 
-	static void Rewrite(CLoginManager & loginManager, COptionsBase& options, pugi::xml_node element, bool on_failure_set_to_ask);
+	static void Rewrite(CLoginManager & loginManager, COptionsBase& options, pugi::xml_node element, bool on_failure_set_to_ask, int64_t version);
 
 	static std::map<int, std::unique_ptr<Site>> m_idMap;
 

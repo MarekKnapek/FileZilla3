@@ -54,6 +54,7 @@ void CRemoteRecursiveOperation::StartRecursiveOperation(OperationMode mode, Acti
 		return;
 	}
 	m_immediate = immediate;
+	m_failed = false;
 	remote_recursive_operation::start_recursive_operation(mode, filters, COptions::Get()->get_bool(OPTION_REMOTE_ROP_LISTING_REFFRESH));
 }
 
@@ -69,7 +70,6 @@ void CRemoteRecursiveOperation::do_start_recursive_operation(OperationMode mode,
 	remote_recursive_operation::do_start_recursive_operation(mode, filters);
 }
 
-
 void CRemoteRecursiveOperation::process_command(std::unique_ptr<CCommand> pCommand)
 {
 	m_state.m_pCommandQueue->ProcessCommand(pCommand.release(), CCommandQueue::recursiveOperation);
@@ -82,7 +82,9 @@ std::wstring CRemoteRecursiveOperation::sanitize_filename(std::wstring const& na
 
 void CRemoteRecursiveOperation::operation_finished()
 {
-	m_state.RefreshRemote();
+	if (m_operationMode != OperationMode::recursive_list) {
+		m_state.RefreshRemote();
+	}
 }
 
 void CRemoteRecursiveOperation::handle_file(std::wstring const& sourceFile, CLocalPath const& localPath, CServerPath const& remotePath, int64_t size)
@@ -121,6 +123,12 @@ void CRemoteRecursiveOperation::handle_invalid_dir_link(std::wstring const& sour
 	handle_file(sourceFile, localPath, remotePath, -1);
 	m_pQueue->QueueFile_Finish(m_immediate);
 	added_to_queue_ = false;
+}
+
+void CRemoteRecursiveOperation::handle_listing_failed()
+{
+	m_failed = true;
+	m_state.NotifyHandlers(STATECHANGE_REMOTE_RECURSION_STATUS);
 }
 
 void CRemoteRecursiveOperation::StopRecursiveOperation()

@@ -31,6 +31,8 @@ public:
 	fz::private_key GetDecryptor(fz::public_key const& pub, bool * forgotten = nullptr);
 	void Remember(fz::private_key const& key, std::string_view const& pass = std::string_view());
 
+	void RememberAsForgotten(fz::public_key const& pub_key);
+
 protected:
 
 	virtual bool query_unprotect_site(Site&) { return false; }

@@ -22,6 +22,7 @@ CLocalRecursiveOperation::~CLocalRecursiveOperation()
 
 void CLocalRecursiveOperation::StartRecursiveOperation(OperationMode mode, ActiveFilters const& filters, bool immediate, bool ignore_links)
 {
+	m_failed = false;
 	m_immediate = immediate;
 	start_recursive_operation(mode, filters, ignore_links);
 }
@@ -65,8 +66,14 @@ void CLocalRecursiveOperation::StopRecursiveOperation()
 	m_actionAfterBlocker.reset();
 }
 
-void CLocalRecursiveOperation::on_listed_directory() {
+void CLocalRecursiveOperation::on_listed_directory()
+{
 	CallAfter(&CLocalRecursiveOperation::OnListedDirectory);
+}
+
+void CLocalRecursiveOperation::on_listing_failed()
+{
+	CallAfter(&CLocalRecursiveOperation::OnListingFailed);
 }
 
 void CLocalRecursiveOperation::OnListedDirectory()
@@ -120,6 +127,12 @@ void CLocalRecursiveOperation::OnListedDirectory()
 			CallAfter(&CLocalRecursiveOperation::OnListedDirectory);
 		}
 	}
+}
+
+void CLocalRecursiveOperation::OnListingFailed()
+{
+	m_failed = true;
+	state_.NotifyHandlers(STATECHANGE_LOCAL_RECURSION_STATUS);
 }
 
 void CLocalRecursiveOperation::SetImmediate(bool immediate)

@@ -53,6 +53,8 @@ private:
 
 	void UpdateHostFromDefaults(ServerProtocol const newProtocol);
 
+	bool ValidateGoogleAccountKeyFile(std::wstring_view filename);
+
 	COptionsBase& options_;
 
 	std::map<ServerProtocol, int> mainProtocolListIndex_;
@@ -101,10 +103,14 @@ public:
 	S3SiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
 
 	virtual void SetSite(Site const& site) override;
+	virtual void SetControlVisibility(ServerProtocol protocol, LogonType) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
 
 private:
 	virtual void SetControlState() override;
+
+	wxFlexGridSizer* sts_sizer_{};
+	wxFlexGridSizer* sso_sizer_{};
 };
 
 class DropboxSiteControls final : public SiteControls

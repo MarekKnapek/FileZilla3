@@ -490,7 +490,6 @@ void watched_options::unset(optionsIndex opt)
 	if (idx < options_.size()) {
 		options_[idx] &= ~(1ull << static_cast<size_t>(opt) % 64);
 	}
-
 }
 
 bool watched_options::test(optionsIndex opt) const
@@ -629,4 +628,20 @@ uint64_t COptionsBase::change_count(optionsIndex opt)
 
 	auto& val = values_[static_cast<size_t>(opt)];
 	return val.change_counter_;
+}
+
+std::wstring_view COptionsBase::get_mnemonic(optionsIndex opt)
+{
+	if (opt == optionsIndex::invalid) {
+		return {};
+	}
+
+	auto val = get_int(opt);
+	auto const& def = options_[static_cast<size_t>(opt)];
+	auto const& mnemonics = def.mnemonics();
+
+	if (val < 0 || val >= static_cast<int>(mnemonics.size())) {
+		return {};
+	}
+	return mnemonics[val];
 }

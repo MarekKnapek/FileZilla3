@@ -40,6 +40,8 @@ public:
 	bool Save(bool updateMetadata = true);
 
 	bool IsFromFutureVersion() const;
+	int64_t GetVersion() const;
+
 protected:
 	std::wstring GetRedirectedName() const;
 
