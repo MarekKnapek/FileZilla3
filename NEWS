@@ -10,7 +10,7 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
-3.68.0-rc1 (2024-10-18)
+3.68.0 (2024-10-30)
 
 + Added option to always refresh remote directory listings when starting a recursive operation
 - Changing logfile settings no longer requires a restart of FileZilla
