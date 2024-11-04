@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Irish\n"
 "Report-Msgid-Bugs-To: https://trac.filezilla-project.org/\n"
 "POT-Creation-Date: 2024-10-31 09:53+0100\n"
-"PO-Revision-Date: 2024-07-16 10:46+0100\n"
+"PO-Revision-Date: 2024-10-31 10:16+0000\n"
 "Last-Translator: Aindriú Mac Giolla Eoin <aindriu80@gmail.com>\n"
 "Language-Team: \n"
 "Language: ga_IE\n"
@@ -24,13 +24,13 @@ msgstr ""
 #: ../src/interface/statuslinectrl.cpp:60
 #: ../src/interface/statuslinectrl.cpp:221
 msgid "%H:%M:%S elapsed"
-msgstr ""
+msgstr "%H:%M:%S imithe"
 
 #. @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
 #: ../src/interface/statuslinectrl.cpp:65
 #: ../src/interface/statuslinectrl.cpp:227
 msgid "%H:%M:%S left"
-msgstr ""
+msgstr "%H:%M:%S fágtha"
 
 #: ../src/interface/settings/optionspage_ftpproxy.cpp:73
 #, c-format
@@ -308,7 +308,7 @@ msgstr "&Bain úsáid as an ngníomh seo i gcónaí"
 #. @translator: Keep short
 #: ../src/interface/sitemanager_controls.cpp:489
 msgid "&Application Key ID:"
-msgstr ""
+msgstr "&Aitheantas Eochrach Feidhmchláir:"
 
 #: ../src/interface/settings/optionspage_connection_active.cpp:76
 msgid "&Ask your operating system for the external IP address"
@@ -641,6 +641,8 @@ msgstr "&Lean nasc simplí, scrios a bhfuil sa sprioc-eolaire"
 #: ../src/interface/settings/optionspage_interface.cpp:105
 msgid "&Force refresh of directory listings during remote recursive operations"
 msgstr ""
+"&Cuir i bhfeidhm athnuachan ar liostaí eolaire le linn cianoibríochtaí "
+"atarlaithe"
 
 #: ../src/interface/settings/optionspage_connection_active.cpp:83
 msgid "&Get external IP address from the following URL:"
@@ -699,7 +701,7 @@ msgstr "&Suiteáil leagan nua"
 
 #: ../src/interface/sitemanager_controls.cpp:105
 msgid "&Jurisdiction:"
-msgstr ""
+msgstr "&Dlínse:"
 
 #: ../src/interface/search.cpp:1327
 msgid "&Keep local path structure relative to search root"
@@ -882,7 +884,7 @@ msgstr "&Caomhnaigh stampaí ama na gcomhaid aistrithe"
 #: ../src/interface/sitemanager_controls.cpp:453
 #: ../src/interface/sitemanager_controls.cpp:465
 msgid "&Profile:"
-msgstr ""
+msgstr "&Próifíl:"
 
 #: ../src/interface/import.cpp:69
 msgid "&Queue"
@@ -1586,7 +1588,7 @@ msgstr "Níorbh fhéidir rochtain ar roinnt eolairí áitiúla a aischur:"
 
 #: ../src/interface/sitemanager_controls.cpp:546
 msgid "Acco&unt ID:"
-msgstr ""
+msgstr "Aitheantas C&untais:"
 
 #: ../src/engine/server.cpp:769 ../src/engine/server.cpp:798
 msgid "Account"
@@ -1823,7 +1825,7 @@ msgstr "Feidhmchlár &Eochair:"
 
 #: ../src/engine/server.cpp:775 ../src/engine/server.cpp:802
 msgid "Application Default Credentials"
-msgstr ""
+msgstr "Dintiúir Réamhshocraithe Iarratais"
 
 #: ../src/interface/filter_manager.cpp:127
 msgid "Apply"
@@ -2868,7 +2870,7 @@ msgstr "Níorbh fhéidir an gearrthaisce a oscailt"
 
 #: ../src/engine/logfile_writer.cpp:238
 msgid "Could not open log file for writing."
-msgstr ""
+msgstr "Níorbh fhéidir logchomhad a oscailt lena scríobh."
 
 #: ../src/interface/bookmarks_dialog.cpp:136
 msgid "Could not parse remote path."
@@ -3860,7 +3862,7 @@ msgstr "Socraigh nasc i gcluaisín nua"
 
 #: ../src/interface/sitemanager_controls.cpp:205
 msgid "Europe Union"
-msgstr ""
+msgstr "Aontas Eorpach"
 
 #: ../src/interface/settings/optionspage_edit_associations.cpp:31
 msgid "Example: png \"c:\\program files\\viewer\\viewer.exe\" -open"
@@ -4124,7 +4126,7 @@ msgstr "Fill ar ais go dtí mód gníomhach"
 
 #: ../src/interface/sitemanager_controls.cpp:206
 msgid "FedRAMP"
-msgstr ""
+msgstr "FedRAMP"
 
 #: ../src/interface/search.cpp:695
 msgid "Fil&e sizes"
@@ -4486,7 +4488,7 @@ msgstr "GnuTLS:"
 
 #: ../src/engine/server.cpp:44
 msgid "Google Cloud Storage with Service Account"
-msgstr ""
+msgstr "Google Cloud Storage le Cuntas Seirbhíse"
 
 #: ../src/engine/sftp/input_parser.cpp:99
 msgid "Got overlong input line, aborting."
@@ -4875,7 +4877,7 @@ msgstr ""
 
 #: ../src/interface/sitemanager_controls.cpp:1407
 msgid "Initial re&gion:"
-msgstr ""
+msgstr "Réi&giún tosaigh:"
 
 #: ../src/engine/ftp/logon.cpp:297
 msgid "Initializing TLS..."
@@ -5025,7 +5027,7 @@ msgstr "Eisitheoir"
 
 #: ../src/interface/sitemanager_controls.cpp:229
 msgid "JSON files"
-msgstr ""
+msgstr "Comhaid JSON"
 
 #: ../src/interface/verifycertdialog.cpp:516
 msgid "Jurisdiction country:"
@@ -5041,7 +5043,7 @@ msgstr "Stát nó cúige dlínse:"
 
 #: ../src/interface/sitemanager_controls.cpp:458
 msgid "Jurisdiction:"
-msgstr ""
+msgstr "Dlínse:"
 
 #: ../src/interface/settings/optionspage_filelists.cpp:45
 msgid "Keep directories on top"
@@ -5616,7 +5618,7 @@ msgstr "Gnáth"
 
 #: ../src/interface/sitemanager_controls.cpp:204
 msgid "North America"
-msgstr ""
+msgstr "Meiriceá Thuaidh"
 
 #: ../src/commonui/xml_file.cpp:235
 #, c-format
@@ -6709,7 +6711,7 @@ msgstr "Athnuaigh na liostaí comhad agus fillteán"
 
 #: ../src/interface/sitemanager_controls.cpp:1468
 msgid "Regio&n:"
-msgstr ""
+msgstr "Réigiú&n:"
 
 #: ../src/interface/asksavepassworddialog.cpp:32
 msgid "Remember passwords?"
@@ -6907,7 +6909,7 @@ msgstr "Ról &ARN:"
 
 #: ../src/interface/sitemanager_controls.cpp:1470
 msgid "Ro&le name:"
-msgstr ""
+msgstr "Ainm an rói&l:"
 
 #: ../src/interface/verifycertdialog.cpp:256
 msgid "Root certificate"
@@ -6949,7 +6951,7 @@ msgstr "Brabhsáil sh&ioncronaithe"
 
 #: ../src/interface/sitemanager_controls.cpp:1463
 msgid "S3 via IAM Identity Center (formerly SSO):"
-msgstr ""
+msgstr "S3 trí Lárionad Aitheantais IAM (SSO roimhe seo):"
 
 #: ../src/interface/settings/settingsdialog.cpp:129
 msgid "SFTP"
@@ -7647,7 +7649,7 @@ msgstr "Leaganacha cobhsaí, béite agus oíche"
 
 #: ../src/interface/sitemanager_controls.cpp:1472
 msgid "Start &URL:"
-msgstr ""
+msgstr "Tosaigh &URL:"
 
 #: ../src/interface/manual_transfer.cpp:174
 msgid "Start transfer &immediately"
@@ -8717,7 +8719,7 @@ msgstr "Úsáid Nathanna Rialta"
 
 #: ../src/interface/sitemanager_controls.cpp:1410
 msgid "Use a&ccelerated endpoint"
-msgstr ""
+msgstr "Úsáid &críochphointe luathaithe"
 
 #: ../src/interface/defaultfileexistsdlg.cpp:44
 msgid "Use default action"
@@ -9111,7 +9113,7 @@ msgstr "Caithfidh tú ainm cuntais a chur isteach"
 
 #: ../src/interface/sitemanager_controls.cpp:1650
 msgid "You have to enter both role name and start URL."
-msgstr ""
+msgstr "Caithfidh tú ainm an róil agus an URL tosaigh a chur isteach."
 
 #: ../src/interface/sitemanager_controls.cpp:714
 msgid "You have to specify a user name"
