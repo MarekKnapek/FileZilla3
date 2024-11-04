@@ -10,6 +10,11 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+3.68.1 (2024-11-04)
+
++ macOS: Fixed a build issue affecting App Notarization on arm64
+- Updated translations
+
 3.68.0 (2024-10-30)
 
 + Added option to always refresh remote directory listings when starting a recursive operation

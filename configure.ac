@@ -1,4 +1,4 @@
-AC_INIT([FileZilla],[3.68.0], [tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
+AC_INIT([FileZilla],[3.68.1], [tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
 
 AH_TOP([
 #ifndef FILEZILLA_CONFIG_HEADER
