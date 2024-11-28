@@ -128,6 +128,9 @@ public:
 	CServer const& GetOriginalServer() const {
 		return originalServer ? *originalServer : server;
 	}
+
+	unsigned int connection_limit_{};
+
 private:
 	std::shared_ptr<SiteHandleData> data_;
 };

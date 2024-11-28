@@ -37,6 +37,7 @@ Site::Site(Site const& s)
 	, m_default_bookmark(s.m_default_bookmark)
 	, m_bookmarks(s.m_bookmarks)
 	, m_colour(s.m_colour)
+	, connection_limit_(s.connection_limit_)
 {
 	if (s.data_) {
 		data_ = std::make_shared<SiteHandleData>(*s.data_);
@@ -53,6 +54,7 @@ Site& Site::operator=(Site const& s)
 		m_default_bookmark = s.m_default_bookmark;
 		m_bookmarks = s.m_bookmarks;
 		m_colour = s.m_colour;
+		connection_limit_ = s.connection_limit_;
 		data_.reset();
 
 		if (s.data_) {
@@ -90,6 +92,10 @@ bool Site::operator==(Site const& s) const
 	}
 
 	if (m_colour != s.m_colour) {
+		return false;
+	}
+
+	if (connection_limit_ != s.connection_limit_) {
 		return false;
 	}
 

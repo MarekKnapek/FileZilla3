@@ -1001,7 +1001,7 @@ void GeneralSiteControls::SetControlState()
 	}
 }
 
-bool GeneralSiteControls::ValidateGoogleAccountKeyFile(std::wstring_view filename)
+bool GeneralSiteControls::ValidateGoogleAccountKeyFile(std::wstring_view)
 {
 	return true;
 }
@@ -1341,11 +1341,10 @@ void TransferSettingsSiteControls::SetSite(Site const& site)
 			}
 		}
 
-		int const maxMultiple = site.server.MaximumMultipleConnections();
-		xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::SetValue, maxMultiple != 0);
-		if (maxMultiple != 0) {
+		xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::SetValue, site.connection_limit_ != 0);
+		if (site.connection_limit_ != 0) {
 			xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, !predefined_);
-			xrc_call<wxSpinCtrl, int>(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::SetValue, maxMultiple);
+			xrc_call<wxSpinCtrl, int>(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::SetValue, site.connection_limit_);
 		}
 		else {
 			xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, false);
@@ -1373,10 +1372,10 @@ bool TransferSettingsSiteControls::UpdateSite(Site & site, bool)
 	}
 
 	if (xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::GetValue)) {
-		site.server.MaximumMultipleConnections(xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::GetValue));
+		site.connection_limit_ = static_cast<unsigned int>(xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::GetValue));
 	}
 	else {
-		site.server.MaximumMultipleConnections(0);
+		site.connection_limit_ = 0;
 	}
 
 	return true;

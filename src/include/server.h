@@ -158,7 +158,6 @@ public:
 	std::wstring GetUser() const;
 	int GetTimezoneOffset() const;
 	PasvMode GetPasvMode() const;
-	int MaximumMultipleConnections() const;
 	bool GetBypassProxy() const;
 
 	void SetProtocol(ServerProtocol serverProtocol);
@@ -180,7 +179,6 @@ public:
 
 	bool SetTimezoneOffset(int minutes);
 	void SetPasvMode(PasvMode pasvMode);
-	void MaximumMultipleConnections(int maximum);
 
 	std::wstring Format(ServerFormat formatType) const;
 	std::wstring Format(ServerFormat formatType, Credentials const& credentials) const;
@@ -231,7 +229,6 @@ protected:
 	unsigned int m_port{21};
 	int m_timezoneOffset{};
 	PasvMode m_pasvMode{MODE_DEFAULT};
-	int m_maximumMultipleConnections{};
 	bool m_bypassProxy{};
 	CharsetEncoding m_encodingType{ENCODING_AUTO};
 	std::wstring m_customEncoding;

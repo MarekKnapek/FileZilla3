@@ -73,8 +73,8 @@ void SetServer(pugi::xml_node node, Site const& site, login_manager& lim, COptio
 			break;
 		}
 	}
-	if (site.server.MaximumMultipleConnections()) {
-		AddTextElement(node, "MaximumMultipleConnections", site.server.MaximumMultipleConnections());
+	if (site.connection_limit_) {
+		AddTextElement(node, "MaximumMultipleConnections", site.connection_limit_);
 	}
 
 	if (CServer::ProtocolHasFeature(site.server.GetProtocol(), ProtocolFeature::Charset)) {

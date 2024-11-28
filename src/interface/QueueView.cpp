@@ -543,12 +543,11 @@ void CQueueView::ProcessNotification(t_EngineData *pEngineData, std::unique_ptr<
 bool CQueueView::CanStartTransfer(CServerItem const & server_item, t_EngineData *&pEngineData)
 {
 	Site const& site = server_item.GetSite();
-	const int max_count = site.server.MaximumMultipleConnections();
-	if (!max_count) {
+	if (!site.connection_limit_) {
 		return true;
 	}
 
-	int active_count = server_item.m_activeCount;
+	unsigned int active_count = static_cast<unsigned int>(server_item.m_activeCount);
 
 	CState* browsingStateOnSameServer = 0;
 	const std::vector<CState*> *pStates = CContextManager::Get()->GetAllStates();
@@ -565,7 +564,7 @@ bool CQueueView::CanStartTransfer(CServerItem const & server_item, t_EngineData 
 		}
 	}
 
-	if (active_count < max_count) {
+	if (active_count < site.connection_limit_) {
 		return true;
 	}
 
@@ -585,7 +584,7 @@ bool CQueueView::CanStartTransfer(CServerItem const & server_item, t_EngineData 
 	}
 
 	// At this point the following holds:
-	// max_count is limited to 1, only connection to server is held by the browsing connection
+	// connection_limit_ is limited to 1, only connection to server is held by the browsing connection
 
 	pEngineData = GetEngineData(browsingStateOnSameServer->engine_.get());
 	if (pEngineData) {

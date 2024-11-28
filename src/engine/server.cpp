@@ -154,8 +154,6 @@ bool CServer::operator==(const CServer &op) const
 		return false;
 	}
 
-	// Do not compare number of allowed multiple connections
-
 	return true;
 }
 
@@ -339,16 +337,6 @@ PasvMode CServer::GetPasvMode() const
 void CServer::SetPasvMode(PasvMode pasvMode)
 {
 	m_pasvMode = pasvMode;
-}
-
-void CServer::MaximumMultipleConnections(int maximumMultipleConnections)
-{
-	m_maximumMultipleConnections = maximumMultipleConnections;
-}
-
-int CServer::MaximumMultipleConnections() const
-{
-	return m_maximumMultipleConnections;
 }
 
 std::wstring CServer::Format(ServerFormat formatType) const
