@@ -1,5 +1,8 @@
 AC_INIT([FileZilla],[3.68.1], [tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
 
+ENGINE_VERSION="$PACKAGE_VERSION"
+ENGINE_VERSION="3.5-rc0"
+
 AH_TOP([
 #ifndef FILEZILLA_CONFIG_HEADER
 #define FILEZILLA_CONFIG_HEADER
@@ -343,10 +346,6 @@ if test "$buildmain" = "yes"; then
   vnumber=${vnumber#.}
   PACKAGE_VERSION_NANO=${vnumber%%.*}
 
-  PACKAGE_VERSION_SHORT=${PACKAGE_VERSION_MAJOR}.${PACKAGE_VERSION_MINOR}.${PACKAGE_VERSION_MICRO}
-  AC_SUBST(PACKAGE_VERSION_SHORT)
-  AC_DEFINE_UNQUOTED([PACKAGE_VERSION_SHORT], ["$PACKAGE_VERSION_SHORT"], [Shortened version number])
-
   if test -z "$PACKAGE_VERSION_MAJOR"; then
     PACKAGE_VERSION_MAJOR=0
   fi
@@ -360,10 +359,52 @@ if test "$buildmain" = "yes"; then
     PACKAGE_VERSION_NANO=0
   fi
 
+  PACKAGE_VERSION_SHORT=${PACKAGE_VERSION_MAJOR}.${PACKAGE_VERSION_MINOR}.${PACKAGE_VERSION_MICRO}
+  AC_SUBST(PACKAGE_VERSION_SHORT)
+  AC_DEFINE_UNQUOTED([PACKAGE_VERSION_SHORT], ["$PACKAGE_VERSION_SHORT"], [Shortened package version number])
+
   AC_SUBST(PACKAGE_VERSION_MAJOR)
   AC_SUBST(PACKAGE_VERSION_MINOR)
   AC_SUBST(PACKAGE_VERSION_MICRO)
   AC_SUBST(PACKAGE_VERSION_NANO)
+
+  # Do the same for the engine version
+  vnumber=${ENGINE_VERSION%-*}
+  ENGINE_VERSION_MAJOR=${vnumber%%.*}
+  vnumber=${vnumber#$ENGINE_VERSION_MAJOR}
+  vnumber=${vnumber#.}
+  ENGINE_VERSION_MINOR=${vnumber%%.*}
+  vnumber=${vnumber#$ENGINE_VERSION_MINOR}
+  vnumber=${vnumber#.}
+  ENGINE_VERSION_MICRO=${vnumber%%.*}
+  vnumber=${vnumber#$ENGINE_VERSION_MICRO}
+  vnumber=${vnumber#.}
+  ENGINE_VERSION_NANO=${vnumber%%.*}
+
+  if test -z "$ENGINE_VERSION_MAJOR"; then
+    ENGINE_VERSION_MAJOR=0
+  fi
+  if test -z "$ENGINE_VERSION_MINOR"; then
+    ENGINE_VERSION_MINOR=0
+  fi
+  if test -z "$ENGINE_VERSION_MICRO"; then
+    ENGINE_VERSION_MICRO=0
+  fi
+  if test -z "$ENGINE_VERSION_NANO"; then
+    ENGINE_VERSION_NANO=0
+  fi
+
+  ENGINE_VERSION_SHORT=${ENGINE_VERSION_MAJOR}.${ENGINE_VERSION_MINOR}.${ENGINE_VERSION_MICRO}
+  AC_SUBST(ENGINE_VERSION_SHORT)
+  AC_DEFINE_UNQUOTED([ENGINE_VERSION_SHORT], ["$ENGINE_VERSION_SHORT"], [Shortened engine version number])
+
+  AC_SUBST(ENGINE_VERSION_MAJOR)
+  AC_SUBST(ENGINE_VERSION_MINOR)
+  AC_SUBST(ENGINE_VERSION_MICRO)
+  AC_SUBST(ENGINE_VERSION_NANO)
+
+  AC_DEFINE_UNQUOTED([ENGINE_VERSION], ["$ENGINE_VERSION"], [Engine version number])
+  AC_SUBST(ENGINE_VERSION)
 
   # Enable DEP and ASLR linker flags
   # --------------------------------

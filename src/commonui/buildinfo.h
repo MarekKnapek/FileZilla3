@@ -6,6 +6,8 @@
 
 #include "visibility.h"
 
+std::wstring FZCUI_PUBLIC_SYMBOL GetFileZillaVersion();
+
 class FZCUI_PUBLIC_SYMBOL CBuildInfo final
 {
 public:

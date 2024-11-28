@@ -4,8 +4,8 @@
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
-const char ver[] = PACKAGE_VERSION;
-const char sshver[] = "-" PACKAGE_VERSION;
+const char ver[] = ENGINE_VERSION;
+const char sshver[] = "-" ENGINE_VERSION;
 #else
 const char ver[] = "custom";
 const char sshver[] = "-custom";

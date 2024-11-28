@@ -36,10 +36,10 @@ std::wstring GetDependencyName(lib_dependency d)
 	}
 }
 
-std::wstring GetFileZillaVersion()
+std::wstring GetFileZillaEngineVersion()
 {
-#ifdef PACKAGE_VERSION
-	return fz::to_wstring(std::string(PACKAGE_VERSION));
+#ifdef ENGINE_VERSION
+	return fz::to_wstring(std::string(ENGINE_VERSION));
 #else
 	return {};
 #endif

@@ -1,4 +1,6 @@
 #include "xml_file.h"
+#include "buildinfo.h"
+
 #include "../include/version.h"
 
 #include <libfilezilla/file.hpp>

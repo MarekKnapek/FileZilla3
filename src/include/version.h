@@ -14,7 +14,7 @@ enum class lib_dependency
 std::wstring FZC_PUBLIC_SYMBOL GetDependencyName(lib_dependency d);
 std::wstring FZC_PUBLIC_SYMBOL GetDependencyVersion(lib_dependency d);
 
-std::wstring FZC_PUBLIC_SYMBOL GetFileZillaVersion();
+std::wstring FZC_PUBLIC_SYMBOL GetFileZillaEngineVersion();
 
 int64_t FZC_PUBLIC_SYMBOL ConvertToVersionNumber(wchar_t const* version);
 

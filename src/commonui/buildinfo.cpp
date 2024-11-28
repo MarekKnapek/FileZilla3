@@ -12,6 +12,16 @@
 
 #include <tuple>
 
+std::wstring GetFileZillaVersion()
+{
+#ifdef PACKAGE_VERSION
+    return fz::to_wstring(std::string(PACKAGE_VERSION));
+#else
+    return {};
+#endif
+}
+
+
 std::wstring CBuildInfo::GetBuildDateString()
 {
 	// Get build date. Unfortunately it is in the ugly Mmm dd yyyy format.

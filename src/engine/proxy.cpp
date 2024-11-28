@@ -107,11 +107,11 @@ int CProxySocket::connect(fz::native_string const& host, unsigned int port, fz::
 
 		// Bit oversized, but be on the safe side
 		std::string host_raw = fz::to_utf8(host);
-		sendBuffer_.append(fz::sprintf("CONNECT %s:%u HTTP/1.1\r\nHost: %s:%u\r\n%sUser-Agent: %s\r\n\r\n",
+		sendBuffer_.append(fz::sprintf("CONNECT %s:%u HTTP/1.1\r\nHost: %s:%u\r\n%sUser-Agent: FileZilla/\r\n\r\n",
 			host_raw, port,
 			host_raw, port,
 			auth,
-			fz::replaced_substrings(PACKAGE_STRING, " ", "/")));
+		    ENGINE_VERSION));
 	}
 	else if (type_ == ProxyType::SOCKS4) {
 		std::string ip;
