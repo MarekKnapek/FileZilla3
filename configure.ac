@@ -1,7 +1,6 @@
 AC_INIT([FileZilla],[3.68.1], [tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
 
 ENGINE_VERSION="$PACKAGE_VERSION"
-ENGINE_VERSION="3.5-rc0"
 
 AH_TOP([
 #ifndef FILEZILLA_CONFIG_HEADER
