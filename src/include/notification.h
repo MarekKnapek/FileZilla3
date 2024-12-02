@@ -74,9 +74,9 @@ public:
 	virtual NotificationId GetID() const final { return id; }
 
 protected:
-	CNotificationHelper<id>() = default;
-	CNotificationHelper<id>(CNotificationHelper<id> const&) = default;
-	CNotificationHelper<id>& operator=(CNotificationHelper<id> const&) = default;
+	CNotificationHelper() = default;
+	CNotificationHelper(CNotificationHelper const&) = default;
+	CNotificationHelper& operator=(CNotificationHelper const&) = default;
 };
 
 class FZC_PUBLIC_SYMBOL CLogmsgNotification final : public CNotificationHelper<nId_logmsg>
@@ -301,7 +301,7 @@ public:
 	// Set to true if you trust the server
 	bool m_trust{};
 
-	// If m_truest is true, set this to true to always trust this server
+	// If m_trust is true, set this to true to always trust this server
 	// in future.
 	bool m_alwaysTrust{};
 
