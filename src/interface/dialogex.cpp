@@ -3,6 +3,7 @@
 #include "msgbox.h"
 #include "xrc_helper.h"
 
+#include <wx/combobox.h>
 #include <wx/statline.h>
 #include <wx/gbsizer.h>
 
