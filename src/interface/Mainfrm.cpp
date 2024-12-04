@@ -90,23 +90,7 @@ static int GetAvailableUpdateMenuId()
 
 std::map<int, std::pair<std::function<void(wxTextEntry*)>, wxChar>> keyboardCommands;
 
-#ifdef __WXMAC__
-wxTextEntry* GetSpecialTextEntry(wxWindow* w, wxChar cmd)
-{
-	if (cmd == 'A' || cmd == 'V') {
-		wxTextCtrl* text = dynamic_cast<wxTextCtrl*>(w);
-		if (text) {
-			return text;
-		}
-	}
-	return dynamic_cast<wxComboBox*>(w);
-}
-#else
-wxTextEntry* GetSpecialTextEntry(wxWindow*, wxChar)
-{
-	return 0;
-}
-#endif
+extern wxTextEntry* GetSpecialTextEntry(wxWindow*, wxChar);
 
 bool HandleKeyboardCommand(wxCommandEvent& event, wxWindow& parent)
 {

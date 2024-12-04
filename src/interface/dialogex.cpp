@@ -17,14 +17,30 @@ END_EVENT_TABLE()
 std::vector<wxDialogEx*> wxDialogEx::shown_dialogs_;
 
 #ifdef __WXMAC__
+wxTextEntry* GetSpecialTextEntry(wxWindow* w, wxChar cmd)
+{
+	if (cmd == 'A' || cmd == 'V') {
+		wxTextCtrl* text = dynamic_cast<wxTextCtrl*>(w);
+		if (text) {
+			return text;
+		}
+	}
+	return dynamic_cast<wxComboBox*>(w);
+}
+#else
+wxTextEntry* GetSpecialTextEntry(wxWindow*, wxChar)
+{
+	return 0;
+}
+#endif
+
+#ifdef __WXMAC__
 std::vector<void*> wxDialogEx::shown_dialogs_creation_events_;
 
 static int const pasteId = wxNewId();
 static int const copyId = wxNewId();
 static int const cutId = wxNewId();
 static int const selectAllId = wxNewId();
-
-extern wxTextEntry* GetSpecialTextEntry(wxWindow*, wxChar);
 
 bool wxDialogEx::ProcessEvent(wxEvent& event)
 {
