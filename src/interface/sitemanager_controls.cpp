@@ -406,7 +406,7 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 	xrc_call(parent_, "ID_HOST", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
 	xrc_call(parent_, "ID_PORT_DESC", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
 	xrc_call(parent_, "ID_PORT", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
-	xrc_call(parent_, "ID_JURISDICTION_DESC", &wxChoice::Show, protocol == CLOUDFLARE_R2);
+	xrc_call(parent_, "ID_JURISDICTION_DESC", &wxStaticText::Show, protocol == CLOUDFLARE_R2);
 	xrc_call(parent_, "ID_JURISDICTION", &wxChoice::Show, protocol == CLOUDFLARE_R2);
 
 	bool const hasUser = ProtocolHasUser(protocol) && type != LogonType::anonymous;
