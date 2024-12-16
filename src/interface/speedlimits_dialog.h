@@ -3,6 +3,7 @@
 
 #include "dialogex.h"
 
+class COptionsBase;
 class CSpeedLimitsDialog final : public wxDialogEx
 {
 public:

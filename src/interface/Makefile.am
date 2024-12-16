@@ -115,7 +115,6 @@ filezilla_SOURCES = \
 		sitemanager_controls.cpp \
 		sitemanager_dialog.cpp \
 		sitemanager_site.cpp \
-		sizeformatting.cpp \
 		speedlimits_dialog.cpp \
 		splitter.cpp \
 		state.cpp \
@@ -234,7 +233,6 @@ noinst_HEADERS = \
 		sitemanager_controls.h \
 		sitemanager_dialog.h \
 		sitemanager_site.h \
-		sizeformatting.h \
 		speedlimits_dialog.h \
 		splitter.h \
 		state.h \

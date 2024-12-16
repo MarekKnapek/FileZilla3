@@ -1,7 +1,7 @@
 #ifndef FILEZILLA_INTERFACE_OPTIONSPAGE_SIZEFORMATTING_HEADER
 #define FILEZILLA_INTERFACE_OPTIONSPAGE_SIZEFORMATTING_HEADER
 
-#include "../sizeformatting.h"
+#include "../../include/sizeformatting.h"
 
 class COptionsPageSizeFormatting final : public COptionsPage
 {
@@ -18,7 +18,7 @@ public:
 private:
 	void UpdateControls();
 
-	CSizeFormat::_format GetFormat() const;
+	SizeFormat GetFormat() const;
 
 	wxString FormatSize(int64_t size);
 

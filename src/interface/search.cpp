@@ -9,7 +9,6 @@
 #include "Options.h"
 #include "queue.h"
 #include "remote_recursive_operation.h"
-#include "sizeformatting.h"
 #include "textctrlex.h"
 #include "timeformatting.h"
 #include "window_state_manager.h"
@@ -18,6 +17,8 @@
 
 #include "../commonui/ipcmutex.h"
 #include "../commonui/misc.h"
+
+#include "../include/sizeformatting.h"
 
 #include <libfilezilla/process.hpp>
 #include <libfilezilla/uri.hpp>
@@ -326,7 +327,7 @@ wxString CSearchDialogFileList::GetItemText(int item, unsigned int column)
 				return wxString();
 			}
 			else {
-				return CSizeFormat::Format(entry.size);
+				return SizeFormatter(options_).Format(entry.size, SizeFormatPurpose::normal);
 			}
 		}
 		else if (column == 3) {
@@ -359,7 +360,7 @@ wxString CSearchDialogFileList::GetItemText(int item, unsigned int column)
 				return wxString();
 			}
 			else {
-				return CSizeFormat::Format(entry.size);
+				return SizeFormatter(options_).Format(entry.size, SizeFormatPurpose::normal);
 			}
 		}
 		else if (column == 3) {

@@ -1,10 +1,12 @@
 #include "filezilla.h"
 #include "queue.h"
 #include "statuslinectrl.h"
-#include <wx/dcbuffer.h>
 #include "Options.h"
-#include "sizeformatting.h"
 #include "themeprovider.h"
+
+#include "../include/sizeformatting.h"
+
+#include <wx/dcbuffer.h>
 
 #include <algorithm>
 
@@ -165,15 +167,15 @@ void CStatusLineCtrl::OnPaint(wxPaintEvent&)
 			m_last_left = left;
 		}
 
-		const wxString bytestr = CSizeFormat::Format(status_.currentOffset, true, CSizeFormat::bytes, options_.get_int(OPTION_SIZE_USETHOUSANDSEP) != 0, 0);
+		const wxString bytestr = SizeFormatter::Format(status_.currentOffset, true, SizeFormat::bytes, options_.get_bool(OPTION_SIZE_USETHOUSANDSEP), 0);
 		if (elapsed_milli_seconds >= 1000 && rate > -1) {
-			CSizeFormat::_format format = static_cast<CSizeFormat::_format>(options_.get_int(OPTION_SIZE_FORMAT));
-			if (format == CSizeFormat::bytes) {
-				format = CSizeFormat::iec;
+			auto format = SizeFormat(options_.get_int(OPTION_SIZE_FORMAT));
+			if (format == SizeFormat::bytes) {
+				format = SizeFormat::iec;
 			}
-			const wxString ratestr = CSizeFormat::Format(rate, true,
+			const wxString ratestr = SizeFormatter::Format(rate, true,
 														 format,
-														 options_.get_int(OPTION_SIZE_USETHOUSANDSEP) != 0,
+			                                             options_.get_bool(OPTION_SIZE_USETHOUSANDSEP),
 														 options_.get_int(OPTION_SIZE_DECIMALPLACES));
 			bytes_and_rate.Printf(_("%s (%s/s)"), bytestr, ratestr );
 		}

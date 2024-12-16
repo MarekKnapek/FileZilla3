@@ -23,8 +23,9 @@
 #include "filelist_statusbar.h"
 #include "graphics.h"
 #include "local_recursive_operation.h"
-#include "sizeformatting.h"
 #include "timeformatting.h"
+
+#include "../include/sizeformatting.h"
 
 #include <libfilezilla/local_filesys.hpp>
 #include <libfilezilla/process.hpp>
@@ -1781,7 +1782,7 @@ wxString CLocalListView::GetItemText(int item, unsigned int column)
 			return wxString();
 		}
 		else {
-			return CSizeFormat::Format(data->size);
+			return SizeFormatter(options_).Format(data->size, SizeFormatPurpose::normal);
 		}
 	}
 	else if (column == 2) {

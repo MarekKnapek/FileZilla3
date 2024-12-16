@@ -1,6 +1,6 @@
 #include "../filezilla.h"
 #include "../Options.h"
-#include "../sizeformatting.h"
+#include "../../include/sizeformatting.h"
 #include "settingsdialog.h"
 #include "optionspage.h"
 #include "optionspage_transfer.h"
@@ -81,7 +81,7 @@ bool COptionsPageTransfer::CreateControls(wxWindow* parent)
 		impl_->dllimit_ = new wxTextCtrlEx(box, nullID, wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(40), -1));
 		impl_->dllimit_->SetMaxLength(9);
 		row->Add(impl_->dllimit_, lay.valign);
-		row->Add(new wxStaticText(box, nullID, wxString::Format(_("(in %s/s)"), CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024))), lay.valign);
+		row->Add(new wxStaticText(box, nullID, wxString::Format(_("(in %s/s)"), SizeFormatter(*m_pOptions).GetUnitSymbol(UnitPrefix::kilo, 1024))), lay.valign);
 
 		innermost->Add(new wxStaticText(box, nullID, _("Upload &limit:")), lay.valign);
 		row = lay.createFlex(2);
@@ -89,7 +89,7 @@ bool COptionsPageTransfer::CreateControls(wxWindow* parent)
 		impl_->ullimit_ = new wxTextCtrlEx(box, nullID, wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(40), -1));
 		impl_->ullimit_->SetMaxLength(9);
 		row->Add(impl_->ullimit_, lay.valign);
-		row->Add(new wxStaticText(box, nullID, wxString::Format(_("(in %s/s)"), CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024))), lay.valign);
+		row->Add(new wxStaticText(box, nullID, wxString::Format(_("(in %s/s)"), SizeFormatter(*m_pOptions).GetUnitSymbol(UnitPrefix::kilo, 1024))), lay.valign);
 
 		innermost->Add(new wxStaticText(box, nullID, _("&Burst tolerance:")), lay.valign);
 		impl_->burst_tolerance_ = new wxChoice(box, nullID);
@@ -197,12 +197,12 @@ bool COptionsPageTransfer::Validate()
 	}
 
 	if (fz::to_integral<int>(impl_->dllimit_->GetValue().ToStdWstring(), -1) < 0) {
-		const wxString unit = CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024);
+		const wxString unit = SizeFormatter(*m_pOptions).GetUnitSymbol(UnitPrefix::kilo, 1024);
 		return DisplayError(impl_->dllimit_, wxString::Format(_("Please enter a download speed limit greater or equal to 0 %s/s."), unit));
 	}
 
 	if (fz::to_integral<int>(impl_->ullimit_->GetValue().ToStdWstring(), -1) < 0) {
-		wxString const unit = CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024);
+		wxString const unit = SizeFormatter(*m_pOptions).GetUnitSymbol(UnitPrefix::kilo, 1024);
 		return DisplayError(impl_->ullimit_, wxString::Format(_("Please enter an upload speed limit greater or equal to 0 %s/s."), unit));
 	}
 

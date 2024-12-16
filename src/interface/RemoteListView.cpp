@@ -18,9 +18,11 @@
 #include "queue.h"
 #include "RemoteListView.h"
 #include "remote_recursive_operation.h"
-#include "sizeformatting.h"
 #include "timeformatting.h"
+
 #include "../commonui/misc.h"
+
+#include "../include/sizeformatting.h"
 
 #include <wx/clipbrd.h>
 #include <wx/menu.h>
@@ -2527,7 +2529,7 @@ wxString CRemoteListView::GetItemText(int item, unsigned int column)
 			return wxString();
 		}
 		else {
-			return CSizeFormat::Format(entry.size);
+			return SizeFormatter(options_).Format(entry.size, SizeFormatPurpose::normal);
 		}
 	}
 	else if (column == 2) {

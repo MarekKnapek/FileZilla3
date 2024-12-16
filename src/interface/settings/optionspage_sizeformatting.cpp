@@ -111,7 +111,7 @@ bool COptionsPageSizeFormatting::LoadPage()
 
 bool COptionsPageSizeFormatting::SavePage()
 {
-	m_pOptions->set(OPTION_SIZE_FORMAT, GetFormat());
+	m_pOptions->set(OPTION_SIZE_FORMAT, static_cast<int>(GetFormat()));
 
 	m_pOptions->set(OPTION_SIZE_USETHOUSANDSEP, impl_->tsep_->GetValue());
 	m_pOptions->set(OPTION_SIZE_DECIMALPLACES, impl_->places_->GetValue());
@@ -119,19 +119,19 @@ bool COptionsPageSizeFormatting::SavePage()
 	return true;
 }
 
-CSizeFormat::_format COptionsPageSizeFormatting::GetFormat() const
+SizeFormat COptionsPageSizeFormatting::GetFormat() const
 {
 	if (impl_->iec_->GetValue()) {
-		return CSizeFormat::iec;
+		return SizeFormat::iec;
 	}
 	else if (impl_->binary_->GetValue()) {
-		return CSizeFormat::si1024;
+		return SizeFormat::si1024;
 	}
 	else if (impl_->decimal_->GetValue()) {
-		return CSizeFormat::si1000;
+		return SizeFormat::si1000;
 	}
 
-	return CSizeFormat::bytes;
+	return SizeFormat::bytes;
 }
 
 bool COptionsPageSizeFormatting::Validate()
@@ -141,8 +141,8 @@ bool COptionsPageSizeFormatting::Validate()
 
 void COptionsPageSizeFormatting::UpdateControls()
 {
-	const int format = GetFormat();
-	impl_->places_->Enable(format != 0);
+	SizeFormat format = GetFormat();
+	impl_->places_->Enable(format != SizeFormat::bytes);
 
 	impl_->examples_[0]->SetLabel(FormatSize(12));
 	impl_->examples_[1]->SetLabel(FormatSize(100));
@@ -159,9 +159,9 @@ void COptionsPageSizeFormatting::UpdateControls()
 
 wxString COptionsPageSizeFormatting::FormatSize(int64_t size)
 {
-	const CSizeFormat::_format format = GetFormat();
+	SizeFormat format = GetFormat();
 	const bool thousands_separator = impl_->tsep_->GetValue();
 	const int num_decimal_places = impl_->places_->GetValue();
 
-	return CSizeFormat::Format(size, false, format, thousands_separator, num_decimal_places);
+	return SizeFormatter::Format(size, false, format,thousands_separator, num_decimal_places);
 }

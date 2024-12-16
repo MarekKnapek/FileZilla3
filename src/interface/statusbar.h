@@ -2,8 +2,9 @@
 #define FILEZILLA_INTERFACE_STATUSBAR_HEADER
 
 #include "option_change_event_handler.h"
-#include "sizeformatting.h"
 #include "state.h"
+
+#include "../include/sizeformatting.h"
 
 #include <wx/timer.h>
 
@@ -124,7 +125,7 @@ protected:
 
 	COptionsBase& options_;
 
-	CSizeFormat::_format m_sizeFormat;
+	SizeFormat m_sizeFormat;
 	bool m_sizeFormatThousandsSep;
 	int m_sizeFormatDecimalPlaces;
 	int64_t m_size{};

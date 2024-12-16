@@ -1,7 +1,8 @@
 #include "filezilla.h"
 #include "filelist_statusbar.h"
-#include "sizeformatting.h"
 #include "Options.h"
+
+#include "../include/sizeformatting.h"
 
 BEGIN_EVENT_TABLE(CFilelistStatusBar, CFilelistStatusBarBase)
 EVT_TIMER(wxID_ANY, CFilelistStatusBar::OnTimer)
@@ -10,7 +11,7 @@ END_EVENT_TABLE()
 CFilelistStatusBar::CFilelistStatusBar(wxWindow* pParent, COptionsBase & options)
 	: CFilelistStatusBarBase(pParent, wxID_ANY, 0)
 	, COptionChangeEventHandler(this)
-	, options_(options)
+    , options_(options)
 {
 	m_updateTimer.SetOwner(this);
 
@@ -46,7 +47,7 @@ void CFilelistStatusBar::UpdateText()
 			text = wxString::Format(wxPLURAL("Selected %d directory.", "Selected %d directories.", m_count_selected_dirs), m_count_selected_dirs);
 		}
 		else if (!m_count_selected_dirs) {
-			const wxString size = CSizeFormat::Format(m_total_selected_size, true);
+			const wxString size = SizeFormatter(options_).Format(m_total_selected_size, SizeFormatPurpose::in_line);
 			if (m_unknown_selected_size) {
 				text = wxString::Format(wxPLURAL("Selected %d file. Total size: At least %s", "Selected %d files. Total size: At least %s", m_count_selected_files), m_count_selected_files, size);
 			}
@@ -57,7 +58,7 @@ void CFilelistStatusBar::UpdateText()
 		else {
 			const wxString files = wxString::Format(wxPLURAL("%d file", "%d files", m_count_selected_files), m_count_selected_files);
 			const wxString dirs = wxString::Format(wxPLURAL("%d directory", "%d directories", m_count_selected_dirs), m_count_selected_dirs);
-			const wxString size = CSizeFormat::Format(m_total_selected_size, true);
+			const wxString size = SizeFormatter(options_).Format(m_total_selected_size, SizeFormatPurpose::in_line);
 			if (m_unknown_selected_size) {
 				text = wxString::Format(_("Selected %s and %s. Total size: At least %s"), files, dirs, size);
 			}
@@ -71,7 +72,7 @@ void CFilelistStatusBar::UpdateText()
 			text = wxString::Format(wxPLURAL("%d directory", "%d directories", m_count_dirs), m_count_dirs);
 		}
 		else if (!m_count_dirs) {
-			const wxString size = CSizeFormat::Format(m_total_size, true);
+			const wxString size = SizeFormatter(options_).Format(m_total_size, SizeFormatPurpose::in_line);
 			if (m_unknown_size) {
 				text = wxString::Format(wxPLURAL("%d file. Total size: At least %s", "%d files. Total size: At least %s", m_count_files), m_count_files, size);
 			}
@@ -82,7 +83,7 @@ void CFilelistStatusBar::UpdateText()
 		else {
 			const wxString files = wxString::Format(wxPLURAL("%d file", "%d files", m_count_files), m_count_files);
 			const wxString dirs = wxString::Format(wxPLURAL("%d directory", "%d directories", m_count_dirs), m_count_dirs);
-			const wxString size = CSizeFormat::Format(m_total_size, true);
+			const wxString size = SizeFormatter(options_).Format(m_total_size, SizeFormatPurpose::in_line);
 			if (m_unknown_size) {
 				text = wxString::Format(_("%s and %s. Total size: At least %s"), files, dirs, size);
 			}

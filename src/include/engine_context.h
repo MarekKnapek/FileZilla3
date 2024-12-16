@@ -11,6 +11,7 @@ class COptionsBase;
 class CPathCache;
 class OpLockManager;
 class logfile_writer;
+class SizeFormatter;
 
 namespace fz {
 class event_loop;
@@ -18,7 +19,6 @@ class rate_limiter;
 class thread_pool;
 class tls_system_trust_store;
 }
-
 
 class FZC_PUBLIC_SYMBOL CustomEncodingConverterBase
 {
@@ -47,6 +47,7 @@ public:
 	fz::tls_system_trust_store& GetTlsSystemTrustStore();
 	activity_logger& GetActivityLogger();
 	logfile_writer & GetLogFileWriter();
+	SizeFormatter & size_formatter();
 
 protected:
 	COptionsBase& options_;

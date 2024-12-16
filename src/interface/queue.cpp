@@ -4,9 +4,10 @@
 #include "queue.h"
 #include "queueview_failed.h"
 #include "queueview_successful.h"
-#include "sizeformatting.h"
 #include "timeformatting.h"
 #include "themeprovider.h"
+
+#include "../include/sizeformatting.h"
 
 #include <wx/filedlg.h>
 
@@ -1031,7 +1032,7 @@ wxString CQueueViewBase::OnGetItemText(CQueueItem* pItem, ColumnId column) const
 				{
 					auto const& size = pFileItem->GetSize();
 					if (size >= 0) {
-						return CSizeFormat::Format(size);
+						return SizeFormatter(options_).Format(size, SizeFormatPurpose::normal);
 					}
 					else {
 						return _T("?");

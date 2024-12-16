@@ -37,7 +37,7 @@ libfzclient_private_la_SOURCES = \
 		server.cpp \
 		servercapabilities.cpp \
 		serverpath.cpp\
-		sizeformatting_base.cpp \
+		sizeformatting.cpp \
 		tls.cpp \
 		version.cpp \
 		xmlutils.cpp

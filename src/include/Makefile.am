@@ -19,7 +19,7 @@ noinst_HEADERS = \
 	server.h \
 	serverpath.h \
 	setup.h \
-	sizeformatting_base.h \
+	sizeformatting.h \
 	version.h \
 	visibility.h \
 	xmlutils.h \

@@ -1,9 +1,10 @@
 #include "filezilla.h"
-#include "sizeformatting.h"
 #include "speedlimits_dialog.h"
 #include "Options.h"
 #include "textctrlex.h"
 #include "themeprovider.h"
+
+#include "../include/sizeformatting.h"
 
 struct CSpeedLimitsDialog::impl final
 {
@@ -59,7 +60,7 @@ void CSpeedLimitsDialog::Run(wxWindow* parent)
 	auto inner = lay.createFlex(3);
 	right->Add(inner);
 
-	wxString const unit = CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024);
+	wxString const unit = SizeFormatter(impl_->options_).GetUnitSymbol(UnitPrefix::kilo, 1024);
 
 	inner->Add(new wxStaticText(this, nullID, _("Download &limit:")), lay.valign);
 	impl_->download_ = new wxTextCtrlEx(this, nullID);
@@ -105,13 +106,13 @@ void CSpeedLimitsDialog::OnOK(wxCommandEvent&)
 {
 	long download, upload;
 	if (!impl_->download_->GetValue().ToLong(&download) || (download < 0)) {
-		const wxString unit = CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024);
+		const wxString unit = SizeFormatter(impl_->options_).GetUnitSymbol(UnitPrefix::kilo, 1024);
 		wxMessageBoxEx(wxString::Format(_("Please enter a download speed limit greater or equal to 0 %s/s."), unit), _("Speed Limits"), wxOK, this);
 		return;
 	}
 
 	if (!impl_->upload_->GetValue().ToLong(&upload) || (upload < 0)) {
-		const wxString unit = CSizeFormat::GetUnitWithBase(CSizeFormat::kilo, 1024);
+		const wxString unit = SizeFormatter(impl_->options_).GetUnitSymbol(UnitPrefix::kilo, 1024);
 		wxMessageBoxEx(wxString::Format(_("Please enter an upload speed limit greater or equal to 0 %s/s."), unit), _("Speed Limits"), wxOK, this);
 		return;
 	}

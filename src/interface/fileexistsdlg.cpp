@@ -2,10 +2,11 @@
 #include "fileexistsdlg.h"
 #include "file_utils.h"
 #include "Options.h"
-#include "sizeformatting.h"
 #include "timeformatting.h"
 #include "themeprovider.h"
 #include "xrc_helper.h"
+
+#include "../include/sizeformatting.h"
 
 #include <wx/display.h>
 #include <wx/statbox.h>
@@ -123,8 +124,8 @@ void CFileExistsDlg::DisplayFile(bool left, std::wstring const& name, int64_t si
 
 	wxString sizeStr = _("Size unknown");
 	if (size >= 0) {
-		bool const thousands_separator = COptions::Get()->get_int(OPTION_SIZE_USETHOUSANDSEP) != 0;
-		sizeStr = CSizeFormat::Format(size, true, CSizeFormat::bytes, thousands_separator, 0);
+		auto & options = *COptions::Get();
+		sizeStr = SizeFormatter(options).Format(size, UnitPrefix::byte);
 	}
 
 	wxString timeStr = _("Date/time unknown");
