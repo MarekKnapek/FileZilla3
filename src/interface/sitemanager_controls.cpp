@@ -70,10 +70,51 @@ std::pair<std::array<ProtocolGroup, 2>::const_iterator, std::vector<std::pair<Se
 }
 }
 
+struct GeneralSiteControls::impl final
+{
+	impl(COptionsBase & options, std::function<void(ServerProtocol protocol, LogonType logon_type)> const& changeHandler)
+		: options_(options)
+		, changeHandler_(changeHandler)
+	{
+	}
+
+	COptionsBase& options_;
+	std::function<void(ServerProtocol protocol, LogonType logon_type)> const changeHandler_;
+
+	wxChoice* protocol_choice_{};
+	wxStaticText* host_desc_{};
+	wxTextCtrlEx* host_{};
+	wxStaticText* port_desc_{};
+	wxTextCtrlEx* port_{};
+	wxStaticText* encryption_desc_{};
+	wxChoice* encryption_{};
+	wxStaticText* jurisdiction_desc_{};
+	wxChoice* jurisdiction_{};
+	wxHyperlinkCtrl* storj_docs_{};
+	wxHyperlinkCtrl* storj_signup_{};
+	wxStaticText* extra_host_desc_{};
+	wxTextCtrlEx* extra_host_{};
+	wxChoice* logonType_;
+	wxStaticText* user_desc_{};
+	wxTextCtrlEx* user_{};
+	wxStaticText* extra_user_desc_{};
+	wxTextCtrlEx* extra_user_{};
+	wxStaticText* pass_desc_{};
+	wxTextCtrlEx* pass_{};
+	wxStaticText* account_desc_{};
+	wxTextCtrlEx* account_{};
+	wxStaticText* keyfile_desc_{};
+	wxTextCtrlEx* keyfile_{};
+	wxButton* keyfile_browse_{};
+	wxStaticText* extra_credentials_desc_{};
+	wxTextCtrlEx* extra_credentials_{};
+	wxStaticText* extra_extra_desc_{};
+	wxTextCtrlEx* extra_extra_{};
+};
+
 GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer, COptionsBase & options, std::function<void(ServerProtocol protocol, LogonType logon_type)> const& changeHandler)
     : SiteControls(parent)
-	, options_(options)
-    , changeHandler_(changeHandler)
+	, impl_(std::make_unique<impl>(options, changeHandler))
 {
 	if (!sizer.IsColGrowable(0)) {
 		sizer.AddGrowableCol(0);
@@ -87,132 +128,154 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 
 	lay.gbNewRow(bag);
 	lay.gbAdd(bag, new wxStaticText(&parent, nullID, _("Pro&tocol:")), lay.valign);
-	protocol_choice_ = new wxChoice(&parent, nullID);
-	lay.gbAdd(bag, protocol_choice_, lay.valigng);
+	impl_->protocol_choice_ = new wxChoice(&parent, nullID);
+	lay.gbAdd(bag, impl_->protocol_choice_, lay.valigng);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_HOST_DESC"), _("&Host:")), lay.valign);
+	impl_->host_desc_ = new wxStaticText(&parent, nullID, _("&Host:"));
+	lay.gbAdd(bag, impl_->host_desc_, lay.valign);
 	auto * row = lay.createFlex(0, 1);
 	row->AddGrowableCol(0);
 	lay.gbAdd(bag, row, lay.valigng);
-	row->Add(new wxTextCtrlEx(&parent, XRCID("ID_HOST")), lay.valigng);
-	row->Add(new wxStaticText(&parent, XRCID("ID_PORT_DESC"), _("&Port:")), lay.valign);
-	auto* port = new wxTextCtrlEx(&parent, XRCID("ID_PORT"), wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(27), -1));
-	port->SetMaxLength(5);
-	row->Add(port, lay.valign);
+	impl_->host_ = new wxTextCtrlEx(&parent, nullID);
+	row->Add(impl_->host_, lay.valigng);
+	impl_->port_desc_ = new wxStaticText(&parent, nullID, _("&Port:"));
+	row->Add(impl_->port_desc_, lay.valign);
+	impl_->port_ = new wxTextCtrlEx(&parent, nullID, wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(27), -1));
+	impl_->port_->SetMaxLength(5);
+	row->Add(impl_->port_, lay.valign);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_JURISDICTION_DESC"), _("&Jurisdiction:")), lay.valign);
+	impl_->jurisdiction_desc_ = new wxStaticText(&parent, nullID, _("&Jurisdiction:"));
+	lay.gbAdd(bag, impl_->jurisdiction_desc_, lay.valign);
 
 	auto jrow = lay.createFlex(0, 1);
 	jrow->AddGrowableCol(0);
 	lay.gbAdd(bag, jrow, lay.valigng);
 
-	auto jurisdictions = new wxChoice(&parent, XRCID("ID_JURISDICTION"));
-	jrow->Add(jurisdictions, lay.valigng);
+	impl_->jurisdiction_ = new wxChoice(&parent, nullID);
+	jrow->Add(impl_->jurisdiction_, lay.valigng);
 
 	lay.gbNewRow(bag);
-	encryption_desc_ = new wxStaticText(&parent, nullID, _("&Encryption:"));
-	lay.gbAdd(bag, encryption_desc_, lay.valign);
+	impl_->encryption_desc_ = new wxStaticText(&parent, nullID, _("&Encryption:"));
+	lay.gbAdd(bag, impl_->encryption_desc_, lay.valign);
 	auto brow = new wxBoxSizer(wxHORIZONTAL);
 	lay.gbAdd(bag, brow, lay.valigng);
-	encryption_ = new wxChoice(&parent, nullID);
-	brow->Add(encryption_, 1);
-	brow->Add(new wxHyperlinkCtrl(&parent, XRCID("ID_DOCS"), _("Docs"), L"https://docs.storj.io/how-tos/set-up-filezilla-for-decentralized-file-transfer"), 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, lay.dlgUnits(2))->Show(false);
-	brow->Add(new wxHyperlinkCtrl(&parent, XRCID("ID_SIGNUP"), _("Signup"), L"https://storj.io/signup/?partner=filezilla"), lay.valign)->Show(false);
+	impl_->encryption_ = new wxChoice(&parent, nullID);
+	brow->Add(impl_->encryption_, 1);
+	impl_->storj_docs_ = new wxHyperlinkCtrl(&parent, nullID, _("Docs"), L"https://docs.storj.io/how-tos/set-up-filezilla-for-decentralized-file-transfer");
+	brow->Add(impl_->storj_docs_, 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, lay.dlgUnits(2))->Show(false);
+	impl_->storj_signup_ = new wxHyperlinkCtrl(&parent, nullID, _("Signup"), L"https://storj.io/signup/?partner=filezilla");
+	brow->Add(impl_->storj_signup_, lay.valign)->Show(false);
 	brow->AddSpacer(0);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_EXTRA_HOST_DESC"), L""), lay.valign)->Show(false);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_EXTRA_HOST")), lay.valigng)->Show(false);
+	impl_->extra_host_desc_ = new wxStaticText(&parent, nullID, wxString());
+	lay.gbAdd(bag, impl_->extra_host_desc_, lay.valign)->Show(false);
+	impl_->extra_host_ = new wxTextCtrlEx(&parent, nullID);
+	lay.gbAdd(bag, impl_->extra_host_, lay.valigng)->Show(false);
 
 	lay.gbAddRow(bag, new wxStaticLine(&parent), lay.grow);
 
 	lay.gbNewRow(bag);
 	lay.gbAdd(bag, new wxStaticText(&parent, nullID, _("&Logon Type:")), lay.valign);
-	auto logonTypes = new wxChoice(&parent, XRCID("ID_LOGONTYPE"));
-	lay.gbAdd(bag, logonTypes, lay.valigng);
+	impl_->logonType_ = new wxChoice(&parent, nullID);
+	lay.gbAdd(bag, impl_->logonType_, lay.valigng);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_USER_DESC"), _("&User:")), lay.valign);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_USER")), lay.valigng);
+	impl_->user_desc_ = new wxStaticText(&parent, nullID, _("&User:"));
+	lay.gbAdd(bag, impl_->user_desc_, lay.valign);
+	impl_->user_ = new wxTextCtrlEx(&parent, nullID);
+	lay.gbAdd(bag, impl_->user_, lay.valigng);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_EXTRA_USER_DESC"), L""), lay.valign)->Show(false);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_EXTRA_USER")), lay.valigng)->Show(false);
+	impl_->extra_user_desc_ = new wxStaticText(&parent, nullID, L"");
+	lay.gbAdd(bag, impl_->extra_user_desc_, lay.valign)->Show(false);
+	impl_->extra_user_ = new wxTextCtrlEx(&parent, nullID);
+	lay.gbAdd(bag, impl_->extra_user_, lay.valigng)->Show(false);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_PASS_DESC"), _("Pass&word:")), lay.valign);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_PASS"), L"", wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD), lay.valigng);
+	impl_->pass_desc_ = new wxStaticText(&parent, nullID, _("Pass&word:"));
+	lay.gbAdd(bag, impl_->pass_desc_, lay.valign);
+	impl_->pass_ = new wxTextCtrlEx(&parent, nullID, L"", wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD);
+	lay.gbAdd(bag, impl_->pass_, lay.valigng);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_ACCOUNT_DESC"), _("&Account:")), lay.valign);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_ACCOUNT")), lay.valigng);
+	impl_->account_desc_ = new wxStaticText(&parent, nullID, _("&Account:"));
+	lay.gbAdd(bag, impl_->account_desc_, lay.valign);
+	impl_->account_ = new wxTextCtrlEx(&parent, nullID);
+	lay.gbAdd(bag, impl_->account_, lay.valigng);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_KEYFILE_DESC"), _("&Key file:")), lay.valign)->Show(false);
+	impl_->keyfile_desc_ = new wxStaticText(&parent, nullID, _("&Key file:"));
+	lay.gbAdd(bag, impl_->keyfile_desc_, lay.valign)->Show(false);
 	row = lay.createFlex(0, 1);
 	row->AddGrowableCol(0);
 	lay.gbAdd(bag, row, lay.valigng);
-	row->Add(new wxTextCtrlEx(&parent, XRCID("ID_KEYFILE")), lay.valigng)->Show(false);
-	auto keyfileBrowse = new wxButton(&parent, XRCID("ID_KEYFILE_BROWSE"), _("Browse..."));
-	row->Add(keyfileBrowse, lay.valign)->Show(false);
+	impl_->keyfile_ = new wxTextCtrlEx(&parent, nullID);
+	row->Add(impl_->keyfile_, lay.valigng)->Show(false);
+	impl_->keyfile_browse_ = new wxButton(&parent, nullID, _("Browse..."));
+	row->Add(impl_->keyfile_browse_, lay.valign)->Show(false);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_EXTRA_CREDENTIALS_DESC"), L""), lay.valign)->Show(false);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_EXTRA_CREDENTIALS"), L"", wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD), lay.valigng)->Show(false);
+	impl_->extra_credentials_desc_ = new wxStaticText(&parent, nullID, L"");
+	lay.gbAdd(bag, impl_->extra_credentials_desc_, lay.valign)->Show(false);
+	impl_->extra_credentials_ = new wxTextCtrlEx(&parent, nullID, L"", wxDefaultPosition, wxDefaultSize, wxTE_PASSWORD);
+	lay.gbAdd(bag, impl_->extra_credentials_, lay.valigng)->Show(false);
 
 	lay.gbNewRow(bag);
-	lay.gbAdd(bag, new wxStaticText(&parent, XRCID("ID_EXTRA_EXTRA_DESC"), L""), lay.valign)->Show(false);
-	lay.gbAdd(bag, new wxTextCtrlEx(&parent, XRCID("ID_EXTRA_EXTRA")), lay.valigng)->Show(false);
+	impl_->extra_extra_desc_ = new wxStaticText(&parent, nullID, L"");
+	lay.gbAdd(bag, impl_->extra_extra_desc_, lay.valign)->Show(false);
+	impl_->extra_extra_ = new wxTextCtrlEx(&parent, nullID);
+	lay.gbAdd(bag, impl_->extra_extra_, lay.valigng)->Show(false);
 
-	extraParameters_[ParameterSection::host].emplace_back("", XRCCTRL(parent_, "ID_EXTRA_HOST_DESC", wxStaticText), XRCCTRL(parent_, "ID_EXTRA_HOST", wxTextCtrl));
-	extraParameters_[ParameterSection::user].emplace_back("", XRCCTRL(parent_, "ID_EXTRA_USER_DESC", wxStaticText), XRCCTRL(parent_, "ID_EXTRA_USER", wxTextCtrl));
-	extraParameters_[ParameterSection::credentials].emplace_back("", XRCCTRL(parent_, "ID_EXTRA_CREDENTIALS_DESC", wxStaticText), XRCCTRL(parent_, "ID_EXTRA_CREDENTIALS", wxTextCtrl));
-	extraParameters_[ParameterSection::extra].emplace_back("", XRCCTRL(parent_, "ID_EXTRA_EXTRA_DESC", wxStaticText), XRCCTRL(parent_, "ID_EXTRA_EXTRA", wxTextCtrl));
+	extraParameters_[ParameterSection::host].emplace_back("", impl_->extra_host_desc_, impl_->extra_host_);
+	extraParameters_[ParameterSection::user].emplace_back("", impl_->extra_user_desc_, impl_->extra_user_);
+	extraParameters_[ParameterSection::credentials].emplace_back("", impl_->extra_credentials_desc_, impl_->extra_credentials_);
+	extraParameters_[ParameterSection::extra].emplace_back("", impl_->extra_extra_desc_, impl_->extra_extra_);
 
 	for (auto const& proto : CServer::GetDefaultProtocols()) {
 		auto const entry = findGroup(proto);
 		if (entry.first != protocolGroups().cend()) {
 			if (entry.second == entry.first->protocols.cbegin()) {
-				mainProtocolListIndex_[proto] = protocol_choice_->Append(entry.first->name);
+				mainProtocolListIndex_[proto] = impl_->protocol_choice_->Append(entry.first->name);
 			}
 			else {
 				mainProtocolListIndex_[proto] = mainProtocolListIndex_[entry.first->protocols.front().first];
 			}
 		}
 		else {
-			mainProtocolListIndex_[proto] = protocol_choice_->Append(CServer::GetProtocolName(proto));
+			mainProtocolListIndex_[proto] = impl_->protocol_choice_->Append(CServer::GetProtocolName(proto));
 		}
 	}
-	if (protocol_choice_->GetCount()) {
-		protocol_choice_->Select(0);
+	if (impl_->protocol_choice_->GetCount()) {
+		impl_->protocol_choice_->Select(0);
 	}
 
 	for (int i = 0; i < static_cast<int>(LogonType::count); ++i) {
-		logonTypes->Append(GetNameFromLogonType(static_cast<LogonType>(i)));
+		impl_->logonType_->Append(GetNameFromLogonType(static_cast<LogonType>(i)));
 	}
 
-	protocol_choice_->Bind(wxEVT_CHOICE, [this](wxEvent const&) {
+	impl_->protocol_choice_->Bind(wxEVT_CHOICE, [this](wxEvent const&) {
 		auto p = GetProtocol();
 		SetProtocol(p);
-		if (changeHandler_) {
-			changeHandler_(p, GetLogonType());
+		if (impl_->changeHandler_) {
+			impl_->changeHandler_(p, GetLogonType());
 		}
 	});
 
-	jurisdictions->Append(_("North America"));
-	jurisdictions->Append(_("Europe Union"));
-	jurisdictions->Append(_("FedRAMP"));
-	jurisdictions->Select(0);
+	impl_->jurisdiction_->Append(_("North America"));
+	impl_->jurisdiction_->Append(_("Europe Union"));
+	impl_->jurisdiction_->Append(_("FedRAMP"));
+	impl_->jurisdiction_->Select(0);
 
-	logonTypes->Bind(wxEVT_CHOICE, [this](wxEvent const&) {
-		if (changeHandler_) {
-			changeHandler_(GetProtocol(), GetLogonType());
+	impl_->logonType_->Bind(wxEVT_CHOICE, [this](wxEvent const&) {
+		if (impl_->changeHandler_) {
+			impl_->changeHandler_(GetProtocol(), GetLogonType());
 		}
 	});
 
-	keyfileBrowse->Bind(wxEVT_BUTTON, [this](wxEvent const&) {
+	impl_->keyfile_browse_->Bind(wxEVT_BUTTON, [this](wxEvent const&) {
 #if FZ_WINDOWS
 		wchar_t const* all = L"*.*";
 #else
@@ -241,82 +304,84 @@ GeneralSiteControls::GeneralSiteControls(wxWindow & parent, DialogLayout const& 
 
 				std::wstring keyFileComment, keyFileData;
 				if (fzpg.LoadKeyFile(keyFilePath, false, keyFileComment, keyFileData)) {
-					XRCCTRL(parent_, "ID_KEYFILE", wxTextCtrl)->ChangeValue(keyFilePath);
+					impl_->keyfile_->ChangeValue(keyFilePath);
 #if USE_MAC_SANDBOX
 					OSXSandboxUserdirs::Get().AddFile(keyFilePath);
 #endif
 				}
 				else {
-					xrc_call(parent_, "ID_KEYFILE", &wxWindow::SetFocus);
+					impl_->keyfile_->SetFocus();
 				}
 			}
 			if (protocol == GOOGLE_CLOUD_SVC_ACC) {
 				if (ValidateGoogleAccountKeyFile(keyFilePath)) {
-					XRCCTRL(parent_, "ID_KEYFILE", wxTextCtrl)->ChangeValue(keyFilePath);
+					impl_->keyfile_->ChangeValue(keyFilePath);
 #if USE_MAC_SANDBOX
 					OSXSandboxUserdirs::Get().AddFile(keyFilePath);
 #endif
 				}
 				else {
-					xrc_call(parent_, "ID_KEYFILE", &wxWindow::SetFocus);
+					impl_->keyfile_->SetFocus();
 				}
 			}
 		}
 	});
 }
 
-void GeneralSiteControls::SetSite(Site const& site)
+GeneralSiteControls::~GeneralSiteControls()
+{
+}
+
+void GeneralSiteControls::SetSite(Site const& site, bool)
 {
 	if (!site) {
 		// Empty all site information
-		xrc_call(parent_, "ID_HOST", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(parent_, "ID_PORT", &wxTextCtrl::ChangeValue, wxString());
 		SetProtocol(FTP);
-		xrc_call(parent_, "ID_USER", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(parent_, "ID_PASS", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(parent_, "ID_PASS", &wxTextCtrl::SetHint, wxString());
-		xrc_call(parent_, "ID_ACCOUNT", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(parent_, "ID_KEYFILE", &wxTextCtrl::ChangeValue, wxString());
-
-		xrc_call(parent_, "ID_LOGONTYPE", &wxChoice::SetStringSelection, GetNameFromLogonType(logonType_));
-
-		xrc_call(parent_, "ID_JURISDICTION", &wxChoice::SetSelection, 0);
+		impl_->host_->ChangeValue(wxString());
+		impl_->port_->ChangeValue(wxString());
+		impl_->jurisdiction_->SetSelection(0);
+		impl_->logonType_->SetStringSelection(GetNameFromLogonType(logonType_));
+		impl_->user_->ChangeValue(wxString());
+		impl_->pass_->ChangeValue(wxString());
+		impl_->pass_->SetHint(wxString());
+		impl_->account_->ChangeValue(wxString());
+		impl_->keyfile_->ChangeValue(wxString());
 	}
 	else {
-		xrc_call(parent_, "ID_HOST", &wxTextCtrl::ChangeValue, site.Format(ServerFormat::host_only));
+		impl_->host_->ChangeValue(site.Format(ServerFormat::host_only));
 
 		unsigned int port = site.server.GetPort();
 		if (port != CServer::GetDefaultPort(site.server.GetProtocol())) {
-			xrc_call(parent_, "ID_PORT", &wxTextCtrl::ChangeValue, wxString::Format(_T("%d"), port));
+			impl_->port_->ChangeValue(wxString::Format(_T("%d"), port));
 		}
 		else {
-			xrc_call(parent_, "ID_PORT", &wxTextCtrl::ChangeValue, wxString());
+			impl_->port_->ChangeValue(wxString());
 		}
 
 		ServerProtocol protocol = site.server.GetProtocol();
 		SetProtocol(protocol);
 
-		xrc_call(parent_, "ID_LOGONTYPE", &wxChoice::SetStringSelection, GetNameFromLogonType(site.credentials.logonType_));
+		impl_->logonType_->SetStringSelection(GetNameFromLogonType(site.credentials.logonType_));
 
-		xrc_call(parent_, "ID_USER", &wxTextCtrl::ChangeValue, site.server.GetUser());
-		xrc_call(parent_, "ID_ACCOUNT", &wxTextCtrl::ChangeValue, site.credentials.account_);
+		impl_->user_->ChangeValue(site.server.GetUser());
+		impl_->account_->ChangeValue(site.credentials.account_);
 
 		std::wstring pass = site.credentials.GetPass();
 
 		if (logonType_ != LogonType::anonymous && logonType_ != LogonType::interactive &&
 			(protocol != SFTP || logonType_ != LogonType::key) && protocol != GOOGLE_CLOUD_SVC_ACC) {
 			if (site.credentials.encrypted_) {
-				xrc_call(parent_, "ID_PASS", &wxTextCtrl::ChangeValue, wxString());
+				impl_->pass_->ChangeValue(wxString());
 
 				// @translator: Keep this string as short as possible
-				xrc_call(parent_, "ID_PASS", &wxTextCtrl::SetHint, _("Leave empty to keep existing password."));
+				impl_->pass_->SetHint(_("Leave empty to keep existing password."));
 				for (auto & control : extraParameters_[ParameterSection::credentials]) {
 					std::get<2>(control)->SetHint(_("Leave empty to keep existing data."));
 				}
 			}
 			else {
-				xrc_call(parent_, "ID_PASS", &wxTextCtrl::ChangeValue, pass);
-				xrc_call(parent_, "ID_PASS", &wxTextCtrl::SetHint, wxString());
+				impl_->pass_->ChangeValue(pass);
+				impl_->pass_->SetHint(wxString());
 
 				auto it = extraParameters_[ParameterSection::credentials].begin();
 
@@ -332,8 +397,8 @@ void GeneralSiteControls::SetSite(Site const& site)
 			}
 		}
 		else {
-			xrc_call(parent_, "ID_PASS", &wxTextCtrl::ChangeValue, wxString());
-			xrc_call(parent_, "ID_PASS", &wxTextCtrl::SetHint, wxString());
+			impl_->pass_->ChangeValue(wxString());
+			impl_->pass_->SetHint(wxString());
 		}
 
 		std::vector<GeneralSiteControls::Parameter>::iterator paramIt[ParameterSection::section_count];
@@ -351,21 +416,18 @@ void GeneralSiteControls::SetSite(Site const& site)
 			++paramIt[trait.section_];
 		}
 
-		xrc_call(parent_, "ID_KEYFILE", &wxTextCtrl::ChangeValue, site.credentials.keyFile_);
+		impl_->keyfile_->ChangeValue(site.credentials.keyFile_);
 
 		if (site.server.GetProtocol() == CLOUDFLARE_R2) {
 			auto region = site.server.GetExtraParameter("jurisdiction");
-			if (region.empty()) {
-				xrc_call(parent_, "ID_JURISDICTION", &wxChoice::SetSelection, 0);
-			}
-			else if (region == L"eu") {
-				xrc_call(parent_, "ID_JURISDICTION", &wxChoice::SetSelection, 1);
+			if (region == L"eu") {
+				impl_->jurisdiction_->SetSelection(1);
 			}
 			else if (region == L"fedramp") {
-				xrc_call(parent_, "ID_JURISDICTION", &wxChoice::SetSelection, 2);
+				impl_->jurisdiction_->SetSelection(2);
 			}
 			else {
-				xrc_call(parent_, "ID_JURISDICTION", &wxChoice::SetSelection, -1);
+				impl_->jurisdiction_->SetSelection(0);
 			}
 		}
 	}
@@ -379,35 +441,34 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 	auto const group = findGroup(protocol);
 	bool const isFtp = group.first != protocolGroups().cend() && group.first->protocols.front().first == FTP;
 
-	encryption_desc_->Show(group.first != protocolGroups().cend());
-	encryption_->Show(group.first != protocolGroups().cend());
+	impl_->encryption_desc_->Show(group.first != protocolGroups().cend());
+	impl_->encryption_->Show(group.first != protocolGroups().cend());
 
-	xrc_call(parent_, "ID_DOCS", &wxControl::Show, protocol == STORJ || protocol == STORJ_GRANT);
-	xrc_call(parent_, "ID_SIGNUP", &wxControl::Show, protocol == STORJ || protocol == STORJ_GRANT);
+	impl_->storj_docs_->Show(protocol == STORJ || protocol == STORJ_GRANT);
+	impl_->storj_signup_->Show(protocol == STORJ || protocol == STORJ_GRANT);
 
 	auto const supportedlogonTypes = GetSupportedLogonTypes(protocol);
 	assert(!supportedlogonTypes.empty());
 
-	auto choice = XRCCTRL(parent_, "ID_LOGONTYPE", wxChoice);
-	choice->Clear();
+	impl_->logonType_->Clear();
 
 	if (std::find(supportedlogonTypes.cbegin(), supportedlogonTypes.cend(), type) == supportedlogonTypes.cend()) {
 		type = supportedlogonTypes.front();
 	}
 
 	for (auto const supportedLogonType : supportedlogonTypes) {
-		choice->Append(GetNameFromLogonType(supportedLogonType));
+		impl_->logonType_->Append(GetNameFromLogonType(supportedLogonType));
 		if (supportedLogonType == type) {
-			choice->SetSelection(choice->GetCount() - 1);
+			impl_->logonType_->SetSelection(impl_->logonType_->GetCount() - 1);
 		}
 	}
 
-	xrc_call(parent_, "ID_HOST_DESC", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
-	xrc_call(parent_, "ID_HOST", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
-	xrc_call(parent_, "ID_PORT_DESC", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
-	xrc_call(parent_, "ID_PORT", &wxStaticText::Show, protocol != CLOUDFLARE_R2);
-	xrc_call(parent_, "ID_JURISDICTION_DESC", &wxStaticText::Show, protocol == CLOUDFLARE_R2);
-	xrc_call(parent_, "ID_JURISDICTION", &wxChoice::Show, protocol == CLOUDFLARE_R2);
+	impl_->host_desc_->Show(protocol != CLOUDFLARE_R2);
+	impl_->host_->Show(protocol != CLOUDFLARE_R2);
+	impl_->port_desc_->Show(protocol != CLOUDFLARE_R2);
+	impl_->port_->Show(protocol != CLOUDFLARE_R2);
+	impl_->jurisdiction_desc_->Show(protocol == CLOUDFLARE_R2);
+	impl_->jurisdiction_->Show(protocol == CLOUDFLARE_R2);
 
 	bool const hasUser = ProtocolHasUser(protocol) && type != LogonType::anonymous;
 	bool const hasPw = type != LogonType::anonymous && type != LogonType::interactive &&
@@ -415,15 +476,15 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 		(!(protocol == S3 || protocol == CLOUDFLARE_R2) || type != LogonType::profile) &&
 		protocol != GOOGLE_CLOUD_SVC_ACC;
 
-	xrc_call(parent_, "ID_USER_DESC", &wxStaticText::Show, hasUser);
-	xrc_call(parent_, "ID_USER", &wxTextCtrl::Show, hasUser);
-	xrc_call(parent_, "ID_PASS_DESC", &wxStaticText::Show, hasPw);
-	xrc_call(parent_, "ID_PASS", &wxTextCtrl::Show, hasPw);
-	xrc_call(parent_, "ID_ACCOUNT_DESC", &wxStaticText::Show, isFtp && type == LogonType::account);
-	xrc_call(parent_, "ID_ACCOUNT", &wxTextCtrl::Show, isFtp && type == LogonType::account);
-	xrc_call(parent_, "ID_KEYFILE_DESC", &wxStaticText::Show, (protocol == SFTP || protocol == GOOGLE_CLOUD_SVC_ACC) && type == LogonType::key);
-	xrc_call(parent_, "ID_KEYFILE", &wxTextCtrl::Show, (protocol == SFTP || protocol == GOOGLE_CLOUD_SVC_ACC) && type == LogonType::key);
-	xrc_call(parent_, "ID_KEYFILE_BROWSE", &wxButton::Show, (protocol == SFTP || protocol == GOOGLE_CLOUD_SVC_ACC) && type == LogonType::key);
+	impl_->user_desc_->Show(hasUser);
+	impl_->user_->Show(hasUser);
+	impl_->pass_desc_->Show(hasPw);
+	impl_->pass_->Show(hasPw);
+	impl_->account_desc_->Show(isFtp && type == LogonType::account);
+	impl_->account_->Show(isFtp && type == LogonType::account);
+	impl_->keyfile_desc_->Show((protocol == SFTP || protocol == GOOGLE_CLOUD_SVC_ACC) && type == LogonType::key);
+	impl_->keyfile_->Show((protocol == SFTP || protocol == GOOGLE_CLOUD_SVC_ACC) && type == LogonType::key);
+	impl_->keyfile_browse_->Show((protocol == SFTP || protocol == GOOGLE_CLOUD_SVC_ACC) && type == LogonType::key);
 
 	wxString hostLabel = _("&Host:");
 	wxString hostHint;
@@ -493,11 +554,11 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 	default:
 		break;
 	}
-	xrc_call(parent_, "ID_HOST_DESC", &wxStaticText::SetLabel, hostLabel);
-	xrc_call(parent_, "ID_HOST", &wxTextCtrl::SetHint, hostHint);
-	xrc_call(parent_, "ID_USER_DESC", &wxStaticText::SetLabel, userLabel);
-	xrc_call(parent_, "ID_PASS_DESC", &wxStaticText::SetLabel, passLabel);
-	xrc_call(parent_, "ID_USER", &wxTextCtrl::SetHint, userHint);
+	impl_->host_desc_->SetLabel(hostLabel);
+	impl_->host_->SetHint(hostHint);
+	impl_->user_desc_->SetLabel(userLabel);
+	impl_->user_->SetHint(userHint);
+	impl_->pass_desc_->SetLabel(passLabel);
 
 	auto InsertRow = [](std::vector<GeneralSiteControls::Parameter> & rows, std::string const &name, bool password) {
 
@@ -524,8 +585,8 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 				right->SetPos(wxGBPosition(row + 1, 1));
 			}
 		}
-		auto label = new wxStaticText(parent, wxID_ANY, L"");
-		auto text = new wxTextCtrlEx(parent, wxID_ANY, wxString(), wxDefaultPosition, wxDefaultSize, password ? wxTE_PASSWORD : 0);
+		auto label = new wxStaticText(parent, nullID, L"");
+		auto text = new wxTextCtrlEx(parent, nullID, wxString(), wxDefaultPosition, wxDefaultSize, password ? wxTE_PASSWORD : 0);
 		sizer->Add(label, wxGBPosition(pos.GetRow() + 1, 0), wxDefaultSpan, wxALIGN_CENTER_VERTICAL);
 		sizer->Add(text, wxGBPosition(pos.GetRow() + 1, 1), wxDefaultSpan, wxALIGN_CENTER_VERTICAL|wxGROW);
 
@@ -606,7 +667,7 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 		++it;
 	}
 
-	auto encSizer = encryption_->GetContainingSizer();
+	auto encSizer = impl_->encryption_->GetContainingSizer();
 	encSizer->Show(encSizer->GetItemCount() - 1, paramIt[ParameterSection::host] == extraParameters_[ParameterSection::host].cbegin());
 
 	for (int i = 0; i < ParameterSection::section_count; ++i) {
@@ -617,7 +678,7 @@ void GeneralSiteControls::SetControlVisibility(ServerProtocol protocol, LogonTyp
 		}
 	}
 
-	auto keyfileSizer = xrc_call(parent_, "ID_KEYFILE_DESC", &wxStaticText::GetContainingSizer);
+	auto keyfileSizer = impl_->keyfile_desc_->GetContainingSizer();
 	if (keyfileSizer) {
 		keyfileSizer->CalcMin();
 		keyfileSizer->Layout();
@@ -632,16 +693,16 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 		return false;
 	}
 
-	std::wstring user = xrc_call(parent_, "ID_USER", &wxTextCtrl::GetValue).ToStdWstring();
-	std::wstring pw = xrc_call(parent_, "ID_PASS", &wxTextCtrl::GetValue).ToStdWstring();
+	std::wstring user = impl_->user_->GetValue().ToStdWstring();
+	std::wstring pw = impl_->pass_->GetValue().ToStdWstring();
 
 	{
-		std::wstring host = xrc_call(parent_, "ID_HOST", &wxTextCtrl::GetValue).ToStdWstring();
-		std::wstring port = xrc_call(parent_, "ID_PORT", &wxTextCtrl::GetValue).ToStdWstring();
+		std::wstring host = impl_->host_->GetValue().ToStdWstring();
+		std::wstring port = impl_->port_->GetValue().ToStdWstring();
 
 		if (host.empty()) {
 			if (!silent) {
-				XRCCTRL(parent_, "ID_HOST", wxTextCtrl)->SetFocus();
+				impl_->host_->SetFocus();
 				wxMessageBoxEx(_("You have to enter a hostname."), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 			}
 			return false;
@@ -652,7 +713,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 		site.m_default_bookmark.m_remoteDir = CServerPath();
 		if (!parsedSite.ParseUrl(host, port, user, pw, error, site.m_default_bookmark.m_remoteDir, protocol)) {
 			if (!silent) {
-				XRCCTRL(parent_, "ID_HOST", wxTextCtrl)->SetFocus();
+				impl_->host_->SetFocus();
 				wxMessageBoxEx(error, _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 			}
 			return false;
@@ -676,13 +737,13 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 		logon_type = supportedlogonTypes.front();
 	}
 
-	if (options_.get_int(OPTION_DEFAULT_KIOSKMODE) != 0 &&
-			!predefined_ &&
+	if (impl_->options_.get_int(OPTION_DEFAULT_KIOSKMODE) != 0 &&
+			impl_->pass_->IsEnabled() &&
 	        (logon_type == LogonType::account || logon_type == LogonType::normal))
 	{
 		if (!silent) {
 			wxString msg;
-			if (options_.get_int(OPTION_DEFAULT_KIOSKMODE) != 0 && options_.predefined(OPTION_DEFAULT_KIOSKMODE)) {
+			if (impl_->options_.get_int(OPTION_DEFAULT_KIOSKMODE) != 0 && impl_->options_.predefined(OPTION_DEFAULT_KIOSKMODE)) {
 				msg = _("Saving of password has been disabled by your system administrator.");
 			}
 			else {
@@ -710,7 +771,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 	{
 		// Require username for non-anonymous, non-ask logon type
 		if (!silent) {
-			XRCCTRL(parent_, "ID_USER", wxTextCtrl)->SetFocus();
+			impl_->user_->SetFocus();
 			wxMessageBoxEx(_("You have to specify a user name"), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 		}
 		return false;
@@ -727,7 +788,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 		}
 		if (space_only) {
 			if (!silent) {
-				XRCCTRL(parent_, "ID_USER", wxTextCtrl)->SetFocus();
+				impl_->user_->SetFocus();
 				wxMessageBoxEx(_("Username cannot be a series of spaces"), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 			}
 			return false;
@@ -739,10 +800,10 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 
 	// Require account for account logon type
 	if (logon_type == LogonType::account) {
-		std::wstring account = XRCCTRL(parent_, "ID_ACCOUNT", wxTextCtrl)->GetValue().ToStdWstring();
+		std::wstring account = impl_->account_->GetValue().ToStdWstring();
 		if (account.empty()) {
 			if (!silent) {
-				XRCCTRL(parent_, "ID_ACCOUNT", wxTextCtrl)->SetFocus();
+				impl_->account_->SetFocus();
 				wxMessageBoxEx(_("You have to enter an account name"), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 			}
 			return false;
@@ -752,11 +813,11 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 
 	// In key file logon type, check that the provided key file exists
 	if (logon_type == LogonType::key) {
-		std::wstring keyFile = xrc_call(parent_, "ID_KEYFILE", &wxTextCtrl::GetValue).ToStdWstring();
+		std::wstring keyFile = impl_->keyfile_->GetValue().ToStdWstring();
 		if (keyFile.empty()) {
 			if (!silent) {
 				wxMessageBoxEx(_("You have to enter a key file path"), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
-				xrc_call(parent_, "ID_KEYFILE", &wxWindow::SetFocus);
+				impl_->keyfile_->SetFocus();
 			}
 			return false;
 		}
@@ -768,7 +829,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 			std::wstring keyFileComment, keyFileData;
 			if (!cfzg.LoadKeyFile(keyFile, silent, keyFileComment, keyFileData)) {
 				if (!silent) {
-					xrc_call(parent_, "ID_KEYFILE", &wxWindow::SetFocus);
+					impl_->keyfile_->SetFocus();
 				}
 				return false;
 			}
@@ -777,7 +838,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 		if (protocol == GOOGLE_CLOUD_SVC_ACC) {
 			if (!ValidateGoogleAccountKeyFile(keyFile)) {
 				if (!silent) {
-					xrc_call(parent_, "ID_KEYFILE", &wxWindow::SetFocus);
+					impl_->keyfile_->SetFocus();
 				}
 				return false;
 			}
@@ -825,7 +886,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 			fz::trim(pw);
 			if (pw.empty() && !site.credentials.encrypted_) {
 				wxMessageBoxEx(_("You need to enter an access grant."), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
-				xrc_call(parent_, "ID_PASS", &wxWindow::SetFocus);
+				impl_->pass_->SetFocus();
 			}
 			else if (!pw.empty()) {
 				CStorjKeyInterface ki(options_, wxGetTopLevelParent(&parent_));
@@ -847,7 +908,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 				}
 				else {
 					if (!silent) {
-						XRCCTRL(parent_, "ID_PASS", wxWindow)->SetFocus();
+						impl_->pass_->SetFocus();
 						wxString msg = wxString::Format(_("You have to enter a valid access grant.\nError: %s"), satellite);
 						wxMessageBoxEx(msg, _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 					}
@@ -858,18 +919,18 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 #endif
 
 	if (site.server.GetProtocol() == CLOUDFLARE_R2) {
-		auto jurisdiction = xrc_call(parent_, "ID_JURISDICTION", &wxChoice::GetSelection);
-		if (jurisdiction == wxNOT_FOUND || jurisdiction == 0) {
-			site.server.ClearExtraParameter("jurisdiction");
-			site.server.SetHost(L"r2.cloudflarestorage.com", site.server.GetPort());
-		}
-		else if (jurisdiction == 1) {
+		auto jurisdiction = impl_->jurisdiction_->GetSelection();
+		if (jurisdiction == 1) {
 			site.server.SetExtraParameter("jurisdiction", L"eu");
 			site.server.SetHost(L"eu.r2.cloudflarestorage.com", site.server.GetPort());
 		}
 		else if (jurisdiction == 2) {
 			site.server.SetExtraParameter("jurisdiction", L"fedramp");
 			site.server.SetHost(L"fedramp.r2.cloudflarestorage.com", site.server.GetPort());
+		}
+		else {
+			site.server.ClearExtraParameter("jurisdiction");
+			site.server.SetHost(L"r2.cloudflarestorage.com", site.server.GetPort());
 		}
 	}
 
@@ -888,7 +949,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 
 LogonType GeneralSiteControls::GetLogonType() const
 {
-	return GetLogonTypeFromName(xrc_call(parent_, "ID_LOGONTYPE", &wxChoice::GetStringSelection).ToStdWstring());
+	return GetLogonTypeFromName(impl_->logonType_->GetStringSelection().ToStdWstring());
 }
 
 void GeneralSiteControls::SetProtocol(ServerProtocol protocol)
@@ -899,7 +960,7 @@ void GeneralSiteControls::SetProtocol(ServerProtocol protocol)
 
 	auto const entry = findGroup(protocol);
 	if (entry.first != protocolGroups().cend()) {
-		encryption_->Clear();
+		impl_->encryption_->Clear();
 		for (auto const& prot : entry.first->protocols) {
 			std::wstring name = prot.second;
 			if (!CServer::ProtocolHasFeature(prot.first, ProtocolFeature::Security)) {
@@ -907,44 +968,44 @@ void GeneralSiteControls::SetProtocol(ServerProtocol protocol)
 				name += 0x26a0; // Unicode's warning emoji
 				name += 0xfe0f; // Variant selector, makes it colorful
 			}
-			encryption_->AppendString(name);
+			impl_->encryption_->AppendString(name);
 		}
-		encryption_->Show();
-		encryption_desc_->Show();
-		encryption_->SetSelection(entry.second - entry.first->protocols.cbegin());
+		impl_->encryption_desc_->Show();
+		impl_->encryption_->Show();
+		impl_->encryption_->SetSelection(entry.second - entry.first->protocols.cbegin());
 	}
 	else {
-		encryption_->Hide();
-		encryption_desc_->Hide();
+		impl_->encryption_desc_->Hide();
+		impl_->encryption_->Hide();
 	}
 
 	auto const protoIt = mainProtocolListIndex_.find(protocol);
 	if (protoIt != mainProtocolListIndex_.cend()) {
-		protocol_choice_->SetSelection(protoIt->second);
+		impl_->protocol_choice_->SetSelection(protoIt->second);
 	}
 	else if (protocol != ServerProtocol::UNKNOWN) {
 		auto const entry = findGroup(protocol);
 		if (entry.first != protocolGroups().cend()) {
-			mainProtocolListIndex_[protocol] = protocol_choice_->Append(entry.first->name);
+			mainProtocolListIndex_[protocol] = impl_->protocol_choice_->Append(entry.first->name);
 			for (auto const& sub : entry.first->protocols) {
 				mainProtocolListIndex_[sub.first] = mainProtocolListIndex_[protocol];
 			}
 		}
 		else {
-			mainProtocolListIndex_[protocol] = protocol_choice_->Append(CServer::GetProtocolName(protocol));
+			mainProtocolListIndex_[protocol] = impl_->protocol_choice_->Append(CServer::GetProtocolName(protocol));
 		}
 
-		protocol_choice_->SetSelection(mainProtocolListIndex_[protocol]);
+		impl_->protocol_choice_->SetSelection(mainProtocolListIndex_[protocol]);
 	}
 	else {
-		protocol_choice_->SetSelection(mainProtocolListIndex_[FTP]);
+		impl_->protocol_choice_->SetSelection(mainProtocolListIndex_[FTP]);
 	}
 	UpdateHostFromDefaults(GetProtocol());
 }
 
 ServerProtocol GeneralSiteControls::GetProtocol() const
 {
-	int const sel = protocol_choice_->GetSelection();
+	int const sel = impl_->protocol_choice_->GetSelection();
 
 	ServerProtocol protocol = UNKNOWN;
 	for (auto const it : mainProtocolListIndex_) {
@@ -956,7 +1017,7 @@ ServerProtocol GeneralSiteControls::GetProtocol() const
 
 	auto const group = findGroup(protocol);
 	if (group.first != protocolGroups().cend()) {
-		int encSel = encryption_->GetSelection();
+		int encSel = impl_->encryption_->GetSelection();
 		if (encSel < 0 || encSel >= static_cast<int>(group.first->protocols.size())) {
 			encSel = 0;
 		}
@@ -972,31 +1033,31 @@ void GeneralSiteControls::UpdateHostFromDefaults(ServerProtocol const newProtoco
 		auto const oldDefault = std::get<0>(GetDefaultHost(protocol_));
 		auto const newDefault = GetDefaultHost(newProtocol);
 
-		std::wstring const host = xrc_call(parent_, "ID_HOST", &wxTextCtrl::GetValue).ToStdWstring();
+		std::wstring const host = impl_->host_->GetValue().ToStdWstring();
 		if (host.empty() || host == oldDefault) {
-			xrc_call(parent_, "ID_HOST", &wxTextCtrl::ChangeValue, std::get<0>(newDefault));
+			impl_->host_->ChangeValue(std::get<0>(newDefault));
 		}
-		xrc_call(parent_, "ID_HOST", &wxTextCtrl::SetHint, std::get<1>(newDefault));
+		impl_->host_->SetHint(std::get<1>(newDefault));
 	}
 }
 
-void GeneralSiteControls::SetControlState()
+void GeneralSiteControls::SetControlState(bool predefined)
 {
-	xrc_call(parent_, "ID_HOST", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_PORT", &wxWindow::Enable, !predefined_);
-	protocol_choice_->Enable(!predefined_);
-	encryption_->Enable(!predefined_);
-	xrc_call(parent_, "ID_LOGONTYPE", &wxWindow::Enable, !predefined_);
+	impl_->host_->Enable(!predefined);
+	impl_->port_->Enable(!predefined);
+	impl_->protocol_choice_->Enable(!predefined);
+	impl_->encryption_->Enable(!predefined);
+	impl_->logonType_->Enable(!predefined);
 
-	xrc_call(parent_, "ID_USER", &wxTextCtrl::Enable, !predefined_ && logonType_ != LogonType::anonymous);
-	xrc_call(parent_, "ID_PASS", &wxTextCtrl::Enable, !predefined_ && (logonType_ == LogonType::normal || logonType_ == LogonType::account));
-	xrc_call(parent_, "ID_ACCOUNT", &wxTextCtrl::Enable, !predefined_ && logonType_ == LogonType::account);
-	xrc_call(parent_, "ID_KEYFILE", &wxTextCtrl::Enable, !predefined_ && logonType_ == LogonType::key);
-	xrc_call(parent_, "ID_KEYFILE_BROWSE", &wxButton::Enable, !predefined_ && logonType_ == LogonType::key);
+	impl_->user_->Enable(!predefined && logonType_ != LogonType::anonymous);
+	impl_->pass_->Enable(!predefined && (logonType_ == LogonType::normal || logonType_ == LogonType::account));
+	impl_->account_->Enable(!predefined && logonType_ == LogonType::account);
+	impl_->keyfile_->Enable(!predefined && logonType_ == LogonType::key);
+	impl_->keyfile_browse_->Enable(!predefined && logonType_ == LogonType::key);
 
 	for (int i = 0; i < ParameterSection::section_count; ++i) {
 		for (auto & param : extraParameters_[i]) {
-			std::get<2>(param)->Enable(!predefined_);
+			std::get<2>(param)->Enable(!predefined);
 		}
 	}
 }
@@ -1008,12 +1069,12 @@ bool GeneralSiteControls::ValidateGoogleAccountKeyFile(std::wstring_view)
 
 void GeneralSiteControls::UpdateWidth(int width)
 {
-	wxSize const descSize = encryption_desc_->GetSize();
-	wxSize const encSize = encryption_->GetSize();
+	wxSize const descSize = impl_->encryption_desc_->GetSize();
+	wxSize const encSize = impl_->encryption_->GetSize();
 
-	int dataWidth = std::max(encSize.GetWidth(), protocol_choice_->GetSize().GetWidth());
+	int dataWidth = std::max(encSize.GetWidth(), impl_->protocol_choice_->GetSize().GetWidth());
 
-	auto generalSizer = static_cast<wxGridBagSizer*>(protocol_choice_->GetContainingSizer());
+	auto generalSizer = static_cast<wxGridBagSizer*>(impl_->protocol_choice_->GetContainingSizer());
 	width = std::max(width, static_cast<int>(descSize.GetWidth() * 2 + dataWidth + generalSizer->GetHGap() * 3));
 
 	wxSize page_min_size = parent_.GetSizer()->GetMinSize();
@@ -1026,12 +1087,28 @@ void GeneralSiteControls::UpdateWidth(int width)
 	generalSizer->SetMinSize(generalSizer->GetMinSize());
 
 	// Set min height of encryption row
-	auto encSizer = encryption_->GetContainingSizer();
+	auto encSizer = impl_->encryption_->GetContainingSizer();
 	encSizer->GetItem(encSizer->GetItemCount() - 1)->SetMinSize(0, std::max(descSize.GetHeight(), encSize.GetHeight()));
 }
 
+struct AdvancedSiteControls::impl final
+{
+	wxStaticText* servertype_desc_{};
+	wxChoice* servertype_{};
+	wxCheckBox* bypass_proxy_{};
+	wxTextCtrlEx* local_dir_{};
+	wxButton* local_dir_browse_{};
+	wxTextCtrlEx* remote_dir_{};
+	wxCheckBox* sync_browsing_{};
+	wxCheckBox* comparison_{};
+	wxSpinCtrlEx* time_offset_hours_{};
+	wxSpinCtrlEx* time_offset_minutes_{};
+};
+
 AdvancedSiteControls::AdvancedSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer)
     : SiteControls(parent)
+	, impl_(std::make_unique<impl>())
+
 {
 	if (!sizer.IsColGrowable(0)) {
 		sizer.AddGrowableCol(0);
@@ -1040,18 +1117,20 @@ AdvancedSiteControls::AdvancedSiteControls(wxWindow & parent, DialogLayout const
 	auto* row = lay.createFlex(0, 1);
 	sizer.Add(row);
 
-	row->Add(new wxStaticText(&parent, XRCID("ID_SERVERTYPE_LABEL"), _("Server &type:")), lay.valign);
+	impl_->servertype_desc_ = new wxStaticText(&parent, nullID, _("Server &type:"));
+	row->Add(impl_->servertype_desc_, lay.valign);
 
-	auto types = new wxChoice(&parent, XRCID("ID_SERVERTYPE"));
-	row->Add(types, lay.valign);
+	impl_->servertype_ = new wxChoice(&parent, nullID);
+	row->Add(impl_->servertype_, lay.valign);
 
 	for (int i = 0; i < SERVERTYPE_MAX; ++i) {
-		types->Append(CServer::GetNameFromServerType(static_cast<ServerType>(i)));
+		impl_->servertype_->Append(CServer::GetNameFromServerType(static_cast<ServerType>(i)));
 	}
-	types->Select(0);
+	impl_->servertype_->Select(0);
 
 	sizer.AddSpacer(0);
-	sizer.Add(new wxCheckBox(&parent, XRCID("ID_BYPASSPROXY"), _("B&ypass proxy")));
+	impl_->bypass_proxy_ = new wxCheckBox(&parent, nullID, _("B&ypass proxy"));
+	sizer.Add(impl_->bypass_proxy_);
 
 	sizer.Add(new wxStaticLine(&parent), lay.grow);
 
@@ -1060,82 +1139,89 @@ AdvancedSiteControls::AdvancedSiteControls(wxWindow & parent, DialogLayout const
 	row = lay.createFlex(0, 1);
 	sizer.Add(row, lay.grow);
 	row->AddGrowableCol(0);
-	auto localDir = new wxTextCtrlEx(&parent, XRCID("ID_LOCALDIR"));
-	row->Add(localDir, lay.valigng);
-	auto browse = new wxButton(&parent, XRCID("ID_BROWSE"), _("&Browse..."));
-	row->Add(browse, lay.valign);
+	impl_->local_dir_ = new wxTextCtrlEx(&parent, nullID);
+	row->Add(impl_->local_dir_, lay.valigng);
+	impl_->local_dir_browse_ = new wxButton(&parent, nullID, _("&Browse..."));
+	row->Add(impl_->local_dir_browse_, lay.valign);
 
-	browse->Bind(wxEVT_BUTTON, [localDir, p = &parent](wxEvent const&) {
-		wxDirDialog dlg(wxGetTopLevelParent(p), _("Choose the default local directory"), localDir->GetValue(), wxDD_NEW_DIR_BUTTON);
+	impl_->local_dir_browse_->Bind(wxEVT_BUTTON, [&](wxEvent const&) {
+		wxDirDialog dlg(wxGetTopLevelParent(&parent_), _("Choose the default local directory"), impl_->local_dir_->GetValue(), wxDD_NEW_DIR_BUTTON);
 		if (dlg.ShowModal() == wxID_OK) {
-			localDir->ChangeValue(dlg.GetPath());
+			impl_->local_dir_->ChangeValue(dlg.GetPath());
 		}
 	});
 
 	sizer.AddSpacer(0);
 	sizer.Add(new wxStaticText(&parent, nullID, _("Default r&emote directory:")));
-	sizer.Add(new wxTextCtrlEx(&parent, XRCID("ID_REMOTEDIR")), lay.grow);
+	impl_->remote_dir_ = new wxTextCtrlEx(&parent, nullID);
+	sizer.Add(impl_->remote_dir_, lay.grow);
 	sizer.AddSpacer(0);
-	sizer.Add(new wxCheckBox(&parent, XRCID("ID_SYNC"), _("&Use synchronized browsing")));
-	sizer.Add(new wxCheckBox(&parent, XRCID("ID_COMPARISON"), _("Directory comparison")));
+	impl_->sync_browsing_ = new wxCheckBox(&parent, nullID, _("&Use synchronized browsing"));
+	sizer.Add(impl_->sync_browsing_);
+	impl_->comparison_ = new wxCheckBox(&parent, nullID, _("Directory comparison"));
+	sizer.Add(impl_->comparison_);
 
 	sizer.Add(new wxStaticLine(&parent), lay.grow);
 
 	sizer.Add(new wxStaticText(&parent, nullID, _("&Adjust server time, offset by:")));
 	row = lay.createFlex(0, 1);
 	sizer.Add(row);
-	auto* hours = new wxSpinCtrlEx(&parent, XRCID("ID_TIMEZONE_HOURS"), wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(26), -1));
-	hours->SetRange(-24, 24);
-	hours->SetMaxLength(3);
-	row->Add(hours, lay.valign);
+	impl_->time_offset_hours_ = new wxSpinCtrlEx(&parent, nullID, wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(26), -1));
+	impl_->time_offset_hours_->SetRange(-24, 24);
+	impl_->time_offset_hours_->SetMaxLength(3);
+	row->Add(impl_->time_offset_hours_, lay.valign);
 	row->Add(new wxStaticText(&parent, nullID, _("Hours,")), lay.valign);
-	auto* minutes = new wxSpinCtrlEx(&parent, XRCID("ID_TIMEZONE_MINUTES"), wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(26), -1));
-	minutes->SetRange(-59, 59);
-	minutes->SetMaxLength(3);
-	row->Add(minutes, lay.valign);
+	impl_->time_offset_minutes_ = new wxSpinCtrlEx(&parent, nullID, wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(26), -1));
+	impl_->time_offset_minutes_->SetRange(-59, 59);
+	impl_->time_offset_minutes_->SetMaxLength(3);
+	row->Add(impl_->time_offset_minutes_, lay.valign);
 	row->Add(new wxStaticText(&parent, nullID, _("Minutes")), lay.valign);
 }
 
-void AdvancedSiteControls::SetSite(Site const& site)
+AdvancedSiteControls::~AdvancedSiteControls()
 {
-	xrc_call(parent_, "ID_SERVERTYPE", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_BYPASSPROXY", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_SYNC", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_COMPARISON", &wxCheckBox::Enable, !predefined_);
-	xrc_call(parent_, "ID_LOCALDIR", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_BROWSE", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_REMOTEDIR", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_TIMEZONE_HOURS", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_TIMEZONE_MINUTES", &wxWindow::Enable, !predefined_);
+}
+
+void AdvancedSiteControls::SetSite(Site const& site, bool predefined)
+{
+	impl_->servertype_->Enable(!predefined);
+	impl_->bypass_proxy_->Enable(!predefined);
+	impl_->sync_browsing_->Enable(!predefined);
+	impl_->comparison_->Enable(!predefined);
+	impl_->local_dir_->Enable(!predefined);
+	impl_->local_dir_browse_->Enable(!predefined);
+	impl_->remote_dir_->Enable(!predefined);
+	impl_->time_offset_hours_->Enable(!predefined);
+	impl_->time_offset_minutes_->Enable(!predefined);
 
 	if (site) {
-		xrc_call(parent_, "ID_SERVERTYPE", &wxChoice::SetSelection, site.server.GetType());
-		xrc_call(parent_, "ID_BYPASSPROXY", &wxCheckBox::SetValue, site.server.GetBypassProxy());
-		xrc_call(parent_, "ID_LOCALDIR", &wxTextCtrl::ChangeValue, site.m_default_bookmark.m_localDir);
-		xrc_call(parent_, "ID_REMOTEDIR", &wxTextCtrl::ChangeValue, site.m_default_bookmark.m_remoteDir.GetPath());
-		xrc_call(parent_, "ID_SYNC", &wxCheckBox::SetValue, site.m_default_bookmark.m_sync);
-		xrc_call(parent_, "ID_COMPARISON", &wxCheckBox::SetValue, site.m_default_bookmark.m_comparison);
-		xrc_call<wxSpinCtrl, int>(parent_, "ID_TIMEZONE_HOURS", &wxSpinCtrl::SetValue, site.server.GetTimezoneOffset() / 60);
-		xrc_call<wxSpinCtrl, int>(parent_, "ID_TIMEZONE_MINUTES", &wxSpinCtrl::SetValue, site.server.GetTimezoneOffset() % 60);
+		impl_->servertype_->SetSelection(site.server.GetType());
+		impl_->bypass_proxy_->SetValue(site.server.GetBypassProxy());
+		impl_->local_dir_->ChangeValue(site.m_default_bookmark.m_localDir);
+		impl_->remote_dir_->ChangeValue(site.m_default_bookmark.m_remoteDir.GetPath());
+		impl_->sync_browsing_->SetValue(site.m_default_bookmark.m_sync);
+		impl_->comparison_->SetValue(site.m_default_bookmark.m_comparison);
+		impl_->time_offset_hours_->SetValue(site.server.GetTimezoneOffset() / 60);
+		impl_->time_offset_minutes_->SetValue(site.server.GetTimezoneOffset() % 60);
 	}
 	else {
-		xrc_call(parent_, "ID_SERVERTYPE", &wxChoice::SetSelection, 0);
-		xrc_call(parent_, "ID_BYPASSPROXY", &wxCheckBox::SetValue, false);
-		xrc_call(parent_, "ID_SYNC", &wxCheckBox::SetValue, false);
-		xrc_call(parent_, "ID_COMPARISON", &wxCheckBox::SetValue, false);
-		xrc_call(parent_, "ID_LOCALDIR", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(parent_, "ID_REMOTEDIR", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call<wxSpinCtrl, int>(parent_, "ID_TIMEZONE_HOURS", &wxSpinCtrl::SetValue, 0);
-		xrc_call<wxSpinCtrl, int>(parent_, "ID_TIMEZONE_MINUTES", &wxSpinCtrl::SetValue, 0);
+		impl_->servertype_->SetSelection(0);
+		impl_->bypass_proxy_->SetValue(false);
+		impl_->sync_browsing_->SetValue(false);
+		impl_->comparison_->SetValue(false);
+		impl_->local_dir_->ChangeValue(wxString());
+		impl_->remote_dir_->ChangeValue(wxString());
+		impl_->time_offset_hours_->SetValue(0);
+		impl_->time_offset_minutes_->SetValue(0);
 	}
 }
 
 void AdvancedSiteControls::SetControlVisibility(ServerProtocol protocol, LogonType)
 {
 	bool const hasServerType = CServer::ProtocolHasFeature(protocol, ProtocolFeature::ServerType);
-	xrc_call(parent_, "ID_SERVERTYPE_LABEL", &wxWindow::Show, hasServerType);
-	xrc_call(parent_, "ID_SERVERTYPE", &wxWindow::Show, hasServerType);
-	auto * serverTypeSizer = xrc_call(parent_, "ID_SERVERTYPE_LABEL", &wxWindow::GetContainingSizer)->GetContainingWindow()->GetSizer();
+	impl_->servertype_desc_->Show(hasServerType);
+	impl_->servertype_->Show(hasServerType);
+	auto * serverTypeSizer = impl_->servertype_desc_->GetContainingSizer()->GetContainingWindow()->GetSizer();
 	serverTypeSizer->CalcMin();
 	serverTypeSizer->Layout();
 }
@@ -1153,26 +1239,21 @@ bool AdvancedSiteControls::UpdateSite(Site & site, bool silent)
 	}
 	else {
 		if (site.server.HasFeature(ProtocolFeature::ServerType)) {
-			serverType = CServer::GetServerTypeFromName(xrc_call(parent_, "ID_SERVERTYPE", &wxChoice::GetStringSelection).ToStdWstring());
+			serverType = CServer::GetServerTypeFromName(impl_->servertype_->GetStringSelection().ToStdWstring());
 		}
 	}
 
 	site.server.SetType(serverType);
 
-	if (xrc_call(parent_, "ID_BYPASSPROXY", &wxCheckBox::GetValue)) {
-		site.server.SetBypassProxy(true);
-	}
-	else {
-		site.server.SetBypassProxy(false);
-	}
+	site.server.SetBypassProxy(impl_->bypass_proxy_->GetValue());
 
 	if (site.m_default_bookmark.m_remoteDir.empty()) {
-		std::wstring const remotePathRaw = XRCCTRL(parent_, "ID_REMOTEDIR", wxTextCtrl)->GetValue().ToStdWstring();
+		std::wstring const remotePathRaw = impl_->remote_dir_->GetValue().ToStdWstring();
 		if (!remotePathRaw.empty()) {
 			site.m_default_bookmark.m_remoteDir.SetType(serverType);
 			if (!site.m_default_bookmark.m_remoteDir.SetPath(remotePathRaw)) {
 				if (!silent) {
-					XRCCTRL(parent_, "ID_REMOTEDIR", wxTextCtrl)->SetFocus();
+					impl_->remote_dir_->SetFocus();
 					wxMessageBoxEx(_("Default remote path cannot be parsed. Make sure it is a valid absolute path for the selected server type."), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 				}
 				return false;
@@ -1180,12 +1261,12 @@ bool AdvancedSiteControls::UpdateSite(Site & site, bool silent)
 		}
 	}
 
-	std::wstring const localPath = XRCCTRL(parent_, "ID_LOCALDIR", wxTextCtrl)->GetValue().ToStdWstring();
+	std::wstring const localPath = impl_->local_dir_->GetValue().ToStdWstring();
 	site.m_default_bookmark.m_localDir = localPath;
-	if (XRCCTRL(parent_, "ID_SYNC", wxCheckBox)->GetValue()) {
+	if (impl_->sync_browsing_->GetValue()) {
 		if (site.m_default_bookmark.m_remoteDir.empty() || localPath.empty()) {
 			if (!silent) {
-				XRCCTRL(parent_, "ID_SYNC", wxCheckBox)->SetFocus();
+				impl_->sync_browsing_->SetFocus();
 				wxMessageBoxEx(_("You need to enter both a local and a remote path to enable synchronized browsing for this site."), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 			}
 			return false;
@@ -1193,11 +1274,11 @@ bool AdvancedSiteControls::UpdateSite(Site & site, bool silent)
 	}
 
 
-	site.m_default_bookmark.m_sync = xrc_call(parent_, "ID_SYNC", &wxCheckBox::GetValue);
-	site.m_default_bookmark.m_comparison = xrc_call(parent_, "ID_COMPARISON", &wxCheckBox::GetValue);
+	site.m_default_bookmark.m_sync = impl_->sync_browsing_->GetValue();
+	site.m_default_bookmark.m_comparison = impl_->comparison_->GetValue();
 
-	int hours = xrc_call(parent_, "ID_TIMEZONE_HOURS", &wxSpinCtrl::GetValue);
-	int minutes = xrc_call(parent_, "ID_TIMEZONE_MINUTES", &wxSpinCtrl::GetValue);
+	int hours = impl_->time_offset_hours_->GetValue();
+	int minutes = impl_->time_offset_minutes_->GetValue();
 
 	site.server.SetTimezoneOffset(hours * 60 + minutes);
 
@@ -1230,12 +1311,12 @@ CharsetSiteControls::CharsetSiteControls(wxWindow & parent, DialogLayout const& 
 	rbCustom->Bind(wxEVT_RADIOBUTTON, [encoding](wxEvent const&){ encoding->Enable(); });
 }
 
-void CharsetSiteControls::SetSite(Site const& site)
+void CharsetSiteControls::SetSite(Site const& site, bool predefined)
 {
-	xrc_call(parent_, "ID_CHARSET_AUTO", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_CHARSET_UTF8", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_CHARSET_CUSTOM", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_ENCODING", &wxWindow::Enable, !predefined_);
+	xrc_call(parent_, "ID_CHARSET_AUTO", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_CHARSET_UTF8", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_CHARSET_CUSTOM", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_ENCODING", &wxWindow::Enable, !predefined);
 
 	if (!site) {
 		xrc_call(parent_, "ID_CHARSET_AUTO", &wxRadioButton::SetValue, true);
@@ -1255,7 +1336,7 @@ void CharsetSiteControls::SetSite(Site const& site)
 			xrc_call(parent_, "ID_CHARSET_CUSTOM", &wxRadioButton::SetValue, true);
 			break;
 		}
-		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::Enable, !predefined_ && site.server.GetEncodingType() == ENCODING_CUSTOM);
+		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::Enable, !predefined && site.server.GetEncodingType() == ENCODING_CUSTOM);
 		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::ChangeValue, site.server.GetCustomEncoding());
 	}
 }
@@ -1314,12 +1395,12 @@ TransferSettingsSiteControls::TransferSettingsSiteControls(wxWindow & parent, Di
 	limit->Bind(wxEVT_CHECKBOX, [spin](wxCommandEvent const& ev){ spin->Enable(ev.IsChecked()); });
 }
 
-void TransferSettingsSiteControls::SetSite(Site const& site)
+void TransferSettingsSiteControls::SetSite(Site const& site, bool predefined)
 {
-	xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_TRANSFERMODE_ACTIVE", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_TRANSFERMODE_PASSIVE", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_LIMITMULTIPLE", &wxWindow::Enable, !predefined_);
+	xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_TRANSFERMODE_ACTIVE", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_TRANSFERMODE_PASSIVE", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_LIMITMULTIPLE", &wxWindow::Enable, !predefined);
 
 	if (!site) {
 		xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxRadioButton::SetValue, true);
@@ -1343,7 +1424,7 @@ void TransferSettingsSiteControls::SetSite(Site const& site)
 
 		xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::SetValue, site.connection_limit_ != 0);
 		if (site.connection_limit_ != 0) {
-			xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, !predefined_);
+			xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, !predefined);
 			xrc_call<wxSpinCtrl, int>(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::SetValue, site.connection_limit_);
 		}
 		else {
@@ -1471,7 +1552,7 @@ S3SiteControls::S3SiteControls(wxWindow & parent, DialogLayout const& lay, wxFle
 	sso_row->Add(new wxStaticText(&parent, nullID, _("Start &URL:")), lay.valign);
 	sso_row->Add(new wxTextCtrlEx(&parent, XRCID("ID_S3_SSO_URL")), lay.valigng);
 
-	auto l = [this](wxEvent const&) { SetControlState(); };
+	auto l = [this](wxEvent const&) { SetControlState(false); };
 	none->Bind(wxEVT_RADIOBUTTON, l);
 	aes->Bind(wxEVT_RADIOBUTTON, l);
 	kms->Bind(wxEVT_RADIOBUTTON, l);
@@ -1479,7 +1560,7 @@ S3SiteControls::S3SiteControls(wxWindow & parent, DialogLayout const& lay, wxFle
 	choice->Bind(wxEVT_CHOICE, l);
 }
 
-void S3SiteControls::SetControlState()
+void S3SiteControls::SetControlState(bool predefined)
 {
 	bool enableKey{};
 	bool enableKMS{};
@@ -1493,18 +1574,18 @@ void S3SiteControls::SetControlState()
 	else if (xrc_call(parent_, "ID_S3_CUSTOMER_ENCRYPTION", &wxRadioButton::GetValue)) {
 		enableCustomer = true;
 	}
-	xrc_call(parent_, "ID_S3_KMSKEY", &wxWindow::Enable, !predefined_ && enableKey);
-	xrc_call(parent_, "ID_S3_CUSTOM_KMS", &wxWindow::Enable, !predefined_ && enableKMS);
-	xrc_call(parent_, "ID_S3_CUSTOMER_KEY", &wxWindow::Enable, !predefined_ && enableCustomer);
+	xrc_call(parent_, "ID_S3_KMSKEY", &wxWindow::Enable, !predefined && enableKey);
+	xrc_call(parent_, "ID_S3_CUSTOM_KMS", &wxWindow::Enable, !predefined && enableKMS);
+	xrc_call(parent_, "ID_S3_CUSTOMER_KEY", &wxWindow::Enable, !predefined && enableCustomer);
 }
 
-void S3SiteControls::SetSite(Site const& site)
+void S3SiteControls::SetSite(Site const& site, bool predefined)
 {
-	xrc_call(parent_, "ID_S3_KMSKEY", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_S3_NOENCRYPTION", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_S3_AES256", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_S3_AWSKMS", &wxWindow::Enable, !predefined_);
-	xrc_call(parent_, "ID_S3_CUSTOMER_ENCRYPTION", &wxWindow::Enable, !predefined_);
+	xrc_call(parent_, "ID_S3_KMSKEY", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_S3_NOENCRYPTION", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_S3_AES256", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_S3_AWSKMS", &wxWindow::Enable, !predefined);
+	xrc_call(parent_, "ID_S3_CUSTOMER_ENCRYPTION", &wxWindow::Enable, !predefined);
 
 	auto& server = site.server;
 	auto const protocol = server.GetProtocol();
@@ -1681,18 +1762,18 @@ SwiftSiteControls::SwiftSiteControls(wxWindow & parent, DialogLayout const& lay,
 	keyRow->Add(new wxStaticText(&parent, nullID, _("&Domain:")), lay.valign);
 	keyRow->Add(new wxTextCtrlEx(&parent, XRCID("ID_SWIFT_DOMAIN")), lay.valigng);
 
-	auto l = [this](wxEvent const&) { SetControlState(); };
+	auto l = [this](wxEvent const&) { SetControlState(false); };
 	keystone3->Bind(wxEVT_CHECKBOX, l);
 }
 
-void SwiftSiteControls::SetControlState()
+void SwiftSiteControls::SetControlState(bool predefined)
 {
 	auto v3 = xrc_call(parent_, "ID_SWIFT_KEYSTONE_V3", &wxCheckBox::GetValue);
 
-	xrc_call(parent_, "ID_SWIFT_DOMAIN", &wxWindow::Enable, v3);
+	xrc_call(parent_, "ID_SWIFT_DOMAIN", &wxWindow::Enable, !predefined && v3);
 }
 
-void SwiftSiteControls::SetSite(Site const& site)
+void SwiftSiteControls::SetSite(Site const& site, bool)
 {
 	if (site.server.GetProtocol() == SWIFT) {
 		bool v3{};
@@ -1749,12 +1830,13 @@ DropboxSiteControls::DropboxSiteControls(wxWindow & parent, DialogLayout const&,
 	sizer.Add(root_ns);
 }
 
-void DropboxSiteControls::SetSite(Site const& site)
+void DropboxSiteControls::SetSite(Site const& site, bool predefined)
 {
 	if (site.server.GetProtocol() == DROPBOX) {
 		auto root_ns = site.server.GetExtraParameter("root_namespace");
 		xrc_call(parent_, "ID_USE_ROOT_NS", &wxCheckBox::SetValue, root_ns == L"1");
 	}
+	xrc_call(parent_, "ID_USE_ROOT_NS", &wxCheckBox::Enable, !predefined);
 }
 
 bool DropboxSiteControls::UpdateSite(Site & site, bool)

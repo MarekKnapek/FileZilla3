@@ -15,17 +15,15 @@ public:
 	{}
 
 	virtual ~SiteControls() = default;
-	virtual void SetSite(Site const& site) = 0;
+	virtual void SetSite(Site const& site, bool predefined) = 0;
 
-	void SetPredefined(bool predefined) { predefined_ = predefined; }
 	virtual void SetControlVisibility(ServerProtocol /*protocol*/, LogonType /*type*/) {}
 
 	virtual bool UpdateSite(Site & site, bool silent) = 0;
-	virtual void SetControlState() {}
+	virtual void SetControlState(bool /*predefined*/) {}
 
 	wxWindow & parent_;
 
-	bool predefined_{};
 	ServerProtocol protocol_{UNKNOWN};
 	LogonType logonType_{};
 };
@@ -35,10 +33,11 @@ class GeneralSiteControls final : public SiteControls
 {
 public:
 	GeneralSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer, COptionsBase & options, std::function<void(ServerProtocol protocol, LogonType logon_type)> const& changeHandler = nullptr);
+	~GeneralSiteControls();
 
 	virtual void SetControlVisibility(ServerProtocol protocol, LogonType) override;
-	virtual void SetSite(Site const& site) override;
-	virtual void SetControlState() override;
+	virtual void SetSite(Site const& site, bool predefined) override;
+	virtual void SetControlState(bool predefined) override;
 
 	virtual bool UpdateSite(Site & site, bool silent) override;
 
@@ -55,27 +54,26 @@ private:
 
 	bool ValidateGoogleAccountKeyFile(std::wstring_view filename);
 
-	COptionsBase& options_;
+	struct impl;
+	std::unique_ptr<impl> impl_;
 
 	std::map<ServerProtocol, int> mainProtocolListIndex_;
 	typedef std::tuple<std::string, wxStaticText*, wxTextCtrl*> Parameter;
 	std::vector<Parameter> extraParameters_[ParameterSection::section_count];
-
-	std::function<void(ServerProtocol protocol, LogonType logon_type)> const changeHandler_;
-
-	wxChoice* protocol_choice_{};
-	wxStaticText* encryption_desc_{};
-	wxChoice* encryption_{};
 };
 
 class AdvancedSiteControls final : public SiteControls
 {
 public:
 	AdvancedSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
+	~AdvancedSiteControls();
 
-	virtual void SetSite(Site const& site) override;
+	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual void SetControlVisibility(ServerProtocol protocol, LogonType) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
+
+	struct impl;
+	std::unique_ptr<impl> impl_;
 };
 
 class CharsetSiteControls final : public SiteControls
@@ -83,7 +81,7 @@ class CharsetSiteControls final : public SiteControls
 public:
 	CharsetSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
 
-	virtual void SetSite(Site const& site) override;
+	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
 };
 
@@ -92,7 +90,7 @@ class TransferSettingsSiteControls final : public SiteControls
 public:
 	TransferSettingsSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
 
-	virtual void SetSite(Site const& site) override;
+	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual void SetControlVisibility(ServerProtocol protocol, LogonType) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
 };
@@ -102,12 +100,12 @@ class S3SiteControls final : public SiteControls
 public:
 	S3SiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
 
-	virtual void SetSite(Site const& site) override;
+	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual void SetControlVisibility(ServerProtocol protocol, LogonType) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
 
 private:
-	virtual void SetControlState() override;
+	virtual void SetControlState(bool predefined) override;
 
 	wxFlexGridSizer* sts_sizer_{};
 	wxFlexGridSizer* sso_sizer_{};
@@ -118,7 +116,7 @@ class DropboxSiteControls final : public SiteControls
 public:
 	DropboxSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
 
-	virtual void SetSite(Site const& site) override;
+	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
 };
 
@@ -127,11 +125,11 @@ class SwiftSiteControls final : public SiteControls
 public:
 	SwiftSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
 
-	virtual void SetSite(Site const& site) override;
+	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
 
 private:
-	virtual void SetControlState() override;
+	virtual void SetControlState(bool predefined) override;
 };
 
 #endif

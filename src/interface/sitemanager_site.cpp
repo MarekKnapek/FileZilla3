@@ -36,7 +36,7 @@ bool CSiteManagerSite::Load(wxWindow* parent, bool with_comments_and_color)
 			wxWindowUpdateLocker l(this);
 			SetControlVisibility(protocol, type);
 			for (auto & controls : controls_) {
-				controls->SetControlState();
+				controls->SetControlState(predefined_);
 			}
 			GetContainingSizer()->Layout();
 		};
@@ -157,7 +157,6 @@ bool CSiteManagerSite::Load(wxWindow* parent, bool with_comments_and_color)
 void CSiteManagerSite::SetControlVisibility(ServerProtocol protocol, LogonType type)
 {
 	for (auto & controls : controls_) {
-		controls->SetPredefined(predefined_);
 		controls->SetControlVisibility(protocol, type);
 	}
 
@@ -257,7 +256,7 @@ void CSiteManagerSite::SetSite(Site const& site, bool predefined)
 	}
 
 	for (auto & controls : controls_) {
-		controls->SetSite(site);
-		controls->SetControlState();
+		controls->SetSite(site, predefined_);
+		controls->SetControlState(predefined_);
 	}
 }

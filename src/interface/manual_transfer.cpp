@@ -144,7 +144,7 @@ void CManualTransfer::Run(wxWindow* parent, CState* pState)
 
 	auto onChange = [this](ServerProtocol p, LogonType t) {
 		impl_->controls_->SetControlVisibility(p, t);
-		impl_->controls_->SetControlState();
+		impl_->controls_->SetControlState(false);
 		Layout();
 		if (GetSizer()->GetMinSize().y > GetClientSize().y) {
 			GetSizer()->Fit(this);
@@ -187,7 +187,7 @@ void CManualTransfer::Run(wxWindow* parent, CState* pState)
 	buttons->Realize();
 
 	site_ = state_->GetSite();
-	impl_->controls_->SetSite(site_);
+	impl_->controls_->SetSite(site_, false);
 	auto p = site_.server.GetProtocol();
 	onChange(p == UNKNOWN ? FTP : p, site_.credentials.logonType_);
 	GetSizer()->Fit(this);
@@ -231,10 +231,10 @@ void CManualTransfer::Run(wxWindow* parent, CState* pState)
 
 void CManualTransfer::DisplayServer()
 {
-	impl_->controls_->SetSite(site_);
+	impl_->controls_->SetSite(site_, false);
 	auto p = site_.server.GetProtocol();
 	impl_->controls_->SetControlVisibility(p == UNKNOWN ? FTP : p, site_.credentials.logonType_);
-	impl_->controls_->SetControlState();
+	impl_->controls_->SetControlState(false);
 	Layout();
 	if (GetSizer()->GetMinSize().y > GetClientSize().y) {
 		GetSizer()->Fit(this);
@@ -449,7 +449,7 @@ void CManualTransfer::OnSelectedSite(wxCommandEvent& event)
 
 	impl_->site_name_->SetLabel(LabelEscape(site_.GetName()));
 
-	impl_->controls_->SetSite(site_);
+	impl_->controls_->SetSite(site_, false);
 	impl_->controls_->SetControlVisibility(site_.server.GetProtocol(), site_.credentials.logonType_);
-	impl_->controls_->SetControlState();
+	impl_->controls_->SetControlState(false);
 }
