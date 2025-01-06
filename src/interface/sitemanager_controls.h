@@ -76,23 +76,31 @@ public:
 	std::unique_ptr<impl> impl_;
 };
 
-class CharsetSiteControls final : public SiteControls
-{
-public:
-	CharsetSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
-
-	virtual void SetSite(Site const& site, bool predefined) override;
-	virtual bool UpdateSite(Site & site, bool silent) override;
-};
-
 class TransferSettingsSiteControls final : public SiteControls
 {
 public:
 	TransferSettingsSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
+	~TransferSettingsSiteControls();
 
 	virtual void SetSite(Site const& site, bool predefined) override;
 	virtual void SetControlVisibility(ServerProtocol protocol, LogonType) override;
 	virtual bool UpdateSite(Site & site, bool silent) override;
+
+	struct impl;
+	std::unique_ptr<impl> impl_;
+};
+
+class CharsetSiteControls final : public SiteControls
+{
+public:
+	CharsetSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer);
+	~CharsetSiteControls();
+
+	virtual void SetSite(Site const& site, bool predefined) override;
+	virtual bool UpdateSite(Site & site, bool silent) override;
+
+	struct impl;
+	std::unique_ptr<impl> impl_;
 };
 
 class S3SiteControls final : public SiteControls

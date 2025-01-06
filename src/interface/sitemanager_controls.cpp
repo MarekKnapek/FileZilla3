@@ -1285,74 +1285,208 @@ bool AdvancedSiteControls::UpdateSite(Site & site, bool silent)
 	return true;
 }
 
+
+struct TransferSettingsSiteControls::impl final
+{
+	wxStaticText* transfermode_desc_{};
+	wxRadioButton* transfermode_default_{};
+	wxRadioButton* transfermode_active_{};
+	wxRadioButton* transfermode_passive_{};
+	wxCheckBox* limit_max_conns_{};
+	wxSpinCtrlEx* max_conns_{};
+};
+
+TransferSettingsSiteControls::TransferSettingsSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer)
+	: SiteControls(parent)
+	, impl_(std::make_unique<impl>())
+{
+	impl_->transfermode_desc_ = new wxStaticText(&parent, nullID, _("&Transfer mode:"));
+	sizer.Add(impl_->transfermode_desc_);
+	auto * row = lay.createFlex(0, 1);
+	sizer.Add(row);
+	impl_->transfermode_default_ = new wxRadioButton(&parent, nullID, _("D&efault"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
+	row->Add(impl_->transfermode_default_, lay.valign);
+	impl_->transfermode_active_ = new wxRadioButton(&parent, nullID, _("&Active"));
+	row->Add(impl_->transfermode_active_, lay.valign);
+	impl_->transfermode_passive_ = new wxRadioButton(&parent, nullID, _("&Passive"));
+	row->Add(impl_->transfermode_passive_, lay.valign);
+	sizer.AddSpacer(0);
+
+	impl_->limit_max_conns_ = new wxCheckBox(&parent, nullID, _("&Limit number of simultaneous connections"));
+	sizer.Add(impl_->limit_max_conns_);
+	row = lay.createFlex(0, 1);
+	sizer.Add(row, 0, wxLEFT, lay.dlgUnits(10));
+	row->Add(new wxStaticText(&parent, nullID, _("&Maximum number of connections:")), lay.valign);
+	impl_->max_conns_ = new wxSpinCtrlEx(&parent, nullID, wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(26), -1));
+	impl_->max_conns_->SetMaxLength(2);
+	impl_->max_conns_->SetRange(1, 10);
+	row->Add(impl_->max_conns_, lay.valign);
+
+	impl_->limit_max_conns_->Bind(wxEVT_CHECKBOX, [&](wxCommandEvent const& ev){ impl_->max_conns_->Enable(ev.IsChecked()); });
+}
+
+TransferSettingsSiteControls::~TransferSettingsSiteControls()
+{
+}
+
+void TransferSettingsSiteControls::SetSite(Site const& site, bool predefined)
+{
+	impl_->transfermode_default_->Enable(!predefined);
+	impl_->transfermode_active_->Enable(!predefined);
+	impl_->transfermode_passive_->Enable(!predefined);
+	impl_->limit_max_conns_->Enable(!predefined);
+
+	if (!site) {
+		impl_->transfermode_default_->SetValue(true);
+		impl_->limit_max_conns_->SetValue(false);
+		impl_->max_conns_->Enable(false);
+		impl_->max_conns_->SetValue(1);
+	}
+	else {
+		if (CServer::ProtocolHasFeature(site.server.GetProtocol(), ProtocolFeature::TransferMode)) {
+			PasvMode pasvMode = site.server.GetPasvMode();
+			if (pasvMode == MODE_ACTIVE) {
+				impl_->transfermode_active_->SetValue(true);
+			}
+			else if (pasvMode == MODE_PASSIVE) {
+				impl_->transfermode_passive_->SetValue(true);
+			}
+			else {
+				impl_->transfermode_default_->SetValue(true);
+			}
+		}
+
+		impl_->limit_max_conns_->SetValue(site.connection_limit_ != 0);
+		if (site.connection_limit_ != 0) {
+			impl_->max_conns_->Enable(!predefined);
+			impl_->max_conns_->SetValue(site.connection_limit_);
+		}
+		else {
+			impl_->max_conns_->Enable(false);
+			impl_->max_conns_->SetValue(1);
+		}
+
+	}
+}
+
+bool TransferSettingsSiteControls::UpdateSite(Site & site, bool)
+{
+	if (CServer::ProtocolHasFeature(site.server.GetProtocol(), ProtocolFeature::TransferMode)) {
+		if (impl_->transfermode_active_->GetValue()) {
+			site.server.SetPasvMode(MODE_ACTIVE);
+		}
+		else if (impl_->transfermode_passive_->GetValue()) {
+			site.server.SetPasvMode(MODE_PASSIVE);
+		}
+		else {
+			site.server.SetPasvMode(MODE_DEFAULT);
+		}
+	}
+	else {
+		site.server.SetPasvMode(MODE_DEFAULT);
+	}
+
+	if (impl_->limit_max_conns_->GetValue()) {
+		site.connection_limit_ = impl_->max_conns_->GetValue();
+	}
+	else {
+		site.connection_limit_ = 0;
+	}
+
+	return true;
+}
+
+void TransferSettingsSiteControls::SetControlVisibility(ServerProtocol protocol, LogonType)
+{
+	bool const hasTransferMode = CServer::ProtocolHasFeature(protocol, ProtocolFeature::TransferMode);
+	impl_->transfermode_desc_->Show(hasTransferMode);
+	impl_->transfermode_default_->Show(hasTransferMode);
+	impl_->transfermode_active_->Show(hasTransferMode);
+	impl_->transfermode_passive_->Show(hasTransferMode);
+	impl_->transfermode_desc_->GetContainingSizer()->CalcMin();
+	impl_->transfermode_desc_->GetContainingSizer()->Layout();
+}
+
+struct CharsetSiteControls::impl final
+{
+	wxRadioButton* charset_auto_{};
+	wxRadioButton* charset_utf8_{};
+	wxRadioButton* charset_custom_{};
+	wxTextCtrlEx* encoding_{};
+};
+
 CharsetSiteControls::CharsetSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer)
     : SiteControls(parent)
+	, impl_(std::make_unique<impl>())
 {
 	sizer.Add(new wxStaticText(&parent, nullID, _("The server uses following charset encoding for filenames:")));
-	auto rbAuto = new wxRadioButton(&parent, XRCID("ID_CHARSET_AUTO"), _("&Autodetect"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
-	sizer.Add(rbAuto);
+	impl_->charset_auto_ = new wxRadioButton(&parent, nullID, _("&Autodetect"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
+	sizer.Add(impl_->charset_auto_);
 	sizer.Add(new wxStaticText(&parent, nullID, _("Uses UTF-8 if the server supports it, else uses local charset.")), 0, wxLEFT, 18);
 
-	auto rbUtf8 = new wxRadioButton(&parent, XRCID("ID_CHARSET_UTF8"), _("Force &UTF-8"));
-	sizer.Add(rbUtf8);
-	auto rbCustom = new wxRadioButton(&parent, XRCID("ID_CHARSET_CUSTOM"), _("Use &custom charset"));
-	sizer.Add(rbCustom);
+	impl_->charset_utf8_ = new wxRadioButton(&parent, nullID, _("Force &UTF-8"));
+	sizer.Add(impl_->charset_utf8_);
+	impl_->charset_custom_ = new wxRadioButton(&parent, nullID, _("Use &custom charset"));
+	sizer.Add(impl_->charset_custom_);
 
 	auto * row = lay.createFlex(0, 1);
 	row->Add(new wxStaticText(&parent, nullID, _("&Encoding:")), lay.valign);
-	auto * encoding = new wxTextCtrlEx(&parent, XRCID("ID_ENCODING"), wxString(), wxDefaultPosition, lay.defTextCtrlSize);
-	row->Add(encoding, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 18);
+	impl_->encoding_ = new wxTextCtrlEx(&parent, nullID, wxString(), wxDefaultPosition, lay.defTextCtrlSize);
+	row->Add(impl_->encoding_, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 18);
 	sizer.Add(row);
 	sizer.AddSpacer(lay.dlgUnits(6));
 	sizer.Add(new wxStaticText(&parent, nullID, _("Using the wrong charset can result in filenames not displaying properly.")));
 
-	rbAuto->Bind(wxEVT_RADIOBUTTON, [encoding](wxEvent const&){ encoding->Disable(); });
-	rbUtf8->Bind(wxEVT_RADIOBUTTON, [encoding](wxEvent const&){ encoding->Disable(); });
-	rbCustom->Bind(wxEVT_RADIOBUTTON, [encoding](wxEvent const&){ encoding->Enable(); });
+	impl_->charset_auto_->Bind(wxEVT_RADIOBUTTON, [&](wxEvent const&){ impl_->encoding_->Disable(); });
+	impl_->charset_utf8_->Bind(wxEVT_RADIOBUTTON, [&](wxEvent const&){ impl_->encoding_->Disable(); });
+	impl_->charset_custom_->Bind(wxEVT_RADIOBUTTON, [&](wxEvent const&){ impl_->encoding_->Enable(); });
+}
+
+CharsetSiteControls::~CharsetSiteControls()
+{
 }
 
 void CharsetSiteControls::SetSite(Site const& site, bool predefined)
 {
-	xrc_call(parent_, "ID_CHARSET_AUTO", &wxWindow::Enable, !predefined);
-	xrc_call(parent_, "ID_CHARSET_UTF8", &wxWindow::Enable, !predefined);
-	xrc_call(parent_, "ID_CHARSET_CUSTOM", &wxWindow::Enable, !predefined);
-	xrc_call(parent_, "ID_ENCODING", &wxWindow::Enable, !predefined);
+	impl_->charset_auto_->Enable(!predefined);
+	impl_->charset_utf8_->Enable(!predefined);
+	impl_->charset_custom_->Enable(!predefined);
+	impl_->encoding_->Enable(!predefined && site.server.GetEncodingType() == ENCODING_CUSTOM);
 
 	if (!site) {
-		xrc_call(parent_, "ID_CHARSET_AUTO", &wxRadioButton::SetValue, true);
-		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::ChangeValue, wxString());
-		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::Enable, false);
+		impl_->charset_auto_->SetValue(true);
+		impl_->encoding_->ChangeValue(wxString());
+		impl_->encoding_->Enable(false);
 	}
 	else {
 		switch (site.server.GetEncodingType()) {
 		default:
 		case ENCODING_AUTO:
-			xrc_call(parent_, "ID_CHARSET_AUTO", &wxRadioButton::SetValue, true);
+			impl_->charset_auto_->SetValue(true);
 			break;
 		case ENCODING_UTF8:
-			xrc_call(parent_, "ID_CHARSET_UTF8", &wxRadioButton::SetValue, true);
+			impl_->charset_utf8_->SetValue(true);
 			break;
 		case ENCODING_CUSTOM:
-			xrc_call(parent_, "ID_CHARSET_CUSTOM", &wxRadioButton::SetValue, true);
+			impl_->charset_custom_->SetValue(true);
 			break;
 		}
-		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::Enable, !predefined && site.server.GetEncodingType() == ENCODING_CUSTOM);
-		xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::ChangeValue, site.server.GetCustomEncoding());
+		impl_->encoding_->ChangeValue(site.server.GetCustomEncoding());
 	}
 }
 
 bool CharsetSiteControls::UpdateSite(Site & site, bool silent)
 {
 	if (CServer::ProtocolHasFeature(site.server.GetProtocol(), ProtocolFeature::Charset)) {
-		if (xrc_call(parent_, "ID_CHARSET_UTF8", &wxRadioButton::GetValue)) {
+		if (impl_->charset_utf8_->GetValue()) {
 			site.server.SetEncodingType(ENCODING_UTF8);
 		}
-		else if (xrc_call(parent_, "ID_CHARSET_CUSTOM", &wxRadioButton::GetValue)) {
-			std::wstring encoding = xrc_call(parent_, "ID_ENCODING", &wxTextCtrl::GetValue).ToStdWstring();
+		else if (impl_->charset_custom_->GetValue()) {
+			std::wstring encoding = impl_->encoding_->GetValue().ToStdWstring();
 
 			if (encoding.empty()) {
 				if (!silent) {
-					XRCCTRL(parent_, "ID_ENCODING", wxTextCtrl)->SetFocus();
+					impl_->encoding_->SetFocus();
 					wxMessageBoxEx(_("Need to specify a character encoding"), _("Site Manager - Invalid data"), wxICON_EXCLAMATION, wxGetTopLevelParent(&parent_));
 				}
 				return false;
@@ -1369,109 +1503,6 @@ bool CharsetSiteControls::UpdateSite(Site & site, bool silent)
 	}
 
 	return true;
-}
-
-TransferSettingsSiteControls::TransferSettingsSiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer)
-    : SiteControls(parent)
-{
-	sizer.Add(new wxStaticText(&parent, XRCID("ID_TRANSFERMODE_LABEL"), _("&Transfer mode:")));
-	auto * row = lay.createFlex(0, 1);
-	sizer.Add(row);
-	row->Add(new wxRadioButton(&parent, XRCID("ID_TRANSFERMODE_DEFAULT"), _("D&efault"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP), lay.valign);
-	row->Add(new wxRadioButton(&parent, XRCID("ID_TRANSFERMODE_ACTIVE"), _("&Active")), lay.valign);
-	row->Add(new wxRadioButton(&parent, XRCID("ID_TRANSFERMODE_PASSIVE"), _("&Passive")), lay.valign);
-	sizer.AddSpacer(0);
-
-	auto limit = new wxCheckBox(&parent, XRCID("ID_LIMITMULTIPLE"), _("&Limit number of simultaneous connections"));
-	sizer.Add(limit);
-	row = lay.createFlex(0, 1);
-	sizer.Add(row, 0, wxLEFT, lay.dlgUnits(10));
-	row->Add(new wxStaticText(&parent, nullID, _("&Maximum number of connections:")), lay.valign);
-	auto * spin = new wxSpinCtrlEx(&parent, XRCID("ID_MAXMULTIPLE"), wxString(), wxDefaultPosition, wxSize(lay.dlgUnits(26), -1));
-	spin->SetMaxLength(2);
-	spin->SetRange(1, 10);
-	row->Add(spin, lay.valign);
-
-	limit->Bind(wxEVT_CHECKBOX, [spin](wxCommandEvent const& ev){ spin->Enable(ev.IsChecked()); });
-}
-
-void TransferSettingsSiteControls::SetSite(Site const& site, bool predefined)
-{
-	xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxWindow::Enable, !predefined);
-	xrc_call(parent_, "ID_TRANSFERMODE_ACTIVE", &wxWindow::Enable, !predefined);
-	xrc_call(parent_, "ID_TRANSFERMODE_PASSIVE", &wxWindow::Enable, !predefined);
-	xrc_call(parent_, "ID_LIMITMULTIPLE", &wxWindow::Enable, !predefined);
-
-	if (!site) {
-		xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxRadioButton::SetValue, true);
-		xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::SetValue, false);
-		xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, false);
-		xrc_call<wxSpinCtrl, int>(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::SetValue, 1);
-	}
-	else {
-		if (CServer::ProtocolHasFeature(site.server.GetProtocol(), ProtocolFeature::TransferMode)) {
-			PasvMode pasvMode = site.server.GetPasvMode();
-			if (pasvMode == MODE_ACTIVE) {
-				xrc_call(parent_, "ID_TRANSFERMODE_ACTIVE", &wxRadioButton::SetValue, true);
-			}
-			else if (pasvMode == MODE_PASSIVE) {
-				xrc_call(parent_, "ID_TRANSFERMODE_PASSIVE", &wxRadioButton::SetValue, true);
-			}
-			else {
-				xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxRadioButton::SetValue, true);
-			}
-		}
-
-		xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::SetValue, site.connection_limit_ != 0);
-		if (site.connection_limit_ != 0) {
-			xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, !predefined);
-			xrc_call<wxSpinCtrl, int>(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::SetValue, site.connection_limit_);
-		}
-		else {
-			xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::Enable, false);
-			xrc_call<wxSpinCtrl, int>(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::SetValue, 1);
-		}
-
-	}
-}
-
-bool TransferSettingsSiteControls::UpdateSite(Site & site, bool)
-{
-	if (CServer::ProtocolHasFeature(site.server.GetProtocol(), ProtocolFeature::TransferMode)) {
-		if (xrc_call(parent_, "ID_TRANSFERMODE_ACTIVE", &wxRadioButton::GetValue)) {
-			site.server.SetPasvMode(MODE_ACTIVE);
-		}
-		else if (xrc_call(parent_, "ID_TRANSFERMODE_PASSIVE", &wxRadioButton::GetValue)) {
-			site.server.SetPasvMode(MODE_PASSIVE);
-		}
-		else {
-			site.server.SetPasvMode(MODE_DEFAULT);
-		}
-	}
-	else {
-		site.server.SetPasvMode(MODE_DEFAULT);
-	}
-
-	if (xrc_call(parent_, "ID_LIMITMULTIPLE", &wxCheckBox::GetValue)) {
-		site.connection_limit_ = static_cast<unsigned int>(xrc_call(parent_, "ID_MAXMULTIPLE", &wxSpinCtrl::GetValue));
-	}
-	else {
-		site.connection_limit_ = 0;
-	}
-
-	return true;
-}
-
-void TransferSettingsSiteControls::SetControlVisibility(ServerProtocol protocol, LogonType)
-{
-	bool const hasTransferMode = CServer::ProtocolHasFeature(protocol, ProtocolFeature::TransferMode);
-	xrc_call(parent_, "ID_TRANSFERMODE_DEFAULT", &wxWindow::Show, hasTransferMode);
-	xrc_call(parent_, "ID_TRANSFERMODE_ACTIVE", &wxWindow::Show, hasTransferMode);
-	xrc_call(parent_, "ID_TRANSFERMODE_PASSIVE", &wxWindow::Show, hasTransferMode);
-	auto* transferModeLabel = XRCCTRL(parent_, "ID_TRANSFERMODE_LABEL", wxStaticText);
-	transferModeLabel->Show(hasTransferMode);
-	transferModeLabel->GetContainingSizer()->CalcMin();
-	transferModeLabel->GetContainingSizer()->Layout();
 }
 
 S3SiteControls::S3SiteControls(wxWindow & parent, DialogLayout const& lay, wxFlexGridSizer & sizer)
