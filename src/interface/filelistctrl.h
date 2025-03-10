@@ -76,67 +76,86 @@ public:
 		return str1.compare(str2);
 	}
 
-	static int CmpNatural(std::wstring_view const& str1, std::wstring_view const& str2)
+	static size_t first_digit(std::wstring_view const& s)
 	{
-		wchar_t const* p1 = str1.data();
-		wchar_t const* p2 = str2.data();
+		for (size_t i = 0; i < s.size(); ++i) {
+			if (s[i] >= '0' && s[i] <= '9') {
+				return i;
+			}
+		}
+		return size_t(-1);
+	}
 
-		wchar_t const* const end1 = p1 + str1.size();
-		wchar_t const* const end2 = p2 + str2.size();
+	static size_t first_nondigit(std::wstring_view const& s)
+	{
+		for (size_t i = 0; i < s.size(); ++i) {
+			if (s[i] < '0' || s[i] > '9') {
+				return i;
+			}
+		}
+		return size_t(-1);
+	}
 
-		int res = 0;
-		int zeroCount = 0;
-		bool isNumber = false;
-		for (; p1 != end1 && p2 != end2; ++p1, ++p2) {
-			int diff = static_cast<int>(wxTolower(*p1)) - static_cast<int>(wxTolower(*p2));
-			if (isNumber) {
-				if (res == 0) {
-					res = diff;
-				}
-				int nbDigits = (wxIsdigit(*p1) ? 1 : 0) + (wxIsdigit(*p2) ? 1 : 0);
-				if (nbDigits == 0 && res == 0) {
-					if (zeroCount) {
-						break;
-					}
-					isNumber = false;
-				}
-				else if (nbDigits != 2) {
+	static int CmpNatural(std::wstring_view const& s1, std::wstring_view const& s2)
+	{
+		std::wstring_view str1 = s1;
+		std::wstring_view str2 = s2;
+		while (true) {
+			size_t p1 = first_digit(str1);
+			size_t p2 = first_digit(str2);
+			auto cmp = fz::stricmp(str1.substr(0, p1), str2.substr(0, p1));
+			if (cmp || p1 == size_t(-1)) {
+				return cmp;
+			}
+
+			str1.remove_prefix(p1);
+			str2.remove_prefix(p1);
+
+			// At this point both strings start with a number and any prior prefix was the same
+
+			p1 = first_nondigit(str1);
+			p2 = first_nondigit(str2);
+
+			auto n1 = str1.substr(0, p1);
+			auto n2 = str2.substr(0, p2);
+			str1.remove_prefix(n1.size());
+			str2.remove_prefix(n2.size());
+
+			int leading_zeros{};
+			size_t i{}, j{};
+			for (; i < n1.size() - 1; ++i) {
+				if (n1[i] != '0') {
 					break;
 				}
+				++leading_zeros;
 			}
-			else if (wxIsdigit(*p1) && wxIsdigit(*p2)) {
-				zeroCount = 0;
-				for (; *p1 == '0' && (p1 + 1) != end1 && wxIsdigit(*(p1 + 1)); ++p1) {
-					zeroCount++;
+			n1.remove_prefix(i);
+			for (; j < n2.size() - 1; ++j) {
+				if (n2[j] != '0') {
+					break;
 				}
-				for (; *p2 == '0' && (p2 + 1) != end2 && wxIsdigit(*(p2 + 1)); ++p2) {
-					zeroCount--;
-				}
-				res = *p1 - *p2;
-				isNumber = true;
+				--leading_zeros;
 			}
-			else if (diff) {
-				return diff;
+			n2.remove_prefix(j);
+			if (n1.size() > n2.size()) {
+				return 1;
+			}
+			else if (n1.size() < n2.size()) {
+				return -1;
+			}
+		
+			for (i = 0; i < n1.size(); ++i) {
+				auto diff = n1[i] - n2[i];
+				if (diff) {
+					return diff;
+				}
+			}
+			if (leading_zeros) {
+				return leading_zeros;
 			}
 		}
 
-		if (res == 0 && isNumber) {
-			res = zeroCount;
-		}
-
-		if (p1 == end1 && p2 == end2) {
-			return res;
-		}
-		if (!isNumber || res == 0) {
-			return (p1 == end1) ? -1 : 1;
-		}
-		if (p1 != end1 && wxIsdigit(*p1)) {
-			return 1;       //more digits
-		}
-		if (p2 != end2 && wxIsdigit(*p2)) {
-			return -1;      //fewer digits
-		}
-		return res;         //same length, compare first different digit in the sequence*/
+		return 0;
 	}
 
 	typedef int (* CompareFunction)(std::wstring_view const&, std::wstring_view const&);
