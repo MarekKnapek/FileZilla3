@@ -103,8 +103,11 @@ public:
 		while (true) {
 			size_t p1 = first_digit(str1);
 			size_t p2 = first_digit(str2);
-			auto cmp = fz::stricmp(str1.substr(0, p1), str2.substr(0, p1));
-			if (cmp || p1 == size_t(-1)) {
+			if (p1 == size_t(-1) || p2 == size_t(-1)) {
+				return fz::stricmp(str1, str2);
+			}
+			auto cmp = fz::stricmp(str1.substr(0, p1), str2.substr(0, p2));
+			if (cmp) {
 				return cmp;
 			}
 
@@ -143,7 +146,7 @@ public:
 			else if (n1.size() < n2.size()) {
 				return -1;
 			}
-		
+
 			for (i = 0; i < n1.size(); ++i) {
 				auto diff = n1[i] - n2[i];
 				if (diff) {
