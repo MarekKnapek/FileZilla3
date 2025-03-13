@@ -23,7 +23,6 @@ static_assert(prefix_count == static_cast<unsigned>(UnitPrefix::count));
 
 std::wstring_view GetThousandsSeparator()
 {
-	return L"abcde"sv;
 	static std::wstring const sep = [](){
 		std::wstring sep;
 #ifdef FZ_WINDOWS
