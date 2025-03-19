@@ -22,6 +22,8 @@ public:
 	virtual bool UpdateSite(Site & site, bool silent) = 0;
 	virtual void SetControlState(bool /*predefined*/) {}
 
+	virtual void UpdateWidth(int /*width*/) {}
+
 	wxWindow & parent_;
 
 	ServerProtocol protocol_{UNKNOWN};
@@ -41,7 +43,7 @@ public:
 
 	virtual bool UpdateSite(Site & site, bool silent) override;
 
-	void UpdateWidth(int width);
+	virtual void UpdateWidth(int width) override;
 
 private:
 	void SetProtocol(ServerProtocol protocol);
