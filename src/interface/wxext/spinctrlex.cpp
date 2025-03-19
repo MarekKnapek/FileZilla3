@@ -8,8 +8,19 @@ wxSpinCtrlEx::wxSpinCtrlEx()
 {
 }
 
+namespace {
+wxSize FixSpinCtrlSize(wxSize const& s) {
+#ifdef __WXGTK3__
+	// The control is naturally monstrous on wxGTK3.
+	return wxDefaultSize;
+#endif
+
+	return s;
+}
+}
+
 wxSpinCtrlEx::wxSpinCtrlEx(wxWindow* parent, wxWindowID id, wxString const& value, wxPoint const& pos, wxSize const& size, long style, int min, int max, int initial)
-	: wxSpinCtrl(parent, id, value, pos, size, style, min, max, initial)
+	: wxSpinCtrl(parent, id, value, pos, FixSpinCtrlSize(size), style, min, max, initial)
 {
 	SetMaxLength(DEFAULT_LENGTH_LIMIT);
 }
