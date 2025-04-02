@@ -10,6 +10,12 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+3.69.0-rc1 (2025-04-02)
+
+- Faster natural sort
+- *nix: Fixed focus issue in Site Manager
+- Updated to libfilezilla 0.50.0
+
 3.68.1 (2024-11-04)
 
 + macOS: Fixed a build issue affecting App Notarization on arm64
