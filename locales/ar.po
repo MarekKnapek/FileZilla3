@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: FileZilla3\n"
 "Report-Msgid-Bugs-To: https://trac.filezilla-project.org/\n"
 "POT-Creation-Date: 2025-04-02 16:00+0200\n"
-"PO-Revision-Date: 2023-10-29 11:49+0300\n"
+"PO-Revision-Date: 2025-03-25 07:04+0300\n"
 "Last-Translator: Awadd A Alghaamdi <awadh_al_ghaamdi@hotmail.com>\n"
 "Language-Team: Awadh Al-Ghaamdi <awadh_al_ghaamdi@hotmail.com>\n"
 "Language: ar\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural= n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
-"X-Generator: Poedit 3.4.1\n"
+"X-Generator: Poedit 3.5\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #. @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
@@ -97,7 +97,7 @@ msgstr[1] "%d ملف . الحجم الكلي : على الأقل %s"
 msgstr[2] "%d ملف . الحجم الكلي : على الأقل %s"
 msgstr[3] "%d ملفات . الحجم الكلي : على الأقل %s"
 msgstr[4] "%d ملف . الحجم الكلي : على الأقل %s"
-msgstr[5] "%d ملف . الحجم الكلي : على الأقل %s"
+msgstr[5] "%d من الملفات . الحجم الكلي : على الأقل %s"
 
 #: ../src/engine/controlsocket.cpp:79
 #, c-format
@@ -312,7 +312,7 @@ msgstr "دائما إستخدام هذا الإ&جراء"
 #. @translator: Keep short
 #: ../src/interface/sitemanager_controls.cpp:550
 msgid "&Application Key ID:"
-msgstr ""
+msgstr "معرف مفتاح ال&تطبيق:"
 
 #: ../src/interface/settings/optionspage_connection_active.cpp:76
 msgid "&Ask your operating system for the external IP address"
@@ -635,7 +635,7 @@ msgstr "تتبع &الرابط الترميزي ، حذف محتويات الم�
 
 #: ../src/interface/settings/optionspage_interface.cpp:105
 msgid "&Force refresh of directory listings during remote recursive operations"
-msgstr ""
+msgstr "&فرض تحديث قوائم الدليل أثناء العمليات العودية عن بُعد"
 
 #: ../src/interface/settings/optionspage_connection_active.cpp:83
 msgid "&Get external IP address from the following URL:"
@@ -694,7 +694,7 @@ msgstr "تثبيت &الإصدار الجديد"
 
 #: ../src/interface/sitemanager_controls.cpp:149
 msgid "&Jurisdiction:"
-msgstr ""
+msgstr "الولاية القضائية:"
 
 #: ../src/interface/search.cpp:1329
 msgid "&Keep local path structure relative to search root"
@@ -775,7 +775,7 @@ msgstr "ت&صغير إلى جوار الساعة"
 
 #: ../src/interface/bookmarks_dialog.cpp:78
 msgid "&Name"
-msgstr ""
+msgstr "الأ&سم"
 
 #: ../src/interface/settings/optionspage_filelists.cpp:49
 msgid "&Name sorting mode:"
@@ -875,7 +875,7 @@ msgstr "الإ&حتفاظ بطوابع وقت الملفات المنقولة"
 #: ../src/interface/sitemanager_controls.cpp:514
 #: ../src/interface/sitemanager_controls.cpp:526
 msgid "&Profile:"
-msgstr ""
+msgstr "الملف ال&شخصي:"
 
 #: ../src/interface/import.cpp:69
 msgid "&Queue"
@@ -1566,7 +1566,7 @@ msgstr "تعذر استعادة الوصول إلى بعض المجلدات ال
 
 #: ../src/interface/sitemanager_controls.cpp:607
 msgid "Acco&unt ID:"
-msgstr ""
+msgstr "&معرف الحساب:"
 
 #: ../src/engine/server.cpp:757 ../src/engine/server.cpp:786
 msgid "Account"
@@ -1795,7 +1795,7 @@ msgstr "مفتاح ال&تطبيق:"
 
 #: ../src/engine/server.cpp:763 ../src/engine/server.cpp:790
 msgid "Application Default Credentials"
-msgstr ""
+msgstr "بيانات الاعتماد الافتراضية للتطبيق"
 
 #: ../src/interface/filter_manager.cpp:127
 msgid "Apply"
@@ -2817,7 +2817,7 @@ msgstr "تعذرت فتح الحافظة"
 
 #: ../src/engine/logfile_writer.cpp:238
 msgid "Could not open log file for writing."
-msgstr ""
+msgstr "تعذر فتح ملف السجل للكتابة."
 
 #: ../src/interface/bookmarks_dialog.cpp:136
 msgid "Could not parse remote path."
@@ -3771,11 +3771,11 @@ msgstr "الخطأ:"
 
 #: ../src/interface/Mainfrm.cpp:2103
 msgid "Establish connection in a new tab"
-msgstr ""
+msgstr "تأسيس إتصال في تبويب جديد"
 
 #: ../src/interface/sitemanager_controls.cpp:268
 msgid "Europe Union"
-msgstr ""
+msgstr "الاتحاد الأوروبي"
 
 #: ../src/interface/settings/optionspage_edit_associations.cpp:31
 msgid "Example: png \"c:\\program files\\viewer\\viewer.exe\" -open"
@@ -4028,7 +4028,7 @@ msgstr "رجوع كامل إلى النمط النشط"
 
 #: ../src/interface/sitemanager_controls.cpp:269
 msgid "FedRAMP"
-msgstr ""
+msgstr "FedRAMP"
 
 #: ../src/interface/search.cpp:697
 msgid "Fil&e sizes"
@@ -4376,7 +4376,7 @@ msgstr "GnuTLS:"
 
 #: ../src/engine/server.cpp:44
 msgid "Google Cloud Storage with Service Account"
-msgstr ""
+msgstr "التخزين السحابي من Google مع حساب الخدمة"
 
 #: ../src/engine/sftp/input_parser.cpp:99
 msgid "Got overlong input line, aborting."
@@ -4690,7 +4690,7 @@ msgstr ""
 
 #: ../src/interface/import.cpp:46
 msgid "Import Settings"
-msgstr ""
+msgstr "إستيراد الإعدادات"
 
 #: ../src/interface/import.cpp:108 ../src/interface/import.cpp:115
 msgid "Import successful"
@@ -4747,7 +4747,7 @@ msgstr ""
 
 #: ../src/interface/sitemanager_controls.cpp:1518
 msgid "Initial re&gion:"
-msgstr ""
+msgstr "المنطقة &الأولية:"
 
 #: ../src/engine/ftp/logon.cpp:304
 msgid "Initializing TLS..."
@@ -4892,7 +4892,7 @@ msgstr "ناشر الشهادة"
 
 #: ../src/interface/sitemanager_controls.cpp:292
 msgid "JSON files"
-msgstr ""
+msgstr "ملفات JSON"
 
 #: ../src/interface/verifycertdialog.cpp:516
 msgid "Jurisdiction country:"
@@ -4908,7 +4908,7 @@ msgstr "ولاية أو محافظة السلطة القضائية :"
 
 #: ../src/interface/sitemanager_controls.cpp:519
 msgid "Jurisdiction:"
-msgstr ""
+msgstr "الولاية القضائية:"
 
 #: ../src/interface/settings/optionspage_filelists.cpp:45
 msgid "Keep directories on top"
@@ -5471,7 +5471,7 @@ msgstr "عادى"
 
 #: ../src/interface/sitemanager_controls.cpp:267
 msgid "North America"
-msgstr ""
+msgstr "شمال امريكا"
 
 #: ../src/commonui/xml_file.cpp:237
 #, c-format
@@ -6513,7 +6513,7 @@ msgstr "تحديث قوائم الملفات و المجلدات"
 
 #: ../src/interface/sitemanager_controls.cpp:1579
 msgid "Regio&n:"
-msgstr ""
+msgstr "&المنطقة:"
 
 #: ../src/interface/asksavepassworddialog.cpp:32
 msgid "Remember passwords?"
@@ -6706,7 +6706,7 @@ msgstr "&دور ARN:"
 
 #: ../src/interface/sitemanager_controls.cpp:1581
 msgid "Ro&le name:"
-msgstr ""
+msgstr "ا&سم الدور:"
 
 #: ../src/interface/verifycertdialog.cpp:256
 msgid "Root certificate"
@@ -6748,7 +6748,7 @@ msgstr "تصفح &متزامن"
 
 #: ../src/interface/sitemanager_controls.cpp:1574
 msgid "S3 via IAM Identity Center (formerly SSO):"
-msgstr ""
+msgstr "S3 عبر مركز هوية IAM (سابقًا SSO):"
 
 #: ../src/interface/settings/settingsdialog.cpp:129
 msgid "SFTP"
@@ -7437,7 +7437,7 @@ msgstr "الإصدارات المستقرة و الإصدارات الليلية
 
 #: ../src/interface/sitemanager_controls.cpp:1583
 msgid "Start &URL:"
-msgstr ""
+msgstr "الرابط &للبدء:"
 
 #: ../src/interface/manual_transfer.cpp:174
 msgid "Start transfer &immediately"
@@ -8147,7 +8147,7 @@ msgstr "عمليات إعادة توجيه كثيرة جدا"
 
 #: ../src/interface/state.cpp:306
 msgid "Too many symbolic links"
-msgstr ""
+msgstr "الكثير من الروابط الترميزية"
 
 #: ../src/engine/logfile_writer.cpp:205 ../src/interface/StatusView.cpp:312
 #: ../src/interface/StatusView.cpp:394
@@ -8373,7 +8373,7 @@ msgstr "&رفع و عدم تحرير"
 
 #: ../src/interface/verifyhostkeydialog.cpp:68
 msgid "Update cached key for this host"
-msgstr ""
+msgstr "تحديث المفتاح المخزن لهذا المضيف"
 
 #: ../src/interface/settings/settingsdialog.cpp:148
 #: ../src/interface/settings/optionspage_updatecheck.cpp:102
@@ -8470,7 +8470,7 @@ msgstr "استعمل التعبيرات الإصطلاحية"
 
 #: ../src/interface/sitemanager_controls.cpp:1521
 msgid "Use a&ccelerated endpoint"
-msgstr ""
+msgstr "&استخدام تسريع الطف الأخر"
 
 #: ../src/interface/defaultfileexistsdlg.cpp:44
 msgid "Use default action"
@@ -8840,7 +8840,7 @@ msgstr "يجب أن تدخل اسم حساب"
 
 #: ../src/interface/sitemanager_controls.cpp:1761
 msgid "You have to enter both role name and start URL."
-msgstr ""
+msgstr "يجب إدخال اسم الدور و الرابط للبدء."
 
 #: ../src/interface/sitemanager_controls.cpp:775
 msgid "You have to specify a user name"
@@ -9101,41 +9101,12 @@ msgstr "ملف قابل للكتابة للعام"
 msgid "wxWidgets:"
 msgstr "wxWidgets:"
 
-#~ msgid "&Cancel"
-#~ msgstr "إ&لغاء الأمر"
-
-#~ msgid "&Establish connection in a new tab"
-#~ msgstr "تأسيس الإتصال في تبويب &جديد"
-
-#~ msgid "&Name:"
-#~ msgstr "الأ&سم:"
-
-#~ msgid "&Profile"
-#~ msgstr "الملف ال&شخصي"
-
-#~ msgid "&Update cached key for this host"
-#~ msgstr "ت&حديث المفتاح المخزن مؤقتا لهذا المضيف"
-
 #~ msgid "Changing logfile settings requires restart of FileZilla."
 #~ msgstr "التغيير لإعدادات ملف السجل يتطلب إعادة تشغيل FileZilla."
 
 #, c-format
-#~ msgid "Could not open log file: %s"
-#~ msgstr "تعذر فتح ملف السجل: %s"
-
-#, c-format
 #~ msgid "Could not write to log file: %s"
 #~ msgstr "تعذرت الكتابة إلى ملف السجل : %s"
-
-#~ msgid "Details for new key:"
-#~ msgstr "التفاصيل للمفتاح الجديد:"
-
-#~ msgid ""
-#~ "Disable synchronized browsing and continue changing the remote directory?"
-#~ msgstr "تعطيل التصفح المتزامن و الإستمرار في تغيير المجلد البعيد?"
-
-#~ msgid "Import settings"
-#~ msgstr "إستيراد الإعدادات"
 
 #~ msgid "Options:"
 #~ msgstr "خيارات:"
@@ -9145,877 +9116,3 @@ msgstr "wxWidgets:"
 
 #~ msgid "Verbose log messages from wxWidgets"
 #~ msgstr "رسائل سجل مطولة من wxWidgets"
-
-#~ msgid ""
-#~ "Privacy policy: Only your version of FileZilla, your used operating "
-#~ "system and your CPU architecture will be submitted to the server."
-#~ msgstr ""
-#~ "سياسة الخصوصية: سيتم تقديم معلومات فقط عن الإصدار الخاص بك من FileZilla "
-#~ "ونظام التشغيل المستخدم وبنية الـ CPU الخاصة بكمبيوترك إلى الخادم."
-
-#~ msgid "-"
-#~ msgstr "-"
-
-#~ msgid ""
-#~ "Broken server, it claims to have processed a request before it got fully "
-#~ "set"
-#~ msgstr "خادم معطل ، يدعي أنه عالج طلبًا قبل تعيينه بالكامل"
-
-#~ msgid "Chunk data improperly terminated"
-#~ msgstr "تم إنهاء قطعة البيانات بشكل غير صحيح"
-
-#~ msgid "Connection established, sending HTTP request"
-#~ msgstr "تم تأسيس الإتصال ، جاري إرسال طلب HTTP"
-
-#~ msgid "Could not allocate memory to open '%s' for reading."
-#~ msgstr "تعذر تخصيص ذاكرة لفتح '%s' للقراءة."
-
-#~ msgid "Could not allocate memory to open '%s' for writing."
-#~ msgstr "تعذر تخصيص ذاكرة لفتح '%s' للكتابة."
-
-#~ msgid "Could not obtain size of '%s'."
-#~ msgstr "تعذر الحصول على حجم: '%s'."
-
-#~ msgid "Could not open '%s' for reading."
-#~ msgstr "تعذر فتح \"%s\" للقراءة."
-
-#~ msgid "Could not open '%s' for writing."
-#~ msgstr "تعذر  فتح \"%s\" للكتابة."
-
-#~ msgid "Could not read from '%s'."
-#~ msgstr "تعذرت القراءة من: '%s'."
-
-#~ msgid "Could not seek to offset %d in '%s' of size %d."
-#~ msgstr "تعذر البحث لإزاحة %d في '%s' بالحجم %d."
-
-#~ msgid "Could not seek to offset %d in '%s'."
-#~ msgstr "تعذر البحث لإزاحة %d في '%s'."
-
-#~ msgid "Could not seek to offset %d within '%s'."
-#~ msgstr "تعذر البحث لإزاحة %d ضمن الملف '%s'."
-
-#~ msgid "Could not spawn worker thread for reading '%s'."
-#~ msgstr "تعذر إنتاج مؤشر ترابط العامل لقراءة '%s'."
-
-#~ msgid "Could not spawn worker thread for writing '%s'."
-#~ msgstr "تعذر إنتاج مؤشر ترابط العامل لكتابة '%s'."
-
-#~ msgid "Could not sync '%s' to disk."
-#~ msgstr "تعذرت مزامنة '%s' إلى القرص."
-
-#~ msgid "Could not truncate '%s' to offset %d."
-#~ msgstr "تعذر تفريغ '%s' لتعويض %d."
-
-#~ msgid "Could not write to '%s'."
-#~ msgstr "تتعذر الكتابة الى '%s'."
-
-#~ msgid "Excess data read from '%s'"
-#~ msgstr "قراءة بيانات Excess من: '%s'"
-
-#~ msgid "Invalid Content-Length"
-#~ msgstr "طول محتوى غير صالح"
-
-#~ msgid "Invalid HTTP Response"
-#~ msgstr "إستجابة HTTP غير صالحة"
-
-#~ msgid "Invalid chunk size"
-#~ msgstr "حجم قطعة غير صالح"
-
-#~ msgid "Invalid line"
-#~ msgstr "سطر غير صالح"
-
-#~ msgid "Invalid response code"
-#~ msgstr "رمز إستجابة غير صالح"
-
-#~ msgid "Line length exceeded"
-#~ msgstr "تجاوز حد السطر"
-
-#~ msgid "Malformed chunk data: %s"
-#~ msgstr "بيانات القطعة المحرفة : %s"
-
-#~ msgid "Malformed request header: %s"
-#~ msgstr "مقدمة استجابة محرفة: %s"
-
-#~ msgid "Malformed response header: %s"
-#~ msgstr "المقدمة استجابة محرفة: %s"
-
-#~ msgid "Malformed response: %s"
-#~ msgstr "استجابة محرفة: %s"
-
-#~ msgid "Null character in line"
-#~ msgstr "رمز فارغ في السطر"
-
-#~ msgid "Server instructed us to wait %d seconds before sending next request"
-#~ msgstr "طلب منا الخادم الانتظار %d ثانية قبل إرسال الطلب التالي"
-
-#~ msgid "Server not sending proper line endings"
-#~ msgstr "الخادم لا يرسل نهايات صحيحة للسطر"
-
-#~ msgid "Server requested unsupported digest authentication algorithm: %s"
-#~ msgstr "طلب الخادم خوارزميه مصادقه رقمية غير معتمدة: %s"
-
-#~ msgid "Server requested unsupported quality-of-protection: %s"
-#~ msgstr "طلب الخادم جوده حماية غير معتمدة: %s"
-
-#~ msgid "Server sent data even before request headers were sent"
-#~ msgstr "تم إرسال بيانات الخادم حتى قبل إرسال رؤوس الطلبات"
-
-#~ msgid "Server sent too much data."
-#~ msgstr "أرسل الملقم بيانات كثيرة جدا."
-
-#~ msgid "TLS connection established, sending HTTP request"
-#~ msgstr "تم تأسيس إتصال TLS/SSL ، إرسال طلب HTTP"
-
-#~ msgid "Too long header line"
-#~ msgstr "سطر طويل جدا للمقدمة الرأسية"
-
-#~ msgid "Unexpected end-of-file on '%s'"
-#~ msgstr "لا يمكن تقصي النهاية للملف '%s'"
-
-#~ msgid "Unknown transfer encoding"
-#~ msgstr "ترميز نقل غير معروف"
-
-#~ msgid "Wrong line endings"
-#~ msgstr "نهايات سطور خطأ"
-
-#~ msgid "(app-compat is set to %d.%d)"
-#~ msgstr "(app-compat is set to %d.%d)"
-
-#~ msgid "Cannot load toolbar from resource file"
-#~ msgstr "تعذر تحميل شريط الأدوات من ملف الموارد"
-
-#~ msgid "Can't read from file"
-#~ msgstr "تعذرت القراءة من الملف"
-
-#~ msgid "Can't write data to file."
-#~ msgstr "تعذرت كتابة البيانات إلى الملف."
-
-#~ msgid "Can't write data to file: %s"
-#~ msgstr "تعذرت كتابة البيانات إلى الملف : %s"
-
-#~ msgid "Could not read server item."
-#~ msgstr "تعذرت قراءة مادة الخادم."
-
-#~ msgid "Could not seek to the beginning of the file"
-#~ msgstr "لا يمكن تقصي بداية الملف"
-
-#~ msgid "Could not seek to the end of the file"
-#~ msgstr "لا يمكن تقصي النهاية للملف"
-
-#~ msgid ""
-#~ "Could not write \"%s\", the queue could not be saved.\n"
-#~ "%s"
-#~ msgstr ""
-#~ "لا يمكن كتابة \"%s\" , تعذر حفظ قائمة الإنتظار\n"
-#~ "%s"
-
-#~ msgid ""
-#~ "Download speed: %s/s\n"
-#~ "Upload speed: %s/s"
-#~ msgstr ""
-#~ "سرعة التنزيل: %s/s\n"
-#~ "سرعة الرفع: %s/s"
-
-#~ msgid "Failed to open \"%s\" for appending/writing"
-#~ msgstr "فشل في فتح \"%s\" للتذييل/للكتابة"
-
-#~ msgid "Failed to write to file %s"
-#~ msgstr "فشل في الكتابة إلى الملف %s"
-
-#~ msgid "O&pen"
-#~ msgstr "&فتح"
-
-#~ msgid "Received version information is too large"
-#~ msgstr "معلومات الإصدار المستلمة ضخمة جدا"
-
-#~ msgid "Site path has to begin with 0 or 1."
-#~ msgstr "مسار الموقع يجب أن يبدأ بـ 0 أو 1."
-
-#~ msgid "Synchronizing directories."
-#~ msgstr "مزامنة المجلدات."
-
-#~ msgid "The queue will not be saved."
-#~ msgstr "لن يتم حفظ قائمة الإنتظار."
-
-#~ msgid "&Logontype:"
-#~ msgstr "&نوع الدخول:"
-
-#~ msgid "&SOCKS 5"
-#~ msgstr "&SOCKS 5"
-
-#~ msgid "'Account' logontype not supported by selected protocol"
-#~ msgstr "نوع الدخول 'الحساب' ليس مدعوما من قبل البروتوكول المحدد"
-
-#~ msgid ""
-#~ "'Normal' and 'Account' logontypes are not available, using 'Ask for "
-#~ "password' instead."
-#~ msgstr ""
-#~ "أنواع تسجيل الدخول ’عادي’ و ’الحساب’ ليست متوفرة، يمكنك استخدام 'طلب كلمة "
-#~ "المرور' بدلا من ذلك."
-
-#~ msgid "Argument buffer overflow"
-#~ msgstr "تجاوز سعة المخزن المؤقت الوسيط"
-
-#~ msgid "Bad file descriptor"
-#~ msgstr "واصف ملف غير صالح"
-
-#~ msgid "Bucket not found"
-#~ msgstr "المجموعة غير موجودة"
-
-#~ msgid "Cannot assign requested address"
-#~ msgstr "لا يمكن تعيين العنوان المطلوب"
-
-#~ msgid "Cannot remember password"
-#~ msgstr "لا يمكن تذكر كلمة المرور"
-
-#~ msgid "Connection aborted"
-#~ msgstr "تم إنهاء الإتصال"
-
-#~ msgid "Connection attempt timed out"
-#~ msgstr "انتهت مهلة الاتصال"
-
-#~ msgid "Connection refused by server"
-#~ msgstr "رفض الملقم الاتصال"
-
-#~ msgid "Connection reset by network"
-#~ msgstr "إعادة تعيين الاتصال بواسطة الشبكة"
-
-#~ msgid "Connection reset by peer"
-#~ msgstr "إعادة تعيين الاتصال بواسطة النظير"
-
-#~ msgid "Directories:"
-#~ msgstr "المجلدات:"
-
-#~ msgid "FTP Engine not initialized, can't connect"
-#~ msgstr "لم يتم تهيئة محرك FTP ، لا يمكن الإتصال"
-
-#~ msgid "File descriptor not a socket"
-#~ msgstr "واصف الملف ليس مأخذ للتوصيل"
-
-#~ msgid "Files not found"
-#~ msgstr "الملفات غير موجودة"
-
-#~ msgid "Generate..."
-#~ msgstr "توليد..."
-
-#~ msgid "Host is down"
-#~ msgstr "المضيف منهار"
-
-#~ msgid "Interrupted by signal"
-#~ msgstr "تم الإنهاء بواسطة إشارة"
-
-#~ msgid "Invalid argument passed"
-#~ msgstr "تمرير معيار غير صالح"
-
-#~ msgid "Invalid characters in hostname"
-#~ msgstr "رموز غير صالحة في أسم المضيف"
-
-#~ msgid "Invalid value for ai_flags"
-#~ msgstr "قيمة غير صالحة لـ ai_flags"
-
-#~ msgid "Invalid value for hints"
-#~ msgstr "قيمة غير صالحة للتلميحات"
-
-#~ msgid "Local address in use"
-#~ msgstr "العنوان المحلي قيد الاستخدام"
-
-#~ msgid "Local endpoint has been closed"
-#~ msgstr "تم إغلاق نقطة النهاية المحلية"
-
-#~ msgid "Memory allocation failure"
-#~ msgstr "فشل في تخصيص الذاكرة"
-
-#~ msgid "Message too large"
-#~ msgstr "الرسالة كبيرة جدا"
-
-#~ msgid "Neither nodename nor servname provided, or not known"
-#~ msgstr "لم يتم تقديم nodename و لا servname, أو غير معروف"
-
-#~ msgid ""
-#~ "Network host does not have any network addresses in the requested address "
-#~ "family"
-#~ msgstr ""
-#~ "شبكة المضيف ليس لديها أي عناوين اشبكة الاتصال في شجرة العنوان المطلوب"
-
-#~ msgid "No address associated with nodename"
-#~ msgstr "لا يوجد عنوان مرتبط مع nodename"
-
-#~ msgid "No route to host"
-#~ msgstr "لا يوجد توجيه إلى المضيف"
-
-#~ msgid "Nonrecoverable failure in name resolution"
-#~ msgstr "فشل غير قابل للإصلاح في تحليل الاسم"
-
-#~ msgid "Not initialized, need to call WSAStartup"
-#~ msgstr "غير مهيأ، بحاجة إلى استدعاء WSAStartup"
-
-#~ msgid "Note: A lost key cannot be recovered."
-#~ msgstr "ملاحظة: لا يمكن استرداد أي مفتاح مفقود."
-
-#~ msgid "Operation already in progress"
-#~ msgstr "العملية قيد التقدم"
-
-#~ msgid "Operation in progress"
-#~ msgstr "العملية قيد التقدم"
-
-#~ msgid "Operation not supported"
-#~ msgstr "العملية غير مدعومة"
-
-#~ msgid "Other system error"
-#~ msgstr "خطأ آخر في النظام"
-
-#~ msgid "Out of memory"
-#~ msgstr "نفاذ الذاكرة"
-
-#~ msgid "Permission denied"
-#~ msgstr "تم رفض الإذن"
-
-#~ msgid ""
-#~ "Please save this key in a secure location. Without the correct key your "
-#~ "uploaded files cannot be accessed."
-#~ msgstr ""
-#~ "الرجاء حفظ هذا المفتاح في مكان أمن. لأنه لا يمكنك الوصول إلى الملفات التي "
-#~ "تم رفعها بدون مفتاح صحيح."
-
-#~ msgid "Process file table overflow"
-#~ msgstr "طغيان عملية ملف الجدول"
-
-#~ msgid "Protocol not supported"
-#~ msgstr "بروتوكول غير معتمد"
-
-#~ msgid "Protocol not supported on given socket type"
-#~ msgstr "بروتوكول غير معتمد على نوع مأخذ التوصيل"
-
-#~ msgid "Resolved protocol is unknown"
-#~ msgstr "البروتوكول المحلل غير معروف"
-
-#~ msgid "Resource temporarily unavailable"
-#~ msgstr "المصدر غير متوفر مؤقتا"
-
-#~ msgid "SOC&KS 4"
-#~ msgstr "SOC&KS 4"
-
-#~ msgid "Server&type:"
-#~ msgstr "نوع &الخادم:"
-
-#~ msgid "Site Manager - Generated key"
-#~ msgstr "مدير الموقع-المفتاح الذي تم إنشاؤه"
-
-#~ msgid "Socket address outside address space"
-#~ msgstr "عنوان مأخذ التوصيل خارج مساحة العنوان"
-
-#~ msgid "Socket already connected"
-#~ msgstr "تم توصيل المقبس مسبقا"
-
-#~ msgid "Socket has been shut down"
-#~ msgstr "تم إيقاف تشغيل مأخذ التوصيل"
-
-#~ msgid "Socket not connected"
-#~ msgstr "لم يتم توصيل المقبس"
-
-#~ msgid "Socket type not supported for address family"
-#~ msgstr "نوع مأخذ التوصيل غير معتمد لأسرة العنوان"
-
-#~ msgid "System limit of open files exceeded"
-#~ msgstr "الملفات المفتوحة تجاوزت الحد الأقصى للنظام"
-
-#~ msgid "System's network subsystem has failed"
-#~ msgstr "فشل النظام الفرعي للشبكة في النظام"
-
-#~ msgid "Temporary failure in name resolution"
-#~ msgstr "فشل مؤقت في تحليل الاسم"
-
-#~ msgid "The ai_family member is not supported"
-#~ msgstr "الأعضاء ai_family غير معتمد"
-
-#~ msgid "The ai_socktype member is not supported"
-#~ msgstr "أعضاء ai_socktype غير معتمدين"
-
-#~ msgid "The generated encryption key is:"
-#~ msgstr "مفتاح التشفير الناتج هو:"
-
-#~ msgid "The servname parameter is not supported for ai_socktype"
-#~ msgstr "المعيار servname غير معتمد من أجل ai_socktype"
-
-#~ msgid "The specified address family is not supported"
-#~ msgstr "أسرة العنوان المحددة غير معتمدة"
-
-#~ msgid "The specified network name is no longer available"
-#~ msgstr "لم يعد اسم شبكة الاتصال المحدد متوفرا"
-
-#~ msgid ""
-#~ "You cannot change password and encryption key individually if using a "
-#~ "master password."
-#~ msgstr ""
-#~ "لا يمكنك تغيير مفتاح التشفير و كلمه المرور كل على حدة في حالة استخدامك "
-#~ "لكلمه مرور رئيسيه."
-
-#~ msgid "You have to enter a valid encryption key"
-#~ msgstr "يجب عليك إدخال مفتاح تشفير صالح"
-
-#~ msgid "%s - Certificate expired!"
-#~ msgstr "%s - أنتهت صلاحية الشهادة!"
-
-#~ msgid "&Inherit system's filetype associations"
-#~ msgstr "إ&شراكات متوارثة لأنواع ملفات النظام"
-
-#~ msgid "Dangerous filetype"
-#~ msgstr "نوع ملف خطير"
-
-#~ msgid "Empty command."
-#~ msgstr "أمر فارغ."
-
-#~ msgid "Empty file extension."
-#~ msgstr "إمتداد ملف فارغ."
-
-#~ msgid "Empty quoted string."
-#~ msgstr "عبارة مقتبسة فارغة."
-
-#~ msgid "MAC:"
-#~ msgstr "MAC:"
-
-#~ msgid "The default editor for text files could not be found."
-#~ msgstr "تعذر العثور على المحرر الإفتراضي للملفات النصية"
-
-#~ msgid ""
-#~ "The selected file would be executed directly.\n"
-#~ "This can be dangerous and might damage your system.\n"
-#~ "Do you really want to continue?"
-#~ msgstr ""
-#~ "قد يتم تفعيل الملف المحدد مباشرة\n"
-#~ "قد يكون هذا خطرا و قد يضر بنظامك\n"
-#~ "هل تريد فعلا الإستمرار؟"
-
-#~ msgid "U&se system defaults for current language"
-#~ msgstr "إستخدام إ&فتراضيات النظام للغة الحالية"
-
-#~ msgid "Valid to:"
-#~ msgstr "صالح إلى:"
-
-#~ msgid "https://wiki.filezilla-project.org/Date_and_Time_formatting"
-#~ msgstr "https://wiki.filezilla-project.org/Date_and_Time_formatting"
-
-#~ msgid ""
-#~ "%s could not be found. Without this component of FileZilla, %s will not "
-#~ "work.\n"
-#~ "\n"
-#~ "Please download FileZilla again. If this problem persists, please submit "
-#~ "a bug report."
-#~ msgstr ""
-#~ "لا يمكن العثور على %s . بدون هذا المكون لـ FileZilla فإن %s لن يعمل\n"
-#~ "\n"
-#~ "الرجاء تحميل FileZilla مرة ثانية . إذا أستمرت هذه المشكلة أرسل لنا تقرير "
-#~ "عن الخطأ."
-
-#~ msgid "&New Site"
-#~ msgstr "&موقع جديد"
-
-#~ msgid "?"
-#~ msgstr "?"
-
-#~ msgid "A certificate in the chain was signed using an insecure algorithm"
-#~ msgstr "تم التوقيع على شهادة في السلسلة باستخدام خوارزمية غير آمنة"
-
-#~ msgid "An issuer in the certificate chain is not a certificate authority"
-#~ msgstr "أحد الناشرين في سلسلة الشهادة له شهادة باطلة"
-
-#~ msgid "Beware! Certificate has been revoked"
-#~ msgstr "أنتبه! تم إبطال الشهادة"
-
-#~ msgid "Cannot resolve hostname to IPv4 address for use with SOCKS4 proxy."
-#~ msgstr "Cannot resolve hostname to IPv4 address for use with SOCKS4 proxy."
-
-#~ msgid "Certificate signature verification failed"
-#~ msgstr "فشل التحقق من صحة التوقيع للشهادة"
-
-#~ msgid "Could not add certificate to temporary trust list"
-#~ msgstr "لا يمكن إضافة الشهادة إلى قائمة الثقة المؤقتة"
-
-#~ msgid "Could not copy certificate"
-#~ msgstr "تعذر نسخ الشهادة"
-
-#~ msgid ""
-#~ "Could not get distinguished name of certificate issuer, "
-#~ "gnutls_x509_get_issuer_dn failed"
-#~ msgstr ""
-#~ "لا يمكن الحصول على الإسم الفارق من ناشر الشهادة , فشل "
-#~ "gnutls_x509_get_issuer_dn"
-
-#~ msgid ""
-#~ "Could not get distinguished name of certificate subject, "
-#~ "gnutls_x509_get_dn failed"
-#~ msgstr ""
-#~ "لا يمكن الحصول على الإسم الفارق لموضوع الشهادة , فشل gnutls_x509_get_dn"
-
-#~ msgid "Could not initialize Winsock (%d): %s"
-#~ msgstr "تعذر تهيئة Winsock (% d): %s"
-
-#~ msgid "Could not sort peer certificates"
-#~ msgstr "لا يمكن ترتيب شهادات النظير"
-
-#~ msgid "Could not start proxy handshake: %s"
-#~ msgstr "تعذر بدء ربط الملقم الوكيل : %s"
-
-#~ msgid "E-&mail account:"
-#~ msgstr "&بريد الحساب:"
-
-#~ msgid "Encryption &Key:"
-#~ msgstr "مفتاح ال&تشفير:"
-
-#~ msgid "Failed to initialize FTP engine"
-#~ msgstr "فشل في بدأ محرك FTP"
-
-#~ msgid "Failed to initialize TLS."
-#~ msgstr "فشل في تهيئة TLS."
-
-#~ msgid "Failed to initialize networking"
-#~ msgstr "فشل في تهيئة شبكة الاتصال"
-
-#~ msgid "GnuTLS error %d"
-#~ msgstr "GnuTLS خطأ %d"
-
-#~ msgid "GnuTLS error %d in %s: %s"
-#~ msgstr "GnuTLS خطأ %d في %s: %s"
-
-#~ msgid "GnuTLS error %d: %s"
-#~ msgstr "GnuTLS خطأ %d: %s"
-
-#~ msgid "Import data from older version"
-#~ msgstr "إستيراد البيانات من نسخة قديمة"
-
-#~ msgid "New &Folder"
-#~ msgstr "مجلد &جديد"
-
-#~ msgid "Primary connection and data connection certificates don't match."
-#~ msgstr "شهادة الإتصال الرئيسية و شهادة إتصال البيانات غير متطابقتين"
-
-#~ msgid "Received TLS alert from the server: %s (%d)"
-#~ msgstr "تلقي تنبيه TLS من الملقم: %s (%d)"
-
-#~ msgid ""
-#~ "Received certificate chain could not be verified. Verification status is "
-#~ "%d."
-#~ msgstr "لا يمكن التحقق من سلسلة الشهادة الواردة. حالة التحقق هي %d"
-
-#~ msgid "Received unknown TLS alert %d from the server"
-#~ msgstr "تلقي تنبيه TLS غير معروف %d من الملقم"
-
-#~ msgid "Remote certificate not trusted."
-#~ msgstr "الشهادة البعيدة غير موثوق بها"
-
-#~ msgid "Server &Type:"
-#~ msgstr "نوع ال&خادم:"
-
-#~ msgid "Server did not properly shut down TLS connection"
-#~ msgstr "الخادم ربما لم يغلق إتصال TLS بشكل صحيح"
-
-#~ msgid ""
-#~ "Server sent unsorted certificate chain in violation of the TLS "
-#~ "specifications"
-#~ msgstr "أرسل الملقم سلسلة الشهادة لم يتم فرزها في انتهاك لمواصفات TLS"
-
-#~ msgid ""
-#~ "The certificate requires the server to include an OCSP status in its "
-#~ "response, but the OCSP status is missing."
-#~ msgstr ""
-#~ "تتطلب الشهادة ان تضمين الملقم حاله ocsp في استجابته, لكن حاله ocsp مفقودة."
-
-#~ msgid ""
-#~ "The file you have selected contains site manager data from a previous "
-#~ "version of FileZilla.\n"
-#~ "Due to differences in the storage format, only host, port, username and "
-#~ "password will be imported.\n"
-#~ "Continue with the import?"
-#~ msgstr ""
-#~ "الملف الذي تم تحديده يحتوي على بيانات مدير الموقع من نسخة سابقة من "
-#~ "FileZilla\n"
-#~ "بسبب إختلافات في صيغة الحفظ ، سيتم فقط إستيراد المضيف و المنفذ و إسم "
-#~ "المستخدم و كلمة المرور\n"
-#~ "الإستمرار مع الإستيراد ؟"
-
-#~ msgid "The server's hostname does not match the certificate's hostname"
-#~ msgstr "لا يطابق اسم مضيف الملقم مع اسم المضيف للشهادة"
-
-#~ msgid "Unsupported certificate type"
-#~ msgstr "نوع شهادة غير مدعومة"
-
-#~ msgid "gnutls_certificate_get_peers returned no certificates"
-#~ msgstr "gnutls_certificate_get_peers لم يرجع بشهادات"
-
-#~ msgid "gnutls_pem_base64_encode2 failed"
-#~ msgstr "gnutls_pem_base64_encode2 فشل"
-
-#~ msgid "Invalid regular expression in search conditions."
-#~ msgstr "تعبير إصطلاحي غير صالح في شروط البحث."
-
-#~ msgid "fz3temp-lockfile"
-#~ msgstr "fz3temp-lockfile"
-
-#~ msgid ""
-#~ "A lost master password cannot be recovered! Please thorougly memorize "
-#~ "your password."
-#~ msgstr ""
-#~ "لا يمكن استرداد كلمة المرور الرئيسية المفقودة! الرجاء حفظ كلمة المرور "
-#~ "الخاصة بك."
-
-#~ msgid "Positio&n of the message log:"
-#~ msgstr "المكان لسجل ال&رسائل:"
-
-#~ msgid ""
-#~ "Malformed response: Server sent response body with a request verb or "
-#~ "response code that disallows a response body."
-#~ msgstr ""
-#~ "الإستجابة مشوهة: قام الملقم بإرسال نص استجابة مع أمر مطالبة أو مع رمز "
-#~ "استجابة بجيث لا يسمح بأي استجابة."
-
-#~ msgid ""
-#~ "\n"
-#~ "\n"
-#~ msgstr ""
-#~ "\n"
-#~ "\n"
-
-#~ msgid "&Do not remember passwords (recommended)"
-#~ msgstr "&عدم تذكر كلمات المرور (مستحسن)"
-
-#~ msgid "Available sizes"
-#~ msgstr "الأحجام المتوفرة"
-
-#~ msgid "Cannot load Quickconnect bar from resource file"
-#~ msgstr "تعذر تحميل شريط الإتصال السريع من ملف الموارد"
-
-#~ msgid "Filename &filters..."
-#~ msgstr "&مرشحات إسم الملف..."
-
-#~ msgid "Host key fingerprint:"
-#~ msgstr "مفتاح بصمة الإصبع للمضيف :"
-
-#~ msgid "SetSocketBufferSize called without socket"
-#~ msgstr "تم إستدعاء SetSocketBufferSize بدون مقبس"
-
-#~ msgid "Timezone offset of server is %d seconds."
-#~ msgstr "فارق التوقيت للخادم هو %d ثانية"
-
-#~ msgid "Could not import peer certificates, gnutls_x509_crt_import failed"
-#~ msgstr "لا يمكن إستيراد شهادات النظير , فشل gnutls_x509_crt_import"
-
-#~ msgid ""
-#~ "Could not initialize structure for peer certificates, "
-#~ "gnutls_x509_crt_init failed"
-#~ msgstr "لا يمكن تهيئة التركيبة لشهادات النظير , فشل gnutls_x509_crt_init"
-
-#~ msgid "%d files added to queue"
-#~ msgstr "تمت إضافة %d ملف إلى قائمة الإنتظار"
-
-#~ msgid "&Disconnect from server"
-#~ msgstr "قطع الإ&تصال من الخادم"
-
-#~ msgid "&Show message"
-#~ msgstr "إظهار ال&رسالة"
-
-#~ msgid "Do &nothing"
-#~ msgstr "بدون إ&جراء"
-
-#~ msgid "No more files in the queue!"
-#~ msgstr "لا يوجد المزيد من الملفات في قائمة الإنتظار"
-
-#~ msgid "Scanning for files to add to queue"
-#~ msgstr "البحث عن الملفات لاضافتها إلى قائمة الإنتظار"
-
-#~ msgid "Scanning for files to upload"
-#~ msgstr "البحث عن ملفات لرفعها"
-
-#~ msgid "Waiting"
-#~ msgstr "إنتظار"
-
-#~ msgid "Connected"
-#~ msgstr "متصل"
-
-#~ msgid "Deleting multiple unrelated directories is not yet supported"
-#~ msgstr "لم يتم بعد دعم الحذف للمجلدات المتعددة الغير مرتبطة"
-
-#~ msgid "Downloading multiple unrelated directories is not yet supported"
-#~ msgstr "لم يتم بعد دعم التحميل للمجلدات المتعددة الغير مرتبطة"
-
-#~ msgid "Downloading search results"
-#~ msgstr "تحميل نتائج البحث"
-
-#~ msgid "U&se system defaults"
-#~ msgstr "إستخدام إ&فتراضي النظام"
-
-#~ msgid "Use system &defaults"
-#~ msgstr "إستخدام إفتراضيات النظام"
-
-#~ msgid ""
-#~ "Enter the password for the file '%s'.\n"
-#~ "Please note that the converted file will not be password protected."
-#~ msgstr ""
-#~ "أدخل كلمة المرور للملف '%s'\n"
-#~ "الرجاء ملاحظة أن الملف المحول لن يكون محميا بكلمة مرور"
-
-#~ msgid ""
-#~ "The file '%s' is not in a format supported by FileZilla.\n"
-#~ "The file is also password protected. Password protected key files are not "
-#~ "supported by FileZilla yet.\n"
-#~ "Would you like to convert it into a supported, unprotected format?"
-#~ msgstr ""
-#~ "صيغة الملف '%s' ليست معتمدة من قبل FileZilla\n"
-#~ "الملف أيضا محمي بكلمة مرور . ملفات المفتاح المحمية بكلمة كرور ليست معتمدة "
-#~ "من قبل FileZilla حتى الآن\n"
-#~ "هل تريد تحويله إلى صيغة معتمدة و غير محمية ؟"
-
-#~ msgid ""
-#~ "The file '%s' is password protected. Password protected key files are not "
-#~ "supported by FileZilla yet.\n"
-#~ "Would you like to convert it into an unprotected file?"
-#~ msgstr ""
-#~ "الملف '%s' محمي بكلمة مرور . ملفات المفتاح المحمية بكلمة كرور ليست معتمدة "
-#~ "من قبل FileZilla حتى الآن\n"
-#~ "هل تريد تحويله إلى صيغة معتمدة و غير محمية ؟"
-
-#~ msgid "&Crash"
-#~ msgstr "الأ&عطال"
-
-#~ msgid ""
-#~ "A file with that name is already being edited. Do you want to reopen '%s'?"
-#~ msgstr "تم تعديل ملف بهذا الإسم مسبقا . هل تريد إعادة فتح '%s' ؟"
-
-#~ msgid ""
-#~ "Any changes made in the Site Manager will not be saved unless you repair "
-#~ "the file."
-#~ msgstr ""
-#~ "سوف لن يتم حفظ أي تغييرات تقوم بها في مدير الموقع مالم تقوم بإصلاح الملف"
-
-#~ msgid "Cannot compare directories, not connected to a server."
-#~ msgstr "لا يمكن مقارنة الأدلة ، غير متصل بأي خادم"
-
-#~ msgid "Clear &Site Manager entries"
-#~ msgstr "&مسح مدخلات مدير المواقع"
-
-#~ msgid "Clear &transfer queue"
-#~ msgstr "مسح &قائمة إنتظار الإرسال"
-
-#~ msgid "Connection timed out"
-#~ msgstr "إنقضاء مهملة الإتصال"
-
-#~ msgid ""
-#~ "Crashes FileZilla instantly. Only used to debug the exception handler"
-#~ msgstr "أعطال FileZilla الفورية . تستخدم فقط في تصحيح معالجة الإستثناء"
-
-#~ msgid "Fingerprint (MD5):"
-#~ msgstr "بصمة الأصبع (MD5):"
-
-#~ msgid "Operating system problem detected"
-#~ msgstr "إكتشاف مشكلة في نظام التشغيل"
-
-#~ msgid "The XML document is not well-formed: %s"
-#~ msgstr "لم يتم تنسيق وثيقة XML بشكل جيد : %s"
-
-#~ msgid ""
-#~ "Timezone offsets: Server: %d seconds. Local: %d seconds. Difference: %d "
-#~ "seconds."
-#~ msgstr ""
-#~ "فارق منطقة التوقيت : الخادم : %d ثانية . المحلي : %d ثانية . الإختلاف : "
-#~ "%d ثانية"
-
-#~ msgid ""
-#~ "Unknown error opening the file. Make sure the file can be accessed and is "
-#~ "a well-formed XML document."
-#~ msgstr ""
-#~ "خطأ غير معروف في فتح الملف . تأكد من أن الملف يمكن الوصول إليه و أن مستند "
-#~ "XML منسق بشكل جيد"
-
-#~ msgid "Using proxy %s"
-#~ msgstr "إستخدام الملقم %s"
-
-#~ msgid ""
-#~ "Warning!\n"
-#~ "\n"
-#~ "A bug in Windows causes problems with FileZilla\n"
-#~ "\n"
-#~ "The bug occurs if you have\n"
-#~ "- Windows Server 2003 or XP 64\n"
-#~ "- Windows Firewall enabled\n"
-#~ "- Application Layer Gateway service enabled\n"
-#~ "See http://support.microsoft.com/kb/931130 for background information.\n"
-#~ "\n"
-#~ "Unless you either disable Windows Firewall or the Application Layer "
-#~ "Gateway service,\n"
-#~ "FileZilla will timeout on big transfers."
-#~ msgstr ""
-#~ "تحذير!\n"
-#~ "\n"
-#~ "خطأ في Windows يسبب مشاكل مع FileZilla\n"
-#~ "\n"
-#~ "يحدث الخطأ إذا كان عندك\n"
-#~ "-Windows Server 2003 أو XP 64\n"
-#~ "- جدار حماية Windows في وضع التمكين\n"
-#~ "- خدمة عبّارة طبقة التطبيق في وضع التمكين\n"
-#~ "شاهد ttp://support.microsoft.com/kb/931130 لمعلومات عامة\n"
-#~ "\n"
-#~ "مالم تقوم بتعطيل جدار حماية Windows أو خدمة عبّارة طبقة التطبيق\n"
-#~ "ستظهر لوحة إنتهاء المهلة عند عمل FileZilla مع عمليات الإرسال الكبيرة"
-
-#~ msgid "Benchmark string coalescer"
-#~ msgstr "وضع علامة على زوائد العبارة"
-
-#~ msgid "Clear string coalescer"
-#~ msgstr "مسح زوائد العبارة"
-
-#~ msgid "32 bit system"
-#~ msgstr "نظام 32 بت"
-
-#~ msgid "64 bit system"
-#~ msgstr "نظام 64 بت"
-
-#~ msgid "FTPES - FTP over explicit TLS/SSL"
-#~ msgstr "FTPES - FTP over explicit TLS/SSL"
-
-#~ msgid "FTPS - FTP over implicit TLS/SSL"
-#~ msgstr "FTPS - FTP over implicit TLS/SSL"
-
-#~ msgid "TLS/SSL connection established, sending HTTP request"
-#~ msgstr "تم تأسيس إتصال TLS/SSL ، إرسال طلب HTTP"
-
-#~ msgid "TLS/SSL connection established, waiting for welcome message..."
-#~ msgstr "تم تأسيس إتصال TLS/SSL , إنتظار رسالة الترحيب..."
-
-#~ msgid "TLS/SSL connection established."
-#~ msgstr "تم تأسيس إتصال TLS/SSL"
-
-#~ msgid ""
-#~ "Filename may not contain any of the following characters: / \\ : * ? \" < "
-#~ "> |"
-#~ msgstr ""
-#~ "أسماء الملفات لا يمكن ان تحتوى على رمز من الرموز الاتية / \\ : * ? \" < > "
-#~ "|"
-
-#~ msgid "Use plain FTP"
-#~ msgstr "استخدام FTP عادي"
-
-#~ msgid "CTlsSocket gnutls_record_recv returned %d"
-#~ msgstr "أرجع CTlsSocket gnutls_record_recv %d"
-
-#~ msgid "CTlsSocket got bye"
-#~ msgstr "حصل CTlsSocket على توديع"
-
-#~ msgid "CTlsSocket last read failed"
-#~ msgstr "فشلت قراءة CTlsSocket الأخيرة"
-
-#~ msgid "CTlsSocket last write failed"
-#~ msgstr "فشلت كتابة CTlsSocket الأخيرة"
-
-#~ msgid "CTlsSocket returning last read failed"
-#~ msgstr "فشل CTlsSocket في العودة إلى القراءة الأخيرة"
-
-#~ msgid "CTlsSocket returning peeked data %d %d %d"
-#~ msgstr "يرجع CTlsSocket ببيانات النظرة الخاطفة %d %d %d"
-
-#~ msgid "CTlsSocket socket event %d"
-#~ msgstr "حدث مأخذ توضيل CTlsSocket %d"
-
-#~ msgid "CTlsSocket triggering read"
-#~ msgstr "يستحث CTlsSocket القراء"
-
-#~ msgid "Failed to parse trusted root cert."
-#~ msgstr "فشل في تحليل شهادة الجذر الموثوقة"
