@@ -7,6 +7,7 @@
 #include "state.h"
 #include <set>
 
+class CEditHandler;
 class CFilelistStatusBar;
 class COptionsBase;
 class CQueueView;
@@ -24,7 +25,7 @@ public:
 		comparison
 	};
 
-	CSearchDialog(wxWindow* parent, CState& state, CQueueView* pQueue, COptionsBase & options);
+	CSearchDialog(wxWindow* parent, CState& state, CQueueView* pQueue, COptionsBase & options, CEditHandler* edit_handler);
 	virtual ~CSearchDialog();
 
 	bool Load();
@@ -83,6 +84,7 @@ protected:
 	CServerPath m_remote_search_root;
 
 	CComparisonManager* m_pComparisonManager{};
+	CEditHandler* edit_handler_{};
 };
 
 #endif

@@ -1,4 +1,5 @@
 #include "filezilla.h"
+#include "Mainfrm.h"
 #include "queue.h"
 #include "queueview_failed.h"
 #include "edithandler.h"
@@ -14,15 +15,17 @@ EVT_MENU(XRCID("ID_REQUEUEALL"), CQueueViewFailed::OnRequeueAll)
 EVT_CHAR(CQueueViewFailed::OnChar)
 END_EVENT_TABLE()
 
-CQueueViewFailed::CQueueViewFailed(CQueue* parent, COptionsBase & options, int index)
+CQueueViewFailed::CQueueViewFailed(CQueue* parent, COptionsBase & options, int index, CMainFrame* pMainFrame)
 	: CQueueViewBase(parent, options, index, _("Failed transfers"))
+	, m_pMainFrame(pMainFrame)
 {
 	std::vector<ColumnId> extraCols({colTime, colErrorReason});
 	CreateColumns(extraCols);
 }
 
-CQueueViewFailed::CQueueViewFailed(CQueue* parent, COptionsBase & options, int index, const wxString& title)
+CQueueViewFailed::CQueueViewFailed(CQueue* parent, COptionsBase & options, int index, CMainFrame* pMainFrame, const wxString& title)
 	: CQueueViewBase(parent, options, index, title)
+	, m_pMainFrame(pMainFrame)
 {
 }
 
@@ -66,7 +69,7 @@ void CQueueViewFailed::OnRemoveAll(wxCommandEvent&)
 		}
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
+	CEditHandler* pEditHandler = m_pMainFrame->GetEditHandler();
 	if (pEditHandler) {
 		pEditHandler->RemoveAll(CEditHandler::upload_and_remove_failed);
 	}
@@ -110,7 +113,7 @@ void CQueueViewFailed::OnRemoveSelected(wxCommandEvent&)
 		SetItemState(item, 0, wxLIST_STATE_SELECTED);
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
+	CEditHandler* pEditHandler = m_pMainFrame->GetEditHandler();
 
 	while (!selectedItems.empty()) {
 		CQueueItem* pItem = selectedItems.front();
@@ -175,7 +178,7 @@ bool CQueueViewFailed::RequeueFileItem(CFileItem* pFileItem, CServerItem* pServe
 	}
 
 	if (pFileItem->m_edit == CEditHandler::remote) {
-		CEditHandler* pEditHandler = CEditHandler::Get();
+		CEditHandler* pEditHandler = m_pMainFrame->GetEditHandler();
 		if (!pEditHandler) {
 			delete pFileItem;
 			return false;

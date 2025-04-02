@@ -1642,9 +1642,9 @@ CQueue::CQueue(wxWindow* parent, CMainFrame *pMainFrame, CAsyncRequestQueue *pAs
 	m_pQueueView = new CQueueView(this, 0, pMainFrame, pAsyncRequestQueue, certStore);
 	AddPage(m_pQueueView, m_pQueueView->GetTitle());
 
-	m_pQueueView_Failed = new CQueueViewFailed(this, pMainFrame->GetOptions(), 1);
+	m_pQueueView_Failed = new CQueueViewFailed(this, pMainFrame->GetOptions(), 1, pMainFrame);
 	AddPage(m_pQueueView_Failed, m_pQueueView_Failed->GetTitle());
-	m_pQueueView_Successful = new CQueueViewSuccessful(this, pMainFrame->GetOptions(), 2);
+	m_pQueueView_Successful = new CQueueViewSuccessful(this, pMainFrame->GetOptions(), 2, pMainFrame);
 	AddPage(m_pQueueView_Successful, m_pQueueView_Successful->GetTitle());
 
 	RemoveExtraBorders();

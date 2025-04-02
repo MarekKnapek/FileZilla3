@@ -275,10 +275,11 @@ BEGIN_EVENT_TABLE(CLocalListView, CFileListCtrl<CLocalFileData>)
 	EVT_MENU(XRCID("ID_CONTEXT_REFRESH"), CLocalListView::OnMenuRefresh)
 END_EVENT_TABLE()
 
-CLocalListView::CLocalListView(CView* pParent, CState& state, CQueueView *pQueue, COptionsBase & options)
-	: CFileListCtrl<CLocalFileData>(pParent, pQueue, options),
-	CStateEventHandler(state),
-	m_parentView(pParent)
+CLocalListView::CLocalListView(CView* pParent, CState& state, CQueueView *pQueue, COptionsBase & options, CEditHandler* edit_handler)
+	: CFileListCtrl<CLocalFileData>(pParent, pQueue, options)
+	, CStateEventHandler(state)
+	, m_parentView(pParent)
+	, edit_handler_(edit_handler)
 {
 	wxGetApp().AddStartupProfileRecord("CLocalListView::CLocalListView"sv);
 	m_state.RegisterHandler(this, STATECHANGE_LOCAL_DIR);
@@ -1853,8 +1854,11 @@ void CLocalListView::OnMenuEdit(wxCommandEvent&)
 		selected_item.push_back({m_dir.GetPath() + data->name, data->size});
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
-	pEditHandler->Edit(CEditHandler::local, selected_item, path, site, this);
+	if (!edit_handler_) {
+		wxBell();
+		return;
+	}
+	edit_handler_->Edit(CEditHandler::local, selected_item, path, site, this);
 }
 
 void CLocalListView::OnMenuOpen(wxCommandEvent&)
@@ -1886,8 +1890,7 @@ void CLocalListView::OnMenuOpen(wxCommandEvent&)
 		selected_item_list.push_back(*data);
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
-	if (!pEditHandler) {
+	if (!edit_handler_) {
 		wxBell();
 		return;
 	}
@@ -1926,7 +1929,7 @@ void CLocalListView::OnMenuOpen(wxCommandEvent&)
 		}
 		auto cmd_with_args = GetSystemAssociation(fn.GetFullPath().ToStdWstring());
 		if (cmd_with_args.empty()) {
-			cmd_with_args = pEditHandler->GetAssociation(fn.GetFullPath().ToStdWstring());
+			cmd_with_args = edit_handler_->GetAssociation(fn.GetFullPath().ToStdWstring());
 		}
 		if (cmd_with_args.empty()) {
 			wxMessageBoxEx(wxString::Format(_("The file '%s' could not be opened:\nNo program has been associated on your system with this file type."), fn.GetFullPath()), _("Opening failed"), wxICON_EXCLAMATION);
@@ -1942,7 +1945,6 @@ void CLocalListView::OnMenuOpen(wxCommandEvent&)
 			continue;
 		}
 		wxMessageBoxEx(wxString::Format(_("The file '%s' could not be opened:\nThe associated command failed"), fn.GetFullPath()), _("Opening failed"), wxICON_EXCLAMATION);
-
 	}
 }
 

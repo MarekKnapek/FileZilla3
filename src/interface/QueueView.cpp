@@ -1011,15 +1011,19 @@ void CQueueView::ResetEngine(t_EngineData& data, const ResetReason reason)
 			}
 
 			if (pFileItem->m_edit != CEditHandler::none && reason != ResetReason::retry && reason != ResetReason::reset) {
-				CEditHandler* pEditHandler = CEditHandler::Get();
-				wxASSERT(pEditHandler);
-				if (pFileItem->m_edit == CEditHandler::remote) {
-					pEditHandler->FinishTransfer(reason == ResetReason::success, pFileItem->GetRemoteFile(), pFileItem->GetRemotePath(), pServerItem->GetSite());
+				CEditHandler* pEditHandler = m_pMainFrame->GetEditHandler();
+				if (pEditHandler) {
+					if (pFileItem->m_edit == CEditHandler::remote) {
+						pEditHandler->FinishTransfer(reason == ResetReason::success, pFileItem->GetRemoteFile(), pFileItem->GetRemotePath(), pServerItem->GetSite());
+					}
+					else {
+						pEditHandler->FinishTransfer(reason == ResetReason::success, pFileItem->GetLocalPath().GetPath() + pFileItem->GetLocalFile());
+					}
+					if (reason == ResetReason::success) {
+						pFileItem->m_edit = CEditHandler::none;
+					}
 				}
 				else {
-					pEditHandler->FinishTransfer(reason == ResetReason::success, pFileItem->GetLocalPath().GetPath() + pFileItem->GetLocalFile());
-				}
-				if (reason == ResetReason::success) {
 					pFileItem->m_edit = CEditHandler::none;
 				}
 			}

@@ -4,6 +4,7 @@
 #include "filelistctrl.h"
 #include "state.h"
 
+class CEditHandler;
 class CInfoText;
 class CQueueView;
 class CLocalListViewDropTarget;
@@ -33,7 +34,7 @@ class CLocalListView final : public CFileListCtrl<CLocalFileData>, CStateEventHa
 	friend class CLocalListViewSortType;
 
 public:
-	CLocalListView(CView* parent, CState& state, CQueueView *pQueue, COptionsBase & options);
+	CLocalListView(CView* parent, CState& state, CQueueView *pQueue, COptionsBase & options, CEditHandler* edit_handler);
 	virtual ~CLocalListView();
 
 protected:
@@ -94,6 +95,7 @@ protected:
 	std::unique_ptr<CWindowTinter> m_windowTinter;
 
 	CView *m_parentView{};
+	CEditHandler* edit_handler_{};
 
 	CInfoText* m_pInfoText{};
 	void SetInfoText(wxString const& text);

@@ -613,11 +613,12 @@ EVT_RADIOBUTTON(XRCID("ID_COMPARE_DATE"), CSearchDialog::OnChangeCompareOption)
 EVT_CHECKBOX(XRCID("ID_COMPARE_HIDEIDENTICAL"), CSearchDialog::OnChangeCompareOption)
 END_EVENT_TABLE()
 
-CSearchDialog::CSearchDialog(wxWindow* parent, CState& state, CQueueView* pQueue, COptionsBase & options)
+CSearchDialog::CSearchDialog(wxWindow* parent, CState& state, CQueueView* pQueue, COptionsBase & options, CEditHandler* edit_handler)
 	: CStateEventHandler(state)
 	, m_parent(parent)
 	, m_pQueue(pQueue)
 	, options_(options)
+	, edit_handler_(edit_handler)
 {
 	m_pComparisonManager = new CComparisonManager(state, options);
 }
@@ -1652,13 +1653,12 @@ void CSearchDialog::OnEdit(wxCommandEvent&)
 		return;
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
-	if (!pEditHandler) {
+	if (!edit_handler_) {
 		wxBell();
 		return;
 	}
 
-	const wxString& localDir = pEditHandler->GetLocalDirectory();
+	const wxString& localDir = edit_handler_->GetLocalDirectory();
 	if (localDir.empty()) {
 		wxMessageBoxEx(_("Could not get temporary directory to download file into."), _("Cannot edit file"), wxICON_STOP);
 		return;
@@ -1684,7 +1684,7 @@ void CSearchDialog::OnEdit(wxCommandEvent&)
 		const CDirentry& entry = results->remoteFileData_[item];
 		const CServerPath path = results->remoteFileData_[item].path;
 
-		pEditHandler->Edit(CEditHandler::remote, entry.name, path, site, entry.size, this);
+		edit_handler_->Edit(CEditHandler::remote, entry.name, path, site, entry.size, this);
 	}
 }
 
@@ -2075,8 +2075,7 @@ void CSearchDialog::OnShowFileManager(wxCommandEvent& event)
 		selected_item_list.push_back(m_results->localFileData_[index]);
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
-	if (!pEditHandler) {
+	if (!edit_handler_) {
 		wxBell();
 		return;
 	}
@@ -2116,7 +2115,7 @@ void CSearchDialog::OnShowFileManager(wxCommandEvent& event)
 		}
 		auto cmd_with_args = GetSystemAssociation(fn);
 		if (cmd_with_args.empty()) {
-			cmd_with_args = pEditHandler->GetAssociation(fn);
+			cmd_with_args = edit_handler_->GetAssociation(fn);
 		}
 		if (cmd_with_args.empty()) {
 			wxMessageBoxEx(wxString::Format(_("The file '%s' could not be opened:\nNo program has been associated on your system with this file type."), fn), _("Opening failed"), wxICON_EXCLAMATION);

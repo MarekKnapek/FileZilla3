@@ -19,6 +19,7 @@
 class CAsyncRequestQueue;
 class CContextControl;
 class CertStore;
+class CEditHandler;
 class CMainFrameStateEventHandler;
 class CMenuBar;
 class COptions;
@@ -46,6 +47,7 @@ public:
 	CQueueView* GetQueue() { return m_pQueueView; }
 	CQuickconnectBar* GetQuickconnectBar() { return m_pQuickconnectBar; }
 	COptions& GetOptions() { return options_; }
+	CEditHandler* GetEditHandler() { return edit_handler_.get(); }
 
 	// Window size and position as well as pane sizes
 	void RememberSplitterPositions();
@@ -173,6 +175,7 @@ private:
 	std::unique_ptr<CertStore> cert_store_;
 	std::unique_ptr<CAsyncRequestQueue> async_request_queue_;
 	CMainFrameStateEventHandler* m_pStateEventHandler{};
+	std::unique_ptr<CEditHandler> edit_handler_;
 
 	CWindowStateManager* m_pWindowStateManager{};
 

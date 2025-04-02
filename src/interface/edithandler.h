@@ -30,6 +30,12 @@ class CQueueView;
 class CEditHandler final : protected wxEvtHandler
 {
 public:
+	CEditHandler(COptionsBase & options);
+
+	// This tries to deletes all temporary files.
+	// If files are locked, they won't be removed though
+	~CEditHandler();
+
 	enum fileState
 	{
 		unknown = -1,
@@ -48,14 +54,7 @@ public:
 		remote
 	};
 
-	static CEditHandler* Create();
-	static CEditHandler* Get();
-
 	std::wstring GetLocalDirectory();
-
-	// This tries to deletes all temporary files.
-	// If files are locked, they won't be removed though
-	void Release();
 
 	fileState GetFileState(std::wstring const& fileName) const; // Local files
 	fileState GetFileState(std::wstring const& fileName, CServerPath const& remotePath, Site const& site) const; // Remote files
@@ -94,8 +93,6 @@ public:
 
 	void CheckForModifications();
 
-	void SetQueue(CQueueView* pQueue) { m_pQueue = pQueue; }
-
 	bool LaunchEditor(std::wstring const& file);
 	bool LaunchEditor(std::wstring const& file, CServerPath const& remotePath, Site const& site);
 
@@ -117,6 +114,8 @@ public:
 	// Returns command to open the file.
 	std::vector<std::wstring> GetAssociation(std::wstring const& file);
 
+	void SetQueue(CQueueView* pQueue) { m_pQueue = pQueue; }
+
 protected:
 	void DoCheckForModifications();
 
@@ -128,10 +127,6 @@ protected:
 	std::vector<std::wstring> CanOpen(std::wstring const& fileName, bool& program_exists);
 
 	bool DoEdit(CEditHandler::fileType type, FileData const& file, CServerPath const& path, Site const& site, wxWindow* parent, size_t fileCount, int & already_editing_action);
-
-	CEditHandler(COptionsBase & options);
-
-	static CEditHandler* m_pEditHandler;
 
 	COptionsBase & options_;
 
@@ -177,7 +172,7 @@ class CWindowStateManager;
 class CEditHandlerStatusDialog final : protected wxDialogEx
 {
 public:
-	CEditHandlerStatusDialog(wxWindow* parent);
+	CEditHandlerStatusDialog(wxWindow* parent, COptionsBase& options, CEditHandler* edit_handler);
 	virtual ~CEditHandlerStatusDialog();
 
 	virtual int ShowModal();

@@ -4,8 +4,8 @@
 class CQueueViewFailed : public CQueueViewBase
 {
 public:
-	CQueueViewFailed(CQueue* parent, COptionsBase & options, int index);
-	CQueueViewFailed(CQueue* parent, COptionsBase & options, int index, const wxString& title);
+	CQueueViewFailed(CQueue* parent, COptionsBase & options, int index, CMainFrame* pMainFrame);
+	CQueueViewFailed(CQueue* parent, COptionsBase & options, int index, CMainFrame* pMainFrame, const wxString& title);
 
 protected:
 
@@ -19,6 +19,8 @@ protected:
 	void OnRequeueSelected(wxCommandEvent& event);
 	void OnRequeueAll(wxCommandEvent& event);
 	void OnChar(wxKeyEvent& event);
+
+	CMainFrame* m_pMainFrame{};
 };
 
 #endif

@@ -6,6 +6,7 @@
 #include "filelistctrl.h"
 
 class CChmodDialog;
+class CEditHandler;
 class CInfoText;
 class CQueueView;
 class CRemoteListViewDropTarget;
@@ -16,7 +17,7 @@ class CRemoteListView final : public CFileListCtrl<CGenericFileData>, CStateEven
 {
 	friend class CRemoteListViewDropTarget;
 public:
-	CRemoteListView(CView* pParent, CState& state, CQueueView* pQueue, COptionsBase & options);
+	CRemoteListView(CView* pParent, CState& state, CQueueView* pQueue, COptionsBase & options, CEditHandler* edit_handler);
 	virtual ~CRemoteListView();
 
 	virtual bool CanStartComparison();
@@ -104,6 +105,7 @@ protected:
 	std::unique_ptr<CWindowTinter> m_windowTinter;
 
 	CView *m_parentView{};
+	CEditHandler* edit_handler_{};
 
 	DECLARE_EVENT_TABLE()
 	void OnItemActivated(wxListEvent &event);

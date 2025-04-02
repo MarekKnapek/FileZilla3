@@ -316,10 +316,11 @@ BEGIN_EVENT_TABLE(CRemoteListView, CFileListCtrl<CGenericFileData>)
 	EVT_MENU(XRCID("ID_CONTEXT_REFRESH"), CRemoteListView::OnMenuRefresh)
 END_EVENT_TABLE()
 
-CRemoteListView::CRemoteListView(CView* pParent, CState& state, CQueueView* pQueue, COptionsBase & options)
+CRemoteListView::CRemoteListView(CView* pParent, CState& state, CQueueView* pQueue, COptionsBase & options, CEditHandler* edit_handler)
 	: CFileListCtrl<CGenericFileData>(pParent, pQueue, options)
 	, CStateEventHandler(state)
 	, m_parentView(pParent)
+	, edit_handler_(edit_handler)
 {
 	state.RegisterHandler(this, STATECHANGE_REMOTE_DIR);
 	state.RegisterHandler(this, STATECHANGE_APPLYFILTER);
@@ -2355,14 +2356,13 @@ void CRemoteListView::OnMenuEdit(wxCommandEvent&)
 		selected_items.push_back({entry.name, entry.size});
 	}
 
-	CEditHandler* pEditHandler = CEditHandler::Get();
-	if (!pEditHandler) {
+	if (!edit_handler_) {
 		wxBell();
 		return;
 	}
 
 	CServerPath const path = m_pDirectoryListing->path;
-	pEditHandler->Edit(CEditHandler::remote, selected_items, path, m_state.GetSite(), this);
+	edit_handler_->Edit(CEditHandler::remote, selected_items, path, m_state.GetSite(), this);
 }
 
 #ifdef __WXDEBUG__
@@ -2793,10 +2793,13 @@ void CRemoteListView::OnMenuNewfile(wxCommandEvent&)
 		}
 	}
 
-	CEditHandler* edithandler = CEditHandler::Get(); // Used to get the temporary folder
+	if (!edit_handler_) {
+		wxBell();
+		return;
+	}
 
 	std::wstring const emptyfile_name = L"empty_file_yq744zm";
-	std::wstring emptyfile = edithandler->GetLocalDirectory() + emptyfile_name;
+	std::wstring emptyfile = edit_handler_->GetLocalDirectory() + emptyfile_name;
 
 	// Create the empty temporary file and update its modification time
 	{
