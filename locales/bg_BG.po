@@ -1,7 +1,7 @@
 # This file is distributed under the same license as the FileZilla3 package.
 # Milen A. Radev <milen@radev.net>, 2005
 # Асен Генов, 07.2008
-# Стоян Димитров, 2008 - 2024
+# Стоян Димитров, 2008 – 2025
 #
 # Remove source code references (before deployment)
 #   • (^#:.+\n)+ -> ''
@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FileZilla3\n"
 "Report-Msgid-Bugs-To: https://trac.filezilla-project.org/\n"
-"POT-Creation-Date: 2024-10-18 14:05+0200\n"
-"PO-Revision-Date: 2024-10-30 05:30+0100\n"
+"POT-Creation-Date: 2025-04-02 16:00+0200\n"
+"PO-Revision-Date: 2025-01-20 09:00+0200\n"
 "Last-Translator: Стоян <stoyanster от гмаил>\n"
 "Language-Team: Bulgarian <dict@ludost.net>\n"
 "Language: bg\n"
@@ -25,16 +25,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
 
 #. @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
-#: ../src/interface/statuslinectrl.cpp:60
-#: ../src/interface/statuslinectrl.cpp:221
+#: ../src/interface/statuslinectrl.cpp:62
+#: ../src/interface/statuslinectrl.cpp:223
 msgid "%H:%M:%S elapsed"
 msgstr "%H:%M:%S изминали"
 
 #. @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
-#: ../src/interface/statuslinectrl.cpp:65
-#: ../src/interface/statuslinectrl.cpp:227
+#: ../src/interface/statuslinectrl.cpp:67
+#: ../src/interface/statuslinectrl.cpp:229
 msgid "%H:%M:%S left"
 msgstr "%H:%M:%S оставащи"
 
@@ -47,40 +48,41 @@ msgstr ""
 "%a - Сметка (редовете съдържащи това ще бъдат прескачани освен ако не е "
 "използвано удостоверяване вид Сметка)"
 
-#: ../src/interface/filelist_statusbar.cpp:59
-#: ../src/interface/filelist_statusbar.cpp:71
-#: ../src/interface/filelist_statusbar.cpp:84
+#: ../src/interface/filelist_statusbar.cpp:60
+#: ../src/interface/filelist_statusbar.cpp:72
+#: ../src/interface/filelist_statusbar.cpp:85
 #, c-format
 msgid "%d directory"
 msgid_plural "%d directories"
 msgstr[0] "%d папка"
 msgstr[1] "%d папки"
 
-#: ../src/interface/RemoteListView.cpp:1418 ../src/interface/search.cpp:1309
-#: ../src/interface/search.cpp:1719
+#: ../src/interface/RemoteListView.cpp:1421 ../src/interface/search.cpp:1311
+#: ../src/interface/search.cpp:1720
 #, c-format
 msgid "%d directory with its contents"
 msgid_plural "%d directories with their contents"
 msgstr[0] "%d папка и нейното съдържание"
 msgstr[1] "%d папки и тяхното съдържание"
 
-#: ../src/interface/RemoteListView.cpp:1417 ../src/interface/search.cpp:1308
-#: ../src/interface/search.cpp:1718 ../src/interface/filelist_statusbar.cpp:58
-#: ../src/interface/filelist_statusbar.cpp:83
+#: ../src/interface/filelist_statusbar.cpp:59
+#: ../src/interface/filelist_statusbar.cpp:84
+#: ../src/interface/RemoteListView.cpp:1420 ../src/interface/search.cpp:1310
+#: ../src/interface/search.cpp:1719
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] "%d файл"
 msgstr[1] "%d файла"
 
-#: ../src/interface/filelist_statusbar.cpp:79
+#: ../src/interface/filelist_statusbar.cpp:80
 #, c-format
 msgid "%d file. Total size: %s"
 msgid_plural "%d files. Total size: %s"
 msgstr[0] "%d файл. Обща дължина: %s"
 msgstr[1] "%d файла. Обща дължина: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:76
+#: ../src/interface/filelist_statusbar.cpp:77
 #, c-format
 msgid "%d file. Total size: At least %s"
 msgid_plural "%d files. Total size: At least %s"
@@ -117,12 +119,12 @@ msgstr[1] "%llu файла"
 msgid "%p - Password"
 msgstr "%p - Парола"
 
-#: ../src/interface/statuslinectrl.cpp:178
+#: ../src/interface/statuslinectrl.cpp:180
 #, c-format
 msgid "%s (%s/s)"
 msgstr "%s (%s/s)"
 
-#: ../src/interface/statuslinectrl.cpp:181
+#: ../src/interface/statuslinectrl.cpp:183
 #, c-format
 msgid "%s (? B/s)"
 msgstr "%s (? B/s)"
@@ -138,17 +140,17 @@ msgstr "%s (несигурно)"
 msgid "%s - Proxy user"
 msgstr "%s - Потребител за мрежов посредник"
 
-#: ../src/interface/filelist_statusbar.cpp:90
+#: ../src/interface/filelist_statusbar.cpp:91
 #, c-format
 msgid "%s and %s. Total size: %s"
 msgstr "%s и %s. Общ размер: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:87
+#: ../src/interface/filelist_statusbar.cpp:88
 #, c-format
 msgid "%s and %s. Total size: At least %s"
 msgstr "%s и %s. Общ размер: най-малко %s"
 
-#: ../src/engine/sizeformatting_base.cpp:73
+#: ../src/engine/sizeformatting.cpp:157
 #, c-format
 msgid "%s byte"
 msgid_plural "%s bytes"
@@ -191,11 +193,11 @@ msgstr "%u - Потребител"
 msgid "%w - Proxy password"
 msgstr "%w - Парола за мрежов посредник"
 
-#: ../src/interface/sitemanager_controls.cpp:1303
+#: ../src/interface/sitemanager_controls.cpp:1529
 msgid "&AWS S3 encryption"
 msgstr "&Шифроване на AWS S3"
 
-#: ../src/interface/Mainfrm.cpp:2124
+#: ../src/interface/Mainfrm.cpp:2105
 msgid "&Abort previous connection and connect in current tab"
 msgstr "&текущия раздел"
 
@@ -204,22 +206,22 @@ msgid "&About..."
 msgstr "&Относно…"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:384
+#: ../src/interface/sitemanager_controls.cpp:512
 msgid "&Access key ID:"
 msgstr "Идентификатор на &ключ за достъп:"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:412
+#: ../src/interface/sitemanager_controls.cpp:524
 msgid "&Account ID:"
 msgstr "Идентификатор на &сметка:"
 
-#: ../src/interface/sitemanager_controls.cpp:139
+#: ../src/interface/sitemanager_controls.cpp:204
 msgid "&Account:"
 msgstr "&Сметка:"
 
 #: ../src/interface/settings/optionspage_connection_ftp.cpp:55
 #: ../src/interface/netconfwizard.cpp:111
-#: ../src/interface/sitemanager_controls.cpp:1186
+#: ../src/interface/sitemanager_controls.cpp:1309
 msgid "&Active"
 msgstr "&Активен"
 
@@ -231,8 +233,8 @@ msgstr "&Добавяне на отметка…"
 msgid "&Add directory..."
 msgstr "Добавяне на &папка…"
 
-#: ../src/interface/LocalListView.cpp:816
-#: ../src/interface/RemoteListView.cpp:1049
+#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/LocalListView.cpp:818
 msgid "&Add files to queue"
 msgstr "&Добавяне в опашката"
 
@@ -245,7 +247,7 @@ msgstr "&Добавяне на файл-ключ…"
 msgid "&Add to queue"
 msgstr "&Добавяне в опашката"
 
-#: ../src/interface/sitemanager_controls.cpp:970
+#: ../src/interface/sitemanager_controls.cpp:1166
 msgid "&Adjust server time, offset by:"
 msgstr "&Часова разлика със сървъра:"
 
@@ -271,13 +273,18 @@ msgstr "Доверяване на този хост, &добавяне ключ�
 msgid "&Always use default editor"
 msgstr "Използване на стандартния &редактор"
 
-#: ../src/interface/edithandler.cpp:1788
+#: ../src/interface/edithandler.cpp:1770
 msgid "&Always use selection for all unassociated files"
 msgstr "Винаги да се използва този избор при &несвързани файлове"
 
-#: ../src/interface/fileexistsdlg.cpp:93
+#: ../src/interface/fileexistsdlg.cpp:94
 msgid "&Always use this action"
 msgstr "&Винаги това действие"
+
+#. @translator: Keep short
+#: ../src/interface/sitemanager_controls.cpp:550
+msgid "&Application Key ID:"
+msgstr "Идентификатор на &ключ за приложение:"
 
 #: ../src/interface/settings/optionspage_connection_active.cpp:76
 msgid "&Ask your operating system for the external IP address"
@@ -288,7 +295,7 @@ msgstr "&Запитване към операционната система"
 msgid "&Auto"
 msgstr "&Автоматичен"
 
-#: ../src/interface/sitemanager_controls.cpp:1097
+#: ../src/interface/sitemanager_controls.cpp:1423
 msgid "&Autodetect"
 msgstr "&Автоматично"
 
@@ -316,9 +323,9 @@ msgstr "&Разглеждане"
 
 #: ../src/interface/settings/optionspage_edit.cpp:71
 #: ../src/interface/bookmarks_dialog.cpp:94
-#: ../src/interface/edithandler.cpp:1810 ../src/interface/search.cpp:1321
-#: ../src/interface/sitemanager_controls.cpp:951
 #: ../src/interface/sitemanager_dialog.cpp:277
+#: ../src/interface/sitemanager_controls.cpp:1144
+#: ../src/interface/search.cpp:1323 ../src/interface/edithandler.cpp:1792
 msgid "&Browse..."
 msgstr "&Избиране…"
 
@@ -338,11 +345,11 @@ msgstr "&Заличаване лични данни…"
 msgid "&Close"
 msgstr "&Изход"
 
-#: ../src/interface/QueueView.cpp:1815
+#: ../src/interface/QueueView.cpp:1818
 msgid "&Close FileZilla"
 msgstr "За&тваряне FileZilla"
 
-#: ../src/interface/QueueView.cpp:1818
+#: ../src/interface/QueueView.cpp:1821
 msgid "&Close FileZilla once"
 msgstr "&Затваряне FileZilla веднъж"
 
@@ -367,9 +374,9 @@ msgid "&Copy to clipboard"
 msgstr "&Копиране в системния буфер"
 
 #: ../src/interface/LocalTreeView.cpp:1128
-#: ../src/interface/LocalListView.cpp:826
-#: ../src/interface/RemoteListView.cpp:1056
 #: ../src/interface/RemoteTreeView.cpp:905
+#: ../src/interface/RemoteListView.cpp:1059
+#: ../src/interface/LocalListView.cpp:828
 msgid "&Create directory"
 msgstr "&Нова папка"
 
@@ -389,7 +396,7 @@ msgstr "&Информация в дневника:"
 msgid "&Default editor:"
 msgstr "Стандартен &редактор:"
 
-#: ../src/interface/menu_bar.cpp:95 ../src/interface/QueueView.cpp:1800
+#: ../src/interface/menu_bar.cpp:95 ../src/interface/QueueView.cpp:1803
 msgid "&Default file exists action..."
 msgstr "&Стандартно действие с файлове…"
 
@@ -398,14 +405,14 @@ msgid "&Delay between failed login attempts:"
 msgstr "&Изчакване след неуспешно удостоверяване:"
 
 #: ../src/interface/LocalTreeView.cpp:1132
-#: ../src/interface/LocalListView.cpp:831
 #: ../src/interface/bookmarks_dialog.cpp:333
 #: ../src/interface/filteredit.cpp:100
 #: ../src/interface/sitemanager_dialog.cpp:334
+#: ../src/interface/LocalListView.cpp:833
 msgid "&Delete"
 msgstr "Изтрива&не"
 
-#: ../src/interface/RemoteListView.cpp:1440
+#: ../src/interface/RemoteListView.cpp:1443
 msgid "&Delete symlink"
 msgstr "Изтрива&не на символна връзка"
 
@@ -434,7 +441,7 @@ msgstr ""
 "&Изключване на синхронизираното разлистване и смяна само на отдалечената "
 "папка"
 
-#: ../src/interface/edithandler.cpp:1206
+#: ../src/interface/edithandler.cpp:1182
 msgid "&Discard local file then download and edit file anew"
 msgstr "&Отхвърляне на местния файл и редактиране наново"
 
@@ -450,7 +457,7 @@ msgstr "&Показване моментна скорост на пренос, �
 msgid "&Display size in bytes"
 msgstr "&Показване дължината в байтове"
 
-#: ../src/interface/sitemanager_controls.cpp:1492
+#: ../src/interface/sitemanager_controls.cpp:1793
 msgid "&Domain:"
 msgstr "&Домейн:"
 
@@ -470,16 +477,16 @@ msgstr "Действие при двойно щракване върху &пап
 msgid "&Double-click action on files:"
 msgstr "При двойно натискане върху &файлове:"
 
-#: ../src/interface/RemoteListView.cpp:1046
 #: ../src/interface/RemoteTreeView.cpp:897
+#: ../src/interface/RemoteListView.cpp:1049
 msgid "&Download"
 msgstr "&Изтегляне"
 
-#: ../src/interface/search.cpp:1313
+#: ../src/interface/search.cpp:1315
 msgid "&Download to:"
 msgstr "&Изтегляне в:"
 
-#: ../src/interface/search.cpp:1250
+#: ../src/interface/search.cpp:1252
 msgid "&Download..."
 msgstr "&Изтегляне…"
 
@@ -492,7 +499,7 @@ msgstr "&Изтегляния:"
 msgid "&Duplicate"
 msgstr "&Дублиране"
 
-#: ../src/interface/menu_bar.cpp:50 ../src/interface/LocalListView.cpp:823
+#: ../src/interface/menu_bar.cpp:50 ../src/interface/LocalListView.cpp:825
 msgid "&Edit"
 msgstr "&Редактиране"
 
@@ -501,7 +508,7 @@ msgid "&Edit filter rules..."
 msgstr "&Редактиране на филтрите…"
 
 #: ../src/interface/menu_bar.cpp:71 ../src/interface/menu_bar.cpp:110
-#: ../src/interface/Mainfrm.cpp:2516 ../src/interface/statusbar.cpp:568
+#: ../src/interface/statusbar.cpp:568 ../src/interface/Mainfrm.cpp:2496
 msgid "&Enable"
 msgstr "&Включено"
 
@@ -510,15 +517,15 @@ msgid "&Enable compression"
 msgstr "&Използване на компресия"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:73
-#: ../src/interface/speedlimits_dialog.cpp:55
+#: ../src/interface/speedlimits_dialog.cpp:56
 msgid "&Enable speed limits"
 msgstr "О&граничаване на скоростта"
 
-#: ../src/interface/sitemanager_controls.cpp:1107
+#: ../src/interface/sitemanager_controls.cpp:1433
 msgid "&Encoding:"
 msgstr "&Знаков набор:"
 
-#: ../src/interface/sitemanager_controls.cpp:105
+#: ../src/interface/sitemanager_controls.cpp:160
 msgid "&Encryption:"
 msgstr "&Шифроване:"
 
@@ -535,7 +542,7 @@ msgid "&Export Site Manager entries"
 msgstr "Упр&авление на връзки"
 
 #: ../src/interface/menu_bar.cpp:39
-#: ../src/interface/sitemanager_dialog.cpp:1899
+#: ../src/interface/sitemanager_dialog.cpp:1919
 msgid "&Export..."
 msgstr "&Експорт…"
 
@@ -551,7 +558,7 @@ msgstr "&Файл"
 msgid "&File Attributes..."
 msgstr "&Атрибути…"
 
-#: ../src/interface/RemoteListView.cpp:1066
+#: ../src/interface/RemoteListView.cpp:1069
 msgid "&File permissions..."
 msgstr "Права върху &файл…"
 
@@ -575,27 +582,27 @@ msgstr "&Филтри"
 msgid "&Filters:"
 msgstr "&Филтри:"
 
-#: ../src/interface/edithandler.cpp:848
+#: ../src/interface/edithandler.cpp:821
 msgid "&Finish editing"
 msgstr "&Завършване на редакцията"
 
-#: ../src/interface/edithandler.cpp:852
+#: ../src/interface/edithandler.cpp:825
 msgid "&Finish editing and delete local file"
 msgstr "&Завършване на редакцията и изтриване на местния файл"
 
-#: ../src/interface/search.cpp:1330
+#: ../src/interface/search.cpp:1332
 msgid ""
 "&Flatten local paths, upload all contained files directly into target "
 "directory"
 msgstr "&Качване на съдържащите се файлове директно в целевата папка"
 
-#: ../src/interface/search.cpp:1330
+#: ../src/interface/search.cpp:1332
 msgid ""
 "&Flatten remote paths, download all contained files directly into target "
 "directory"
 msgstr "&Изтегляне на съдържащите се файлове директно в целевата папка"
 
-#: ../src/interface/RemoteListView.cpp:1444
+#: ../src/interface/RemoteListView.cpp:1447
 msgid "&Follow symlink, delete target directory contents"
 msgstr ""
 "&Следване на символната връзка, изтриване на целевата папка и съдържанието и"
@@ -626,12 +633,12 @@ msgstr "&HTTP/1.1 използвайки методът CONNECT"
 msgid "&Help"
 msgstr "&Помощ"
 
-#: ../src/interface/menu_bar.cpp:76 ../src/interface/Mainfrm.cpp:2523
-#: ../src/interface/search.cpp:697
+#: ../src/interface/menu_bar.cpp:76 ../src/interface/search.cpp:699
+#: ../src/interface/Mainfrm.cpp:2503
 msgid "&Hide identical files"
 msgstr "&Скриване на идентичните файлове"
 
-#: ../src/interface/QueueView.cpp:1804
+#: ../src/interface/QueueView.cpp:1807
 msgid "&Highest"
 msgstr "Н&ай-висок"
 
@@ -639,9 +646,9 @@ msgstr "Н&ай-висок"
 msgid "&Highest available port:"
 msgstr "Най-&висок наличен порт:"
 
-#: ../src/interface/sitemanager_controls.cpp:94
-#: ../src/interface/sitemanager_controls.cpp:362
 #: ../src/interface/quickconnectbar.cpp:40
+#: ../src/interface/sitemanager_controls.cpp:135
+#: ../src/interface/sitemanager_controls.cpp:489
 msgid "&Host:"
 msgstr "&Хост:"
 
@@ -661,15 +668,19 @@ msgstr "И&мпорт…"
 msgid "&Install new version"
 msgstr "&Обновяване"
 
-#: ../src/interface/search.cpp:1327
+#: ../src/interface/sitemanager_controls.cpp:149
+msgid "&Jurisdiction:"
+msgstr "&Юрисдикция:"
+
+#: ../src/interface/search.cpp:1329
 msgid "&Keep local path structure relative to search root"
 msgstr "&Запазване на структурата на местното дърво"
 
-#: ../src/interface/search.cpp:1327
+#: ../src/interface/search.cpp:1329
 msgid "&Keep remote path structure relative to search root"
 msgstr "&Запазване на структурата на отдалеченото дърво"
 
-#: ../src/interface/sitemanager_controls.cpp:143
+#: ../src/interface/sitemanager_controls.cpp:210
 msgid "&Key file:"
 msgstr "&Файл-ключ:"
 
@@ -681,7 +692,7 @@ msgstr "&Панели с файлове и папки:"
 msgid "&Limit local ports used by FileZilla"
 msgstr "&Ограничаване на използваните от FileZilla портове"
 
-#: ../src/interface/sitemanager_controls.cpp:1190
+#: ../src/interface/sitemanager_controls.cpp:1315
 msgid "&Limit number of simultaneous connections"
 msgstr "Ограничаване броя на &едновременните връзки"
 
@@ -694,7 +705,7 @@ msgstr "&Местни папки"
 msgid "&Local directory:"
 msgstr "&Местна папка:"
 
-#: ../src/interface/search.cpp:656
+#: ../src/interface/search.cpp:658
 msgid "&Local search"
 msgstr "&местните папки"
 
@@ -702,11 +713,11 @@ msgstr "&местните папки"
 msgid "&Log to file"
 msgstr "Записване във &файла на дневника"
 
-#: ../src/interface/sitemanager_controls.cpp:122
+#: ../src/interface/sitemanager_controls.cpp:181
 msgid "&Logon Type:"
 msgstr "Вид &удостоверяване:"
 
-#: ../src/interface/QueueView.cpp:1807
+#: ../src/interface/QueueView.cpp:1810
 msgid "&Low"
 msgstr "&Нисък"
 
@@ -722,7 +733,7 @@ msgstr "&Ръчно прехвърляне…"
 msgid "&Master password:"
 msgstr "&Главна парола:"
 
-#: ../src/interface/sitemanager_controls.cpp:1194
+#: ../src/interface/sitemanager_controls.cpp:1319
 msgid "&Maximum number of connections:"
 msgstr "Максимален брой &връзки:"
 
@@ -758,7 +769,7 @@ msgstr "Но&в"
 msgid "&New site"
 msgstr "Нова &връзка"
 
-#: ../src/interface/Mainfrm.cpp:1859
+#: ../src/interface/Mainfrm.cpp:1840
 msgid "&New version available!"
 msgstr "&Налично е ново издание!"
 
@@ -766,18 +777,18 @@ msgstr "&Налично е ново издание!"
 msgid "&Next >"
 msgstr "&Напред >"
 
-#: ../src/interface/dialogex.cpp:308 ../src/interface/edithandler.cpp:861
-#: ../src/interface/edithandler.cpp:1239
+#: ../src/interface/dialogex.cpp:325 ../src/interface/edithandler.cpp:834
+#: ../src/interface/edithandler.cpp:1215
 msgid "&No"
 msgstr "&Не"
 
 #: ../src/interface/settings/optionspage_ftpproxy.cpp:49
 #: ../src/interface/settings/optionspage_proxy.cpp:48
-#: ../src/interface/QueueView.cpp:1812
+#: ../src/interface/QueueView.cpp:1815
 msgid "&None"
 msgstr "&Никакъв"
 
-#: ../src/interface/QueueView.cpp:1806
+#: ../src/interface/QueueView.cpp:1809
 msgid "&Normal"
 msgstr "&Обикновен"
 
@@ -786,19 +797,20 @@ msgid "&Numeric value:"
 msgstr "&Цифрова стойност:"
 
 #: ../src/interface/asksavepassworddialog.cpp:65
-#: ../src/interface/inputdialog.cpp:27 ../src/interface/manual_transfer.cpp:179
-#: ../src/interface/chmoddialog.cpp:155 ../src/interface/dialogex.cpp:296
-#: ../src/interface/fileexistsdlg.cpp:99 ../src/interface/loginmanager.cpp:71
-#: ../src/interface/loginmanager.cpp:237 ../src/interface/loginmanager.cpp:348
+#: ../src/interface/inputdialog.cpp:27 ../src/interface/chmoddialog.cpp:155
+#: ../src/interface/loginmanager.cpp:71 ../src/interface/loginmanager.cpp:237
+#: ../src/interface/loginmanager.cpp:348
 #: ../src/interface/bookmarks_dialog.cpp:338
 #: ../src/interface/defaultfileexistsdlg.cpp:73
 #: ../src/interface/osx_sandbox_userdirs.cpp:311
-#: ../src/interface/sitemanager_dialog.cpp:346
-#: ../src/interface/speedlimits_dialog.cpp:77
 #: ../src/interface/verifyhostkeydialog.cpp:73
 #: ../src/interface/clearprivatedata.cpp:52
 #: ../src/interface/verifycertdialog.cpp:636
 #: ../src/interface/verifycertdialog.cpp:706
+#: ../src/interface/sitemanager_dialog.cpp:346
+#: ../src/interface/fileexistsdlg.cpp:100
+#: ../src/interface/speedlimits_dialog.cpp:78 ../src/interface/dialogex.cpp:313
+#: ../src/interface/manual_transfer.cpp:179
 msgid "&OK"
 msgstr "&ОК"
 
@@ -807,15 +819,15 @@ msgid "&OPEN"
 msgstr "&Отваряне"
 
 #: ../src/interface/LocalTreeView.cpp:1125
-#: ../src/interface/LocalListView.cpp:822
+#: ../src/interface/LocalListView.cpp:824
 msgid "&Open"
 msgstr "&Отваряне"
 
-#: ../src/interface/fileexistsdlg.cpp:82
+#: ../src/interface/fileexistsdlg.cpp:83
 msgid "&Overwrite"
 msgstr "П&резапис"
 
-#: ../src/interface/sitemanager_controls.cpp:1187
+#: ../src/interface/sitemanager_controls.cpp:1311
 msgid "&Passive"
 msgstr "&Пасивен"
 
@@ -823,12 +835,12 @@ msgstr "&Пасивен"
 msgid "&Password:"
 msgstr "&Парола:"
 
-#: ../src/interface/QueueView.cpp:1817
+#: ../src/interface/QueueView.cpp:1820
 msgid "&Play sound"
 msgstr "Из&даване на звук"
 
-#: ../src/interface/sitemanager_controls.cpp:99
 #: ../src/interface/quickconnectbar.cpp:56
+#: ../src/interface/sitemanager_controls.cpp:142
 msgid "&Port:"
 msgstr "П&орт:"
 
@@ -836,9 +848,10 @@ msgstr "П&орт:"
 msgid "&Preserve timestamps of transferred files"
 msgstr "&Запазване на времеви маркери"
 
-#: ../src/interface/sitemanager_controls.cpp:386
-msgid "&Profile"
-msgstr "&Профил"
+#: ../src/interface/sitemanager_controls.cpp:514
+#: ../src/interface/sitemanager_controls.cpp:526
+msgid "&Profile:"
+msgstr "&Профил:"
 
 #: ../src/interface/import.cpp:69
 msgid "&Queue"
@@ -889,7 +902,7 @@ msgstr "&Отдалечена папка:"
 msgid "&Remote path:"
 msgstr "О&тдалечен път:"
 
-#: ../src/interface/search.cpp:657
+#: ../src/interface/search.cpp:659
 msgid "&Remote search"
 msgstr "&отдалечените папки"
 
@@ -901,18 +914,18 @@ msgstr "&Премахване"
 msgid "&Remove key"
 msgstr "&Заличаване ключ"
 
-#: ../src/interface/QueueView.cpp:1799
 #: ../src/interface/osx_sandbox_userdirs.cpp:306
+#: ../src/interface/QueueView.cpp:1802
 msgid "&Remove selected"
 msgstr "П&ремахване на избраните"
 
 #: ../src/interface/LocalTreeView.cpp:1133
-#: ../src/interface/LocalListView.cpp:832
-#: ../src/interface/RemoteListView.cpp:1063
 #: ../src/interface/RemoteTreeView.cpp:910
 #: ../src/interface/bookmarks_dialog.cpp:332
 #: ../src/interface/filteredit.cpp:101
 #: ../src/interface/sitemanager_dialog.cpp:333
+#: ../src/interface/RemoteListView.cpp:1066
+#: ../src/interface/LocalListView.cpp:834
 msgid "&Rename"
 msgstr "Преимен&уване"
 
@@ -920,7 +933,7 @@ msgstr "Преимен&уване"
 msgid "&Rename..."
 msgstr "Преимен&уване…"
 
-#: ../src/interface/edithandler.cpp:1204
+#: ../src/interface/edithandler.cpp:1180
 msgid "&Reopen local file"
 msgstr "&Отваряне отново на местния файл"
 
@@ -936,11 +949,11 @@ msgstr "Замяна на &невалидните знаци с:"
 msgid "&Report a bug..."
 msgstr "&Доклад за дефект…"
 
-#: ../src/interface/QueueView.cpp:1814
+#: ../src/interface/QueueView.cpp:1817
 msgid "&Request attention"
 msgstr "&Привличане на внимание"
 
-#: ../src/interface/queueview_failed.cpp:33
+#: ../src/interface/queueview_failed.cpp:36
 msgid "&Reset and requeue all"
 msgstr "Анулиране и &връщане в опашката на всички"
 
@@ -948,11 +961,11 @@ msgstr "Анулиране и &връщане в опашката на всич�
 msgid "&Restart Wizard"
 msgstr "&Отначало"
 
-#: ../src/interface/fileexistsdlg.cpp:88
+#: ../src/interface/fileexistsdlg.cpp:89
 msgid "&Resume"
 msgstr "Поднов&яване"
 
-#: ../src/interface/QueueView.cpp:1816
+#: ../src/interface/QueueView.cpp:1819
 msgid "&Run command..."
 msgstr "Изпълнение на &команда…"
 
@@ -972,7 +985,7 @@ msgstr "&Страница"
 msgid "&Save as..."
 msgstr "Запис &като…"
 
-#: ../src/interface/search.cpp:661
+#: ../src/interface/search.cpp:663
 msgid "&Search"
 msgstr "&Търсене"
 
@@ -980,7 +993,7 @@ msgstr "&Търсене"
 msgid "&Search remote files..."
 msgstr "&Търсене на отдалечени файлове…"
 
-#: ../src/interface/sitemanager_controls.cpp:1312
+#: ../src/interface/sitemanager_controls.cpp:1538
 msgid "&Select a key:"
 msgstr "Избор на &ключ:"
 
@@ -996,15 +1009,15 @@ msgstr "&Избор:"
 msgid "&Select the columns that should be displayed:"
 msgstr "&Изберете колоните, които да бъдат видими:"
 
-#: ../src/interface/manual_transfer.cpp:120 ../src/interface/menu_bar.cpp:118
+#: ../src/interface/menu_bar.cpp:118 ../src/interface/manual_transfer.cpp:120
 msgid "&Server"
 msgstr "&Сървър"
 
-#: ../src/interface/search.cpp:1240
+#: ../src/interface/search.cpp:1242
 msgid "&Set as local directory and close dialog"
 msgstr "Задаване като &местна папка и затваряне на диалога"
 
-#: ../src/interface/search.cpp:1251
+#: ../src/interface/search.cpp:1253
 msgid "&Set as remote directory and close dialog"
 msgstr "Задаване като &отдалечена папка и затваряне на диалога"
 
@@ -1040,7 +1053,7 @@ msgstr "Упр&авление на връзки…"
 msgid "&Site-specific bookmark"
 msgstr "Отметка към &връзка"
 
-#: ../src/interface/fileexistsdlg.cpp:90
+#: ../src/interface/fileexistsdlg.cpp:91
 msgid "&Skip"
 msgstr "&Прескачане"
 
@@ -1048,7 +1061,7 @@ msgstr "&Прескачане"
 msgid "&Speed limits"
 msgstr "О&граничаване на скоростта"
 
-#: ../src/interface/search.cpp:1335
+#: ../src/interface/search.cpp:1337
 msgid "&Start transfer immediately"
 msgstr "Започване на &прехвърлянето веднага"
 
@@ -1076,7 +1089,7 @@ msgstr "Код на &маркер за защита:"
 msgid "&Transfer"
 msgstr "Пре&хвърляне"
 
-#: ../src/interface/sitemanager_controls.cpp:1182
+#: ../src/interface/sitemanager_controls.cpp:1303
 msgid "&Transfer mode:"
 msgstr "&Режим:"
 
@@ -1092,20 +1105,20 @@ msgstr "&Файлове, започващи с точка са ASCII"
 msgid "&Trust this certificate on the listed alternative hostnames."
 msgstr "&Доверяване на сертификата и продължаване осъществяването на връзка."
 
-#: ../src/interface/edithandler.cpp:1491
+#: ../src/interface/edithandler.cpp:1473
 msgid "&Unedit"
 msgstr "Отказ от &редакция"
 
 #: ../src/interface/LocalTreeView.cpp:1117
-#: ../src/interface/LocalListView.cpp:813
+#: ../src/interface/LocalListView.cpp:815
 msgid "&Upload"
 msgstr "&Качване"
 
-#: ../src/interface/search.cpp:1313
+#: ../src/interface/search.cpp:1315
 msgid "&Upload to:"
 msgstr "&Качване в:"
 
-#: ../src/interface/search.cpp:1239
+#: ../src/interface/search.cpp:1241
 msgid "&Upload..."
 msgstr "&Качване…"
 
@@ -1114,11 +1127,11 @@ msgstr "&Качване…"
 msgid "&Uploads:"
 msgstr "&Качвания:"
 
-#: ../src/interface/edithandler.cpp:1793
+#: ../src/interface/edithandler.cpp:1775
 msgid "&Use custom program"
 msgstr "Потре&бителска програма"
 
-#: ../src/interface/sitemanager_controls.cpp:965
+#: ../src/interface/sitemanager_controls.cpp:1159
 msgid "&Use synchronized browsing"
 msgstr "&Синхронизирано разлистване"
 
@@ -1145,9 +1158,9 @@ msgid "&Use thousands separator"
 msgstr "&Използване разделител за хилядите"
 
 #: ../src/interface/loginmanager.cpp:193
-#: ../src/interface/sitemanager_controls.cpp:127
-#: ../src/interface/sitemanager_controls.cpp:365
-#: ../src/interface/sitemanager_controls.cpp:468
+#: ../src/interface/sitemanager_controls.cpp:186
+#: ../src/interface/sitemanager_controls.cpp:492
+#: ../src/interface/sitemanager_controls.cpp:610
 msgid "&User:"
 msgstr "&Потребител:"
 
@@ -1155,12 +1168,12 @@ msgstr "&Потребител:"
 msgid "&Username:"
 msgstr "&Потребител:"
 
-#: ../src/interface/Mainfrm.cpp:1853
+#: ../src/interface/Mainfrm.cpp:1834
 #, c-format
 msgid "&Version %s"
 msgstr "&Версия %s"
 
-#: ../src/interface/sitemanager_controls.cpp:1486
+#: ../src/interface/sitemanager_controls.cpp:1787
 msgid "&Version 3"
 msgstr "И&здание 3"
 
@@ -1168,7 +1181,7 @@ msgstr "И&здание 3"
 msgid "&View"
 msgstr "Из&глед"
 
-#: ../src/interface/RemoteListView.cpp:1053 ../src/interface/search.cpp:1252
+#: ../src/interface/RemoteListView.cpp:1056 ../src/interface/search.cpp:1254
 msgid "&View/Edit"
 msgstr "&Преглед/Редактиране"
 
@@ -1184,8 +1197,8 @@ msgstr "При проверка за &обновяване, се проверя�
 msgid "&Write"
 msgstr "&Запис"
 
-#: ../src/interface/dialogex.cpp:304 ../src/interface/edithandler.cpp:858
-#: ../src/interface/edithandler.cpp:1236
+#: ../src/interface/dialogex.cpp:321 ../src/interface/edithandler.cpp:831
+#: ../src/interface/edithandler.cpp:1212
 msgid "&Yes"
 msgstr "&Да"
 
@@ -1200,12 +1213,12 @@ msgstr "„%s“ не съществува или няма достъп."
 msgid "'%s' is not a directory."
 msgstr "„%s“ не е папка."
 
-#: ../src/engine/engineprivate.cpp:559
+#: ../src/engine/engineprivate.cpp:561
 #, c-format
 msgid "'%s' is not a supported protocol."
 msgstr "„%s“ не е поддържан протокол."
 
-#: ../src/interface/sitemanager_controls.cpp:610
+#: ../src/interface/sitemanager_controls.cpp:753
 msgid ""
 "'Normal' and 'Account' logontypes are not available. Your entry has been "
 "changed to 'Ask for password'."
@@ -1213,7 +1226,7 @@ msgstr ""
 "Удостоверяване вид „Обикновено“ и „Сметка“ са недостъпни. Добавената връзка "
 "е променена на „Питане за парола“."
 
-#: ../src/interface/Mainfrm.cpp:742
+#: ../src/interface/Mainfrm.cpp:725
 msgid ""
 "'quote' is usually a local command used by commandline clients to send the "
 "arguments following 'quote' to the server. You might want to enter the raw "
@@ -1223,8 +1236,8 @@ msgstr ""
 "за изпращане на аргументите, следващи „quote“, на сървъра. Можете да "
 "въведете оригиналната команда без началното „quote“."
 
-#: ../src/interface/filelist_statusbar.cpp:95
-#: ../src/interface/filelist_statusbar.cpp:102
+#: ../src/interface/filelist_statusbar.cpp:96
+#: ../src/interface/filelist_statusbar.cpp:103
 #, c-format
 msgid "(%d object filtered)"
 msgid_plural "(%d objects filtered)"
@@ -1267,8 +1280,8 @@ msgstr "(пример: %Y-%m-%d)"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:84
 #: ../src/interface/settings/optionspage_transfer.cpp:92
-#: ../src/interface/speedlimits_dialog.cpp:67
-#: ../src/interface/speedlimits_dialog.cpp:71
+#: ../src/interface/speedlimits_dialog.cpp:68
+#: ../src/interface/speedlimits_dialog.cpp:72
 #, c-format
 msgid "(in %s/s)"
 msgstr "(в %s/с)"
@@ -1290,7 +1303,7 @@ msgstr ""
 "- В аргументи %%f е контейнер за отваряне на файла. Използвайте %%%% за знак "
 "за процент"
 
-#: ../src/interface/statuslinectrl.cpp:230
+#: ../src/interface/statuslinectrl.cpp:232
 msgid "--:--:-- left"
 msgstr "--:--:-- остават"
 
@@ -1310,35 +1323,35 @@ msgstr "-s и -c не могат да бъдат използвани еднов
 msgid "-s cannot be used together with an FTP URL."
 msgstr "-s не може да бъде използвано едновременно с FTP URL."
 
-#: ../src/commonui/site_manager.cpp:146
+#: ../src/commonui/site_manager.cpp:148
 msgid "/Groups"
 msgstr "/Групи"
 
-#: ../src/commonui/site_manager.cpp:148
+#: ../src/commonui/site_manager.cpp:150
 msgid "/My Drives"
 msgstr "/Моите устройства"
 
-#: ../src/commonui/site_manager.cpp:151
+#: ../src/commonui/site_manager.cpp:153
 msgid "/My Drives/OneDrive"
 msgstr "/Моите устройства/OneDrive"
 
-#: ../src/commonui/site_manager.cpp:145
+#: ../src/commonui/site_manager.cpp:147
 msgid "/SharePoint"
 msgstr "/SharePoint"
 
-#: ../src/commonui/site_manager.cpp:161 ../src/commonui/site_manager.cpp:164
+#: ../src/commonui/site_manager.cpp:163 ../src/commonui/site_manager.cpp:166
 msgid "/Shared drives"
 msgstr "/Споделени устройства"
 
-#: ../src/commonui/site_manager.cpp:149
+#: ../src/commonui/site_manager.cpp:151
 msgid "/Shared with me"
 msgstr "/Споделени с мен"
 
-#: ../src/commonui/site_manager.cpp:147
+#: ../src/commonui/site_manager.cpp:149
 msgid "/Sites"
 msgstr "/Страници"
 
-#: ../src/commonui/site_manager.cpp:160 ../src/commonui/site_manager.cpp:163
+#: ../src/commonui/site_manager.cpp:162 ../src/commonui/site_manager.cpp:165
 msgid "/Team drives"
 msgstr "/Устройства на екипа"
 
@@ -1383,8 +1396,8 @@ msgstr "Отметка с въведеното име вече съществу�
 msgid "A default editor needs to be set."
 msgstr "Необходим е стандартен редактор."
 
-#: ../src/interface/RemoteListView.cpp:166
 #: ../src/interface/RemoteTreeView.cpp:115 ../src/interface/state.cpp:918
+#: ../src/interface/RemoteListView.cpp:168
 msgid "A directory cannot be dragged into one of its subdirectories."
 msgstr "Папка не може да бъде влачена в нейна подпапка."
 
@@ -1398,15 +1411,15 @@ msgstr ""
 "настроени. В такива случаи се налага използването на активен режим. В "
 "активен режим FileZilla отваря порт и моли сървъра да се свърже към него."
 
-#: ../src/interface/edithandler.cpp:817
+#: ../src/interface/edithandler.cpp:790
 msgid "A file previously opened has been changed."
 msgstr "Вече отварян файл е бил променен."
 
-#: ../src/interface/edithandler.cpp:1168
+#: ../src/interface/edithandler.cpp:1144
 msgid "A file with that name is already being transferred."
 msgstr "Файл със същото име вече е бил прехвърлен."
 
-#: ../src/interface/edithandler.cpp:1172
+#: ../src/interface/edithandler.cpp:1148
 msgid ""
 "A file with that name is still being edited. Please close it and try again."
 msgstr ""
@@ -1439,7 +1452,7 @@ msgstr ""
 msgid "A new version of FileZilla is available:"
 msgstr "Налично е ново издание на FileZilla:"
 
-#: ../src/interface/Mainfrm.cpp:812
+#: ../src/interface/Mainfrm.cpp:795
 msgid ""
 "A proper server always shows all files, but some broken servers hide files "
 "from the user. Use this option to force the server to show all files."
@@ -1477,11 +1490,11 @@ msgstr "До&бавяне"
 msgid "A&llow resuming of ASCII files"
 msgstr "Подно&вяване на файлове ASCII"
 
-#: ../src/interface/fileexistsdlg.cpp:150
+#: ../src/interface/fileexistsdlg.cpp:151
 msgid "A&pply only to downloads"
 msgstr "Само при &изтегляне"
 
-#: ../src/interface/fileexistsdlg.cpp:150
+#: ../src/interface/fileexistsdlg.cpp:151
 msgid "A&pply only to uploads"
 msgstr "Само при &качване"
 
@@ -1494,7 +1507,7 @@ msgid "A&utomatically remove successful transfers"
 msgstr "&Автоматично премахване на успешните"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:372
+#: ../src/interface/sitemanager_controls.cpp:499
 msgid "API &Key:"
 msgstr "Ключ за &ППИ:"
 
@@ -1506,7 +1519,7 @@ msgstr "Ключ за ППИ:"
 msgid "ASCII"
 msgstr "A&SCII"
 
-#: ../src/interface/sitemanager_controls.cpp:1306
+#: ../src/interface/sitemanager_controls.cpp:1532
 msgid "AWS &KMS encryption"
 msgstr "Ш&ифроване на AWS KMS"
 
@@ -1519,11 +1532,11 @@ msgid "Above the file lists"
 msgstr "Над панела с файлове и папки"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:380
+#: ../src/interface/sitemanager_controls.cpp:507
 msgid "Access &Grant:"
 msgstr "&Предоставени права:"
 
-#: ../src/interface/sitemanager_controls.cpp:395
+#: ../src/interface/sitemanager_controls.cpp:533
 msgid "Access &Key:"
 msgstr "Ключ за &достъп:"
 
@@ -1531,23 +1544,27 @@ msgstr "Ключ за &достъп:"
 msgid "Access to some local directories could not be restored:"
 msgstr "Достъпът до някои местни папки не може да бъде възстановен:"
 
-#: ../src/engine/server.cpp:754 ../src/engine/server.cpp:780
+#: ../src/interface/sitemanager_controls.cpp:607
+msgid "Acco&unt ID:"
+msgstr "Идентификатор на &профил:"
+
+#: ../src/engine/server.cpp:757 ../src/engine/server.cpp:786
 msgid "Account"
 msgstr "Сметка"
 
-#: ../src/interface/QueueView.cpp:1811
+#: ../src/interface/QueueView.cpp:1814
 msgid "Action after queue &completion"
 msgstr "Действие &след обработване на опашката"
 
-#: ../src/interface/edithandler.cpp:1486
+#: ../src/interface/edithandler.cpp:1468
 msgid "Action on selected file:"
 msgstr "Действие с избраните:"
 
-#: ../src/interface/edithandler.cpp:1202
+#: ../src/interface/edithandler.cpp:1178
 msgid "Action to perform:"
 msgstr "Действие:"
 
-#: ../src/interface/fileexistsdlg.cpp:80
+#: ../src/interface/fileexistsdlg.cpp:81
 msgid "Action:"
 msgstr "Действие:"
 
@@ -1586,7 +1603,7 @@ msgstr ""
 msgid "Active mode IP"
 msgstr "IP адрес за активен режим"
 
-#: ../src/interface/search.cpp:1338
+#: ../src/interface/search.cpp:1340
 msgid "Add files to &queue only"
 msgstr "&Добавяне в опашката"
 
@@ -1595,8 +1612,8 @@ msgstr "&Добавяне в опашката"
 msgid "Add selected directory to the transfer queue"
 msgstr "Добавяне избраната папка в опашката"
 
-#: ../src/interface/LocalListView.cpp:816
-#: ../src/interface/RemoteListView.cpp:1049
+#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/LocalListView.cpp:818
 msgid "Add selected files and folders to the transfer queue"
 msgstr "Добавяне избраните файлове и папки в опашката"
 
@@ -1609,7 +1626,7 @@ msgstr "Добавяне в опашката"
 msgid "Address type not supported"
 msgstr "Неподдържан вид на адрес"
 
-#: ../src/interface/sitemanager_site.cpp:75
+#: ../src/interface/sitemanager_site.cpp:76
 msgid "Advanced"
 msgstr "Разширени"
 
@@ -1627,7 +1644,7 @@ msgstr ""
 "по очаквания начин, а дори могат да повредят системата ви. Използвайте бета "
 "изданията и нощните компилации на ваша отговорност."
 
-#: ../src/interface/Mainfrm.cpp:2129
+#: ../src/interface/Mainfrm.cpp:2110
 msgid "Al&ways perform this action"
 msgstr "&Винаги това действие"
 
@@ -1636,11 +1653,12 @@ msgstr "&Винаги това действие"
 msgid "Algorithm:"
 msgstr "Алгоритъм:"
 
-#: ../src/interface/sitemanager_controls.cpp:207
+#: ../src/interface/sitemanager_controls.cpp:289
+#: ../src/interface/sitemanager_controls.cpp:292
 msgid "All files"
 msgstr "Всички файлове"
 
-#: ../src/interface/QueueView.cpp:2703
+#: ../src/interface/QueueView.cpp:2706
 msgid "All files have been successfully transferred"
 msgstr "Всички файлове са успешно прехвърлени"
 
@@ -1648,7 +1666,7 @@ msgstr "Всички файлове са успешно прехвърлени"
 msgid "All ports in the given range have to be between 1024 and 65535."
 msgstr "Всички портове в обхвата трябва да са между 1024 и 65535."
 
-#: ../src/interface/QueueView.cpp:2699
+#: ../src/interface/QueueView.cpp:2702
 #, c-format
 msgid "All transfers have finished. %d file could not be transferred."
 msgid_plural "All transfers have finished. %d files could not be transferred."
@@ -1663,7 +1681,7 @@ msgstr "&Отстъпване до другия режим на прехвърл
 msgid "Allow fallback to other transfer mode on failure"
 msgstr "&Отстъпване до другия режим на прехвърляне при неуспех"
 
-#: ../src/interface/Mainfrm.cpp:2108
+#: ../src/interface/Mainfrm.cpp:2089
 msgid "Already connected"
 msgstr "Активна връзка"
 
@@ -1697,7 +1715,7 @@ msgid ""
 msgstr ""
 "Освен това може да изтеглите последното издание от страницата на FileZilla:"
 
-#: ../src/interface/QueueView.cpp:1648
+#: ../src/interface/QueueView.cpp:1651
 #, c-format
 msgid ""
 "An error occurred loading the transfer queue from \"%s\".\n"
@@ -1706,7 +1724,7 @@ msgstr ""
 "Възникна грешка при зареждане на опашката от „%s“.\n"
 "Възможно е някои елементи да не са възстановени."
 
-#: ../src/interface/QueueView.cpp:1573
+#: ../src/interface/QueueView.cpp:1576
 #, c-format
 msgid ""
 "An error occurred saving the transfer queue to \"%s\".\n"
@@ -1715,13 +1733,13 @@ msgstr ""
 "Възникна грешка при запазване на опашката от „%s“.\n"
 "Възможно е някои елементи да не са запазени."
 
-#: ../src/interface/sitemanager_dialog.cpp:1684
+#: ../src/interface/sitemanager_dialog.cpp:1704
 msgid ""
 "An item with the same name as the dragged item already exists at the target "
 "location."
 msgstr "Елемент със същото име като влачения вече съществува в целевата папка."
 
-#: ../src/engine/server.cpp:784
+#: ../src/engine/server.cpp:792
 msgid "Anonymous"
 msgstr "Анонимно"
 
@@ -1731,7 +1749,7 @@ msgid ""
 msgstr ""
 "Друга отдалечена операция е в ход и папката не може да бъде разлистена."
 
-#: ../src/interface/sitemanager_dialog.cpp:775
+#: ../src/interface/sitemanager_dialog.cpp:776
 msgid "Any changes made in the Site Manager could not be saved."
 msgstr ""
 "Никакви промени, направени в Управление на връзки няма да могат да бъдат "
@@ -1752,15 +1770,19 @@ msgid "App&ly to directories only"
 msgstr "прилагане само върху &папки"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:414
+#: ../src/interface/sitemanager_controls.cpp:552
 msgid "Application &Key:"
 msgstr "&Ключ на приложение:"
+
+#: ../src/engine/server.cpp:763 ../src/engine/server.cpp:790
+msgid "Application Default Credentials"
+msgstr "Подразбирани данни за вход на приложението"
 
 #: ../src/interface/filter_manager.cpp:127
 msgid "Apply"
 msgstr "&Прилагане"
 
-#: ../src/interface/fileexistsdlg.cpp:94
+#: ../src/interface/fileexistsdlg.cpp:95
 msgid "Apply to &current queue only"
 msgstr "Само за &текущата опашка"
 
@@ -1782,7 +1804,7 @@ msgstr "Като раздел в панела на опашката"
 msgid "Ask for action"
 msgstr "питане за действие"
 
-#: ../src/engine/server.cpp:745 ../src/engine/server.cpp:774
+#: ../src/engine/server.cpp:748 ../src/engine/server.cpp:780
 msgid "Ask for password"
 msgstr "Питане за парола"
 
@@ -1830,12 +1852,11 @@ msgstr "&Автоматичен"
 msgid "Automatic file type classification"
 msgstr "Автоматична класификация на файловете по вид"
 
-#: ../src/engine/sizeformatting_base.cpp:167
-#: ../src/engine/sizeformatting_base.cpp:234
+#: ../src/engine/sizeformatting.cpp:136
 msgid "B <Unit symbol for bytes. Only translate first letter>"
 msgstr "B"
 
-#: ../src/interface/sitemanager_controls.cpp:940
+#: ../src/interface/sitemanager_controls.cpp:1132
 msgid "B&ypass proxy"
 msgstr "&Заобикаляне мрежов посредник"
 
@@ -1847,7 +1868,7 @@ msgstr "Основни инструкции за ползване"
 msgid "Behaviour"
 msgstr "Поведение"
 
-#: ../src/interface/edithandler.cpp:1438 ../src/interface/edithandler.cpp:1465
+#: ../src/interface/edithandler.cpp:1420 ../src/interface/edithandler.cpp:1447
 msgid "Being edited"
 msgstr "Редактиран"
 
@@ -1876,7 +1897,7 @@ msgstr "Отметка:"
 msgid "Bookmarks"
 msgstr "Отметки"
 
-#: ../src/interface/sitemanager_controls.cpp:148
+#: ../src/interface/sitemanager_controls.cpp:217
 msgid "Browse..."
 msgstr "Избиране…"
 
@@ -1910,17 +1931,17 @@ msgstr "&Прекъсване текущата операция"
 msgid "C&lear all"
 msgstr "&Изчистване"
 
-#: ../src/interface/search.cpp:658
+#: ../src/interface/search.cpp:660
 msgid "C&omparative search"
 msgstr "Сравн&ително търсене"
 
-#: ../src/interface/RemoteListView.cpp:1064
-#: ../src/interface/RemoteTreeView.cpp:911 ../src/interface/search.cpp:1260
+#: ../src/interface/RemoteTreeView.cpp:911
+#: ../src/interface/RemoteListView.cpp:1067 ../src/interface/search.cpp:1262
 msgid "C&opy URL(s) to clipboard"
 msgstr "&Копиране на адреса"
 
-#: ../src/interface/RemoteListView.cpp:1065
-#: ../src/interface/RemoteTreeView.cpp:912 ../src/interface/search.cpp:1256
+#: ../src/interface/RemoteTreeView.cpp:912
+#: ../src/interface/RemoteListView.cpp:1068 ../src/interface/search.cpp:1258
 msgid "C&opy URL(s) with password to clipboard"
 msgstr "&Копиране на адрес с паролата в системния буфер"
 
@@ -1928,7 +1949,7 @@ msgstr "&Копиране на адрес с паролата в системн�
 msgid "C&ustom"
 msgstr "По&требителски"
 
-#: ../src/interface/sitemanager_controls.cpp:1317
+#: ../src/interface/sitemanager_controls.cpp:1544
 msgid "C&ustom KMS ARN:"
 msgstr "По&требителско KMS ARN:"
 
@@ -1947,22 +1968,22 @@ msgstr "Изчисляване часовата разлика със сървъ
 #: ../src/interface/settings/settingsdialog.cpp:75
 #: ../src/interface/asksavepassworddialog.cpp:69
 #: ../src/interface/inputdialog.cpp:31 ../src/interface/filter_manager.cpp:126
-#: ../src/interface/manual_transfer.cpp:184
-#: ../src/interface/chmoddialog.cpp:160 ../src/interface/dialogex.cpp:300
-#: ../src/interface/fileexistsdlg.cpp:103 ../src/interface/loginmanager.cpp:75
+#: ../src/interface/chmoddialog.cpp:160 ../src/interface/loginmanager.cpp:75
 #: ../src/interface/loginmanager.cpp:241 ../src/interface/loginmanager.cpp:353
 #: ../src/interface/bookmarks_dialog.cpp:342
 #: ../src/interface/defaultfileexistsdlg.cpp:77
-#: ../src/interface/edithandler.cpp:1232 ../src/interface/edithandler.cpp:1818
 #: ../src/interface/filteredit.cpp:143
 #: ../src/interface/osx_sandbox_userdirs.cpp:315
-#: ../src/interface/sitemanager_dialog.cpp:349
-#: ../src/interface/speedlimits_dialog.cpp:82
 #: ../src/interface/verifyhostkeydialog.cpp:77
 #: ../src/interface/clearprivatedata.cpp:56 ../src/interface/listctrlex.cpp:744
 #: ../src/interface/verifycertdialog.cpp:393
 #: ../src/interface/verifycertdialog.cpp:643
 #: ../src/interface/verifycertdialog.cpp:713
+#: ../src/interface/sitemanager_dialog.cpp:349
+#: ../src/interface/fileexistsdlg.cpp:104
+#: ../src/interface/speedlimits_dialog.cpp:83 ../src/interface/dialogex.cpp:317
+#: ../src/interface/manual_transfer.cpp:184
+#: ../src/interface/edithandler.cpp:1208 ../src/interface/edithandler.cpp:1800
 msgid "Cancel"
 msgstr "От&каз"
 
@@ -1980,7 +2001,7 @@ msgid "Cannot access '%s', no media inserted or drive not ready."
 msgstr ""
 "Грешка при достъп до „%s“ - няма сложен диск или устройството не е готово."
 
-#: ../src/interface/Mainfrm.cpp:713
+#: ../src/interface/Mainfrm.cpp:696
 msgid "Cannot add server to Site Manager"
 msgstr "Грешка при добавяне на връзка към Управление на връзки"
 
@@ -2012,17 +2033,17 @@ msgstr ""
 msgid "Cannot create new filter"
 msgstr "Неуспешно създаване филтър"
 
-#: ../src/interface/LocalListView.cpp:1936
-#: ../src/interface/edithandler.cpp:1114 ../src/interface/edithandler.cpp:1340
-#: ../src/interface/search.cpp:1662 ../src/interface/search.cpp:2126
+#: ../src/interface/LocalListView.cpp:1940 ../src/interface/search.cpp:1663
+#: ../src/interface/search.cpp:2126 ../src/interface/edithandler.cpp:1090
+#: ../src/interface/edithandler.cpp:1316
 msgid "Cannot edit file"
 msgstr "Файлът не може да бъде редактиран"
 
-#: ../src/interface/LocalListView.cpp:1815
+#: ../src/interface/LocalListView.cpp:1817
 msgid "Cannot edit file, not connected to any server."
 msgstr "Файлът не може да бъде редактиран, няма отворена връзка със сървър."
 
-#: ../src/interface/LocalListView.cpp:1824
+#: ../src/interface/LocalListView.cpp:1826
 msgid "Cannot edit file, remote path unknown."
 msgstr "Файлът не може да бъде редактиран. Отдалеченият път е неизвестен."
 
@@ -2039,11 +2060,11 @@ msgid "Cannot load key file"
 msgstr "Неуспешно зареждане на файл-ключ"
 
 #: ../src/interface/bookmarks_dialog.cpp:834
-#: ../src/interface/sitemanager_dialog.cpp:1008
+#: ../src/interface/sitemanager_dialog.cpp:1016
 msgid "Cannot rename entry"
 msgstr "Грешка при преименуване на запис"
 
-#: ../src/interface/RemoteListView.cpp:1675
+#: ../src/interface/RemoteListView.cpp:1678
 msgid "Cannot rename file"
 msgstr "Грешка при преименуване на файл"
 
@@ -2056,17 +2077,17 @@ msgstr "Неуспешен запис на набора филтри"
 msgid "Cannot select filter"
 msgstr "Неуспешен избор на филтър"
 
-#: ../src/interface/edithandler.cpp:1864 ../src/interface/edithandler.cpp:1869
-#: ../src/interface/edithandler.cpp:1883
+#: ../src/interface/edithandler.cpp:1846 ../src/interface/edithandler.cpp:1851
+#: ../src/interface/edithandler.cpp:1865
 msgid "Cannot set file association"
 msgstr "Асоциацията не може да бъде избрана"
 
-#: ../src/interface/edithandler.cpp:1390
+#: ../src/interface/edithandler.cpp:1372
 msgid "Cannot show dialog"
 msgstr "Невъзможно показване на диалог"
 
-#: ../src/interface/edithandler.cpp:1149 ../src/interface/edithandler.cpp:1168
-#: ../src/interface/edithandler.cpp:1314
+#: ../src/interface/edithandler.cpp:1125 ../src/interface/edithandler.cpp:1144
+#: ../src/interface/edithandler.cpp:1290
 msgid "Cannot view/edit selected file"
 msgstr "Не може да прегледате/редактирате избрания файл"
 
@@ -2114,8 +2135,8 @@ msgstr "Запитване:"
 msgid "Change file attributes"
 msgstr "Промяна на атрибутите"
 
-#: ../src/interface/RemoteListView.cpp:1066
 #: ../src/interface/RemoteTreeView.cpp:918
+#: ../src/interface/RemoteListView.cpp:1069
 msgid "Change the file permissions."
 msgstr "Промяна на правата за файл."
 
@@ -2123,7 +2144,7 @@ msgstr "Промяна на правата за файл."
 msgid "Character encoding issue"
 msgstr "Проблем със знаковия набор"
 
-#: ../src/interface/sitemanager_site.cpp:89
+#: ../src/interface/sitemanager_site.cpp:90
 msgid "Charset"
 msgstr "Знаков набор"
 
@@ -2147,13 +2168,13 @@ msgstr "Проверка за по-ново издание на FileZilla"
 msgid "Check for updates failed"
 msgstr "Грешка при проверка за обновяване"
 
-#: ../src/engine/ftp/logon.cpp:349
+#: ../src/engine/ftp/logon.cpp:356
 msgid ""
 "Check your login credentials. The entered password starts or ends with a "
 "space character."
 msgstr "Въведената парола започва или завършва с интервал."
 
-#: ../src/engine/ftp/logon.cpp:345
+#: ../src/engine/ftp/logon.cpp:352
 msgid ""
 "Check your login credentials. The entered username starts or ends with a "
 "space character."
@@ -2177,17 +2198,17 @@ msgstr "Съвпадение на хеш-сума на файл „%s“\n"
 msgid "Checksum mismatch on file %s\n"
 msgstr "Различна хеш-сума на файл „%s“\n"
 
-#: ../src/interface/sitemanager_controls.cpp:208
+#: ../src/interface/sitemanager_controls.cpp:295
 msgid "Choose a key file"
 msgstr "Избиране на файл-ключ"
 
-#: ../src/interface/sitemanager_controls.cpp:955
+#: ../src/interface/sitemanager_controls.cpp:1148
 msgid "Choose the default local directory"
 msgstr "Избиране на стандартна местна папка"
 
 #: ../src/interface/bookmarks_dialog.cpp:195
 #: ../src/interface/bookmarks_dialog.cpp:487
-#: ../src/interface/sitemanager_dialog.cpp:1967
+#: ../src/interface/sitemanager_dialog.cpp:1987
 msgid "Choose the local directory"
 msgstr "Избор на местна папка"
 
@@ -2248,8 +2269,8 @@ msgstr "Затваряне"
 msgid "Close &all other tabs"
 msgstr "Затваряне на &другите раздели"
 
-#: ../src/interface/menu_bar.cpp:46 ../src/interface/Mainfrm.cpp:1313
-#: ../src/interface/Mainfrm.cpp:1335
+#: ../src/interface/menu_bar.cpp:46 ../src/interface/Mainfrm.cpp:1296
+#: ../src/interface/Mainfrm.cpp:1317
 msgid "Close FileZilla"
 msgstr "Затваряне на FileZilla"
 
@@ -2257,7 +2278,7 @@ msgstr "Затваряне на FileZilla"
 msgid "Close all running instances of FileZilla"
 msgstr "Затваряне на всички активни прозорци на FileZilla"
 
-#: ../src/interface/Mainfrm.cpp:2469
+#: ../src/interface/Mainfrm.cpp:2449
 msgid "Close quick search and continue comparing?"
 msgstr "Затваряне на бързото търсене и продължаване на сравняването?"
 
@@ -2292,7 +2313,7 @@ msgstr "Командата неуспешна"
 msgid "Command not supported"
 msgstr "Неподдържана команда"
 
-#: ../src/engine/engineprivate.cpp:249 ../src/engine/engineprivate.cpp:678
+#: ../src/engine/engineprivate.cpp:249 ../src/engine/engineprivate.cpp:680
 msgid "Command not supported by this protocol"
 msgstr "Неподдържана от протокола команда"
 
@@ -2314,11 +2335,11 @@ msgstr "Общо име:"
 msgid "Communication tainted by router or firewall"
 msgstr "Комуникацията се влошава от защитна стена или маршрутизатор"
 
-#: ../src/interface/menu_bar.cpp:74 ../src/interface/Mainfrm.cpp:2520
+#: ../src/interface/menu_bar.cpp:74 ../src/interface/Mainfrm.cpp:2500
 msgid "Compare &modification time"
 msgstr "Сравняване &времената"
 
-#: ../src/interface/menu_bar.cpp:73 ../src/interface/Mainfrm.cpp:2519
+#: ../src/interface/menu_bar.cpp:73 ../src/interface/Mainfrm.cpp:2499
 msgid "Compare file&size"
 msgstr "Сравняване &дължината"
 
@@ -2330,7 +2351,7 @@ msgstr ""
 "Сравнете показания отпечатък с отпечатъка на сертификата, който сте получили "
 "от администратора или доставчика на хостинг."
 
-#: ../src/interface/search.cpp:694
+#: ../src/interface/search.cpp:696
 msgid "Compare:"
 msgstr "Сравняване:"
 
@@ -2366,7 +2387,7 @@ msgstr "Компресиран"
 msgid "Concurrent transfers"
 msgstr "Паралелни прехвърляния"
 
-#: ../src/interface/filteredit.cpp:132 ../src/interface/search.cpp:688
+#: ../src/interface/filteredit.cpp:132 ../src/interface/search.cpp:690
 msgid "Conditions are c&ase sensitive"
 msgstr "&Чувствителност към регистъра"
 
@@ -2386,15 +2407,14 @@ msgstr "Настройка на обхвата на портовете"
 msgid "Configuring FileZilla and your network"
 msgstr "Настройка на FileZilla и мрежата"
 
-#: ../src/interface/search.cpp:1723
+#: ../src/interface/search.cpp:1724
 msgid "Confirm deletion"
 msgstr "Нужно е потвърждение"
 
-#: ../src/interface/LocalListView.cpp:1901
-#: ../src/interface/RemoteListView.cpp:1422
-#: ../src/interface/RemoteTreeView.cpp:1092
-#: ../src/interface/edithandler.cpp:1126 ../src/interface/search.cpp:1674
-#: ../src/interface/search.cpp:2090 ../src/interface/file_utils.cpp:375
+#: ../src/interface/RemoteTreeView.cpp:1092 ../src/interface/file_utils.cpp:375
+#: ../src/interface/RemoteListView.cpp:1425
+#: ../src/interface/LocalListView.cpp:1905 ../src/interface/search.cpp:1675
+#: ../src/interface/search.cpp:2090 ../src/interface/edithandler.cpp:1102
 msgid "Confirmation needed"
 msgstr "Нужно е потвърждение"
 
@@ -2423,17 +2443,17 @@ msgstr "нов &раздел"
 msgid "Connect to specified Site Manager site"
 msgstr "Свързване към определена връзка от Управление на връзки"
 
-#: ../src/interface/queue.cpp:398
+#: ../src/interface/queue.cpp:399
 msgid "Connecting"
 msgstr "Свързване"
 
 #: ../src/interface/netconfwizard.cpp:392
-#: ../src/interface/statuslinectrl.cpp:269
+#: ../src/interface/statuslinectrl.cpp:271
 #, c-format
 msgid "Connecting to %s"
 msgstr "Свързване към %s"
 
-#: ../src/engine/ftp/logon.cpp:104 ../src/engine/controlsocket.cpp:878
+#: ../src/engine/ftp/logon.cpp:106 ../src/engine/controlsocket.cpp:878
 #, c-format
 msgid "Connecting to %s through %s proxy"
 msgstr "Свързване към %s чрез мрежовия посредник %s"
@@ -2448,7 +2468,7 @@ msgstr "Свързване към %s…"
 msgid "Connection"
 msgstr "Свързване"
 
-#: ../src/interface/queue.cpp:399
+#: ../src/interface/queue.cpp:400
 msgid "Connection attempt failed"
 msgstr "Опитът за връзка неуспешен"
 
@@ -2462,7 +2482,7 @@ msgstr "Неуспешен опит за връзка с „%s“, пробва�
 msgid "Connection attempt failed with \"%s\"."
 msgstr "Неуспешен опит за връзка с „%s“."
 
-#: ../src/engine/controlsocket.cpp:177 ../src/engine/engineprivate.cpp:721
+#: ../src/engine/engineprivate.cpp:723 ../src/engine/controlsocket.cpp:177
 msgid "Connection attempt interrupted by user"
 msgstr "Опитът за свързване бе прекратен от потребителя"
 
@@ -2509,7 +2529,7 @@ msgstr[1] "Времето за свързване изтече след %d се�
 msgid "Connection timed out."
 msgstr "Времето за свързване изтече."
 
-#: ../src/interface/search.cpp:1068
+#: ../src/interface/search.cpp:1070
 msgid "Connection to server lost."
 msgstr "Връзката със сървъра е загубена."
 
@@ -2525,7 +2545,7 @@ msgstr "Връзката със сървъра е затворена прежд�
 msgid "Connection with the test server failed."
 msgstr "Неуспешно свързване с тестовия сървър."
 
-#: ../src/engine/ftp/logon.cpp:331
+#: ../src/engine/ftp/logon.cpp:338
 msgid "Consider using the interactive login type."
 msgstr "Помислете дали да не използвате интерактивно вписване."
 
@@ -2543,13 +2563,13 @@ msgstr "Копиране (%d) на %s"
 msgid "Copy of %s"
 msgstr "Копиране на %s"
 
-#: ../src/interface/RemoteListView.cpp:1065
 #: ../src/interface/RemoteTreeView.cpp:912
+#: ../src/interface/RemoteListView.cpp:1068
 msgid "Copy the URLs of the selected items to clipboard, including password."
 msgstr "Копиране на адреси с паролите на избраните елементи в системния буфер."
 
-#: ../src/interface/RemoteListView.cpp:1064
 #: ../src/interface/RemoteTreeView.cpp:911
+#: ../src/interface/RemoteListView.cpp:1067
 msgid "Copy the URLs of the selected items to clipboard."
 msgstr "Копиране в системния буфер на URL на избраните елементи."
 
@@ -2593,8 +2613,8 @@ msgstr "Невъзможно преобразуване на командата 
 msgid "Could not convert private key"
 msgstr "Невъзможно преобразуване на частния ключ"
 
-#: ../src/interface/RemoteListView.cpp:2682
-#: ../src/interface/RemoteTreeView.cpp:1461 ../src/interface/search.cpp:1962
+#: ../src/interface/RemoteTreeView.cpp:1461
+#: ../src/interface/RemoteListView.cpp:2684 ../src/interface/search.cpp:1963
 msgid "Could not copy URLs"
 msgstr "Невъзможно копирането на URL"
 
@@ -2627,17 +2647,17 @@ msgstr "Невъзможно създаване на мутекс за днев�
 msgid "Could not create security-scoped bookmark from URL:"
 msgstr "Не може да бъде създадена защитена отметка за адрес:"
 
-#: ../src/interface/edithandler.cpp:1314
+#: ../src/interface/edithandler.cpp:1290
 msgid "Could not create temporary file name."
 msgstr "Не може да бъде създаден временен файл."
 
-#: ../src/interface/RemoteListView.cpp:2313
 #: ../src/interface/RemoteTreeView.cpp:879
+#: ../src/interface/RemoteListView.cpp:2316
 msgid "Could not determine the target of the Drag&Drop operation."
 msgstr "Целта на операция плъзгане и пускане не може да бъде определен."
 
-#: ../src/interface/RemoteListView.cpp:2311
 #: ../src/interface/RemoteTreeView.cpp:877
+#: ../src/interface/RemoteListView.cpp:2314
 msgid ""
 "Could not determine the target of the Drag&Drop operation.\n"
 "Either the shell extension is not installed properly or you didn't drop the "
@@ -2662,7 +2682,7 @@ msgstr ""
 "Може да укажете папката за данни на FileZilla, използвайки променливата на "
 "обкръжението FZ_DATADIR."
 
-#: ../src/engine/ftp/logon.cpp:815
+#: ../src/engine/ftp/logon.cpp:822
 msgid "Could not generate custom login sequence."
 msgstr "Не е създадена специална входна последователност."
 
@@ -2692,18 +2712,18 @@ msgstr "Не е получен отговор от fzputtygen."
 msgid "Could not get reply from fzstorj."
 msgstr "Не е получен отговор от fzstorj."
 
-#: ../src/commonui/xml_file.cpp:245
+#: ../src/commonui/xml_file.cpp:247
 #, c-format
 msgid "Could not get size of '%s'"
 msgstr "Големината на „%s“ не може да бъде получена"
 
-#: ../src/interface/edithandler.cpp:1114 ../src/interface/search.cpp:1662
+#: ../src/interface/search.cpp:1663 ../src/interface/edithandler.cpp:1090
 msgid "Could not get temporary directory to download file into."
 msgstr ""
 "Невъзможно получаването на временна папка, в която да бъдат изтеглени "
 "файловете."
 
-#: ../src/interface/LocalListView.cpp:403
+#: ../src/interface/LocalListView.cpp:405
 msgid "Could not list directory contents"
 msgstr "Не може да бъде показано съдържанието на папката"
 
@@ -2777,9 +2797,9 @@ msgstr "Големината на „%s“ не може да бъде полу�
 msgid "Could not open '%s'"
 msgstr "Грешка при отваряне на „%s“"
 
-#: ../src/interface/RemoteListView.cpp:2682
 #: ../src/interface/RemoteTreeView.cpp:1461
-#: ../src/interface/aboutdialog.cpp:220 ../src/interface/search.cpp:1962
+#: ../src/interface/aboutdialog.cpp:220
+#: ../src/interface/RemoteListView.cpp:2684 ../src/interface/search.cpp:1963
 msgid "Could not open clipboard"
 msgstr "Системният буфер не може да бъде отворен"
 
@@ -2807,7 +2827,7 @@ msgstr "Невъзможно прочитане на данни от сокет.
 #: ../src/engine/ftp/ftpcontrolsocket.cpp:65
 #, c-format
 msgid "Could not read from socket: %s"
-msgstr "Невъзможно прочитане на сокет: %s"
+msgstr "Грешка при четене от сокет: %s"
 
 #: ../src/interface/netconfwizard.cpp:519
 msgid "Could not receive data from server."
@@ -2829,12 +2849,12 @@ msgstr "Не е изпратена команда към fzsftp"
 msgid "Could not send command to fzstorj."
 msgstr "Не може да бъде изпратена команда към fzstorj."
 
-#: ../src/interface/queue.cpp:404
+#: ../src/interface/queue.cpp:405
 msgid "Could not start transfer"
 msgstr "Невъзможно започване на прехвърляне"
 
 #: ../src/interface/sitemanager.cpp:329
-#: ../src/interface/sitemanager_dialog.cpp:798
+#: ../src/interface/sitemanager_dialog.cpp:799
 #, c-format
 msgid ""
 "Could not write \"%s\", any changes to the Site Manager could not be saved: "
@@ -2854,7 +2874,7 @@ msgid "Could not write \"%s\", the global bookmarks could no be saved: %s"
 msgstr "Невъзможен запис в „%s“, общите отметки няма да бъдат запазени: %s"
 
 #: ../src/interface/sitemanager.cpp:422 ../src/interface/sitemanager.cpp:479
-#: ../src/interface/sitemanager_dialog.cpp:1950
+#: ../src/interface/sitemanager_dialog.cpp:1970
 #, c-format
 msgid "Could not write \"%s\", the selected sites could not be exported: %s"
 msgstr ""
@@ -2872,7 +2892,7 @@ msgstr "Невъзможен запис в „%s“:"
 msgid "Could not write key file: %s"
 msgstr "Невъзможен запис на файл-ключ: %s"
 
-#: ../src/interface/queue.cpp:403
+#: ../src/interface/queue.cpp:404
 msgid "Could not write to local file"
 msgstr "Невъзможен запис в местен файл"
 
@@ -2885,7 +2905,7 @@ msgstr "Невъзможен запис в сокет: %s"
 msgid "Country:"
 msgstr "Страна:"
 
-#: ../src/interface/RemoteListView.cpp:1058
+#: ../src/interface/RemoteListView.cpp:1061
 msgid "Crea&te new file"
 msgstr "Нов &файл"
 
@@ -2898,42 +2918,42 @@ msgid "Create &missing remote directory and enter it"
 msgstr "Създаване на липсваща отдалечена п&апка и разлистване"
 
 #: ../src/interface/LocalTreeView.cpp:1128
-#: ../src/interface/LocalListView.cpp:826
-#: ../src/interface/RemoteListView.cpp:1056
 #: ../src/interface/RemoteTreeView.cpp:905
+#: ../src/interface/RemoteListView.cpp:1059
+#: ../src/interface/LocalListView.cpp:828
 msgid "Create a new subdirectory in the current directory"
 msgstr "Създаване нова подпапка в текущата папка"
 
 #: ../src/interface/LocalTreeView.cpp:1129
-#: ../src/interface/LocalListView.cpp:827
-#: ../src/interface/RemoteListView.cpp:1057
 #: ../src/interface/RemoteTreeView.cpp:906
+#: ../src/interface/RemoteListView.cpp:1060
+#: ../src/interface/LocalListView.cpp:829
 msgid "Create a new subdirectory in the current directory and change into it"
 msgstr "Създава нова подпапка в текущата и сменя текущата с нея"
 
-#: ../src/interface/RemoteListView.cpp:1058
+#: ../src/interface/RemoteListView.cpp:1061
 msgid "Create a new, empty file in the current directory"
 msgstr "Създаване на празен файл в текущата папка"
 
 #: ../src/interface/LocalTreeView.cpp:1129
-#: ../src/interface/LocalListView.cpp:827
-#: ../src/interface/RemoteListView.cpp:1057
 #: ../src/interface/RemoteTreeView.cpp:906
+#: ../src/interface/RemoteListView.cpp:1060
+#: ../src/interface/LocalListView.cpp:829
 msgid "Create director&y and enter it"
 msgstr "Нова п&апка и разлистване"
 
 #: ../src/interface/LocalTreeView.cpp:1243
-#: ../src/interface/LocalListView.cpp:997
-#: ../src/interface/RemoteListView.cpp:1319
 #: ../src/interface/RemoteTreeView.cpp:1291
+#: ../src/interface/RemoteListView.cpp:1322
+#: ../src/interface/LocalListView.cpp:999
 msgid "Create directory"
 msgstr "Нова &папка"
 
-#: ../src/interface/RemoteListView.cpp:2771
+#: ../src/interface/RemoteListView.cpp:2773
 msgid "Create empty file"
 msgstr "Създаване на файл"
 
-#: ../src/interface/queue.cpp:406
+#: ../src/interface/queue.cpp:407
 msgid "Creating directory"
 msgstr "Създаване на нова папка"
 
@@ -2990,15 +3010,15 @@ msgstr "Крива:"
 msgid "Cus&tom"
 msgstr "&Потребителски"
 
-#: ../src/interface/sitemanager_controls.cpp:1320
+#: ../src/interface/sitemanager_controls.cpp:1547
 msgid "Cus&tomer encryption"
 msgstr "По&требителско шифроване"
 
-#: ../src/interface/sitemanager_controls.cpp:1315
+#: ../src/interface/sitemanager_controls.cpp:1541
 msgid "Custom KMS ARN"
 msgstr "Потребителски KMS ARN"
 
-#: ../src/interface/sitemanager_controls.cpp:1429
+#: ../src/interface/sitemanager_controls.cpp:1711
 msgid "Custom KMS ARN id cannot be empty."
 msgstr "Потребителският идентификатор за KMS ARN не може да бъде празен."
 
@@ -3006,11 +3026,11 @@ msgstr "Потребителският идентификатор за KMS ARN �
 msgid "Custom filter set"
 msgstr "Потребителски набор"
 
-#: ../src/interface/sitemanager_controls.cpp:1441
+#: ../src/interface/sitemanager_controls.cpp:1723
 msgid "Custom key cannot be empty."
 msgstr "Потребителският ключ не може да е празен."
 
-#: ../src/interface/sitemanager_controls.cpp:1455
+#: ../src/interface/sitemanager_controls.cpp:1737
 msgid "Custom key length must be 256-bit."
 msgstr "Дължината на потребителския ключ трябва да бъде 256-бита."
 
@@ -3019,7 +3039,7 @@ msgstr "Дължината на потребителския ключ трябв
 msgid "Custom server"
 msgstr "Потребителски сървър"
 
-#: ../src/interface/sitemanager_controls.cpp:1325
+#: ../src/interface/sitemanager_controls.cpp:1552
 msgid "Customer Ke&y:"
 msgstr "Потребителски &ключ:"
 
@@ -3035,13 +3055,13 @@ msgstr "Вид на &данните"
 msgid "D&ecimal prefixes using SI symbols (e.g. 1 KB = 1000 bytes)"
 msgstr "Д&есетичен суфикс по SI (пример 1 КБ = 1000 байта)"
 
-#: ../src/interface/sitemanager_controls.cpp:1185
+#: ../src/interface/sitemanager_controls.cpp:1307
 msgid "D&efault"
 msgstr "Стан&дартен"
 
-#: ../src/interface/RemoteListView.cpp:1062
-#: ../src/interface/RemoteTreeView.cpp:909 ../src/interface/search.cpp:1242
-#: ../src/interface/search.cpp:1253
+#: ../src/interface/RemoteTreeView.cpp:909
+#: ../src/interface/RemoteListView.cpp:1065 ../src/interface/search.cpp:1244
+#: ../src/interface/search.cpp:1255
 msgid "D&elete"
 msgstr "Изтрива&не"
 
@@ -3062,7 +3082,7 @@ msgstr "Да &не бъдат запазвани пароли"
 msgid "D&uplicate"
 msgstr "&Дублиране"
 
-#: ../src/engine/server.cpp:72
+#: ../src/engine/server.cpp:75
 msgid "DOS-like with virtual paths"
 msgstr "DOS-подобни виртуални пътища"
 
@@ -3087,7 +3107,7 @@ msgstr "Форматиране на датата"
 msgid "Date/time format"
 msgstr "Формат дата / час"
 
-#: ../src/interface/fileexistsdlg.cpp:130
+#: ../src/interface/fileexistsdlg.cpp:131
 msgid "Date/time unknown"
 msgstr "Неизвестна дата/време"
 
@@ -3099,15 +3119,15 @@ msgstr "Отстраняване на грешки"
 msgid "Debugging settings"
 msgstr "Настройки на отстраняването на грешки"
 
-#: ../src/interface/sitemanager_controls.cpp:944
+#: ../src/interface/sitemanager_controls.cpp:1137
 msgid "Default &local directory:"
 msgstr "&Местна папка:"
 
-#: ../src/interface/sitemanager_controls.cpp:1314
+#: ../src/interface/sitemanager_controls.cpp:1540
 msgid "Default (AWS/S3)"
 msgstr "Стандартно (AWS/S3)"
 
-#: ../src/engine/server.cpp:64
+#: ../src/engine/server.cpp:67
 msgid "Default (Autodetect)"
 msgstr "Стандартен (автоматично)"
 
@@ -3121,11 +3141,11 @@ msgstr "Стандартният редактор е неправилно пос
 msgid "Default file exists action"
 msgstr "Стандартно действие с файлове"
 
-#: ../src/interface/sitemanager_controls.cpp:962
+#: ../src/interface/sitemanager_controls.cpp:1155
 msgid "Default r&emote directory:"
 msgstr "О&тдалечена папка:"
 
-#: ../src/interface/sitemanager_controls.cpp:1062
+#: ../src/interface/sitemanager_controls.cpp:1257
 msgid ""
 "Default remote path cannot be parsed. Make sure it is a valid absolute path "
 "for the selected server type."
@@ -3157,7 +3177,7 @@ msgstr ""
 "Изчакването между неуспешните опити за връзка трябва да е между 1 и 999 "
 "секунди."
 
-#: ../src/engine/engineprivate.cpp:527
+#: ../src/engine/engineprivate.cpp:529
 #, c-format
 msgid ""
 "Delaying connection for %d second due to previously failed connection "
@@ -3172,7 +3192,7 @@ msgstr[1] ""
 "Забавяне на свързването с %d секунди поради предишни провалени опити за "
 "връзка…"
 
-#: ../src/interface/sitemanager_dialog.cpp:1059
+#: ../src/interface/sitemanager_dialog.cpp:1067
 msgid "Delete Site Manager entries"
 msgstr "Изтриване на елементи"
 
@@ -3181,22 +3201,22 @@ msgstr "Изтриване на елементи"
 msgid "Delete selected directory"
 msgstr "Изтриване на избраната папка"
 
-#: ../src/interface/LocalListView.cpp:831
-#: ../src/interface/RemoteListView.cpp:1062
+#: ../src/interface/RemoteListView.cpp:1065
+#: ../src/interface/LocalListView.cpp:833
 msgid "Delete selected files and directories"
 msgstr "Изтриване на избраните папки и файлове"
 
-#: ../src/engine/engineprivate.cpp:406
+#: ../src/engine/engineprivate.cpp:408
 #, c-format
 msgid "Deleting \"%s\""
 msgstr "Изтриване на „%s“"
 
-#: ../src/engine/engineprivate.cpp:409
+#: ../src/engine/engineprivate.cpp:411
 #, c-format
 msgid "Deleting %u files from \"%s\""
 msgstr "Изтриване на %u файлове от „%s“"
 
-#: ../src/interface/RemoteListView.cpp:1430
+#: ../src/interface/RemoteListView.cpp:1433
 msgid "Deleting symbolic link"
 msgstr "Изтриване на символична връзка"
 
@@ -3209,7 +3229,7 @@ msgstr "Плот"
 msgid "Details"
 msgstr "Подробности"
 
-#: ../src/interface/import.cpp:92 ../src/interface/sitemanager_dialog.cpp:723
+#: ../src/interface/import.cpp:92 ../src/interface/sitemanager_dialog.cpp:724
 msgid "Detected newer version of FileZilla"
 msgstr "Налично е ново издание на FileZilla"
 
@@ -3217,7 +3237,7 @@ msgstr "Налично е ново издание на FileZilla"
 msgid "Dire&ctories"
 msgstr "&папки"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Direction"
 msgstr "Посока"
 
@@ -3230,11 +3250,10 @@ msgid "Directory access permissions"
 msgstr "Права за достъп до папки"
 
 #: ../src/interface/settings/optionspage_filelists.cpp:64
-#: ../src/interface/Mainfrm.cpp:2467 ../src/interface/Mainfrm.cpp:2487
-#: ../src/interface/filelistctrl.cpp:495
-#: ../src/interface/sitemanager_controls.cpp:966
-#: ../src/interface/sitemanager_dialog.cpp:283 ../src/interface/view.cpp:116
-#: ../src/interface/toolbar.cpp:112
+#: ../src/interface/filelistctrl.cpp:495 ../src/interface/view.cpp:116
+#: ../src/interface/toolbar.cpp:112 ../src/interface/sitemanager_dialog.cpp:283
+#: ../src/interface/sitemanager_controls.cpp:1161
+#: ../src/interface/Mainfrm.cpp:2447 ../src/interface/Mainfrm.cpp:2467
 msgid "Directory comparison"
 msgstr "Сравняване на папки"
 
@@ -3256,7 +3275,7 @@ msgstr "&Филтри за съдържание на папките…"
 msgid "Directory listing aborted by user"
 msgstr "Разлистването на папката прекъснато от потребителя"
 
-#: ../src/interface/RemoteListView.cpp:2129
+#: ../src/interface/RemoteListView.cpp:2132
 msgid "Directory listing failed"
 msgstr "Неуспешно разлистване папка"
 
@@ -3277,7 +3296,7 @@ msgstr "Успешно разлистване на папка"
 msgid "Disa&ble all"
 msgstr "Изключ&ване всички"
 
-#: ../src/interface/Mainfrm.cpp:814
+#: ../src/interface/Mainfrm.cpp:797
 msgid ""
 "Disable this option again if you will not be able to see the correct "
 "directory contents anymore."
@@ -3289,7 +3308,7 @@ msgstr "Прекъсване връзката със сървър"
 
 #: ../src/engine/ftp/ftpcontrolsocket.cpp:67 ../src/engine/controlsocket.cpp:54
 #: ../src/engine/controlsocket.cpp:739 ../src/engine/controlsocket.cpp:838
-#: ../src/interface/queue.cpp:397
+#: ../src/interface/queue.cpp:398
 msgid "Disconnected from server"
 msgstr "Връзката със сървъра е прекъсната"
 
@@ -3298,7 +3317,7 @@ msgstr "Връзката със сървъра е прекъсната"
 msgid "Disconnected from server: %s"
 msgstr "Прекъсната връзка със сървър: %s"
 
-#: ../src/interface/queue.cpp:396 ../src/interface/statuslinectrl.cpp:263
+#: ../src/interface/statuslinectrl.cpp:265 ../src/interface/queue.cpp:397
 msgid "Disconnecting from previous server"
 msgstr "Прекъсване връзка с предишен сървър"
 
@@ -3314,11 +3333,11 @@ msgstr "Показване на Относно"
 msgid "Do &not use default editor"
 msgstr "&Да не бъде използван стандартният редактор"
 
-#: ../src/interface/edithandler.cpp:1219
+#: ../src/interface/edithandler.cpp:1195
 msgid "Do the same with &all selected files already being edited"
 msgstr "Същото действие за &всички отворени за редактиране файлове"
 
-#: ../src/interface/Mainfrm.cpp:1316 ../src/interface/Mainfrm.cpp:1339
+#: ../src/interface/Mainfrm.cpp:1299 ../src/interface/Mainfrm.cpp:1321
 msgid "Do you really want to close FileZilla?"
 msgstr "Наистина ли желаете да затворите FileZilla?"
 
@@ -3331,7 +3350,7 @@ msgstr "Наистина ли желаете да заличите Управл�
 msgid "Do you really want to delete all Site Manager entries?"
 msgstr "Наистина ли желаете да заличите Управление на връзки?"
 
-#: ../src/interface/sitemanager_dialog.cpp:1061
+#: ../src/interface/sitemanager_dialog.cpp:1069
 msgid "Do you really want to delete the selected entries?"
 msgstr "Наистина ли желаете да изтриете избраните елементи?"
 
@@ -3339,16 +3358,16 @@ msgstr "Наистина ли желаете да изтриете избран�
 msgid "Do you really want to delete the transfer queue?"
 msgstr "Наистина ли желаете да заличите опашката?"
 
-#: ../src/interface/Mainfrm.cpp:743
+#: ../src/interface/Mainfrm.cpp:726
 #, c-format
 msgid "Do you really want to send '%s' to the server?"
 msgstr "Наистина ли желаете „%s“ да бъде изпратен към сървъра?"
 
-#: ../src/interface/edithandler.cpp:1199
+#: ../src/interface/edithandler.cpp:1175
 msgid "Do you want to reopen this file?"
 msgstr "Наистина ли желаете отново да отворите този файл?"
 
-#: ../src/interface/sitemanager_controls.cpp:111
+#: ../src/interface/sitemanager_controls.cpp:166
 msgid "Docs"
 msgstr "Документи"
 
@@ -3373,7 +3392,7 @@ msgid "Download"
 msgstr "&Изтегляне"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:78
-#: ../src/interface/speedlimits_dialog.cpp:64
+#: ../src/interface/speedlimits_dialog.cpp:65
 msgid "Download &limit:"
 msgstr "при и&зтегляне:"
 
@@ -3386,8 +3405,8 @@ msgstr "Ограничение при изтегляне: %s/с"
 msgid "Download limit: none"
 msgstr "Ограничение при изтегляне: няма"
 
-#: ../src/interface/search.cpp:1292 ../src/interface/search.cpp:1381
-#: ../src/interface/search.cpp:1386
+#: ../src/interface/search.cpp:1294 ../src/interface/search.cpp:1383
+#: ../src/interface/search.cpp:1388
 msgid "Download search results"
 msgstr "Изтегляне на резултатите"
 
@@ -3395,7 +3414,7 @@ msgstr "Изтегляне на резултатите"
 msgid "Download selected directory"
 msgstr "Изтегляне избраната папка"
 
-#: ../src/interface/RemoteListView.cpp:1046
+#: ../src/interface/RemoteListView.cpp:1049
 msgid "Download selected files and directories"
 msgstr "Изтегляне избраните файлове и папки"
 
@@ -3404,11 +3423,11 @@ msgstr "Изтегляне избраните файлове и папки"
 msgid "Download: %s/s"
 msgstr "Изтегляне: %s/с"
 
-#: ../src/interface/edithandler.cpp:1423
+#: ../src/interface/edithandler.cpp:1405
 msgid "Downloading"
 msgstr "Изтегляне"
 
-#: ../src/engine/http/httpcontrolsocket.cpp:139
+#: ../src/engine/http/httpcontrolsocket.cpp:141
 #, c-format
 msgid "Downloading %s"
 msgstr "Изтегляне на %s"
@@ -3418,9 +3437,9 @@ msgid "Downloading update..."
 msgstr "Изтегляне на обновяването…"
 
 #: ../src/interface/LocalTreeView.cpp:116
-#: ../src/interface/LocalListView.cpp:119 ../src/interface/QueueView.cpp:103
-#: ../src/interface/RemoteListView.cpp:115
 #: ../src/interface/RemoteTreeView.cpp:91
+#: ../src/interface/RemoteListView.cpp:117
+#: ../src/interface/LocalListView.cpp:120 ../src/interface/QueueView.cpp:103
 msgid ""
 "Drag&drop between different instances of FileZilla has not been implemented "
 "yet."
@@ -3429,13 +3448,13 @@ msgstr ""
 "все още."
 
 #: ../src/interface/LocalTreeView.cpp:122
-#: ../src/interface/LocalListView.cpp:124 ../src/interface/QueueView.cpp:117
-#: ../src/interface/RemoteListView.cpp:120
 #: ../src/interface/RemoteTreeView.cpp:96
+#: ../src/interface/RemoteListView.cpp:122
+#: ../src/interface/LocalListView.cpp:125 ../src/interface/QueueView.cpp:117
 msgid "Drag&drop between different servers has not been implemented yet."
 msgstr "Плъзгане и пускане между различни сървъри не е реализирано все още."
 
-#: ../src/interface/sitemanager_controls.cpp:1557
+#: ../src/interface/sitemanager_controls.cpp:1858
 msgid "Dropbox for Business:"
 msgstr "Dropbox за бизнеса:"
 
@@ -3447,8 +3466,8 @@ msgstr "&Дублиране"
 msgid "E&nable all"
 msgstr "&Включване всички"
 
-#: ../src/interface/LocalListView.cpp:819
-#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/RemoteListView.cpp:1055
+#: ../src/interface/LocalListView.cpp:821
 msgid "E&nter directory"
 msgstr "&Разлистване на папка"
 
@@ -3460,7 +3479,7 @@ msgstr "Изпъ&лнение"
 msgid "E&xit"
 msgstr "&Изход"
 
-#: ../src/interface/QueueView.cpp:1825 ../src/interface/queueview_failed.cpp:38
+#: ../src/interface/QueueView.cpp:1828 ../src/interface/queueview_failed.cpp:41
 #: ../src/interface/queueview_successful.cpp:34
 msgid "E&xport..."
 msgstr "&Експорт…"
@@ -3477,22 +3496,22 @@ msgstr "Всеки филтър изисква поне едно условие.
 msgid "Edit filters"
 msgstr "Редактиране на филтри"
 
-#: ../src/interface/LocalListView.cpp:823
+#: ../src/interface/LocalListView.cpp:825
 msgid ""
 "Edit the file with the configured editor and upload changes to the server."
 msgstr ""
 "Редактиране на файла с избрания редактор и качване промените на сървъра."
 
-#: ../src/interface/search.cpp:1650
+#: ../src/interface/search.cpp:1652
 msgid "Editing directories is not supported"
 msgstr "Редактирането на папки не се поддържа"
 
-#: ../src/interface/LocalListView.cpp:1815
-#: ../src/interface/LocalListView.cpp:1824
+#: ../src/interface/LocalListView.cpp:1817
+#: ../src/interface/LocalListView.cpp:1826
 msgid "Editing failed"
 msgstr "Неуспешно редактиране"
 
-#: ../src/interface/search.cpp:1650
+#: ../src/interface/search.cpp:1652
 msgid "Editing search results"
 msgstr "Редактиране на резултати от търсене"
 
@@ -3508,15 +3527,15 @@ msgstr ""
 msgid "Email:"
 msgstr "Email:"
 
-#: ../src/interface/QueueView.cpp:1905
+#: ../src/interface/QueueView.cpp:1908
 msgid "Empty command"
 msgstr "Празна команда"
 
-#: ../src/interface/RemoteListView.cpp:2132
+#: ../src/interface/RemoteListView.cpp:2135
 msgid "Empty directory listing"
 msgstr "Празна папка"
 
-#: ../src/interface/filelist_statusbar.cpp:17
+#: ../src/interface/filelist_statusbar.cpp:18
 msgid "Empty directory."
 msgstr "Празна папка."
 
@@ -3537,7 +3556,7 @@ msgid "Enable invalid character &filtering"
 msgstr "&Филтриране на невалидни знаци"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:374
+#: ../src/interface/sitemanager_controls.cpp:501
 msgid "Encr&yption Passphrase:"
 msgstr "&Фраза за шифроване:"
 
@@ -3573,15 +3592,15 @@ msgstr "Прекратяване на сравняването и отварян
 msgid "Enter &custom command..."
 msgstr "&Ръчна команда…"
 
-#: ../src/interface/speedlimits_dialog.cpp:73
+#: ../src/interface/speedlimits_dialog.cpp:74
 msgid "Enter 0 for unlimited speed."
 msgstr "0 - без ограничение"
 
-#: ../src/interface/QueueView.cpp:1899
+#: ../src/interface/QueueView.cpp:1902
 msgid "Enter command"
 msgstr "Въвеждане команда"
 
-#: ../src/interface/Mainfrm.cpp:725
+#: ../src/interface/Mainfrm.cpp:708
 msgid "Enter custom command"
 msgstr "Въвеждане команда"
 
@@ -3610,8 +3629,8 @@ msgstr "Въвеждане на ново име за набор филтри"
 msgid "Enter password"
 msgstr "Въвеждане на парола"
 
-#: ../src/interface/LocalListView.cpp:819
-#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/RemoteListView.cpp:1055
+#: ../src/interface/LocalListView.cpp:821
 msgid "Enter selected directory"
 msgstr "Разлистване на избраната папка"
 
@@ -3684,7 +3703,7 @@ msgstr "Въведеният файл ще бъде прехвърлен кат�
 msgid "Error"
 msgstr "Грешка"
 
-#: ../src/commonui/xml_file.cpp:238
+#: ../src/commonui/xml_file.cpp:240
 #, c-format
 msgid "Error %d opening '%s'"
 msgstr "Грешка %d при отваряне на „%s“"
@@ -3697,7 +3716,7 @@ msgstr "Неуспешен експорт"
 msgid "Error importing"
 msgstr "Неуспешен импорт"
 
-#: ../src/interface/QueueView.cpp:1649
+#: ../src/interface/QueueView.cpp:1652
 msgid "Error loading queue"
 msgstr "Грешка при зареждане на опашката"
 
@@ -3710,17 +3729,17 @@ msgstr "Грешка при зареждане на опашката"
 #: ../src/interface/bookmarks_dialog.cpp:946
 #: ../src/interface/osx_sandbox_userdirs.cpp:67
 #: ../src/interface/osx_sandbox_userdirs.cpp:138
-#: ../src/interface/search.cpp:1818 ../src/interface/search.cpp:1852
-#: ../src/interface/sitemanager.cpp:44 ../src/interface/sitemanager.cpp:281
-#: ../src/interface/sitemanager.cpp:358 ../src/interface/sitemanager.cpp:446
-#: ../src/interface/sitemanager.cpp:544 ../src/interface/sitemanager.cpp:600
-#: ../src/interface/sitemanager_dialog.cpp:716
-#: ../src/interface/sitemanager_dialog.cpp:776
-#: ../src/interface/wrapengine.cpp:946
+#: ../src/interface/wrapengine.cpp:946 ../src/interface/sitemanager.cpp:44
+#: ../src/interface/sitemanager.cpp:281 ../src/interface/sitemanager.cpp:358
+#: ../src/interface/sitemanager.cpp:446 ../src/interface/sitemanager.cpp:544
+#: ../src/interface/sitemanager.cpp:600
+#: ../src/interface/sitemanager_dialog.cpp:717
+#: ../src/interface/sitemanager_dialog.cpp:777 ../src/interface/search.cpp:1819
+#: ../src/interface/search.cpp:1853
 msgid "Error loading xml file"
 msgstr "Грешка при зареждане на XML файл"
 
-#: ../src/interface/QueueView.cpp:1574
+#: ../src/interface/QueueView.cpp:1577
 msgid "Error saving queue"
 msgstr "Грешка при запазване на опашката"
 
@@ -3734,11 +3753,11 @@ msgstr "Неуспешно стартиране на програмата"
 #: ../src/interface/Options.cpp:187 ../src/interface/xmlfunctions.cpp:20
 #: ../src/interface/bookmarks_dialog.cpp:433
 #: ../src/interface/bookmarks_dialog.cpp:988
+#: ../src/interface/verifycertdialog.cpp:30
 #: ../src/interface/sitemanager.cpp:330 ../src/interface/sitemanager.cpp:423
 #: ../src/interface/sitemanager.cpp:480
-#: ../src/interface/sitemanager_dialog.cpp:799
-#: ../src/interface/sitemanager_dialog.cpp:1951
-#: ../src/interface/verifycertdialog.cpp:30
+#: ../src/interface/sitemanager_dialog.cpp:800
+#: ../src/interface/sitemanager_dialog.cpp:1971
 msgid "Error writing xml file"
 msgstr "Грешка при запис на XML файл"
 
@@ -3747,9 +3766,13 @@ msgstr "Грешка при запис на XML файл"
 msgid "Error:"
 msgstr "Грешка:"
 
-#: ../src/interface/Mainfrm.cpp:2122
+#: ../src/interface/Mainfrm.cpp:2103
 msgid "Establish connection in a new tab"
 msgstr "Установяване на връзката в нов раздел"
+
+#: ../src/interface/sitemanager_controls.cpp:268
+msgid "Europe Union"
+msgstr "Европейски съюз"
 
 #: ../src/interface/settings/optionspage_edit_associations.cpp:31
 msgid "Example: png \"c:\\program files\\viewer\\viewer.exe\" -open"
@@ -3847,11 +3870,11 @@ msgid "FTPS - FTP over implicit TLS"
 msgstr "FTPS - FTP през скрит TLS"
 
 #: ../src/interface/LocalTreeView.cpp:910
-#: ../src/interface/LocalTreeView.cpp:1220
-#: ../src/interface/LocalListView.cpp:568
-#: ../src/interface/LocalListView.cpp:641
-#: ../src/interface/LocalListView.cpp:984
-#: ../src/interface/LocalListView.cpp:2025 ../src/interface/viewheader.cpp:505
+#: ../src/interface/LocalTreeView.cpp:1220 ../src/interface/viewheader.cpp:505
+#: ../src/interface/LocalListView.cpp:570
+#: ../src/interface/LocalListView.cpp:643
+#: ../src/interface/LocalListView.cpp:986
+#: ../src/interface/LocalListView.cpp:2028
 msgid "Failed to change directory"
 msgstr "Неуспешна смяна папка"
 
@@ -3860,7 +3883,7 @@ msgstr "Неуспешна смяна папка"
 msgid "Failed to change language"
 msgstr "Неуспешна смяна език"
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:314
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:317
 msgid "Failed to convert command to 8 bit charset"
 msgstr "Командата не е преобразувана в 8 разряден знаков набор"
 
@@ -3869,11 +3892,11 @@ msgstr "Командата не е преобразувана в 8 разряд�
 msgid "Failed to convert reply to local character set."
 msgstr "Грешка при преобразуване на командата към местния знаков набор.ч"
 
-#: ../src/interface/sitemanager_dialog.cpp:1684
+#: ../src/interface/sitemanager_dialog.cpp:1704
 msgid "Failed to copy or move sites"
 msgstr "Неуспешно копиране или местене"
 
-#: ../src/commonui/xml_file.cpp:319
+#: ../src/commonui/xml_file.cpp:321
 msgid "Failed to create backup copy of xml file"
 msgstr "Неуспешно създаване на резервно копие на XML файл"
 
@@ -3934,7 +3957,7 @@ msgstr "Неуспешно разлистване на папка"
 msgid "Failed to retrieve external IP address, aborting."
 msgstr "Неуспешно получаване външния IP адрес, прекратяване."
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:660
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:667
 msgid "Failed to retrieve external IP address, using local address"
 msgstr "Неуспешно получаване външния IP адрес, използва се вътрешния адрес"
 
@@ -3942,7 +3965,7 @@ msgstr "Неуспешно получаване външния IP адрес, и
 msgid "Failed to retrieve local IP address, aborting."
 msgstr "Неуспешно получаване вътрешния IP адрес, прекратяване."
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:673
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:680
 msgid "Failed to retrieve local IP address."
 msgstr "Неуспешно получаване вътрешния IP адрес."
 
@@ -3997,11 +4020,11 @@ msgstr ""
 msgid "Failed to validate settings"
 msgstr "Неуспешна проверка настройки"
 
-#: ../src/commonui/xml_file.cpp:367
+#: ../src/commonui/xml_file.cpp:369
 msgid "Failed to write xml file"
 msgstr "Неуспешен запис на XML файл"
 
-#: ../src/interface/queueview_failed.cpp:18
+#: ../src/interface/queueview_failed.cpp:19
 msgid "Failed transfers"
 msgstr "Неуспешни прехвърляния"
 
@@ -4009,7 +4032,11 @@ msgstr "Неуспешни прехвърляния"
 msgid "Fall back to active mode"
 msgstr "&Отстъпване до активен режим"
 
-#: ../src/interface/search.cpp:695
+#: ../src/interface/sitemanager_controls.cpp:269
+msgid "FedRAMP"
+msgstr "FedRAMP"
+
+#: ../src/interface/search.cpp:697
 msgid "Fil&e sizes"
 msgstr "Дължина на &файл"
 
@@ -4033,7 +4060,7 @@ msgstr "Файлът не съдържа данни, които да могат 
 msgid "File editing"
 msgstr "Редактиране файлове"
 
-#: ../src/interface/RemoteListView.cpp:1687
+#: ../src/interface/RemoteListView.cpp:1690
 msgid "File exists"
 msgstr "Файлът съществува"
 
@@ -4041,7 +4068,7 @@ msgstr "Файлът съществува"
 msgid "File exists action"
 msgstr "Действия с файлове"
 
-#: ../src/interface/edithandler.cpp:808
+#: ../src/interface/edithandler.cpp:781
 msgid "File has changed"
 msgstr "Файлът е променян"
 
@@ -4050,12 +4077,12 @@ msgid "File lists"
 msgstr "Списъци"
 
 #: ../src/interface/settings/optionspage_edit.cpp:194
-#: ../src/interface/FileZilla.cpp:446 ../src/interface/edithandler.cpp:1921
+#: ../src/interface/FileZilla.cpp:446 ../src/interface/edithandler.cpp:1903
 msgid "File not found"
 msgstr "Файлът не е намерен"
 
-#: ../src/interface/search.cpp:639 ../src/interface/search.cpp:1035
-#: ../src/interface/toolbar.cpp:114
+#: ../src/interface/toolbar.cpp:114 ../src/interface/search.cpp:641
+#: ../src/interface/search.cpp:1037
 msgid "File search"
 msgstr "Търсене на файл"
 
@@ -4090,7 +4117,7 @@ msgstr "Успешно прехвърляне на файл"
 msgid "File transfer successful, transferred %s in %s"
 msgstr "Успешно прехвърляне на файл, прехвърлени %s за %s"
 
-#: ../src/interface/Mainfrm.cpp:1315
+#: ../src/interface/Mainfrm.cpp:1298
 msgid "File transfers still in progress."
 msgstr "Все още се прехвърлят файлове."
 
@@ -4104,11 +4131,11 @@ msgid ""
 "properly."
 msgstr "Сега FileZilla ще провери настройките за грешки."
 
-#: ../src/interface/Mainfrm.cpp:2120
+#: ../src/interface/Mainfrm.cpp:2101
 msgid "FileZilla is already connected to a server."
 msgstr "FileZilla е вече свързана към сървър."
 
-#: ../src/interface/Mainfrm.cpp:1627
+#: ../src/interface/Mainfrm.cpp:1608
 msgid "FileZilla needs to be restarted for the language change to take effect."
 msgstr "За да влезе в сила промяната на езика е нужен е рестарт на FileZilla."
 
@@ -4121,11 +4148,10 @@ msgid "Filelist status &bars"
 msgstr "Лен&та на състоянието"
 
 #: ../src/interface/settings/optionspage_connection_sftp.cpp:85
-#: ../src/interface/LocalListView.cpp:290
-#: ../src/interface/RemoteListView.cpp:335
-#: ../src/interface/edithandler.cpp:1409
 #: ../src/interface/filter_conditions_dialog.cpp:100
-#: ../src/interface/search.cpp:165
+#: ../src/interface/RemoteListView.cpp:338
+#: ../src/interface/LocalListView.cpp:292 ../src/interface/search.cpp:166
+#: ../src/interface/edithandler.cpp:1391
 msgid "Filename"
 msgstr "Име"
 
@@ -4134,7 +4160,7 @@ msgstr "Име"
 msgid "Filename cannot be constructed for directory %s and filename %s"
 msgstr "Файлово име не може да бъде съставено от папката %s и файловото име %s"
 
-#: ../src/interface/RemoteListView.cpp:1675
+#: ../src/interface/RemoteListView.cpp:1678
 msgid "Filename invalid"
 msgstr "Невалидно име на файл"
 
@@ -4143,7 +4169,7 @@ msgid "Filename unchanged"
 msgstr "Непроменено име на файл"
 
 #: ../src/interface/settings/optionspage_logging.cpp:50
-#: ../src/interface/edithandler.cpp:822
+#: ../src/interface/edithandler.cpp:795
 msgid "Filename:"
 msgstr "Файлово име:"
 
@@ -4157,7 +4183,7 @@ msgid ""
 "|"
 msgstr "Файловите имена не могат да съдържат знаците: / \\ : * ? \" < > |"
 
-#: ../src/interface/edithandler.cpp:1394
+#: ../src/interface/edithandler.cpp:1376
 msgid "Files currently being edited"
 msgstr "Отворени за редакция файлове"
 
@@ -4165,10 +4191,9 @@ msgstr "Отворени за редакция файлове"
 msgid "Files matching a filter rule are removed from directory listings."
 msgstr "Файловете удовлетворяващи филтрите са премахнати от списъка."
 
-#: ../src/interface/LocalListView.cpp:291
-#: ../src/interface/RemoteListView.cpp:336
 #: ../src/interface/filter_conditions_dialog.cpp:104
-#: ../src/interface/search.cpp:167
+#: ../src/interface/RemoteListView.cpp:339
+#: ../src/interface/LocalListView.cpp:293 ../src/interface/search.cpp:168
 msgid "Filesize"
 msgstr "Дължина"
 
@@ -4176,8 +4201,8 @@ msgstr "Дължина"
 msgid "Filesize format"
 msgstr "Формат дължина"
 
-#: ../src/interface/LocalListView.cpp:292
-#: ../src/interface/RemoteListView.cpp:337 ../src/interface/search.cpp:168
+#: ../src/interface/RemoteListView.cpp:340
+#: ../src/interface/LocalListView.cpp:294 ../src/interface/search.cpp:169
 msgid "Filetype"
 msgstr "Вид"
 
@@ -4228,11 +4253,11 @@ msgstr "Филтриране съдържанието на папка"
 msgid "Filter validation failed"
 msgstr "Неуспешна проверка валидност на филтър"
 
-#: ../src/interface/search.cpp:689
+#: ../src/interface/search.cpp:691
 msgid "Find &files"
 msgstr "Търсене на &файлове"
 
-#: ../src/interface/search.cpp:690
+#: ../src/interface/search.cpp:692
 msgid "Find d&irectories"
 msgstr "Търсене на &папки"
 
@@ -4274,11 +4299,11 @@ msgstr ""
 "За тази сесия ще бъдат използвани стандартните настройки. Промени в "
 "настройките няма да бъдат запазвани."
 
-#: ../src/interface/edithandler.cpp:1149
+#: ../src/interface/edithandler.cpp:1125
 msgid "Forbidden character in file extension."
 msgstr "Забранен символ в разширението на файла."
 
-#: ../src/interface/sitemanager_controls.cpp:1101
+#: ../src/interface/sitemanager_controls.cpp:1427
 msgid "Force &UTF-8"
 msgstr "&Налагане UTF-8"
 
@@ -4286,7 +4311,7 @@ msgstr "&Налагане UTF-8"
 msgid "Force showing &hidden files"
 msgstr "П&оказване скрити файлове"
 
-#: ../src/interface/Mainfrm.cpp:809
+#: ../src/interface/Mainfrm.cpp:792
 msgid "Force showing hidden files"
 msgstr "Показване скрити файлове"
 
@@ -4354,6 +4379,10 @@ msgstr "Общи отметки"
 msgid "GnuTLS:"
 msgstr "GnuTLS:"
 
+#: ../src/engine/server.cpp:44
+msgid "Google Cloud Storage with Service Account"
+msgstr "Google Cloud Storage със профил за управление"
+
 #: ../src/engine/sftp/input_parser.cpp:99
 msgid "Got overlong input line, aborting."
 msgstr "Получен е твърде дълъг входящ ред, прекъсване."
@@ -4370,7 +4399,7 @@ msgstr "зелен"
 msgid "Group permissions"
 msgstr "Права за групата"
 
-#: ../src/interface/QueueView.cpp:1805
+#: ../src/interface/QueueView.cpp:1808
 msgid "H&igh"
 msgstr "&Висок"
 
@@ -4387,11 +4416,11 @@ msgid "Hidden"
 msgstr "Скрит"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:97
-#: ../src/interface/queue.cpp:1051 ../src/interface/queue.cpp:1113
+#: ../src/interface/queue.cpp:1052 ../src/interface/queue.cpp:1114
 msgid "High"
 msgstr "Висока"
 
-#: ../src/interface/queue.cpp:1053 ../src/interface/queue.cpp:1115
+#: ../src/interface/queue.cpp:1054 ../src/interface/queue.cpp:1116
 msgid "Highest"
 msgstr "Най-висок"
 
@@ -4415,11 +4444,11 @@ msgid "Host key mismatch"
 msgstr "Несъответствие на хост-ключа"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:405
+#: ../src/interface/sitemanager_controls.cpp:543
 msgid "Host name of identity service"
 msgstr "Име на хост или услуга за удостоверяване"
 
-#: ../src/commonui/site.cpp:264
+#: ../src/commonui/site.cpp:270
 msgid "Host starts with '[' but no closing bracket found."
 msgstr "Хостът започва с „[“, но липсва затварящата скоба."
 
@@ -4439,7 +4468,7 @@ msgstr "Хост:"
 msgid "Hostkey algorithm:"
 msgstr "Алгоритъм на ключа на хоста:"
 
-#: ../src/interface/sitemanager_controls.cpp:977
+#: ../src/interface/sitemanager_controls.cpp:1173
 msgid "Hours,"
 msgstr "часове,"
 
@@ -4459,16 +4488,16 @@ msgid "IPv6 addresses are not supported with SOCKS4 proxy"
 msgstr "Адреси от IPv6 не се поддържат от мрежовия посредник на SOCKS4"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:403
+#: ../src/interface/sitemanager_controls.cpp:541
 msgid "Identity &host:"
 msgstr "&Удостоверяващ хост:"
 
-#: ../src/interface/sitemanager_controls.cpp:1484
+#: ../src/interface/sitemanager_controls.cpp:1785
 msgid "Identity (Keystone):"
 msgstr "Идентичност (Keystone):"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:465
+#: ../src/interface/sitemanager_controls.cpp:603
 msgid "Identity service path:"
 msgstr "Път до услуга за удостоверяване:"
 
@@ -4542,7 +4571,7 @@ msgstr ""
 "преименуван като бъде добавено „.1“ в края на името, вероятно презаписвайки "
 "стар файл и създавайки нов."
 
-#: ../src/interface/RemoteListView.cpp:1437
+#: ../src/interface/RemoteListView.cpp:1440
 msgid ""
 "If the symlink points to a directory, FileZilla can either delete the "
 "symbolic link or remove the contents of the linked directory."
@@ -4594,7 +4623,7 @@ msgstr ""
 "Като натиснете „Проверка“, FileZilla ще се свърже с probe.filezilla-project."
 "org и ще направи няколко теста."
 
-#: ../src/interface/Mainfrm.cpp:1338
+#: ../src/interface/Mainfrm.cpp:1320
 msgid "If you close FileZilla, your changes will be lost."
 msgstr "При затваряне на FileZilla промените ще бъдат загубени."
 
@@ -4725,7 +4754,7 @@ msgstr ""
 "изисква от сървъра порт и се свързва към него. В този случай няма много за "
 "настройване."
 
-#: ../src/interface/queue.cpp:394
+#: ../src/interface/queue.cpp:395
 msgid "Incorrect password"
 msgstr "Грешна парола"
 
@@ -4737,7 +4766,11 @@ msgstr ""
 "Информацията за последното издание на FileZilla не може да бъде изтеглена. "
 "Опитайте отново по-късно."
 
-#: ../src/engine/ftp/logon.cpp:297
+#: ../src/interface/sitemanager_controls.cpp:1518
+msgid "Initial re&gion:"
+msgstr "Пъ&рвоначална област:"
+
+#: ../src/engine/ftp/logon.cpp:304
 msgid "Initializing TLS..."
 msgstr "Инициализация на TLS…"
 
@@ -4754,11 +4787,11 @@ msgstr "Незащитена връзка за данни на FTP"
 msgid "Insecure algorithm!"
 msgstr "Незащитен алгоритъм!"
 
-#: ../src/engine/ftp/logon.cpp:283
+#: ../src/engine/ftp/logon.cpp:290
 msgid "Insecure server, it does not support FTP over TLS."
 msgstr "Незащитен сървър, който не поддържа FTP през TLS."
 
-#: ../src/engine/server.cpp:751 ../src/engine/server.cpp:778
+#: ../src/engine/server.cpp:754 ../src/engine/server.cpp:784
 msgid "Interactive"
 msgstr "Интерактивно"
 
@@ -4770,7 +4803,7 @@ msgstr "Интерфейс"
 msgid "Intermediate certificate"
 msgstr "Междинен сертификат"
 
-#: ../src/engine/controlsocket.cpp:215 ../src/interface/queue.cpp:400
+#: ../src/engine/controlsocket.cpp:215 ../src/interface/queue.cpp:401
 msgid "Interrupted by user"
 msgstr "Прекъснато от потребителя"
 
@@ -4804,7 +4837,7 @@ msgstr "Невалидно име на файл"
 msgid "Invalid hash: %s\n"
 msgstr "Невалидна сума: %s\n"
 
-#: ../src/commonui/site.cpp:269
+#: ../src/commonui/site.cpp:275
 msgid "Invalid host, after closing bracket only colon and port may follow."
 msgstr ""
 "Невалидно име на хост - затварящата скоба може да бъде последвана само от "
@@ -4827,11 +4860,11 @@ msgstr "Невалидни данни"
 msgid "Invalid path"
 msgstr "Невалиден път"
 
-#: ../src/commonui/site.cpp:174 ../src/commonui/site.cpp:297
+#: ../src/commonui/site.cpp:180 ../src/commonui/site.cpp:303
 msgid "Invalid port given. The port has to be a value from 1 to 65535."
 msgstr "Невалиден порт. Портът е число между 1 и 65535."
 
-#: ../src/interface/quickconnectbar.cpp:173 ../src/commonui/site.cpp:201
+#: ../src/interface/quickconnectbar.cpp:173 ../src/commonui/site.cpp:207
 msgid ""
 "Invalid protocol specified. Valid protocols are:\n"
 "ftp:// for normal FTP with optional encryption,\n"
@@ -4845,7 +4878,7 @@ msgstr ""
 "ftps:// FTP през скрит TLS и\n"
 "ftpes:// FTP през явен TLS."
 
-#: ../src/engine/ftp/logon.cpp:78
+#: ../src/engine/ftp/logon.cpp:80
 msgid ""
 "Invalid proxy host, after closing bracket only colon and port may follow."
 msgstr ""
@@ -4856,7 +4889,7 @@ msgstr ""
 msgid "Invalid regular expression"
 msgstr "Невалиден регулярен израз"
 
-#: ../src/interface/search.cpp:1035
+#: ../src/interface/search.cpp:1037
 #, c-format
 msgid "Invalid search conditions: %s"
 msgstr "Невалидни условия за търсене: %s"
@@ -4870,7 +4903,7 @@ msgstr "Грешен път до връзка"
 msgid "Invalid size in condition"
 msgstr "Невалиден размер в условие"
 
-#: ../src/commonui/site.cpp:245
+#: ../src/commonui/site.cpp:251
 msgid "Invalid username given."
 msgstr "Невалидно потребителско име."
 
@@ -4881,6 +4914,10 @@ msgstr "Обръщане на филтър"
 #: ../src/interface/verifycertdialog.cpp:315
 msgid "Issuer"
 msgstr "Издател"
+
+#: ../src/interface/sitemanager_controls.cpp:292
+msgid "JSON files"
+msgstr "Файлове JSON"
 
 #: ../src/interface/verifycertdialog.cpp:516
 msgid "Jurisdiction country:"
@@ -4894,11 +4931,15 @@ msgstr "Местност по юрисдикция:"
 msgid "Jurisdiction state or province:"
 msgstr "Щат или провинция по юрисдикция:"
 
+#: ../src/interface/sitemanager_controls.cpp:519
+msgid "Jurisdiction:"
+msgstr "Юрисдикция:"
+
 #: ../src/interface/settings/optionspage_filelists.cpp:45
 msgid "Keep directories on top"
 msgstr "Папките - отгоре"
 
-#: ../src/interface/Mainfrm.cpp:813
+#: ../src/interface/Mainfrm.cpp:796
 msgid ""
 "Keep in mind that not all servers support this feature and may return "
 "incorrect listings if this option is enabled. Although FileZilla performs "
@@ -4917,7 +4958,7 @@ msgstr "Разменени ключове"
 msgid "Key exchange:"
 msgstr "Обмяна на ключове:"
 
-#: ../src/engine/server.cpp:748 ../src/engine/server.cpp:776
+#: ../src/engine/server.cpp:751 ../src/engine/server.cpp:782
 msgid "Key file"
 msgstr "Файл-ключ"
 
@@ -4925,7 +4966,7 @@ msgstr "Файл-ключ"
 msgid "Key identifier:"
 msgstr "Ключов идентификатор:"
 
-#: ../src/interface/QueueView.cpp:1808
+#: ../src/interface/QueueView.cpp:1811
 msgid "L&owest"
 msgstr "Най-н&исък"
 
@@ -4933,12 +4974,12 @@ msgstr "Най-н&исък"
 msgid "Language"
 msgstr "Език"
 
-#: ../src/interface/Mainfrm.cpp:1627
+#: ../src/interface/Mainfrm.cpp:1608
 msgid "Language changed"
 msgstr "Езикът променен"
 
-#: ../src/interface/LocalListView.cpp:293
-#: ../src/interface/RemoteListView.cpp:338 ../src/interface/search.cpp:169
+#: ../src/interface/RemoteListView.cpp:341
+#: ../src/interface/LocalListView.cpp:295 ../src/interface/search.cpp:170
 msgid "Last modified"
 msgstr "Последна промяна"
 
@@ -4946,13 +4987,13 @@ msgstr "Последна промяна"
 msgid "Layout"
 msgstr "Изглед"
 
-#: ../src/interface/sitemanager_controls.cpp:273
+#: ../src/interface/sitemanager_controls.cpp:379
 msgid "Leave empty to keep existing data."
 msgstr "Оставете празно, за да запазите текущите данни."
 
 #. @translator: Keep this string as short as possible
 #: ../src/interface/settings/optionspage_passwords.cpp:95
-#: ../src/interface/sitemanager_controls.cpp:271
+#: ../src/interface/sitemanager_controls.cpp:377
 msgid "Leave empty to keep existing password."
 msgstr "Оставете празно, за да запазите текущата парола."
 
@@ -4993,11 +5034,11 @@ msgstr "Списък:"
 msgid "Lo&west available port:"
 msgstr "Най-&нисък наличен порт:"
 
-#: ../src/interface/edithandler.cpp:1455 ../src/interface/edithandler.cpp:1703
+#: ../src/interface/edithandler.cpp:1437 ../src/interface/edithandler.cpp:1685
 msgid "Local"
 msgstr "Местни"
 
-#: ../src/interface/search.cpp:1190
+#: ../src/interface/search.cpp:1192
 msgid "Local &directory:"
 msgstr "&Местна папка:"
 
@@ -5022,7 +5063,7 @@ msgstr "Вместо местен файл е посочена папка."
 msgid "Local file is not a valid filename."
 msgstr "Местният файл не е валидно файлово име."
 
-#: ../src/interface/search.cpp:1047 ../src/interface/search.cpp:1053
+#: ../src/interface/search.cpp:1049 ../src/interface/search.cpp:1055
 msgid "Local file search"
 msgstr "Търсене на местни файлове"
 
@@ -5030,11 +5071,11 @@ msgstr "Търсене на местни файлове"
 msgid "Local filters:"
 msgstr "Местни филтри:"
 
-#: ../src/interface/search.cpp:1325
+#: ../src/interface/search.cpp:1327
 msgid "Local path handling:"
 msgstr "Промяна на местния път:"
 
-#: ../src/interface/search.cpp:709
+#: ../src/interface/search.cpp:711
 msgid "Local results:"
 msgstr "Местни резултати:"
 
@@ -5055,7 +5096,7 @@ msgstr "Населено място:"
 msgid "Log file"
 msgstr "Файл на дневника"
 
-#: ../src/engine/ftp/logon.cpp:482
+#: ../src/engine/ftp/logon.cpp:489
 msgid "Logged in"
 msgstr "Вписан"
 
@@ -5064,11 +5105,11 @@ msgstr "Вписан"
 msgid "Logging"
 msgstr "Дневник"
 
-#: ../src/interface/sitemanager_controls.cpp:461
+#: ../src/interface/sitemanager_controls.cpp:599
 msgid "Login (optional):"
 msgstr "Вход (по желание):"
 
-#: ../src/engine/ftp/logon.cpp:368
+#: ../src/engine/ftp/logon.cpp:375
 msgid ""
 "Login data contains non-ASCII characters and server might not be UTF-8 "
 "aware. Cannot fall back to local charset since using proxy."
@@ -5077,7 +5118,7 @@ msgstr ""
 "разбира UTF-8. Невъзможност за отстъпване до местния знаков набор, поради "
 "използването на мрежов посредник."
 
-#: ../src/engine/ftp/logon.cpp:375
+#: ../src/engine/ftp/logon.cpp:382
 msgid ""
 "Login data contains non-ASCII characters and server might not be UTF-8 "
 "aware. Trying local charset."
@@ -5085,7 +5126,7 @@ msgstr ""
 "Данните за удостоверяване съдържат не-ASCII знаци, а сървъра може да не "
 "разбира UTF-8. Проба с местния знаков набор."
 
-#: ../src/engine/ftp/logon.cpp:402
+#: ../src/engine/ftp/logon.cpp:409
 msgid "Login sequence fully executed yet not logged in, aborting."
 msgstr ""
 "Входната последователност е изцяло изпълнена, но въпреки това липсва "
@@ -5105,11 +5146,11 @@ msgstr ""
 "Удостоверяването може да бъде използвано само с FTP URL. Аргументът трябва "
 "да бъде или „%s“ или „%s“"
 
-#: ../src/interface/queue.cpp:1046 ../src/interface/queue.cpp:1108
+#: ../src/interface/queue.cpp:1047 ../src/interface/queue.cpp:1109
 msgid "Low"
 msgstr "Нисък"
 
-#: ../src/interface/queue.cpp:1044 ../src/interface/queue.cpp:1106
+#: ../src/interface/queue.cpp:1045 ../src/interface/queue.cpp:1107
 msgid "Lowest"
 msgstr "Най-нисък"
 
@@ -5117,7 +5158,7 @@ msgstr "Най-нисък"
 msgid "Lowest available port has to be a number between 1024 and 65535."
 msgstr "Най-ниският наличен порт трябва да е число от 1024 до 65535."
 
-#: ../src/interface/sitemanager_controls.cpp:1336
+#: ../src/interface/sitemanager_controls.cpp:1567
 msgid "MFA D&evice Serial:"
 msgstr "Сериен номер на устр. за многост. удост.:"
 
@@ -5129,7 +5170,7 @@ msgstr "Mac:"
 msgid "Magenta"
 msgstr "пурпурен"
 
-#: ../src/commonui/xml_file.cpp:92
+#: ../src/commonui/xml_file.cpp:94
 msgid "Make sure the file can be accessed and is a well-formed XML document."
 msgstr ""
 "Уверете се, че файлът може да бъде достъпен и е добре форматиран XML "
@@ -5155,19 +5196,19 @@ msgstr "&Главна парола:"
 msgid "Master password:"
 msgstr "Главна парола:"
 
-#: ../src/interface/search.cpp:673
+#: ../src/interface/search.cpp:675
 msgid "Match all of the following"
 msgstr "всички правила"
 
-#: ../src/interface/search.cpp:674
+#: ../src/interface/search.cpp:676
 msgid "Match any of the following"
 msgstr "някое от правилата"
 
-#: ../src/interface/search.cpp:675
+#: ../src/interface/search.cpp:677
 msgid "Match none of the following"
 msgstr "никое правило"
 
-#: ../src/interface/search.cpp:676
+#: ../src/interface/search.cpp:678
 msgid "Match not all of the following"
 msgstr "не всички правила"
 
@@ -5175,7 +5216,7 @@ msgstr "не всички правила"
 msgid "Maximum simultaneous &transfers:"
 msgstr "&Максимален брой:"
 
-#: ../src/interface/Mainfrm.cpp:472 ../src/interface/Mainfrm.cpp:1955
+#: ../src/interface/Mainfrm.cpp:462 ../src/interface/Mainfrm.cpp:1936
 msgid "Message log"
 msgstr "Дневник"
 
@@ -5191,11 +5232,11 @@ msgstr "МиБ"
 msgid "Minimum allowed TLS &version:"
 msgstr "Минимално разрешено &издание на TLS:"
 
-#: ../src/interface/sitemanager_controls.cpp:982
+#: ../src/interface/sitemanager_controls.cpp:1178
 msgid "Minutes"
 msgstr "минути"
 
-#: ../src/interface/search.cpp:696
+#: ../src/interface/search.cpp:698
 msgid "Modification tim&e"
 msgstr "Врем&е на промяна"
 
@@ -5216,12 +5257,12 @@ msgid "My Documents"
 msgstr "Моите документи"
 
 #: ../src/interface/sitemanager.cpp:203
-#: ../src/interface/sitemanager_dialog.cpp:702
-#: ../src/interface/sitemanager_dialog.cpp:705
+#: ../src/interface/sitemanager_dialog.cpp:703
+#: ../src/interface/sitemanager_dialog.cpp:706
 msgid "My Sites"
 msgstr "Моите връзки"
 
-#: ../src/interface/sitemanager_controls.cpp:1300
+#: ../src/interface/sitemanager_controls.cpp:1526
 msgid "N&o encryption"
 msgstr "&Без шифроване:"
 
@@ -5235,7 +5276,7 @@ msgid "Name"
 msgstr "Наименование"
 
 #: ../src/interface/bookmarks_dialog.cpp:834
-#: ../src/interface/sitemanager_dialog.cpp:1008
+#: ../src/interface/sitemanager_dialog.cpp:1016
 msgid "Name already exists"
 msgstr "Името вече съществува"
 
@@ -5244,7 +5285,7 @@ msgstr "Името вече съществува"
 msgid "Name of bookmark already exists."
 msgstr "Името вече съществува."
 
-#: ../src/engine/server.cpp:931 ../src/engine/server.cpp:979
+#: ../src/engine/server.cpp:945 ../src/engine/server.cpp:1007
 msgid "Name or email address"
 msgstr "Име или адрес на електронна поща"
 
@@ -5261,15 +5302,15 @@ msgstr "Естествено сортиране"
 msgid "Need to enter filter name"
 msgstr "Трябва да въведете име на филтър"
 
-#: ../src/interface/search.cpp:1047
+#: ../src/interface/search.cpp:1049
 msgid "Need to enter valid local path"
 msgstr "Трябва да въведете валиден местен път"
 
-#: ../src/interface/search.cpp:1075
+#: ../src/interface/search.cpp:1077
 msgid "Need to enter valid remote path"
 msgstr "Трябва да въведете валиден отдалечен път"
 
-#: ../src/interface/sitemanager_controls.cpp:1161
+#: ../src/interface/sitemanager_controls.cpp:1490
 msgid "Need to specify a character encoding"
 msgstr "Трябва да бъде указан знаков набор"
 
@@ -5313,13 +5354,13 @@ msgstr "Нова о&тметка"
 #: ../src/interface/bookmarks_dialog.cpp:701
 #: ../src/interface/bookmarks_dialog.cpp:958
 #: ../src/interface/sitemanager.cpp:389
-#: ../src/interface/sitemanager_dialog.cpp:1868
+#: ../src/interface/sitemanager_dialog.cpp:1888
 msgid "New bookmark"
 msgstr "Нова отметка"
 
 #: ../src/interface/LocalTreeView.cpp:1247
-#: ../src/interface/RemoteListView.cpp:1332
 #: ../src/interface/RemoteTreeView.cpp:1305
+#: ../src/interface/RemoteListView.cpp:1335
 msgid "New directory"
 msgstr "Нова папка"
 
@@ -5332,12 +5373,12 @@ msgstr "Новите възможности и подобрения в %s"
 msgid "New filter"
 msgstr "Нов филтър"
 
-#: ../src/interface/sitemanager_dialog.cpp:877
+#: ../src/interface/sitemanager_dialog.cpp:885
 msgid "New folder"
 msgstr "Нова папка"
 
 #: ../src/interface/sitemanager.cpp:301 ../src/interface/sitemanager.cpp:315
-#: ../src/interface/sitemanager_dialog.cpp:1841
+#: ../src/interface/sitemanager_dialog.cpp:1861
 msgid "New site"
 msgstr "Нова връзка"
 
@@ -5357,7 +5398,7 @@ msgstr "Не е избрана категория за експорт"
 msgid "No code given."
 msgstr "Не е зададен код."
 
-#: ../src/interface/QueueView.cpp:1905
+#: ../src/interface/QueueView.cpp:1908
 msgid "No command given, aborting."
 msgstr "Няма указана команда, прекратяване."
 
@@ -5365,16 +5406,16 @@ msgstr "Няма указана команда, прекратяване."
 msgid "No directory added"
 msgstr "Не е добавена папка"
 
-#: ../src/interface/sitemanager_dialog.cpp:1430
+#: ../src/interface/sitemanager_dialog.cpp:1450
 #, c-format
 msgid "No entries found matching '%s'."
 msgstr "Не са намерени връзки съдържащи „%s“."
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:633
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:640
 msgid "No external IP address set, trying default."
 msgstr "Няма въведен външен IP адрес, проба със стандартен адрес."
 
-#: ../src/interface/edithandler.cpp:1390
+#: ../src/interface/edithandler.cpp:1372
 msgid "No files are currently being edited."
 msgstr "В момента няма отворени за редакция файлове."
 
@@ -5382,8 +5423,8 @@ msgstr "В момента няма отворени за редакция фай
 msgid "No filter name given"
 msgstr "Филтърът няма име"
 
-#: ../src/commonui/site.cpp:188 ../src/commonui/site.cpp:283
-#: ../src/commonui/site.cpp:304
+#: ../src/commonui/site.cpp:194 ../src/commonui/site.cpp:289
+#: ../src/commonui/site.cpp:310
 msgid "No host given, please enter a host."
 msgstr "Не е указан хост. Укажете хост."
 
@@ -5400,30 +5441,30 @@ msgstr "Въведете име за набора филтри."
 msgid "No path given"
 msgstr "Не е зададен път"
 
-#: ../src/commonui/xml_file.cpp:232
+#: ../src/commonui/xml_file.cpp:234
 #, c-format
 msgid "No permission to open '%s'"
 msgstr "Липсват права за отваряне на „%s“"
 
-#: ../src/interface/edithandler.cpp:1749
+#: ../src/interface/edithandler.cpp:1731
 msgid "No program associated with filetype"
 msgstr "Няма асоциирана програма към този файлов вид"
 
-#: ../src/interface/edithandler.cpp:1759
+#: ../src/interface/edithandler.cpp:1741
 msgid "No program has been associated to edit dotfiles."
 msgstr ""
 "Няма свързано приложение, което да работи с файлове, започващи с точка."
 
-#: ../src/interface/edithandler.cpp:1756
+#: ../src/interface/edithandler.cpp:1738
 msgid "No program has been associated to edit extensionless files."
 msgstr "Няма свързано приложение за редактиране на файлове без разширение."
 
-#: ../src/interface/edithandler.cpp:1762
+#: ../src/interface/edithandler.cpp:1744
 #, c-format
 msgid "No program has been associated to edit files with the extension '%s'."
 msgstr "Няма свързана програма за редактиране на файлове с разширение '%s'."
 
-#: ../src/interface/search.cpp:715 ../src/interface/search.cpp:721
+#: ../src/interface/search.cpp:717 ../src/interface/search.cpp:723
 msgid "No search results"
 msgstr "Няма намерени резултати"
 
@@ -5445,7 +5486,7 @@ msgstr "Не е въведено потребителско име."
 
 #: ../src/interface/settings/optionspage_filelists.cpp:84
 #: ../src/interface/settings/optionspage_filelists.cpp:90
-#: ../src/interface/sitemanager.cpp:25 ../src/interface/verifycertdialog.cpp:98
+#: ../src/interface/verifycertdialog.cpp:98 ../src/interface/sitemanager.cpp:25
 msgid "None"
 msgstr "Без"
 
@@ -5453,19 +5494,23 @@ msgstr "Без"
 msgid "None selected yet"
 msgstr "Няма избрани"
 
-#: ../src/engine/server.cpp:742 ../src/engine/server.cpp:772
+#: ../src/engine/server.cpp:745 ../src/engine/server.cpp:778
 #: ../src/interface/settings/optionspage_transfer.cpp:96
-#: ../src/interface/queue.cpp:1049 ../src/interface/queue.cpp:1111
+#: ../src/interface/queue.cpp:1050 ../src/interface/queue.cpp:1112
 msgid "Normal"
 msgstr "Обикновено"
 
-#: ../src/commonui/xml_file.cpp:235
+#: ../src/interface/sitemanager_controls.cpp:267
+msgid "North America"
+msgstr "Северна Америка"
+
+#: ../src/commonui/xml_file.cpp:237
 #, c-format
 msgid "Not a file or does not exist: '%s'"
 msgstr "Не е файл или не съществува: „%s“"
 
-#: ../src/interface/queueview_failed.cpp:326
-#: ../src/interface/queueview_failed.cpp:355
+#: ../src/interface/queueview_failed.cpp:329
+#: ../src/interface/queueview_failed.cpp:358
 msgid "Not all items could be requeued for transfer."
 msgstr "Не всичко може да бъде върнато в опашката за прехвърляне."
 
@@ -5473,15 +5518,15 @@ msgstr "Не всичко може да бъде върнато в опашка�
 msgid "Not connected"
 msgstr "Без осъществена връзка"
 
-#: ../src/interface/RemoteListView.cpp:2126
+#: ../src/interface/RemoteListView.cpp:2129
 msgid "Not connected to any server"
 msgstr "Няма осъществена връзка"
 
-#: ../src/interface/Mainfrm.cpp:713
+#: ../src/interface/Mainfrm.cpp:696
 msgid "Not connected to any server."
 msgstr "Няма осъществена връзка."
 
-#: ../src/interface/filelist_statusbar.cpp:18
+#: ../src/interface/filelist_statusbar.cpp:19
 msgid "Not connected."
 msgstr "Без осъществена връзка"
 
@@ -5489,7 +5534,7 @@ msgstr "Без осъществена връзка"
 msgid "Not yet valid!"
 msgstr "Още не е валиден!"
 
-#: ../src/interface/Mainfrm.cpp:811
+#: ../src/interface/Mainfrm.cpp:794
 msgid "Note that this feature is only supported using the FTP protocol."
 msgstr "Тази особеност се поддържа само при използване на протокола FTP."
 
@@ -5513,11 +5558,12 @@ msgstr "Броят на опитите трябва да е между 0 и 99."
 
 #: ../src/interface/settings/settingsdialog.cpp:71
 #: ../src/interface/filter_manager.cpp:123 ../src/interface/aboutdialog.cpp:132
-#: ../src/interface/edithandler.cpp:1229 ../src/interface/edithandler.cpp:1506
-#: ../src/interface/edithandler.cpp:1815 ../src/interface/filteredit.cpp:140
+#: ../src/interface/filteredit.cpp:140
 #: ../src/interface/sftp_crypt_info_dlg.cpp:48
 #: ../src/interface/welcome_dialog.cpp:119 ../src/interface/listctrlex.cpp:741
 #: ../src/interface/verifycertdialog.cpp:389
+#: ../src/interface/edithandler.cpp:1205 ../src/interface/edithandler.cpp:1488
+#: ../src/interface/edithandler.cpp:1797
 msgid "OK"
 msgstr "&ОК"
 
@@ -5561,7 +5607,7 @@ msgstr ""
 msgid "Only use plain FTP (insecure)"
 msgstr "Използване на обикновен FTP (незащитен)"
 
-#: ../src/interface/edithandler.cpp:1500
+#: ../src/interface/edithandler.cpp:1482
 msgid "Op&en file"
 msgstr "&Файл"
 
@@ -5590,7 +5636,7 @@ msgstr ""
 "Отворете диалоговия прозорец за правата за достъп до папките, за да "
 "настроите местните папки, до които FileZilla има достъп."
 
-#: ../src/interface/LocalListView.cpp:822
+#: ../src/interface/LocalListView.cpp:824
 msgid "Open the file."
 msgstr "Отваряне файл."
 
@@ -5598,14 +5644,14 @@ msgstr "Отваряне файл."
 msgid "Open the settings dialog of FileZilla"
 msgstr "Отваря диалога с настройките на FileZilla"
 
-#: ../src/interface/edithandler.cpp:832
+#: ../src/interface/edithandler.cpp:805
 msgid "Opened as:"
 msgstr "Отворен като:"
 
-#: ../src/interface/LocalListView.cpp:1931
-#: ../src/interface/LocalListView.cpp:1943 ../src/interface/edithandler.cpp:383
-#: ../src/interface/edithandler.cpp:1334 ../src/interface/search.cpp:2121
-#: ../src/interface/search.cpp:2132
+#: ../src/interface/LocalListView.cpp:1935
+#: ../src/interface/LocalListView.cpp:1947 ../src/interface/search.cpp:2121
+#: ../src/interface/search.cpp:2132 ../src/interface/edithandler.cpp:364
+#: ../src/interface/edithandler.cpp:1310
 msgid "Opening failed"
 msgstr "Неуспешно отваряне"
 
@@ -5632,10 +5678,6 @@ msgstr "Операционна система:"
 msgid "Options"
 msgstr "Настройки"
 
-#: ../src/interface/sitemanager_controls.cpp:1290
-msgid "Options:"
-msgstr "Настройки:"
-
 #: ../src/interface/sitemanager.cpp:32
 msgid "Orange"
 msgstr "оранжев"
@@ -5657,7 +5699,7 @@ msgstr "Друго:"
 msgid "Overview"
 msgstr "Преглед"
 
-#: ../src/interface/fileexistsdlg.cpp:85
+#: ../src/interface/fileexistsdlg.cpp:86
 msgid "Overwrite &if source newer"
 msgstr "Презапис при по-&нов"
 
@@ -5681,11 +5723,11 @@ msgstr "Презапис при разлика в размерите или по
 msgid "Overwrite file if source file newer"
 msgstr "Презапис при по-нов източник"
 
-#: ../src/interface/fileexistsdlg.cpp:86
+#: ../src/interface/fileexistsdlg.cpp:87
 msgid "Overwrite if &different size"
 msgstr "Презапис при &различни размери"
 
-#: ../src/interface/fileexistsdlg.cpp:87
+#: ../src/interface/fileexistsdlg.cpp:88
 msgid "Overwrite if different si&ze or source newer"
 msgstr "Презапис при различна &дължина или по-нов източник"
 
@@ -5698,7 +5740,7 @@ msgstr "Собствен вид компилация: %s\n"
 msgid "Owner permissions"
 msgstr "Права на собственика"
 
-#: ../src/interface/RemoteListView.cpp:340 ../src/interface/search.cpp:171
+#: ../src/interface/RemoteListView.cpp:343 ../src/interface/search.cpp:172
 msgid "Owner/Group"
 msgstr "Собственик/Група"
 
@@ -5715,7 +5757,7 @@ msgstr ""
 msgid "P&roxy host:"
 msgstr "&Хост:"
 
-#: ../src/interface/sitemanager_controls.cpp:207
+#: ../src/interface/sitemanager_controls.cpp:289
 msgid "PEM files"
 msgstr "Файлове на PEM"
 
@@ -5723,7 +5765,7 @@ msgstr "Файлове на PEM"
 msgid "PORT command tainted by router or firewall."
 msgstr "Командата „PORT“ е променена от маршрутизатор или защитна стена."
 
-#: ../src/interface/sitemanager_controls.cpp:207
+#: ../src/interface/sitemanager_controls.cpp:289
 msgid "PPK files"
 msgstr "Файлове на PPK"
 
@@ -5731,7 +5773,7 @@ msgstr "Файлове на PPK"
 msgid "Pa&ssive (recommended)"
 msgstr "&Пасивен (препоръчително)"
 
-#: ../src/interface/Mainfrm.cpp:2661
+#: ../src/interface/Mainfrm.cpp:2641
 msgid "Parameter not a valid URL"
 msgstr "Параметърът е невалиден URL"
 
@@ -5740,9 +5782,9 @@ msgstr "Параметърът е невалиден URL"
 msgid "Parsing %d bytes of version information.\n"
 msgstr "Разбор на %d байта от информацията за изданието.\n"
 
-#: ../src/interface/sitemanager_controls.cpp:135
-#: ../src/interface/sitemanager_controls.cpp:366
 #: ../src/interface/quickconnectbar.cpp:51
+#: ../src/interface/sitemanager_controls.cpp:198
+#: ../src/interface/sitemanager_controls.cpp:493
 msgid "Pass&word:"
 msgstr "П&арола:"
 
@@ -5771,7 +5813,7 @@ msgid "Passwords"
 msgstr "Пароли"
 
 #: ../src/interface/filter_conditions_dialog.cpp:116
-#: ../src/interface/search.cpp:166
+#: ../src/interface/search.cpp:167
 msgid "Path"
 msgstr "Пътека"
 
@@ -5781,11 +5823,11 @@ msgstr "Пътека"
 msgid "Path cannot be constructed for directory %s and subdir %s"
 msgstr "Път име не може да бъде съставено от папката %s и подпапката %s"
 
-#: ../src/interface/Mainfrm.cpp:2619
+#: ../src/interface/Mainfrm.cpp:2599
 msgid "Path not found:"
 msgstr "Пътят не е намерен:"
 
-#: ../src/engine/server.cpp:941 ../src/engine/server.cpp:953
+#: ../src/engine/server.cpp:964 ../src/engine/server.cpp:976
 msgid "Path of identity service"
 msgstr "Път до услуга за удостоверяване"
 
@@ -5793,8 +5835,8 @@ msgstr "Път до услуга за удостоверяване"
 msgid "Paths"
 msgstr "Пътища"
 
-#: ../src/interface/edithandler.cpp:1435 ../src/interface/edithandler.cpp:1589
-#: ../src/interface/edithandler.cpp:1673 ../src/interface/edithandler.cpp:1684
+#: ../src/interface/edithandler.cpp:1417 ../src/interface/edithandler.cpp:1571
+#: ../src/interface/edithandler.cpp:1655 ../src/interface/edithandler.cpp:1666
 msgid "Pending removal"
 msgstr "Чака премахване"
 
@@ -5802,11 +5844,11 @@ msgstr "Чака премахване"
 msgid "Permission"
 msgstr "Права"
 
-#: ../src/interface/RemoteListView.cpp:339 ../src/interface/search.cpp:170
+#: ../src/interface/RemoteListView.cpp:342 ../src/interface/search.cpp:171
 msgid "Permissions"
 msgstr "Права"
 
-#: ../src/engine/ftp/logon.cpp:135
+#: ../src/engine/ftp/logon.cpp:137
 msgid "Plain FTP is insecure. Please switch to FTP over TLS."
 msgstr "Обикновеният FTP е незащитен. Използвайте FTP през TLS."
 
@@ -5878,7 +5920,7 @@ msgid ""
 msgstr "Въведете дата във формат ГГГГ-ММ-ДД, например 2010-07-18."
 
 #: ../src/interface/settings/optionspage_transfer.cpp:201
-#: ../src/interface/speedlimits_dialog.cpp:109
+#: ../src/interface/speedlimits_dialog.cpp:110
 #, c-format
 msgid "Please enter a download speed limit greater or equal to 0 %s/s."
 msgstr ""
@@ -5946,13 +5988,13 @@ msgid "Please enter an URL where to get your external address from"
 msgstr "Въведете URL, от който може да се извлече вашия външен адрес"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:206
-#: ../src/interface/speedlimits_dialog.cpp:115
+#: ../src/interface/speedlimits_dialog.cpp:116
 #, c-format
 msgid "Please enter an upload speed limit greater or equal to 0 %s/s."
 msgstr ""
 "Въведете ограничение на скоростта за качване по-голямо или равно на 0 %s/с."
 
-#: ../src/interface/Mainfrm.cpp:725
+#: ../src/interface/Mainfrm.cpp:708
 msgid ""
 "Please enter raw FTP command.\n"
 "Using raw ftp commands will clear the directory cache."
@@ -5964,7 +6006,7 @@ msgstr ""
 msgid "Please enter the 2FA code for this server:"
 msgstr "Въведете кода за 2FA за този сървър:"
 
-#: ../src/interface/QueueView.cpp:1899
+#: ../src/interface/QueueView.cpp:1902
 msgid ""
 "Please enter the complete path of a program and its arguments. This command "
 "will be executed when the queue has finished processing.\n"
@@ -5979,13 +6021,13 @@ msgstr ""
 "интервали."
 
 #: ../src/interface/LocalTreeView.cpp:1243
-#: ../src/interface/LocalListView.cpp:997
-#: ../src/interface/RemoteListView.cpp:1319
 #: ../src/interface/RemoteTreeView.cpp:1291
+#: ../src/interface/RemoteListView.cpp:1322
+#: ../src/interface/LocalListView.cpp:999
 msgid "Please enter the name of the directory which should be created:"
 msgstr "Въведете име на папката:"
 
-#: ../src/interface/RemoteListView.cpp:2771
+#: ../src/interface/RemoteListView.cpp:2773
 msgid "Please enter the name of the file which should be created:"
 msgstr "Въведете име на файла, който да бъде създаден:"
 
@@ -6064,7 +6106,7 @@ msgstr ""
 "смята, че се използва само от вредни програми. Това може да предизвика "
 "фалшива тревога, която вие може спокойно да пренебрегнете."
 
-#: ../src/interface/Mainfrm.cpp:852
+#: ../src/interface/Mainfrm.cpp:835
 msgid ""
 "Please note that preserving timestamps on uploads on FTP, FTPS and FTPES "
 "servers only works if they support the MFMT command."
@@ -6090,7 +6132,7 @@ msgstr ""
 "Моля, стартирайте отново този съветник в случай, че смените мрежовите си "
 "настройки или имате проблеми със сървъри, които преди са работели."
 
-#: ../src/interface/RemoteListView.cpp:1438
+#: ../src/interface/RemoteListView.cpp:1441
 msgid "Please select an action:"
 msgstr "Изберете действие:"
 
@@ -6158,11 +6200,11 @@ msgid "Preallocation"
 msgstr "Заделяне"
 
 #: ../src/interface/sitemanager.cpp:202
-#: ../src/interface/sitemanager_dialog.cpp:1518
+#: ../src/interface/sitemanager_dialog.cpp:1538
 msgid "Predefined Sites"
 msgstr "Предварително определени връзки"
 
-#: ../src/interface/Mainfrm.cpp:851
+#: ../src/interface/Mainfrm.cpp:834
 msgid "Preserving file timestamps"
 msgstr "Запазване на времевите маркери на файлове"
 
@@ -6183,7 +6225,7 @@ msgstr "Изпращане на информация за изданието к�
 msgid "Prioritize directories (default)"
 msgstr "Папките - с приоритет (стандартно)"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Priority"
 msgstr "Приоритет"
 
@@ -6195,15 +6237,15 @@ msgstr "Защита на личните данни"
 msgid "Private &keys:"
 msgstr "&Частни ключове:"
 
-#: ../src/interface/sitemanager_controls.cpp:398
+#: ../src/interface/sitemanager_controls.cpp:536
 msgid "Pro&ject ID:"
 msgstr "И&дентификатор на проекта:"
 
-#: ../src/interface/sitemanager_controls.cpp:406
+#: ../src/interface/sitemanager_controls.cpp:544
 msgid "Pro&ject:"
 msgstr "П&роект:"
 
-#: ../src/interface/sitemanager_controls.cpp:89
+#: ../src/interface/sitemanager_controls.cpp:130
 msgid "Pro&tocol:"
 msgstr "П&ротокол:"
 
@@ -6212,7 +6254,7 @@ msgstr "П&ротокол:"
 msgid "Pro&xy password:"
 msgstr "П&арола:"
 
-#: ../src/interface/menu_bar.cpp:93 ../src/interface/QueueView.cpp:1795
+#: ../src/interface/menu_bar.cpp:93 ../src/interface/QueueView.cpp:1798
 msgid "Process &Queue"
 msgstr "&Обработване на опашката"
 
@@ -6222,12 +6264,12 @@ msgstr "&Обработване на опашката"
 msgid "Processed %s in %s."
 msgstr "Обработени %s от %s."
 
-#: ../src/engine/server.cpp:757 ../src/engine/server.cpp:782
+#: ../src/engine/server.cpp:760 ../src/engine/server.cpp:788
 msgid "Profile"
 msgstr "Профил"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:408
+#: ../src/interface/sitemanager_controls.cpp:546
 msgid "Project (or tenant) name or ID"
 msgstr "Име / идентификатор на проект (клиент)"
 
@@ -6253,7 +6295,7 @@ msgstr "Неуспешно удостоверяване пред мрежов п
 msgid "Proxy handshake failed: %s"
 msgstr "Неуспешно приветствие от мрежов посредник: %s"
 
-#: ../src/engine/ftp/logon.cpp:73
+#: ../src/engine/ftp/logon.cpp:75
 msgid "Proxy host starts with '[' but no closing bracket found."
 msgstr ""
 "Хостът на мрежовия посредник започва с „[“, но липсва затварящата скоба."
@@ -6283,7 +6325,7 @@ msgstr ""
 msgid "Proxy sent data while we haven't sent out request yet"
 msgstr "Мрежов посредник връща данни преди да е изпратена заявка"
 
-#: ../src/engine/ftp/logon.cpp:100
+#: ../src/engine/ftp/logon.cpp:102
 msgid "Proxy set but proxy host or port invalid"
 msgstr "Има зададен мрежов посредник, но хоста или порта са невалидни"
 
@@ -6299,7 +6341,7 @@ msgstr "Алгоритъм на публичния ключ:"
 msgid "Public permissions"
 msgstr "Публични права"
 
-#: ../src/interface/QueueView.cpp:2825
+#: ../src/interface/QueueView.cpp:2828
 msgid "Queue has been fully processed"
 msgstr "Опашката обработена"
 
@@ -6321,7 +6363,7 @@ msgstr "Опашка: празна"
 msgid "Queued files"
 msgstr "Опашка"
 
-#: ../src/interface/search.cpp:1333
+#: ../src/interface/search.cpp:1335
 msgid "Queueing:"
 msgstr "Опашка:"
 
@@ -6336,11 +6378,11 @@ msgstr "Не може да отворите бързото търсене док
 #: ../src/interface/settings/optionspage_edit.cpp:41
 #: ../src/interface/settings/optionspage_edit.cpp:78
 #: ../src/interface/settings/optionspage_edit_associations.cpp:33
-#: ../src/interface/edithandler.cpp:1803
+#: ../src/interface/edithandler.cpp:1785
 msgid "Quoting rules"
 msgstr "Правила за кавичките"
 
-#: ../src/interface/QueueView.cpp:1820
+#: ../src/interface/QueueView.cpp:1823
 msgid "R&eboot system once"
 msgstr "&Рестартиране на системата веднъж"
 
@@ -6348,12 +6390,12 @@ msgstr "&Рестартиране на системата веднъж"
 msgid "R&emote directory tree"
 msgstr "О&тдалечени папки"
 
-#: ../src/interface/queueview_failed.cpp:37
+#: ../src/interface/queueview_failed.cpp:40
 #: ../src/interface/queueview_successful.cpp:30
 msgid "R&eset and requeue selected files"
 msgstr "Ану&лиране и връщане в опашката избраните"
 
-#: ../src/interface/Mainfrm.cpp:740
+#: ../src/interface/Mainfrm.cpp:723
 msgid "Raw FTP command"
 msgstr "Оригинална команда на FTP"
 
@@ -6361,16 +6403,12 @@ msgstr "Оригинална команда на FTP"
 msgid "Re&ad"
 msgstr "Ч&етене"
 
-#: ../src/interface/LocalListView.cpp:828
-#: ../src/interface/RemoteListView.cpp:1059
+#: ../src/interface/RemoteListView.cpp:1062
+#: ../src/interface/LocalListView.cpp:830
 msgid "Re&fresh"
 msgstr "&Опресняване"
 
-#: ../src/interface/sitemanager_controls.cpp:1294
-msgid "Re&gion:"
-msgstr "Ре&гион:"
-
-#: ../src/interface/fileexistsdlg.cpp:89
+#: ../src/interface/fileexistsdlg.cpp:90
 msgid "Re&name"
 msgstr "Преи&менуване"
 
@@ -6390,16 +6428,16 @@ msgstr "Че&тене"
 msgid "Read-only"
 msgstr "Само четим"
 
-#: ../src/commonui/xml_file.cpp:258
+#: ../src/commonui/xml_file.cpp:260
 #, c-format
 msgid "Reading from '%s' failed."
 msgstr "Грешка при четене от „%s“."
 
-#: ../src/interface/Mainfrm.cpp:1197
+#: ../src/interface/Mainfrm.cpp:1180
 msgid "Really cancel current operation?"
 msgstr "Наистина ли желаете да прекъснете текущата операция?"
 
-#: ../src/interface/RemoteListView.cpp:1414 ../src/interface/search.cpp:1715
+#: ../src/interface/RemoteListView.cpp:1417 ../src/interface/search.cpp:1716
 #, c-format
 msgid "Really delete %d directory with its contents from the server?"
 msgid_plural ""
@@ -6409,14 +6447,14 @@ msgstr[0] ""
 msgstr[1] ""
 "Наистина ли да бъдат изтрити %d папки и тяхното съдържание от сървъра?"
 
-#: ../src/interface/RemoteListView.cpp:1411 ../src/interface/search.cpp:1712
+#: ../src/interface/RemoteListView.cpp:1414 ../src/interface/search.cpp:1713
 #, c-format
 msgid "Really delete %d file from the server?"
 msgid_plural "Really delete %d files from the server?"
 msgstr[0] "Наистина ли да бъде изтрит %d файл от сървъра?"
 msgstr[1] "Наистина ли да бъдат изтрити %d файла от сървъра?"
 
-#: ../src/interface/RemoteListView.cpp:1419 ../src/interface/search.cpp:1720
+#: ../src/interface/RemoteListView.cpp:1422 ../src/interface/search.cpp:1721
 #, c-format
 msgid "Really delete %s and %s from the server?"
 msgstr "Наистина ли да бъдат изтрити %s и %s от сървъра?"
@@ -6433,11 +6471,11 @@ msgstr ""
 "Наистина ли желаете да изтриете всички избрани файлове и/или папки от вашия "
 "компютър?"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Reason"
 msgstr "Причина"
 
-#: ../src/interface/QueueView.cpp:2818
+#: ../src/interface/QueueView.cpp:2821
 msgid "Reboot now"
 msgstr "Рестартиране"
 
@@ -6525,19 +6563,23 @@ msgstr "Препращане към невалиден или неподдърж
 msgid "Refresh the file and folder lists"
 msgstr "Опресняване списък с файлове и папки"
 
+#: ../src/interface/sitemanager_controls.cpp:1579
+msgid "Regio&n:"
+msgstr "Об&ласт:"
+
 #: ../src/interface/asksavepassworddialog.cpp:32
 msgid "Remember passwords?"
 msgstr "Запомняне на пароли?"
 
-#: ../src/interface/edithandler.cpp:1419
+#: ../src/interface/edithandler.cpp:1401
 msgid "Remote"
 msgstr "Отдалечен"
 
-#: ../src/interface/manual_transfer.cpp:101 ../src/interface/queue.cpp:1329
+#: ../src/interface/manual_transfer.cpp:101 ../src/interface/queue.cpp:1330
 msgid "Remote file"
 msgstr "Отдалечен файл"
 
-#: ../src/interface/search.cpp:1068 ../src/interface/search.cpp:1075
+#: ../src/interface/search.cpp:1070 ../src/interface/search.cpp:1077
 msgid "Remote file search"
 msgstr "Търсене на отдалечени файлове"
 
@@ -6545,7 +6587,7 @@ msgstr "Търсене на отдалечени файлове"
 msgid "Remote filters:"
 msgstr "Отдалечени филтри:"
 
-#: ../src/interface/edithandler.cpp:1411
+#: ../src/interface/edithandler.cpp:1393
 msgid "Remote path"
 msgstr "Отдалечен път"
 
@@ -6558,7 +6600,7 @@ msgstr ""
 "Отдалеченият път не може да бъде разпознат. Уверете се, че е валиден "
 "абсолютен път и поддържан от избрания вид сървър (%s)."
 
-#: ../src/interface/sitemanager_dialog.cpp:924
+#: ../src/interface/sitemanager_dialog.cpp:932
 #, c-format
 msgid ""
 "Remote path cannot be parsed. Make sure it is a valid absolute path and is "
@@ -6570,7 +6612,7 @@ msgstr ""
 
 #: ../src/interface/bookmarks_dialog.cpp:546
 #: ../src/interface/bookmarks_dialog.cpp:551
-#: ../src/interface/sitemanager_dialog.cpp:927
+#: ../src/interface/sitemanager_dialog.cpp:935
 msgid "Remote path cannot be parsed. Make sure it is a valid absolute path."
 msgstr ""
 "Отдалеченият път не може да бъде разпознат. Уверете се, че е валиден "
@@ -6580,15 +6622,15 @@ msgstr ""
 msgid "Remote path could not be parsed."
 msgstr "Отдалеченият път не може да бъде разпознат."
 
-#: ../src/interface/search.cpp:1325
+#: ../src/interface/search.cpp:1327
 msgid "Remote path handling:"
 msgstr "Промяна на отдалечения път:"
 
-#: ../src/interface/edithandler.cpp:840
+#: ../src/interface/edithandler.cpp:813
 msgid "Remote path:"
 msgstr "Отдалечен път:"
 
-#: ../src/interface/search.cpp:710
+#: ../src/interface/search.cpp:712
 msgid "Remote results:"
 msgstr "Отдалечени резултати:"
 
@@ -6596,12 +6638,12 @@ msgstr "Отдалечени резултати:"
 msgid "Remote site:"
 msgstr "Отдалечени:"
 
-#: ../src/interface/queueview_failed.cpp:32
+#: ../src/interface/queueview_failed.cpp:35
 #: ../src/interface/queueview_successful.cpp:25
 msgid "Remove &all"
 msgstr "&Изчистване"
 
-#: ../src/interface/queueview_failed.cpp:36
+#: ../src/interface/queueview_failed.cpp:39
 #: ../src/interface/queueview_successful.cpp:29
 msgid "Remove &selected"
 msgstr "Изтрива&не"
@@ -6617,8 +6659,8 @@ msgstr "Преименуване"
 msgid "Rename selected directory"
 msgstr "Преименуване избраната папка"
 
-#: ../src/interface/LocalListView.cpp:832
-#: ../src/interface/RemoteListView.cpp:1063
+#: ../src/interface/RemoteListView.cpp:1066
+#: ../src/interface/LocalListView.cpp:834
 msgid "Rename selected files and directories"
 msgstr "Преименуване избраните файлове и папки"
 
@@ -6651,7 +6693,7 @@ msgstr ""
 msgid "Request rejected or failed"
 msgstr "Заявката е отхвърлена или провалена"
 
-#: ../src/engine/http/httpcontrolsocket.cpp:149
+#: ../src/engine/http/httpcontrolsocket.cpp:151
 #, c-format
 msgid "Requesting %s"
 msgstr "Заявка за %s"
@@ -6680,9 +6722,9 @@ msgstr "Отговор:"
 
 #: ../src/interface/settings/optionspage_interface.cpp:94
 msgid "Restore ta&bs and reconnect"
-msgstr "възстановява &разделите и подновява връзките"
+msgstr "възстановява &разделите и подновява връзки"
 
-#: ../src/interface/search.cpp:701
+#: ../src/interface/search.cpp:703
 msgid "Results:"
 msgstr "Резултати:"
 
@@ -6709,23 +6751,27 @@ msgstr "Извличане на съдържанието от „%s“…"
 msgid "Retrieving directory listing..."
 msgstr "Разлистване папка…"
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:648
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:655
 #: ../src/interface/netconfwizard.cpp:872
 #, c-format
 msgid "Retrieving external IP address from %s"
 msgstr "Получаване на външен IP адрес от %s"
 
-#: ../src/interface/sitemanager_controls.cpp:1334
+#: ../src/interface/sitemanager_controls.cpp:1565
 msgid "Ro&le ARN:"
 msgstr "ARN на ро&ля:"
+
+#: ../src/interface/sitemanager_controls.cpp:1581
+msgid "Ro&le name:"
+msgstr "&Име на роля:"
 
 #: ../src/interface/verifycertdialog.cpp:256
 msgid "Root certificate"
 msgstr "Коренов сертификат"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:370
-#: ../src/interface/sitemanager_controls.cpp:378
+#: ../src/interface/sitemanager_controls.cpp:497
+#: ../src/interface/sitemanager_controls.cpp:505
 msgid "S&atellite:"
 msgstr "С&ателит:"
 
@@ -6737,7 +6783,7 @@ msgstr "&Отворени за редакция файлове…"
 msgid "S&how the Site Manager on startup"
 msgstr "Отваряне на Упр&авление на връзки при зареждане"
 
-#: ../src/interface/QueueView.cpp:1821
+#: ../src/interface/QueueView.cpp:1824
 msgid "S&hutdown system once"
 msgstr "&Изключване на системата"
 
@@ -6745,17 +6791,21 @@ msgstr "&Изключване на системата"
 msgid "S&tart normally"
 msgstr "стартира &нормално"
 
-#: ../src/interface/search.cpp:664
+#: ../src/interface/search.cpp:666
 msgid "S&top"
 msgstr "&Спиране"
 
-#: ../src/interface/QueueView.cpp:1822
+#: ../src/interface/QueueView.cpp:1825
 msgid "S&uspend system once"
 msgstr "&Изключване на системата веднъж"
 
 #: ../src/interface/menu_bar.cpp:79
 msgid "S&ynchronized browsing"
 msgstr "С&инхронизирано разлистване"
+
+#: ../src/interface/sitemanager_controls.cpp:1574
+msgid "S3 via IAM Identity Center (formerly SSO):"
+msgstr "S3 чрез IAM Identity Center (преди това SSO):"
 
 #: ../src/interface/settings/settingsdialog.cpp:129
 msgid "SFTP"
@@ -6801,11 +6851,11 @@ msgstr "&Запазване на пароли"
 msgid "Save settings?"
 msgstr "Запис на настройките?"
 
-#: ../src/interface/sitemanager_controls.cpp:604
+#: ../src/interface/sitemanager_controls.cpp:747
 msgid "Saving of password has been disabled by your system administrator."
 msgstr "Запазването на пароли е изключено от системният администратор."
 
-#: ../src/interface/sitemanager_controls.cpp:607
+#: ../src/interface/sitemanager_controls.cpp:750
 msgid "Saving of passwords has been disabled by you."
 msgstr "Запазването на пароли е изключено от вас."
 
@@ -6813,16 +6863,16 @@ msgstr "Запазването на пароли е изключено от ва
 msgid "Scale factor:"
 msgstr "Мащабиране:"
 
-#: ../src/interface/search.cpp:670
+#: ../src/interface/search.cpp:672
 msgid "Search &conditions:"
 msgstr "&Условия за търсене:"
 
-#: ../src/interface/search.cpp:662 ../src/interface/search.cpp:667
-#: ../src/interface/search.cpp:1193
+#: ../src/interface/search.cpp:664 ../src/interface/search.cpp:669
+#: ../src/interface/search.cpp:1195
 msgid "Search &directory:"
 msgstr "Търсене в &папка:"
 
-#: ../src/interface/sitemanager_dialog.cpp:1387
+#: ../src/interface/sitemanager_dialog.cpp:1407
 msgid "Search for entries containing the entered text."
 msgstr "Търсене на въведения текст във връзките."
 
@@ -6830,7 +6880,7 @@ msgstr "Търсене на въведения текст във връзкит�
 msgid "Search for files recursively."
 msgstr "Рекурсивно търсене на файлове."
 
-#: ../src/interface/sitemanager_dialog.cpp:1430
+#: ../src/interface/sitemanager_dialog.cpp:1450
 msgid "Search result"
 msgstr "Резултати от търсене"
 
@@ -6838,20 +6888,20 @@ msgstr "Резултати от търсене"
 msgid "Search server for files"
 msgstr "Претърсване на сървър за файлове, които удовлетворяват"
 
-#: ../src/interface/sitemanager_dialog.cpp:1387
+#: ../src/interface/sitemanager_dialog.cpp:1407
 msgid "Search sites"
 msgstr "Търсене"
 
-#: ../src/interface/search.cpp:652
+#: ../src/interface/search.cpp:654
 msgid "Search type:"
 msgstr "Търсене в:"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:389
+#: ../src/interface/sitemanager_controls.cpp:517
 msgid "Secret Access &Key:"
 msgstr "&Таен ключ за достъп:"
 
-#: ../src/interface/sitemanager_controls.cpp:1329
+#: ../src/interface/sitemanager_controls.cpp:1560
 msgid "Security Token Service:"
 msgstr "Услуга за маркери за защита:"
 
@@ -6885,7 +6935,7 @@ msgstr ""
 "съществува."
 
 #: ../src/interface/settings/optionspage_edit.cpp:173
-#: ../src/interface/edithandler.cpp:1900
+#: ../src/interface/edithandler.cpp:1882
 msgid "Select default editor"
 msgstr "Избиране на стандартен редактор"
 
@@ -6917,7 +6967,7 @@ msgstr "Изберете файл, в който да бъдат изнесен�
 msgid "Select file for exported filters"
 msgstr "Изберете файл, в който да бъдат изнесени филтрите"
 
-#: ../src/interface/export.cpp:58 ../src/interface/queue.cpp:1615
+#: ../src/interface/export.cpp:58 ../src/interface/queue.cpp:1616
 msgid "Select file for exported queue"
 msgstr "Изберете файл, в който да бъде изнесена опашката"
 
@@ -6925,7 +6975,7 @@ msgstr "Изберете файл, в който да бъде изнесена 
 msgid "Select file for exported settings"
 msgstr "Изберете файл за експортираните настройки"
 
-#: ../src/interface/export.cpp:55 ../src/interface/sitemanager_dialog.cpp:1911
+#: ../src/interface/export.cpp:55 ../src/interface/sitemanager_dialog.cpp:1931
 msgid "Select file for exported sites"
 msgstr "Изберете файл, в който да бъдат изнесени връзките"
 
@@ -6941,11 +6991,11 @@ msgstr "Изберете файлове за качване"
 msgid "Select filename for converted key file"
 msgstr "Изберете име за преобразувания файл-ключ"
 
-#: ../src/interface/edithandler.cpp:1765
+#: ../src/interface/edithandler.cpp:1747
 msgid "Select how these files should be opened."
 msgstr "Изберете как тези файлове трябва да бъдат отворени."
 
-#: ../src/interface/search.cpp:1370
+#: ../src/interface/search.cpp:1372
 msgid "Select target download directory"
 msgstr "Избор на целева папка"
 
@@ -6961,62 +7011,62 @@ msgstr "Изберете категориите, които да бъдат ек
 msgid "Select the private data you would like to delete."
 msgstr "Изберете данните, които искате да бъдат изчистени."
 
-#: ../src/interface/search.cpp:1305
+#: ../src/interface/search.cpp:1307
 #, c-format
 msgid "Selected %d directory with its contents for transfer."
 msgid_plural "Selected %d directories with their contents for transfer."
 msgstr[0] "Избрана %d папка и нейното съдържание за прехвърляне."
 msgstr[1] "Избрани %d папки и тяхното съдържание за прехвърляне."
 
-#: ../src/interface/filelist_statusbar.cpp:46
+#: ../src/interface/filelist_statusbar.cpp:47
 #, c-format
 msgid "Selected %d directory."
 msgid_plural "Selected %d directories."
 msgstr[0] "Избрана %d папка."
 msgstr[1] "Избрани %d папки."
 
-#: ../src/interface/search.cpp:1302
+#: ../src/interface/search.cpp:1304
 #, c-format
 msgid "Selected %d file for transfer."
 msgid_plural "Selected %d files for transfer."
 msgstr[0] "%d файл е избран за прехвърляне."
 msgstr[1] "%d файла са избрани за прехвърляне."
 
-#: ../src/interface/filelist_statusbar.cpp:54
+#: ../src/interface/filelist_statusbar.cpp:55
 #, c-format
 msgid "Selected %d file. Total size: %s"
 msgid_plural "Selected %d files. Total size: %s"
 msgstr[0] "Избран %d файл. Обща дължина: %s"
 msgstr[1] "Избрани %d файла. Обща дължина: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:51
+#: ../src/interface/filelist_statusbar.cpp:52
 #, c-format
 msgid "Selected %d file. Total size: At least %s"
 msgid_plural "Selected %d files. Total size: At least %s"
 msgstr[0] "Избран %d файл. Обща дължина: най-малко %s"
 msgstr[1] "Избрани %d файла. Обща дължина: най-малко %s"
 
-#: ../src/interface/search.cpp:1310
+#: ../src/interface/search.cpp:1312
 #, c-format
 msgid "Selected %s and %s for transfer."
 msgstr "Избрани %s и %s за прехвърляне."
 
-#: ../src/interface/filelist_statusbar.cpp:65
+#: ../src/interface/filelist_statusbar.cpp:66
 #, c-format
 msgid "Selected %s and %s. Total size: %s"
 msgstr "Избрани %s и %s. Обща дължина: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:62
+#: ../src/interface/filelist_statusbar.cpp:63
 #, c-format
 msgid "Selected %s and %s. Total size: At least %s"
 msgstr "Избрани %s и %s. Обща дължина: най-малко %s"
 
 #: ../src/interface/settings/optionspage_edit.cpp:194
-#: ../src/interface/edithandler.cpp:1869 ../src/interface/edithandler.cpp:1921
+#: ../src/interface/edithandler.cpp:1851 ../src/interface/edithandler.cpp:1903
 msgid "Selected editor does not exist."
 msgstr "Избраният редактор не съществува."
 
-#: ../src/interface/edithandler.cpp:1181
+#: ../src/interface/edithandler.cpp:1157
 msgid "Selected file already being edited"
 msgstr "Избраният файл се редактира"
 
@@ -7024,11 +7074,11 @@ msgstr "Избраният файл се редактира"
 msgid "Selected file is already loaded"
 msgstr "Избраният файл е зареден"
 
-#: ../src/interface/edithandler.cpp:1172
+#: ../src/interface/edithandler.cpp:1148
 msgid "Selected file is already opened"
 msgstr "Избраният файл е вече отворен"
 
-#: ../src/interface/edithandler.cpp:1289
+#: ../src/interface/edithandler.cpp:1265
 msgid "Selected file is still being edited"
 msgstr "Избраният файл се редактира все още"
 
@@ -7049,7 +7099,7 @@ msgstr ""
 msgid "Selected port usually in use by a different protocol."
 msgstr "Избраният порт обикновено се използва от друг протокол."
 
-#: ../src/commonui/site.cpp:341
+#: ../src/commonui/site.cpp:347
 msgid "Selected protocol has no concept of usernames."
 msgstr "В избрания протокол липсва концепция за потребителско име."
 
@@ -7065,7 +7115,7 @@ msgstr "&Изпращане на команди keep-alive"
 msgid "Send custom command to the server otherwise not available"
 msgstr "Изпращане на специална команда към сървъра, недостъпна по друг начин"
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:733
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:740
 msgid "Sending keep-alive command"
 msgstr "Изпраща на keep-alive команда"
 
@@ -7077,11 +7127,11 @@ msgstr "Пореден номер:"
 msgid "Serial:"
 msgstr "Сериен:"
 
-#: ../src/interface/sitemanager_controls.cpp:929
+#: ../src/interface/sitemanager_controls.cpp:1120
 msgid "Server &type:"
 msgstr "Вид на &сървъра:"
 
-#: ../src/interface/sitemanager_controls.cpp:1298
+#: ../src/interface/sitemanager_controls.cpp:1524
 msgid "Server Side Encryption:"
 msgstr "Шифроване на сървъра:"
 
@@ -7089,7 +7139,7 @@ msgstr "Шифроване на сървъра:"
 msgid "Server certificate"
 msgstr "Сертификат на сървъра"
 
-#: ../src/engine/ftp/logon.cpp:462 ../src/engine/ftp/logon.cpp:522
+#: ../src/engine/ftp/logon.cpp:469 ../src/engine/ftp/logon.cpp:529
 msgid "Server does not support non-ASCII characters."
 msgstr "Сървърът не поддържа не-ASCII символи."
 
@@ -7128,7 +7178,7 @@ msgstr ""
 "Сървърът вероятно не поддържа подновяване на файлове по-дълги от %d GB. Край "
 "на прехвърлянето - дължината на файловете съвпада."
 
-#: ../src/engine/ftp/logon.cpp:404
+#: ../src/engine/ftp/logon.cpp:411
 msgid ""
 "Server might require an account. Try specifying an account using the Site "
 "Manager"
@@ -7181,12 +7231,12 @@ msgstr "MAC от сървъра към клиента:"
 msgid "Server to client cipher:"
 msgstr "Шифър от сървъра към клиента:"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Server/Local file"
 msgstr "Отдалечен/Местен файл"
 
 #: ../src/interface/manual_transfer.cpp:133
-#: ../src/interface/edithandler.cpp:837
+#: ../src/interface/edithandler.cpp:810
 msgid "Server:"
 msgstr "&Сървър:"
 
@@ -7194,7 +7244,7 @@ msgstr "&Сървър:"
 msgid "Session details"
 msgstr "Сесийна информация"
 
-#: ../src/interface/QueueView.cpp:1803
+#: ../src/interface/QueueView.cpp:1806
 msgid "Set &Priority"
 msgstr "&Установяване на приоритет"
 
@@ -7211,7 +7261,7 @@ msgstr "Настройки"
 msgid "Settings directory:"
 msgstr "Папка с настройките:"
 
-#: ../src/interface/QueueView.cpp:1813
+#: ../src/interface/QueueView.cpp:1816
 msgid "Sh&ow notification bubble"
 msgstr "По&казване на системно известие"
 
@@ -7223,7 +7273,7 @@ msgstr "&Включително необработеното съдържани�
 msgid "Show &welcome dialog..."
 msgstr "Показване &начален диалог…"
 
-#: ../src/interface/Mainfrm.cpp:2490
+#: ../src/interface/Mainfrm.cpp:2470
 msgid "Show both directory trees and continue comparing?"
 msgstr ""
 "Показване на местните и отдалечени папки и продължаване на сравняването?"
@@ -7237,7 +7287,7 @@ msgstr "Подробности"
 msgid "Show details about custom date and time formats"
 msgstr "Научете още за потребителските формати"
 
-#: ../src/interface/search.cpp:1241
+#: ../src/interface/search.cpp:1243
 msgid "Show in file &manager"
 msgstr "Показване в управление на &файлове"
 
@@ -7249,7 +7299,7 @@ msgstr "Показване на наличните TLS шифри"
 msgid "Shows this help dialog"
 msgstr "Показване този помощен диалог"
 
-#: ../src/interface/QueueView.cpp:2814
+#: ../src/interface/QueueView.cpp:2817
 msgid "Shutdown now"
 msgstr "Изключване"
 
@@ -7257,7 +7307,7 @@ msgstr "Изключване"
 msgid "Signature algorithm:"
 msgstr "Алгоритъм на подписа:"
 
-#: ../src/interface/sitemanager_controls.cpp:112
+#: ../src/interface/sitemanager_controls.cpp:168
 msgid "Signup"
 msgstr "Регистрация"
 
@@ -7269,28 +7319,29 @@ msgstr "Записи в Упр&авление на връзки"
 msgid "Site Manager"
 msgstr "Управление на връзки"
 
-#: ../src/interface/sitemanager_controls.cpp:611
+#: ../src/interface/sitemanager_controls.cpp:754
 msgid "Site Manager - Cannot remember password"
 msgstr "Управление на връзки - Без запазване на пароли"
 
-#: ../src/interface/sitemanager_controls.cpp:563
-#: ../src/interface/sitemanager_controls.cpp:574
-#: ../src/interface/sitemanager_controls.cpp:632
-#: ../src/interface/sitemanager_controls.cpp:649
-#: ../src/interface/sitemanager_controls.cpp:664
-#: ../src/interface/sitemanager_controls.cpp:676
-#: ../src/interface/sitemanager_controls.cpp:710
-#: ../src/interface/sitemanager_controls.cpp:734
-#: ../src/interface/sitemanager_controls.cpp:759
-#: ../src/interface/sitemanager_controls.cpp:1062
-#: ../src/interface/sitemanager_controls.cpp:1075
-#: ../src/interface/sitemanager_controls.cpp:1161
-#: ../src/interface/sitemanager_controls.cpp:1429
-#: ../src/interface/sitemanager_controls.cpp:1441
-#: ../src/interface/sitemanager_controls.cpp:1455
-#: ../src/interface/sitemanager_dialog.cpp:929
-#: ../src/interface/sitemanager_dialog.cpp:938
-#: ../src/interface/sitemanager_dialog.cpp:945
+#: ../src/interface/sitemanager_dialog.cpp:937
+#: ../src/interface/sitemanager_dialog.cpp:946
+#: ../src/interface/sitemanager_dialog.cpp:953
+#: ../src/interface/sitemanager_controls.cpp:706
+#: ../src/interface/sitemanager_controls.cpp:717
+#: ../src/interface/sitemanager_controls.cpp:775
+#: ../src/interface/sitemanager_controls.cpp:792
+#: ../src/interface/sitemanager_controls.cpp:807
+#: ../src/interface/sitemanager_controls.cpp:819
+#: ../src/interface/sitemanager_controls.cpp:864
+#: ../src/interface/sitemanager_controls.cpp:888
+#: ../src/interface/sitemanager_controls.cpp:913
+#: ../src/interface/sitemanager_controls.cpp:1257
+#: ../src/interface/sitemanager_controls.cpp:1270
+#: ../src/interface/sitemanager_controls.cpp:1490
+#: ../src/interface/sitemanager_controls.cpp:1711
+#: ../src/interface/sitemanager_controls.cpp:1723
+#: ../src/interface/sitemanager_controls.cpp:1737
+#: ../src/interface/sitemanager_controls.cpp:1761
 msgid "Site Manager - Invalid data"
 msgstr "Управление на връзки - Невалидна информация"
 
@@ -7322,7 +7373,7 @@ msgstr ""
 "връзки.\n"
 "Искате ли текущата връзка да бъде запазена?"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Size"
 msgstr "Дължина"
 
@@ -7330,7 +7381,7 @@ msgstr "Дължина"
 msgid "Size formatting"
 msgstr "Форматиране дължина"
 
-#: ../src/interface/fileexistsdlg.cpp:124
+#: ../src/interface/fileexistsdlg.cpp:125
 msgid "Size unknown"
 msgstr "Неизвестна дължина"
 
@@ -7356,7 +7407,7 @@ msgstr "Прескачане на несъществуващият файл-кл
 msgid "Skipping upload of %s"
 msgstr "Прескачане на качването на %s"
 
-#: ../src/interface/Mainfrm.cpp:1337
+#: ../src/interface/Mainfrm.cpp:1319
 msgid "Some files are still being edited or need to be uploaded."
 msgstr "Има файлове, отворени за промяна или чакат качване."
 
@@ -7393,21 +7444,21 @@ msgstr "Източникът и пътя на операцията пускан�
 msgid "Source and target file may not be the same"
 msgstr "Изходният и целевия файл не може да са един и същ"
 
-#: ../src/interface/RemoteListView.cpp:153
+#: ../src/interface/RemoteListView.cpp:155
 msgid "Source and target of the drop operation are identical"
 msgstr "Източникът и целта на операцията пускане са идентични"
 
-#: ../src/interface/fileexistsdlg.cpp:53
+#: ../src/interface/fileexistsdlg.cpp:54
 msgid "Source file:"
 msgstr "Изходен файл:"
 
-#: ../src/interface/speedlimits_dialog.cpp:109
-#: ../src/interface/speedlimits_dialog.cpp:115
+#: ../src/interface/speedlimits_dialog.cpp:110
+#: ../src/interface/speedlimits_dialog.cpp:116
 msgid "Speed Limits"
 msgstr "Ограничение на скоростта"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:71
-#: ../src/interface/speedlimits_dialog.cpp:40
+#: ../src/interface/speedlimits_dialog.cpp:41
 msgid "Speed limits"
 msgstr "Ограничение на скоростта"
 
@@ -7430,6 +7481,10 @@ msgstr "само стабилно издание"
 #: ../src/interface/settings/optionspage_updatecheck.cpp:59
 msgid "Stable, beta and nightly versions"
 msgstr "стабилно, бета или нощно издание"
+
+#: ../src/interface/sitemanager_controls.cpp:1583
+msgid "Start &URL:"
+msgstr "Начален &адрес:"
 
 #: ../src/interface/manual_transfer.cpp:174
 msgid "Start transfer &immediately"
@@ -7464,7 +7519,7 @@ msgstr "Зарежда указаният път в локалния панел"
 msgid "State or province:"
 msgstr "Щат или провинция:"
 
-#: ../src/interface/edithandler.cpp:1412 ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330 ../src/interface/edithandler.cpp:1394
 msgid "Status"
 msgstr "Състояние"
 
@@ -7473,7 +7528,7 @@ msgstr "Състояние"
 msgid "Status:"
 msgstr "Състояние:"
 
-#: ../src/interface/QueueView.cpp:1796
+#: ../src/interface/QueueView.cpp:1799
 msgid "Stop and remove &all"
 msgstr "Прекратяване и &изчистване"
 
@@ -7482,7 +7537,7 @@ msgid "Stop recursive operation"
 msgstr "Спиране на рекурсивната операция"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:394
+#: ../src/interface/sitemanager_controls.cpp:532
 msgid "Storage &account:"
 msgstr "&Сметка в хранилище:"
 
@@ -7514,11 +7569,11 @@ msgstr "Успешни прехвърляния"
 msgid "Summary of test results:"
 msgstr "Резюме на резултатите от проверката:"
 
-#: ../src/interface/QueueView.cpp:2822
+#: ../src/interface/QueueView.cpp:2825
 msgid "Suspend now"
 msgstr "Изключване"
 
-#: ../src/interface/RemoteListView.cpp:1446
+#: ../src/interface/RemoteListView.cpp:1449
 msgid ""
 "Symlinks to files are not affected by this choice, such symlinks are always "
 "deleted."
@@ -7546,10 +7601,10 @@ msgstr "Синхронизираното разлистване е било из
 msgid "Syntax error"
 msgstr "Синтактична грешка"
 
-#: ../src/interface/Mainfrm.cpp:2621 ../src/interface/Mainfrm.cpp:2663
 #: ../src/interface/cmdline.cpp:82 ../src/interface/cmdline.cpp:87
 #: ../src/interface/cmdline.cpp:92 ../src/interface/cmdline.cpp:99
-#: ../src/interface/cmdline.cpp:104
+#: ../src/interface/cmdline.cpp:104 ../src/interface/Mainfrm.cpp:2601
+#: ../src/interface/Mainfrm.cpp:2643
 msgid "Syntax error in command line"
 msgstr "Синтактична грешка в командната линия"
 
@@ -7577,7 +7632,7 @@ msgstr "Установена е връзка от вид TLS."
 msgid "TLS options"
 msgstr "Настройки на TLS"
 
-#: ../src/engine/ftp/ftpcontrolsocket.cpp:454
+#: ../src/engine/ftp/ftpcontrolsocket.cpp:461
 msgid ""
 "TLS session resumption on data connection failed. Closing control connection "
 "to start over."
@@ -7597,19 +7652,19 @@ msgstr ""
 msgid "TTL expired"
 msgstr "TTL изтече"
 
-#: ../src/interface/fileexistsdlg.cpp:36
+#: ../src/interface/fileexistsdlg.cpp:37
 msgid "Target file already exists"
 msgstr "Целевият файл вече съществува"
 
-#: ../src/interface/fileexistsdlg.cpp:65
+#: ../src/interface/fileexistsdlg.cpp:66
 msgid "Target file:"
 msgstr "Целеви файл:"
 
-#: ../src/interface/RemoteListView.cpp:2789 ../src/interface/file_utils.cpp:407
+#: ../src/interface/file_utils.cpp:407 ../src/interface/RemoteListView.cpp:2791
 msgid "Target filename already exists!"
 msgstr "Целевият файл съществува!"
 
-#: ../src/interface/RemoteListView.cpp:1687
+#: ../src/interface/RemoteListView.cpp:1690
 msgid "Target filename already exists, really continue?"
 msgstr "Целевият файл съществува, желаете ли да продължите?"
 
@@ -7629,11 +7684,11 @@ msgstr "Резултат"
 msgid "Testing resume capabilities of server"
 msgstr "Проверка на способността на сървъра за подновяване на прехвърляния"
 
-#: ../src/interface/edithandler.cpp:1401
+#: ../src/interface/edithandler.cpp:1383
 msgid "The &following files are currently being edited:"
 msgstr "&Списък на редактираните файлове:"
 
-#: ../src/interface/sitemanager_dialog.cpp:715
+#: ../src/interface/sitemanager_dialog.cpp:716
 msgid "The Site Manager cannot be used unless the file gets repaired."
 msgstr ""
 "Управлението на връзки не може да бъде използвано докато файлът не бъде "
@@ -7662,7 +7717,7 @@ msgstr ""
 msgid "The address you entered was: %s"
 msgstr "Въведеният адрес е: %s"
 
-#: ../src/interface/edithandler.cpp:1883
+#: ../src/interface/edithandler.cpp:1865
 msgid "The associated program could not be found."
 msgstr "Свързаното приложение не е намерено."
 
@@ -7698,11 +7753,11 @@ msgstr "Потребителският формат за час е невали�
 msgid "The data connection could not be established: %s"
 msgstr "Връзката за данни не може да бъде установена: %s"
 
-#: ../src/interface/edithandler.cpp:1787
+#: ../src/interface/edithandler.cpp:1769
 msgid "The default editor for text files is:"
 msgstr "Стандартният текстов редактор е:"
 
-#: ../src/interface/edithandler.cpp:1774
+#: ../src/interface/edithandler.cpp:1756
 msgid "The default editor for this file type is:"
 msgstr "Стандартният редактор за този вид файлове е:"
 
@@ -7731,8 +7786,8 @@ msgstr ""
 "Файл с име %s вече съществува.\n"
 "Въведете ново име:"
 
-#: ../src/interface/LocalListView.cpp:1935
-#: ../src/interface/edithandler.cpp:1339 ../src/interface/search.cpp:2125
+#: ../src/interface/LocalListView.cpp:1939 ../src/interface/search.cpp:2125
+#: ../src/interface/edithandler.cpp:1315
 #, c-format
 msgid ""
 "The file '%s' cannot be opened:\n"
@@ -7757,13 +7812,13 @@ msgstr ""
 msgid "The file '%s' could not be loaded or does not contain a private key."
 msgstr "Файлът „%s“ не може да бъде зареден или не съдържа частен ключ."
 
-#: ../src/commonui/xml_file.cpp:90
+#: ../src/commonui/xml_file.cpp:92
 #, c-format
 msgid "The file '%s' could not be loaded."
 msgstr "Файлът „%s“ не може да бъде зареден."
 
-#: ../src/interface/LocalListView.cpp:1931
-#: ../src/interface/edithandler.cpp:1334 ../src/interface/search.cpp:2121
+#: ../src/interface/LocalListView.cpp:1935 ../src/interface/search.cpp:2121
+#: ../src/interface/edithandler.cpp:1310
 #, c-format
 msgid ""
 "The file '%s' could not be opened:\n"
@@ -7772,8 +7827,8 @@ msgstr ""
 "Файлът „%s“ не може да бъде отворен:\n"
 "С този файлов вид няма свързана програма."
 
-#: ../src/interface/LocalListView.cpp:1943 ../src/interface/edithandler.cpp:383
-#: ../src/interface/search.cpp:2132
+#: ../src/interface/LocalListView.cpp:1947 ../src/interface/search.cpp:2132
+#: ../src/interface/edithandler.cpp:364
 #, c-format
 msgid ""
 "The file '%s' could not be opened:\n"
@@ -7782,7 +7837,7 @@ msgstr ""
 "Файлът „%s“ не може да бъде отворен:\n"
 "Командата свързана с този файлов вид пропадна"
 
-#: ../src/interface/import.cpp:91 ../src/interface/sitemanager_dialog.cpp:722
+#: ../src/interface/import.cpp:91 ../src/interface/sitemanager_dialog.cpp:723
 #, c-format
 msgid ""
 "The file '%s' has been created by a more recent version of FileZilla.\n"
@@ -7911,11 +7966,11 @@ msgid ""
 "The selected file contains importable data for the following categories:"
 msgstr "От избрания файл е възможно да бъдат импортирани данни от категориите:"
 
-#: ../src/interface/edithandler.cpp:1190
+#: ../src/interface/edithandler.cpp:1166
 msgid "The selected file is already being edited:"
 msgstr "Избраният файл се редактира:"
 
-#: ../src/interface/edithandler.cpp:1289
+#: ../src/interface/edithandler.cpp:1265
 msgid ""
 "The selected file is still opened in some other program, please close it."
 msgstr "Избраният файл е отворен от друга програма, затворете я."
@@ -7928,7 +7983,7 @@ msgstr "Сървърът не може да бъде добавен."
 msgid "The server sent an unexpected or unrecognized reply."
 msgstr "Сървърът изпрати неочакван или непознат отговор."
 
-#: ../src/interface/sitemanager_controls.cpp:1096
+#: ../src/interface/sitemanager_controls.cpp:1422
 msgid "The server uses following charset encoding for filenames:"
 msgstr "Имена на файловете на сървъра са на:"
 
@@ -7966,15 +8021,15 @@ msgstr ""
 "Настройките са импортирани. Трябва да рестартирате FileZilla,за да имат "
 "ефект всички настройки."
 
-#: ../src/interface/QueueView.cpp:2817
+#: ../src/interface/QueueView.cpp:2820
 msgid "The system will soon reboot unless you click Cancel."
 msgstr "Системата ще бъде рестартирана освен ако не натиснете Отказ."
 
-#: ../src/interface/QueueView.cpp:2813
+#: ../src/interface/QueueView.cpp:2816
 msgid "The system will soon shut down unless you click Cancel."
 msgstr "Системата ще се изключи, освен ако не изберете Отказ."
 
-#: ../src/interface/fileexistsdlg.cpp:49
+#: ../src/interface/fileexistsdlg.cpp:50
 msgid ""
 "The target file already exists.\n"
 "Please choose an action."
@@ -7986,7 +8041,7 @@ msgstr ""
 msgid "The test did not succeed. Do you really want to save the settings?"
 msgstr "Проверката се провали. Наистина ли желаете да запазите настройките?"
 
-#: ../src/commonui/xml_file.cpp:129
+#: ../src/commonui/xml_file.cpp:131
 #, c-format
 msgid "The valid backup file %s could not be restored"
 msgstr "Валидният архив %s не може да бъде възстановен"
@@ -8046,7 +8101,7 @@ msgstr ""
 "Този помощник ще ви напътства да настроите правилно наличните маршрутизатори "
 "и защитни стени, и ще изпробва направените настройки."
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Time"
 msgstr "Време"
 
@@ -8059,7 +8114,7 @@ msgid "Time&out in seconds:"
 msgstr "Изчакване в &секунди:"
 
 #: ../src/interface/settings/optionspage_connection.cpp:39
-#: ../src/interface/queue.cpp:395
+#: ../src/interface/queue.cpp:396
 msgid "Timeout"
 msgstr "Време за изчакване"
 
@@ -8078,15 +8133,15 @@ msgstr ""
 "изданието на FileZilla, операционната система и архитектурата на процесора. "
 "Подават се само необходимите данни. Те се събират в обобщен, анонимен вид."
 
-#: ../src/interface/Mainfrm.cpp:2468
+#: ../src/interface/Mainfrm.cpp:2448
 msgid "To compare directories quick search must be closed."
 msgstr "За да сравнявате папки бързото търсене трябва да е затворено."
 
-#: ../src/interface/Mainfrm.cpp:2488
+#: ../src/interface/Mainfrm.cpp:2468
 msgid "To compare directories, both file lists have to be aligned."
 msgstr "За да сравнявате папки двата списъка трябва да са подравнени."
 
-#: ../src/interface/Mainfrm.cpp:2489
+#: ../src/interface/Mainfrm.cpp:2469
 msgid "To do this, the directory trees need to be both shown or both hidden."
 msgstr ""
 "За да направите това, местните и отдалечени папки трябва да бъдат и двете "
@@ -8181,7 +8236,7 @@ msgstr "Режим на прехвърляне"
 msgid "Transfer Queue"
 msgstr "Опашка"
 
-#: ../src/interface/sitemanager_site.cpp:82
+#: ../src/interface/sitemanager_site.cpp:83
 msgid "Transfer Settings"
 msgstr "Прехвърляне"
 
@@ -8194,7 +8249,7 @@ msgstr "Връзката за прехвърляне е прекъсната: %s
 msgid "Transferred data got tainted."
 msgstr "Прехвърляните данни бяха замърсени."
 
-#: ../src/interface/queue.cpp:405 ../src/interface/statuslinectrl.cpp:272
+#: ../src/interface/statuslinectrl.cpp:274 ../src/interface/queue.cpp:406
 msgid "Transferring"
 msgstr "Прехвърляне"
 
@@ -8202,7 +8257,7 @@ msgstr "Прехвърляне"
 msgid "Transfers"
 msgstr "Прехвърляния"
 
-#: ../src/interface/QueueView.cpp:2695
+#: ../src/interface/QueueView.cpp:2698
 msgid "Transfers finished"
 msgstr "Прехвърлянията приключени"
 
@@ -8252,7 +8307,7 @@ msgid "Try again"
 msgstr "Повторен опит"
 
 #: ../src/interface/bookmarks_dialog.cpp:65
-#: ../src/interface/edithandler.cpp:1410
+#: ../src/interface/edithandler.cpp:1392
 msgid "Type"
 msgstr "Вид"
 
@@ -8264,11 +8319,11 @@ msgstr "Вид FTP прокси:"
 msgid "Type of generic proxy:"
 msgstr "Вид обикновен мрежов посредник:"
 
-#: ../src/interface/edithandler.cpp:1494
+#: ../src/interface/edithandler.cpp:1476
 msgid "U&pload"
 msgstr "&Качване"
 
-#: ../src/interface/speedlimits_dialog.cpp:68
+#: ../src/interface/speedlimits_dialog.cpp:69
 msgid "U&pload limit:"
 msgstr "при к&ачване:"
 
@@ -8293,14 +8348,14 @@ msgstr "За съжаление сведения за обновяването �
 msgid "Unit:"
 msgstr "Поделение:"
 
-#: ../src/engine/sizeformatting_base.cpp:63
-#: ../src/interface/edithandler.cpp:1441 ../src/interface/edithandler.cpp:1468
+#: ../src/engine/sizeformatting.cpp:147
 #: ../src/interface/sftp_crypt_info_dlg.cpp:31
 #: ../src/interface/verifyhostkeydialog.cpp:63
+#: ../src/interface/edithandler.cpp:1423 ../src/interface/edithandler.cpp:1450
 msgid "Unknown"
 msgstr "неизвестен"
 
-#: ../src/engine/ftp/logon.cpp:820
+#: ../src/engine/ftp/logon.cpp:827
 msgid "Unknown FTP proxy type, cannot generate login sequence."
 msgstr ""
 "Непознат вид мрежов посредник на FTP, невъзможно създаване на входна "
@@ -8347,13 +8402,13 @@ msgstr ""
 "Неизвестно издание на протокол за диалог при удостоверяване на SOCKS, чрез "
 "потребителско име и парола: %d"
 
-#: ../src/commonui/xml_file.cpp:278
+#: ../src/commonui/xml_file.cpp:280
 msgid ""
 "Unknown root element, the file does not appear to be generated by FileZilla."
 msgstr ""
 "Непознат коренов елемент. Файлът не изглежда да е генериран от FileZilla."
 
-#: ../src/interface/Mainfrm.cpp:1853
+#: ../src/interface/Mainfrm.cpp:1834
 msgid "Unknown version"
 msgstr "Непознато издание"
 
@@ -8378,7 +8433,7 @@ msgstr ""
 msgid "Unsupported redirect"
 msgstr "Неподдържано препращане"
 
-#: ../src/interface/edithandler.cpp:1497
+#: ../src/interface/edithandler.cpp:1479
 msgid "Up&load and unedit"
 msgstr "К&ачване и отказ от редакция"
 
@@ -8399,7 +8454,7 @@ msgstr "&Качване"
 msgid "Upload &limit:"
 msgstr "при к&ачване:"
 
-#: ../src/interface/edithandler.cpp:1432
+#: ../src/interface/edithandler.cpp:1414
 msgid "Upload failed"
 msgstr "Неуспешно качване"
 
@@ -8412,7 +8467,7 @@ msgstr "Ограничение при качване: %s/cек"
 msgid "Upload limit: none"
 msgstr "Ограничение при качване: няма"
 
-#: ../src/interface/search.cpp:1393
+#: ../src/interface/search.cpp:1395
 msgid "Upload search results"
 msgstr "Качване на резултатите"
 
@@ -8420,15 +8475,15 @@ msgstr "Качване на резултатите"
 msgid "Upload selected directory"
 msgstr "Качване избраната папка"
 
-#: ../src/interface/LocalListView.cpp:813
+#: ../src/interface/LocalListView.cpp:815
 msgid "Upload selected files and directories"
 msgstr "Качване избраните файлове и папки"
 
-#: ../src/interface/edithandler.cpp:851
+#: ../src/interface/edithandler.cpp:824
 msgid "Upload this file back to the server?"
 msgstr "Качване файла обратно на сървъра?"
 
-#: ../src/interface/edithandler.cpp:847
+#: ../src/interface/edithandler.cpp:820
 msgid "Upload this file to the server?"
 msgstr "Качване файла на сървъра?"
 
@@ -8437,16 +8492,16 @@ msgstr "Качване файла на сървъра?"
 msgid "Upload: %s/s"
 msgstr "Kачване: %s/cек"
 
-#: ../src/interface/edithandler.cpp:1426 ../src/interface/edithandler.cpp:1459
-#: ../src/interface/edithandler.cpp:1630
+#: ../src/interface/edithandler.cpp:1408 ../src/interface/edithandler.cpp:1441
+#: ../src/interface/edithandler.cpp:1612
 msgid "Uploading"
 msgstr "Качване"
 
-#: ../src/interface/edithandler.cpp:1429 ../src/interface/edithandler.cpp:1633
+#: ../src/interface/edithandler.cpp:1411 ../src/interface/edithandler.cpp:1615
 msgid "Uploading and pending removal"
 msgstr "Чака качване и премахване"
 
-#: ../src/interface/edithandler.cpp:1462 ../src/interface/edithandler.cpp:1636
+#: ../src/interface/edithandler.cpp:1444 ../src/interface/edithandler.cpp:1618
 msgid "Uploading and unediting"
 msgstr "Качване и отказ от редакция"
 
@@ -8454,7 +8509,7 @@ msgstr "Качване и отказ от редакция"
 msgid "Us&e system defaults for current language"
 msgstr "Използване на &системните настройки за текущия език"
 
-#: ../src/interface/sitemanager_controls.cpp:1103
+#: ../src/interface/sitemanager_controls.cpp:1429
 msgid "Use &custom charset"
 msgstr "Потре&бителски"
 
@@ -8462,7 +8517,7 @@ msgstr "Потре&бителски"
 msgid "Use &custom editor:"
 msgstr "Потре&бителски редактор:"
 
-#: ../src/interface/edithandler.cpp:1781
+#: ../src/interface/edithandler.cpp:1763
 msgid "Use &default editor for text files"
 msgstr "Използване стандартният текстов &редактор"
 
@@ -8471,13 +8526,17 @@ msgstr "Използване стандартният текстов &редак
 msgid "Use &synchronized browsing"
 msgstr "&Синхронизирано разлистване"
 
-#: ../src/interface/sitemanager_controls.cpp:1559
+#: ../src/interface/sitemanager_controls.cpp:1860
 msgid "Use &team root namespace"
 msgstr "Използване на кореновото пространство от имена на &групата"
 
 #: ../src/interface/list_search_panel.cpp:177
 msgid "Use Regular Expressions"
 msgstr "Използване на регулярени изрази"
+
+#: ../src/interface/sitemanager_controls.cpp:1521
+msgid "Use a&ccelerated endpoint"
+msgstr "У&скорена крайна точка"
 
 #: ../src/interface/defaultfileexistsdlg.cpp:44
 msgid "Use default action"
@@ -8499,7 +8558,7 @@ msgstr "Използване на сървър от Управление на в
 msgid "Use system &defaults for current language"
 msgstr "Използване на &системните настройки за текущия език"
 
-#: ../src/interface/edithandler.cpp:1770
+#: ../src/interface/edithandler.cpp:1752
 msgid "Use system association"
 msgstr "Използване на системните настройки за файловете"
 
@@ -8537,11 +8596,11 @@ msgstr ""
 msgid "User:"
 msgstr "Потребител:"
 
-#: ../src/interface/sitemanager_controls.cpp:649
+#: ../src/interface/sitemanager_controls.cpp:792
 msgid "Username cannot be a series of spaces"
 msgstr "Потребителското име не трябва да е последователност от шпации"
 
-#: ../src/interface/sitemanager_controls.cpp:1099
+#: ../src/interface/sitemanager_controls.cpp:1425
 msgid "Uses UTF-8 if the server supports it, else uses local charset."
 msgstr "Използване на UTF-8 ако сървърът поддържа, иначе местния знаков набор."
 
@@ -8558,7 +8617,7 @@ msgstr "Използване на обикновен %s е несигурно."
 msgid "Using secure HTTPS"
 msgstr "Използване на сигурния протокол HTTPS"
 
-#: ../src/interface/sitemanager_controls.cpp:1112
+#: ../src/interface/sitemanager_controls.cpp:1438
 msgid ""
 "Using the wrong charset can result in filenames not displaying properly."
 msgstr ""
@@ -8590,15 +8649,15 @@ msgstr "Видими колони"
 msgid "W&rite"
 msgstr "З&апис"
 
-#: ../src/interface/queue.cpp:401
+#: ../src/interface/queue.cpp:402
 msgid "Waiting for browsing connection"
 msgstr "Изчакване на връзка за разлистване"
 
-#: ../src/interface/queue.cpp:402
+#: ../src/interface/queue.cpp:403
 msgid "Waiting for password"
 msgstr "Изчакване на парола"
 
-#: ../src/interface/statuslinectrl.cpp:266
+#: ../src/interface/statuslinectrl.cpp:268
 msgid "Waiting for transfer to be cancelled"
 msgstr "Изчакване за отменяна на прехвърлянето"
 
@@ -8757,7 +8816,7 @@ msgstr "Можете да отворите този прозорец от мен
 msgid "You can download the latest version from the FileZilla website:"
 msgstr "Може да изтеглите последното издание от страницата на FileZilla:"
 
-#: ../src/commonui/site.cpp:176
+#: ../src/commonui/site.cpp:182
 msgid "You can leave the port field empty to use the default port."
 msgstr ""
 "Може да оставите полето за порт празно, за да бъде използван стандартният "
@@ -8792,15 +8851,15 @@ msgstr "Файлове в кореновата папка не могат да �
 msgid "You did not enter a new name for the file. Overwrite the file instead?"
 msgstr "Не сте въвели ново име за файла. Желаете ли да бъде презаписан?"
 
-#: ../src/interface/LocalListView.cpp:400
+#: ../src/interface/LocalListView.cpp:402
 msgid "You do not have permission to list this directory"
 msgstr "Нямате права за разлистване на папката"
 
-#: ../src/interface/RemoteListView.cpp:1436
+#: ../src/interface/RemoteListView.cpp:1439
 msgid "You have selected at least one symbolic link."
 msgstr "Избрали сте поне една символична връзка."
 
-#: ../src/interface/edithandler.cpp:1127 ../src/interface/search.cpp:1675
+#: ../src/interface/search.cpp:1676 ../src/interface/edithandler.cpp:1103
 msgid ""
 "You have selected more than 10 files for editing, do you really want to "
 "continue?"
@@ -8808,7 +8867,7 @@ msgstr ""
 "Избрани са повече от 10 файла за редактиране, сигурни ли сте, че искате да "
 "продължите?"
 
-#: ../src/interface/LocalListView.cpp:1902 ../src/interface/search.cpp:2091
+#: ../src/interface/LocalListView.cpp:1906 ../src/interface/search.cpp:2091
 msgid ""
 "You have selected more than 10 files or directories to open, do you really "
 "want to continue?"
@@ -8816,19 +8875,19 @@ msgstr ""
 "Избрани са повече от 10 файла или папки за отваряне, сигурни ли сте, че "
 "искате да продължите?"
 
-#: ../src/interface/sitemanager_controls.cpp:563
+#: ../src/interface/sitemanager_controls.cpp:706
 msgid "You have to enter a hostname."
 msgstr "Трябва да въведете име на хост."
 
-#: ../src/interface/sitemanager_controls.cpp:676
+#: ../src/interface/sitemanager_controls.cpp:819
 msgid "You have to enter a key file path"
 msgstr "Трябва да въведете път до файл-ключ"
 
-#: ../src/interface/search.cpp:1381
+#: ../src/interface/search.cpp:1383
 msgid "You have to enter a local directory."
 msgstr "Трябва да въведете местна папка."
 
-#: ../src/interface/search.cpp:1393
+#: ../src/interface/search.cpp:1395
 msgid "You have to enter a remote directory."
 msgstr "Трябва да въведете отдалечена папка."
 
@@ -8841,7 +8900,7 @@ msgstr "Трябва да въведете резолвер."
 msgid "You have to enter a valid IPv4 address."
 msgstr "Трябва да въведете валиден IPv4 адрес."
 
-#: ../src/interface/sitemanager_controls.cpp:758
+#: ../src/interface/sitemanager_controls.cpp:912
 #, c-format
 msgid ""
 "You have to enter a valid access grant.\n"
@@ -8850,15 +8909,19 @@ msgstr ""
 "Трябва да въведете разрешение за достъп.\n"
 "Грешка: %s"
 
-#: ../src/interface/search.cpp:1386
+#: ../src/interface/search.cpp:1388
 msgid "You have to enter a writable local directory."
 msgstr "Трябва да въведете местна папка с разрешение за писане."
 
-#: ../src/interface/sitemanager_controls.cpp:664
+#: ../src/interface/sitemanager_controls.cpp:807
 msgid "You have to enter an account name"
 msgstr "Трябва да въведете име на регистрация"
 
-#: ../src/interface/sitemanager_controls.cpp:632
+#: ../src/interface/sitemanager_controls.cpp:1761
+msgid "You have to enter both role name and start URL."
+msgstr "Трябва да въведете и името на ролята и началния адрес."
+
+#: ../src/interface/sitemanager_controls.cpp:775
 msgid "You have to specify a user name"
 msgstr "Трябва да въведете потребителско име"
 
@@ -8882,7 +8945,7 @@ msgstr "Трябва да въведете име на отметката."
 msgid "You need to enter a name for the log file."
 msgstr "Трябва да въведете име на файла на дневника."
 
-#: ../src/interface/edithandler.cpp:1864
+#: ../src/interface/edithandler.cpp:1846
 msgid "You need to enter a properly quoted command."
 msgstr "Трябва да въведете команда, правилно поставена в кавички."
 
@@ -8895,23 +8958,23 @@ msgstr "Трябва да въведете мрежов посредник."
 msgid "You need to enter a proxy port in the range from 1 to 65535"
 msgstr "Трябва да въведете порт на мрежовия посредник в обхвата от 1 до 65535"
 
-#: ../src/interface/sitemanager_controls.cpp:710
+#: ../src/interface/sitemanager_controls.cpp:864
 msgid "You need to enter a value."
 msgstr "Трябва да въведете стойност."
 
-#: ../src/interface/sitemanager_controls.cpp:734
+#: ../src/interface/sitemanager_controls.cpp:888
 msgid "You need to enter an access grant."
 msgstr "Трябва да въведете разрешение за достъп."
 
 #: ../src/interface/bookmarks_dialog.cpp:142
 #: ../src/interface/bookmarks_dialog.cpp:561
-#: ../src/interface/sitemanager_dialog.cpp:938
+#: ../src/interface/sitemanager_dialog.cpp:946
 msgid "You need to enter at least one path, empty bookmarks are not supported."
 msgstr "Трябва да въведете поне една пътека, празни отметки не се поддържат."
 
 #: ../src/interface/bookmarks_dialog.cpp:148
 #: ../src/interface/bookmarks_dialog.cpp:567
-#: ../src/interface/sitemanager_dialog.cpp:945
+#: ../src/interface/sitemanager_dialog.cpp:953
 msgid ""
 "You need to enter both a local and a remote path to enable synchronized "
 "browsing for this bookmark."
@@ -8919,7 +8982,7 @@ msgstr ""
 "Трябва да въведете и местен и отдалечен път, за да включите синхронизираното "
 "разлистване за тази отметка."
 
-#: ../src/interface/sitemanager_controls.cpp:1075
+#: ../src/interface/sitemanager_controls.cpp:1270
 msgid ""
 "You need to enter both a local and a remote path to enable synchronized "
 "browsing for this site."
@@ -8959,7 +9022,7 @@ msgstr ""
 "Не би трябвало да имате проблеми при свързване с други сървъри, "
 "прехвърлянията би трябвало да работят."
 
-#: ../src/interface/QueueView.cpp:2821
+#: ../src/interface/QueueView.cpp:2824
 msgid "Your computer will suspend unless you click Cancel."
 msgstr "Системата ще се изключи освен ако не натиснете Отказ."
 
@@ -9117,3 +9180,9 @@ msgstr "писане от всички"
 #: ../src/interface/aboutdialog.cpp:79
 msgid "wxWidgets:"
 msgstr "wxWidgets:"
+
+#~ msgid "Options:"
+#~ msgstr "Настройки:"
+
+#~ msgid "Re&gion:"
+#~ msgstr "Ре&гион:"
