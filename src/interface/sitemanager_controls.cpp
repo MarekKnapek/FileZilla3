@@ -889,7 +889,7 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 				impl_->pass_->SetFocus();
 			}
 			else if (!pw.empty()) {
-				CStorjKeyInterface ki(options_, wxGetTopLevelParent(&parent_));
+				CStorjKeyInterface ki(impl_->options_, wxGetTopLevelParent(&parent_));
 				auto [valid, satellite] = ki.ValidateGrant(pw, silent);
 				if (valid) {
 					if (!satellite.empty()) {
