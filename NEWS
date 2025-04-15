@@ -10,7 +10,7 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
-3.69.0-rc1 (2025-04-02)
+3.69.0 (2025-04-15)
 
 - Faster natural sort
 - *nix: Fixed focus issue in Site Manager
