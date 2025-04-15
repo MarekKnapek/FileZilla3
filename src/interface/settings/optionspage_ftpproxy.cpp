@@ -48,11 +48,11 @@ bool COptionsPageFtpProxy::CreateControls(wxWindow* parent)
 		inner->Add(new wxStaticText(box, nullID, _("Type of FTP Proxy:")));
 		impl_->none_ = new wxRadioButton(box, nullID, _("&None"), wxDefaultPosition, wxDefaultSize, wxRB_GROUP);
 		inner->Add(impl_->none_);
-		impl_->userhost_ = new wxRadioButton(box, nullID, _("USER@&HOST"));
+		impl_->userhost_ = new wxRadioButton(box, nullID, L"USER@&HOST");
 		inner->Add(impl_->userhost_);
-		impl_->site_ = new wxRadioButton(box, nullID, _("&SITE"));
+		impl_->site_ = new wxRadioButton(box, nullID, L"&SITE");
 		inner->Add(impl_->site_);
-		impl_->open_ = new wxRadioButton(box, nullID, _("&OPEN"));
+		impl_->open_ = new wxRadioButton(box, nullID, L"&OPEN");
 		inner->Add(impl_->open_);
 		impl_->custom_ = new wxRadioButton(box, nullID, _("Cus&tom"));
 		inner->Add(impl_->custom_);
