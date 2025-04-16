@@ -239,7 +239,10 @@ void MakeLinksFromTooltips(wxWindow& parent)
 
 void CUpdateDialog::InitFooter()
 {
-#if FZ_WINDOWS
+	if (CBuildInfo::GetBuildType() != _T("official") || options_.get_bool(OPTION_DISABLE_UPDATE_FOOTER)) {
+		return;
+	}
+
 	int d = wxDisplay::GetFromWindow(this);
 	if (d != wxNOT_FOUND) {
 		wxDisplay display(d);
@@ -249,34 +252,31 @@ void CUpdateDialog::InitFooter()
 		}
 	}
 
-	if (CBuildInfo::GetBuildType() == _T("official") && !options_.get_bool(OPTION_DISABLE_UPDATE_FOOTER)) {
-		wxString const resources = updater_.GetResources(resource_type::update_dialog);
-		if (!resources.empty()) {
-			wxLogNull null;
+	wxString const resources = updater_.GetResources(resource_type::update_dialog);
+	if (!resources.empty()) {
+		wxLogNull null;
 
-			wxXmlResource res(wxXRC_NO_RELOADING);
-			InitHandlers(res);
-			if (res.Load(_T("blob64:") + resources)) {
-				auto sizer = xrc_call(*this, "ID_NEWVERSION_PANEL", &wxPanel::GetSizer);
-				if (sizer) {
-					wxPanel* p{};
-					bool top{};
-					if ((p = res.LoadPanel(sizer->GetContainingWindow(), _T("ID_UPDATE_FOOTER")))) {
-						top = false;
-					}
-					else if ((p = res.LoadPanel(sizer->GetContainingWindow(), _T("ID_UPDATE_HEADER")))) {
-						top = true;
-					}
+		wxXmlResource res(wxXRC_NO_RELOADING);
+		InitHandlers(res);
+		if (res.Load(_T("blob64:") + resources)) {
+			auto sizer = xrc_call(*this, "ID_NEWVERSION_PANEL", &wxPanel::GetSizer);
+			if (sizer) {
+				wxPanel* p{};
+				bool top{};
+				if ((p = res.LoadPanel(sizer->GetContainingWindow(), _T("ID_UPDATE_FOOTER")))) {
+					top = false;
+				}
+				else if ((p = res.LoadPanel(sizer->GetContainingWindow(), _T("ID_UPDATE_HEADER")))) {
+					top = true;
+				}
 
-					if (p) {
-						MakeLinksFromTooltips(*p);
-						sizer->Insert(top ? 0 : 1, p, wxSizerFlags().Align(wxALIGN_CENTER_HORIZONTAL).Border(top ? wxBOTTOM : wxTOP, 5));
-					}
+				if (p) {
+					MakeLinksFromTooltips(*p);
+					sizer->Insert(top ? 0 : 1, p, wxSizerFlags().Align(wxALIGN_CENTER_HORIZONTAL).Border(top ? wxBOTTOM : wxTOP, 5));
 				}
 			}
 		}
 	}
-#endif
 }
 
 void CUpdateDialog::Wrap()
@@ -422,12 +422,6 @@ void CUpdateDialog::OnInstall(wxCommandEvent&)
 	cmd_with_args.push_back(L"/update");
 	cmd_with_args.push_back(L"/NCRC");
 	fz::spawn_detached_process(cmd_with_args);
-
-	wxWindow* p = parent_;
-	while (p->GetParent()) {
-		p = p->GetParent();
-	}
-	p->Close();
 #else
 	auto cmd_with_args = GetSystemAssociation(f);
 	if (!cmd_with_args.empty()) {
@@ -439,6 +433,12 @@ void CUpdateDialog::OnInstall(wxCommandEvent&)
 	wxFileName fn(f);
 	OpenInFileManager(fn.GetPath().ToStdWstring());
 #endif
+
+	wxWindow* p = parent_;
+	while (p->GetParent()) {
+		p = p->GetParent();
+	}
+	p->Close();
 }
 
 void CUpdateDialog::OnTimer(wxTimerEvent&)

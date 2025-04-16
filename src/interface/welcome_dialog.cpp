@@ -142,7 +142,7 @@ void CWelcomeDialog::OnTimer(wxTimerEvent&)
 	Destroy();
 }
 
-#if FZ_WINDOWS && FZ_MANUALUPDATECHECK
+#if FZ_MANUALUPDATECHECK
 void MakeLinksFromTooltips(wxWindow& parent);
 
 namespace {
@@ -167,17 +167,19 @@ void CreateMessagePanel(wxWindow& dlg, char const* ctrl, wxXmlResource& resource
 
 void CWelcomeDialog::InitFooter(std::wstring const& resources)
 {
-#if FZ_WINDOWS && FZ_MANUALUPDATECHECK
-	if (CBuildInfo::GetBuildType() == _T("official") && !options_.get_bool(OPTION_DISABLE_UPDATE_FOOTER)) {
-		if (!resources.empty()) {
-			wxLogNull null;
+#if FZ_MANUALUPDATECHECK
+	if (CBuildInfo::GetBuildType() != L"official" || options_.get_bool(OPTION_DISABLE_UPDATE_FOOTER)) {
+		return;
+	}
 
-			wxXmlResource res(wxXRC_NO_RELOADING);
-			InitHandlers(res);
-			if (res.Load(_T("blob64:") + resources)) {
-				CreateMessagePanel(*this, "ID_HEADERMESSAGE_PANEL", res, _T("ID_WELCOME_HEADER"));
-				CreateMessagePanel(*this, "ID_FOOTERMESSAGE_PANEL", res, _T("ID_WELCOME_FOOTER"));
-			}
+	if (!resources.empty()) {
+		wxLogNull null;
+
+		wxXmlResource res(wxXRC_NO_RELOADING);
+		InitHandlers(res);
+		if (res.Load(_T("blob64:") + resources)) {
+			CreateMessagePanel(*this, "ID_HEADERMESSAGE_PANEL", res, _T("ID_WELCOME_HEADER"));
+			CreateMessagePanel(*this, "ID_FOOTERMESSAGE_PANEL", res, _T("ID_WELCOME_FOOTER"));
 		}
 	}
 #else
