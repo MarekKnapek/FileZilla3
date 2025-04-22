@@ -507,6 +507,8 @@ CMainFrame::CMainFrame(COptions& options)
 	ConnectNavigationHandler(m_pStatusView);
 	ConnectNavigationHandler(m_pQueuePane);
 
+	CAutoAsciiFiles::SettingsChanged(options_);
+
 	FixTabOrder();
 
 	options_.watch(OPTION_ICONS_THEME, this);
