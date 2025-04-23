@@ -10,6 +10,10 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+3.69.1 (2025-04-23)
+
+- Fixed initial loading of file extensions for the Auto transfer type
+
 3.69.0 (2025-04-15)
 
 - Faster natural sort
