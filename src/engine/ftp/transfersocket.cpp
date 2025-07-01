@@ -75,6 +75,7 @@ void CTransferSocket::ResetSocket()
 
 std::wstring CTransferSocket::SetupActiveTransfer(std::string const& ip)
 {
+	passive_mode_data_.reset();
 	ResetSocket();
 	socketServer_ = CreateSocketServer();
 
@@ -134,6 +135,12 @@ void CTransferSocket::OnSocketEvent(fz::socket_event_source* source, fz::socket_
 			}
 			else {
 				controlSocket_.log(logmsg::error, _("The data connection could not be established: %s"), fz::socket_error_description(error));
+			}
+			if (error == EADDRINUSE && passive_mode_data_ && ++passive_mode_data_->attempts_ < 2) {
+				if (DoSetupPassiveTransfer()) {
+					controlSocket_.log(logmsg::status, _("Retrying..."));	
+					return;
+				}
 			}
 			TransferEnd(TransferEndReason::transfer_failure);
 		}
@@ -468,11 +475,20 @@ void CTransferSocket::OnSocketError(int error)
 
 bool CTransferSocket::SetupPassiveTransfer(std::wstring const& host, unsigned short port)
 {
-	std::string ip = fz::to_utf8(host);
+	passive_mode_data_.emplace();
+	passive_mode_data_->host_ = fz::to_utf8(host);
+	passive_mode_data_->port_ = port;
+	return DoSetupPassiveTransfer();	
+}
+
+bool CTransferSocket::DoSetupPassiveTransfer()
+{
+	// Do this before ResetSocket specifically to ensure different local port in case of repeat attempts.
+	auto s = std::make_unique<fz::socket>(engine_.GetThreadPool(), nullptr);
 
 	ResetSocket();
 
-	socket_ = std::make_unique<fz::socket>(engine_.GetThreadPool(), nullptr);
+	socket_ = std::move(s);
 
 	SetSocketBufferSizes(*socket_);
 
@@ -491,7 +507,7 @@ bool CTransferSocket::SetupPassiveTransfer(std::wstring const& host, unsigned sh
 		socket_->bind(bindAddress);
 	}
 	else {
-		if (controlSocket_.socket_->peer_ip(true) == ip || controlSocket_.socket_->peer_ip(false) == ip) {
+		if (controlSocket_.socket_->peer_ip(true) == passive_mode_data_->host_ || controlSocket_.socket_->peer_ip(false) == passive_mode_data_->host_) {
 			bindAddress = controlSocket_.socket_->local_ip();
 			controlSocket_.log(logmsg::debug_info, L"Binding data connection source IP to control connection source IP %s", bindAddress);
 			socket_->bind(bindAddress);
@@ -506,7 +522,7 @@ bool CTransferSocket::SetupPassiveTransfer(std::wstring const& host, unsigned sh
 		return false;
 	}
 
-	int res = active_layer_->connect(fz::to_native(ip), port, fz::address_type::unknown);
+	int res = active_layer_->connect(fz::to_native(passive_mode_data_->host_), passive_mode_data_->port_, fz::address_type::unknown);
 	if (res) {
 		ResetSocket();
 		return false;
