@@ -35,7 +35,7 @@ CTransferSocket::~CTransferSocket()
 		m_transferEndReason = TransferEndReason::successful;
 	}
 	ResetSocket();
-	
+
 	reader_.reset();
 	writer_.reset();
 }
@@ -138,7 +138,7 @@ void CTransferSocket::OnSocketEvent(fz::socket_event_source* source, fz::socket_
 			}
 			if (error == EADDRINUSE && passive_mode_data_ && ++passive_mode_data_->attempts_ < 2) {
 				if (DoSetupPassiveTransfer()) {
-					controlSocket_.log(logmsg::status, _("Retrying..."));	
+					controlSocket_.log(logmsg::status, _("Retrying..."));
 					return;
 				}
 			}
@@ -478,7 +478,7 @@ bool CTransferSocket::SetupPassiveTransfer(std::wstring const& host, unsigned sh
 	passive_mode_data_.emplace();
 	passive_mode_data_->host_ = fz::to_utf8(host);
 	passive_mode_data_->port_ = port;
-	return DoSetupPassiveTransfer();	
+	return DoSetupPassiveTransfer();
 }
 
 bool CTransferSocket::DoSetupPassiveTransfer()
