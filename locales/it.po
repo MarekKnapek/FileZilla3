@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FileZilla italian translation v. 31.10.2024\n"
+"Project-Id-Version: FileZilla italian translation v. 16.07.2025\n"
 "Report-Msgid-Bugs-To: https://trac.filezilla-project.org/\n"
-"POT-Creation-Date: 2024-10-31 09:53+0100\n"
-"PO-Revision-Date: 2024-10-31 15:11+0100\n"
+"POT-Creation-Date: 2025-06-28 17:10+0200\n"
+"PO-Revision-Date: 2025-07-16 19:57+0200\n"
 "Last-Translator: bovirus <bovirus@gmail.comn>\n"
 "Language-Team: bovirus - Andrea Sanavia - Vincenzo Reale - Riccardo Vianello "
 "<bovirus@gmail.com>\n"
@@ -12,18 +12,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.6\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #. @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
-#: ../src/interface/statuslinectrl.cpp:60
-#: ../src/interface/statuslinectrl.cpp:221
+#: ../src/interface/statuslinectrl.cpp:62
+#: ../src/interface/statuslinectrl.cpp:223
 msgid "%H:%M:%S elapsed"
 msgstr "Trascorsi %H:%M:%S"
 
 #. @translator: This is a date/time formatting specifier. See https://wiki.filezilla-project.org/Date_and_Time_formatting
-#: ../src/interface/statuslinectrl.cpp:65
-#: ../src/interface/statuslinectrl.cpp:227
+#: ../src/interface/statuslinectrl.cpp:67
+#: ../src/interface/statuslinectrl.cpp:229
 msgid "%H:%M:%S left"
 msgstr "Rimanenti %H:%M:%S"
 
@@ -36,40 +36,41 @@ msgstr ""
 "%a - Account (le linee che contengono questo verranno omesse se non si usa "
 "il tipo di connessione Normale)"
 
-#: ../src/interface/filelist_statusbar.cpp:59
-#: ../src/interface/filelist_statusbar.cpp:71
-#: ../src/interface/filelist_statusbar.cpp:84
+#: ../src/interface/filelist_statusbar.cpp:60
+#: ../src/interface/filelist_statusbar.cpp:72
+#: ../src/interface/filelist_statusbar.cpp:85
 #, c-format
 msgid "%d directory"
 msgid_plural "%d directories"
 msgstr[0] "%d cartella"
 msgstr[1] "%d cartelle"
 
-#: ../src/interface/RemoteListView.cpp:1418 ../src/interface/search.cpp:1309
-#: ../src/interface/search.cpp:1719
+#: ../src/interface/RemoteListView.cpp:1421 ../src/interface/search.cpp:1311
+#: ../src/interface/search.cpp:1720
 #, c-format
 msgid "%d directory with its contents"
 msgid_plural "%d directories with their contents"
 msgstr[0] "%d cartella con il suo contenuto"
 msgstr[1] "%d cartelle con il loro contenuto"
 
-#: ../src/interface/RemoteListView.cpp:1417 ../src/interface/search.cpp:1308
-#: ../src/interface/search.cpp:1718 ../src/interface/filelist_statusbar.cpp:58
-#: ../src/interface/filelist_statusbar.cpp:83
+#: ../src/interface/filelist_statusbar.cpp:59
+#: ../src/interface/filelist_statusbar.cpp:84
+#: ../src/interface/RemoteListView.cpp:1420 ../src/interface/search.cpp:1310
+#: ../src/interface/search.cpp:1719
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] "%d file"
 msgstr[1] "%d file"
 
-#: ../src/interface/filelist_statusbar.cpp:79
+#: ../src/interface/filelist_statusbar.cpp:80
 #, c-format
 msgid "%d file. Total size: %s"
 msgid_plural "%d files. Total size: %s"
 msgstr[0] "%d file - dimensione totale: %s"
 msgstr[1] "%d file - dimensione totale: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:76
+#: ../src/interface/filelist_statusbar.cpp:77
 #, c-format
 msgid "%d file. Total size: At least %s"
 msgid_plural "%d files. Total size: At least %s"
@@ -106,12 +107,12 @@ msgstr[1] "%llu file"
 msgid "%p - Password"
 msgstr "%p - Password"
 
-#: ../src/interface/statuslinectrl.cpp:178
+#: ../src/interface/statuslinectrl.cpp:180
 #, c-format
 msgid "%s (%s/s)"
 msgstr "%s (%s/s)"
 
-#: ../src/interface/statuslinectrl.cpp:181
+#: ../src/interface/statuslinectrl.cpp:183
 #, c-format
 msgid "%s (? B/s)"
 msgstr "%s (? B/s)"
@@ -127,17 +128,17 @@ msgstr "%s (non sicuro)"
 msgid "%s - Proxy user"
 msgstr "%s - Utente proxy"
 
-#: ../src/interface/filelist_statusbar.cpp:90
+#: ../src/interface/filelist_statusbar.cpp:91
 #, c-format
 msgid "%s and %s. Total size: %s"
 msgstr "%s e %s. Dimensione totale: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:87
+#: ../src/interface/filelist_statusbar.cpp:88
 #, c-format
 msgid "%s and %s. Total size: At least %s"
 msgstr "%s e %s. Dimensione totale: almeno %s"
 
-#: ../src/engine/sizeformatting_base.cpp:73
+#: ../src/engine/sizeformatting.cpp:157
 #, c-format
 msgid "%s byte"
 msgid_plural "%s bytes"
@@ -181,11 +182,11 @@ msgstr "%u - Nome utente"
 msgid "%w - Proxy password"
 msgstr "%w - Password proxy"
 
-#: ../src/interface/sitemanager_controls.cpp:1418
+#: ../src/interface/sitemanager_controls.cpp:1529
 msgid "&AWS S3 encryption"
 msgstr "Criptazione &AW S3"
 
-#: ../src/interface/Mainfrm.cpp:2124
+#: ../src/interface/Mainfrm.cpp:2107
 msgid "&Abort previous connection and connect in current tab"
 msgstr "Interrompi connessione precedente e connetti nella sched&a attuale"
 
@@ -194,22 +195,22 @@ msgid "&About..."
 msgstr "&Informazioni sul programma..."
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:451
+#: ../src/interface/sitemanager_controls.cpp:512
 msgid "&Access key ID:"
 msgstr "ID chiave &accesso:"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:463
+#: ../src/interface/sitemanager_controls.cpp:524
 msgid "&Account ID:"
 msgstr "ID &account:"
 
-#: ../src/interface/sitemanager_controls.cpp:149
+#: ../src/interface/sitemanager_controls.cpp:204
 msgid "&Account:"
 msgstr "&Account:"
 
 #: ../src/interface/settings/optionspage_connection_ftp.cpp:55
 #: ../src/interface/netconfwizard.cpp:111
-#: ../src/interface/sitemanager_controls.cpp:1300
+#: ../src/interface/sitemanager_controls.cpp:1309
 msgid "&Active"
 msgstr "&Attiva"
 
@@ -221,8 +222,8 @@ msgstr "&Aggiungi preferito..."
 msgid "&Add directory..."
 msgstr "&Aggiungi cartella..."
 
-#: ../src/interface/LocalListView.cpp:816
-#: ../src/interface/RemoteListView.cpp:1049
+#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/LocalListView.cpp:818
 msgid "&Add files to queue"
 msgstr "&Aggiungi file alla coda"
 
@@ -235,7 +236,7 @@ msgstr "&aggiungi file chiave..."
 msgid "&Add to queue"
 msgstr "&Aggiungi alla coda"
 
-#: ../src/interface/sitemanager_controls.cpp:1084
+#: ../src/interface/sitemanager_controls.cpp:1166
 msgid "&Adjust server time, offset by:"
 msgstr "Regol&a il fuso orario del server:"
 
@@ -265,16 +266,16 @@ msgstr ""
 msgid "&Always use default editor"
 msgstr "&Usa sempre l'editor predefinito"
 
-#: ../src/interface/edithandler.cpp:1780
+#: ../src/interface/edithandler.cpp:1770
 msgid "&Always use selection for all unassociated files"
 msgstr "Us&a sempre selezione per tutti i file non associati"
 
-#: ../src/interface/fileexistsdlg.cpp:93
+#: ../src/interface/fileexistsdlg.cpp:94
 msgid "&Always use this action"
 msgstr "&Usa sempre questa azione"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:489
+#: ../src/interface/sitemanager_controls.cpp:550
 msgid "&Application Key ID:"
 msgstr "&ID chiave applicazione:"
 
@@ -287,7 +288,7 @@ msgstr "Richiedi l'indirizzo IP esterno &al sistema operativo"
 msgid "&Auto"
 msgstr "&Automatico"
 
-#: ../src/interface/sitemanager_controls.cpp:1211
+#: ../src/interface/sitemanager_controls.cpp:1423
 msgid "&Autodetect"
 msgstr "Rilevamento &automatico"
 
@@ -314,10 +315,10 @@ msgid "&Browse"
 msgstr "&Sfoglia"
 
 #: ../src/interface/settings/optionspage_edit.cpp:71
-#: ../src/interface/bookmarks_dialog.cpp:94 ../src/interface/search.cpp:1321
-#: ../src/interface/edithandler.cpp:1802
-#: ../src/interface/sitemanager_controls.cpp:1065
-#: ../src/interface/sitemanager_dialog.cpp:277
+#: ../src/interface/bookmarks_dialog.cpp:94
+#: ../src/interface/sitemanager_dialog.cpp:277 ../src/interface/search.cpp:1323
+#: ../src/interface/edithandler.cpp:1792
+#: ../src/interface/sitemanager_controls.cpp:1144
 msgid "&Browse..."
 msgstr "&Sfoglia..."
 
@@ -337,11 +338,11 @@ msgstr "&Elimina dati personali..."
 msgid "&Close"
 msgstr "&Chiudi"
 
-#: ../src/interface/QueueView.cpp:1815
+#: ../src/interface/QueueView.cpp:1818
 msgid "&Close FileZilla"
 msgstr "&Chiudi FileZilla"
 
-#: ../src/interface/QueueView.cpp:1818
+#: ../src/interface/QueueView.cpp:1821
 msgid "&Close FileZilla once"
 msgstr "&Chiudi FileZilla"
 
@@ -366,9 +367,9 @@ msgid "&Copy to clipboard"
 msgstr "&Copia negli Appunti"
 
 #: ../src/interface/LocalTreeView.cpp:1128
-#: ../src/interface/LocalListView.cpp:826
-#: ../src/interface/RemoteListView.cpp:1056
 #: ../src/interface/RemoteTreeView.cpp:905
+#: ../src/interface/RemoteListView.cpp:1059
+#: ../src/interface/LocalListView.cpp:828
 msgid "&Create directory"
 msgstr "&Crea cartella"
 
@@ -388,7 +389,7 @@ msgstr "Informazioni di &debug nel registro messaggi:"
 msgid "&Default editor:"
 msgstr "E&ditor predefinito:"
 
-#: ../src/interface/menu_bar.cpp:95 ../src/interface/QueueView.cpp:1800
+#: ../src/interface/menu_bar.cpp:95 ../src/interface/QueueView.cpp:1803
 msgid "&Default file exists action..."
 msgstr "Azione &predefinita per i file esistenti..."
 
@@ -397,14 +398,14 @@ msgid "&Delay between failed login attempts:"
 msgstr "Ritar&do tra i tentativi di accesso falliti:"
 
 #: ../src/interface/LocalTreeView.cpp:1132
-#: ../src/interface/LocalListView.cpp:831
 #: ../src/interface/bookmarks_dialog.cpp:333
 #: ../src/interface/filteredit.cpp:100
 #: ../src/interface/sitemanager_dialog.cpp:334
+#: ../src/interface/LocalListView.cpp:833
 msgid "&Delete"
 msgstr "&Elimina"
 
-#: ../src/interface/RemoteListView.cpp:1440
+#: ../src/interface/RemoteListView.cpp:1443
 msgid "&Delete symlink"
 msgstr "&Elimina collegamento simbolico"
 
@@ -434,7 +435,7 @@ msgstr ""
 "&Disabilita navigazione sincronizzata e continua le modifica nella cartella "
 "remota"
 
-#: ../src/interface/edithandler.cpp:1198
+#: ../src/interface/edithandler.cpp:1182
 msgid "&Discard local file then download and edit file anew"
 msgstr "&Abbandona il file locale quindi scarica e modifica un nuovo file"
 
@@ -451,7 +452,7 @@ msgstr ""
 msgid "&Display size in bytes"
 msgstr "Visualizza dimensione in b&yte"
 
-#: ../src/interface/sitemanager_controls.cpp:1682
+#: ../src/interface/sitemanager_controls.cpp:1793
 msgid "&Domain:"
 msgstr "&Dominio:"
 
@@ -471,16 +472,16 @@ msgstr "Azione &doppio clic sulle cartelle:"
 msgid "&Double-click action on files:"
 msgstr "Azione &doppio clic sui file:"
 
-#: ../src/interface/RemoteListView.cpp:1046
 #: ../src/interface/RemoteTreeView.cpp:897
+#: ../src/interface/RemoteListView.cpp:1049
 msgid "&Download"
 msgstr "&Scarica"
 
-#: ../src/interface/search.cpp:1313
+#: ../src/interface/search.cpp:1315
 msgid "&Download to:"
 msgstr "&Download in:"
 
-#: ../src/interface/search.cpp:1250
+#: ../src/interface/search.cpp:1252
 msgid "&Download..."
 msgstr "&Download..."
 
@@ -493,7 +494,7 @@ msgstr "&Download:"
 msgid "&Duplicate"
 msgstr "&Duplica"
 
-#: ../src/interface/menu_bar.cpp:50 ../src/interface/LocalListView.cpp:823
+#: ../src/interface/menu_bar.cpp:50 ../src/interface/LocalListView.cpp:825
 msgid "&Edit"
 msgstr "&Modifica"
 
@@ -502,7 +503,7 @@ msgid "&Edit filter rules..."
 msgstr "&Modifica regole filtri..."
 
 #: ../src/interface/menu_bar.cpp:71 ../src/interface/menu_bar.cpp:110
-#: ../src/interface/Mainfrm.cpp:2516 ../src/interface/statusbar.cpp:568
+#: ../src/interface/statusbar.cpp:568 ../src/interface/Mainfrm.cpp:2498
 msgid "&Enable"
 msgstr "&Abilita"
 
@@ -511,15 +512,15 @@ msgid "&Enable compression"
 msgstr "Abilita compr&essione"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:73
-#: ../src/interface/speedlimits_dialog.cpp:55
+#: ../src/interface/speedlimits_dialog.cpp:56
 msgid "&Enable speed limits"
 msgstr "&Abilita limiti velocità"
 
-#: ../src/interface/sitemanager_controls.cpp:1221
+#: ../src/interface/sitemanager_controls.cpp:1433
 msgid "&Encoding:"
 msgstr "&Codifica:"
 
-#: ../src/interface/sitemanager_controls.cpp:115
+#: ../src/interface/sitemanager_controls.cpp:160
 msgid "&Encryption:"
 msgstr "&Criptazione:"
 
@@ -536,7 +537,7 @@ msgid "&Export Site Manager entries"
 msgstr "&Esporta le voci del Gestione siti"
 
 #: ../src/interface/menu_bar.cpp:39
-#: ../src/interface/sitemanager_dialog.cpp:1906
+#: ../src/interface/sitemanager_dialog.cpp:1919
 msgid "&Export..."
 msgstr "&Esporta..."
 
@@ -552,7 +553,7 @@ msgstr "&File"
 msgid "&File Attributes..."
 msgstr "&Attributi file..."
 
-#: ../src/interface/RemoteListView.cpp:1066
+#: ../src/interface/RemoteListView.cpp:1069
 msgid "&File permissions..."
 msgstr "Permessi &file..."
 
@@ -576,15 +577,15 @@ msgstr "&Filtri"
 msgid "&Filters:"
 msgstr "&Filtri:"
 
-#: ../src/interface/edithandler.cpp:840
+#: ../src/interface/edithandler.cpp:821
 msgid "&Finish editing"
 msgstr "Modi&fica completata"
 
-#: ../src/interface/edithandler.cpp:844
+#: ../src/interface/edithandler.cpp:825
 msgid "&Finish editing and delete local file"
 msgstr "&Termina le modifiche ed elimina il file locale"
 
-#: ../src/interface/search.cpp:1330
+#: ../src/interface/search.cpp:1332
 msgid ""
 "&Flatten local paths, upload all contained files directly into target "
 "directory"
@@ -592,7 +593,7 @@ msgstr ""
 "&Percorso locale non strutturato, invio di tutti i file contenuti "
 "direttamente nella cartella destinazione"
 
-#: ../src/interface/search.cpp:1330
+#: ../src/interface/search.cpp:1332
 msgid ""
 "&Flatten remote paths, download all contained files directly into target "
 "directory"
@@ -600,7 +601,7 @@ msgstr ""
 "&Percorso remoto non strutturato, download di tutti i file contenuti "
 "direttamente nella cartella destinazione"
 
-#: ../src/interface/RemoteListView.cpp:1444
+#: ../src/interface/RemoteListView.cpp:1447
 msgid "&Follow symlink, delete target directory contents"
 msgstr ""
 "&Segui i collegamenti simbolici, elimina il contenuto della cartella "
@@ -631,12 +632,12 @@ msgstr "Metodo connessione &HTTP/1.1"
 msgid "&Help"
 msgstr "&Aiuto"
 
-#: ../src/interface/menu_bar.cpp:76 ../src/interface/Mainfrm.cpp:2523
-#: ../src/interface/search.cpp:697
+#: ../src/interface/menu_bar.cpp:76 ../src/interface/search.cpp:699
+#: ../src/interface/Mainfrm.cpp:2505
 msgid "&Hide identical files"
 msgstr "&Nascondi file identici"
 
-#: ../src/interface/QueueView.cpp:1804
+#: ../src/interface/QueueView.cpp:1807
 msgid "&Highest"
 msgstr "&Massima"
 
@@ -645,8 +646,8 @@ msgid "&Highest available port:"
 msgstr "&Massima porta disponibile:"
 
 #: ../src/interface/quickconnectbar.cpp:40
-#: ../src/interface/sitemanager_controls.cpp:94
-#: ../src/interface/sitemanager_controls.cpp:428
+#: ../src/interface/sitemanager_controls.cpp:135
+#: ../src/interface/sitemanager_controls.cpp:489
 msgid "&Host:"
 msgstr "&Host:"
 
@@ -666,19 +667,19 @@ msgstr "&Importa..."
 msgid "&Install new version"
 msgstr "&Installa nuova versione"
 
-#: ../src/interface/sitemanager_controls.cpp:105
+#: ../src/interface/sitemanager_controls.cpp:149
 msgid "&Jurisdiction:"
 msgstr "&Giurisdizione:"
 
-#: ../src/interface/search.cpp:1327
+#: ../src/interface/search.cpp:1329
 msgid "&Keep local path structure relative to search root"
 msgstr "&Conserva struttura percorso locale relativa alla ricerca principale"
 
-#: ../src/interface/search.cpp:1327
+#: ../src/interface/search.cpp:1329
 msgid "&Keep remote path structure relative to search root"
 msgstr "&Mantieni struttura percorso remoto nella radice di ricerca"
 
-#: ../src/interface/sitemanager_controls.cpp:153
+#: ../src/interface/sitemanager_controls.cpp:210
 msgid "&Key file:"
 msgstr "File c&hiave:"
 
@@ -690,7 +691,7 @@ msgstr "Disposizione de&lle viste di file e cartelle:"
 msgid "&Limit local ports used by FileZilla"
 msgstr "&Limita le porte locali usate da FileZilla"
 
-#: ../src/interface/sitemanager_controls.cpp:1304
+#: ../src/interface/sitemanager_controls.cpp:1315
 msgid "&Limit number of simultaneous connections"
 msgstr "&Limita numero di connessioni simultanee"
 
@@ -703,7 +704,7 @@ msgstr "Struttura cartella &locale"
 msgid "&Local directory:"
 msgstr "Cartella &locale:"
 
-#: ../src/interface/search.cpp:656
+#: ../src/interface/search.cpp:658
 msgid "&Local search"
 msgstr "Ricerca &locale"
 
@@ -711,11 +712,11 @@ msgstr "Ricerca &locale"
 msgid "&Log to file"
 msgstr "Registro eventi ne&l file"
 
-#: ../src/interface/sitemanager_controls.cpp:132
+#: ../src/interface/sitemanager_controls.cpp:181
 msgid "&Logon Type:"
 msgstr "&Tipo di accesso:"
 
-#: ../src/interface/QueueView.cpp:1807
+#: ../src/interface/QueueView.cpp:1810
 msgid "&Low"
 msgstr "&Bassa"
 
@@ -731,7 +732,7 @@ msgstr "Trasferimento &manuale..."
 msgid "&Master password:"
 msgstr "Password &master:"
 
-#: ../src/interface/sitemanager_controls.cpp:1308
+#: ../src/interface/sitemanager_controls.cpp:1319
 msgid "&Maximum number of connections:"
 msgstr "&Numero massimo di connessioni:"
 
@@ -767,7 +768,7 @@ msgstr "&Nuovo"
 msgid "&New site"
 msgstr "&Nuovo sito"
 
-#: ../src/interface/Mainfrm.cpp:1859
+#: ../src/interface/Mainfrm.cpp:1842
 msgid "&New version available!"
 msgstr "&Nuova versione disponibile!"
 
@@ -775,18 +776,18 @@ msgstr "&Nuova versione disponibile!"
 msgid "&Next >"
 msgstr "&Avanti >"
 
-#: ../src/interface/dialogex.cpp:308 ../src/interface/edithandler.cpp:853
-#: ../src/interface/edithandler.cpp:1231
+#: ../src/interface/dialogex.cpp:325 ../src/interface/edithandler.cpp:834
+#: ../src/interface/edithandler.cpp:1215
 msgid "&No"
 msgstr "&No"
 
 #: ../src/interface/settings/optionspage_ftpproxy.cpp:49
 #: ../src/interface/settings/optionspage_proxy.cpp:48
-#: ../src/interface/QueueView.cpp:1812
+#: ../src/interface/QueueView.cpp:1815
 msgid "&None"
 msgstr "&Nessuno"
 
-#: ../src/interface/QueueView.cpp:1806
+#: ../src/interface/QueueView.cpp:1809
 msgid "&Normal"
 msgstr "&Normale"
 
@@ -795,36 +796,33 @@ msgid "&Numeric value:"
 msgstr "&Valore numerico:"
 
 #: ../src/interface/asksavepassworddialog.cpp:65
-#: ../src/interface/inputdialog.cpp:27 ../src/interface/manual_transfer.cpp:179
-#: ../src/interface/chmoddialog.cpp:155 ../src/interface/dialogex.cpp:296
-#: ../src/interface/fileexistsdlg.cpp:99 ../src/interface/loginmanager.cpp:71
-#: ../src/interface/loginmanager.cpp:237 ../src/interface/loginmanager.cpp:348
+#: ../src/interface/inputdialog.cpp:27 ../src/interface/chmoddialog.cpp:155
+#: ../src/interface/loginmanager.cpp:71 ../src/interface/loginmanager.cpp:237
+#: ../src/interface/loginmanager.cpp:348
 #: ../src/interface/bookmarks_dialog.cpp:338
 #: ../src/interface/defaultfileexistsdlg.cpp:73
 #: ../src/interface/osx_sandbox_userdirs.cpp:311
-#: ../src/interface/speedlimits_dialog.cpp:77
 #: ../src/interface/verifyhostkeydialog.cpp:73
 #: ../src/interface/clearprivatedata.cpp:52
 #: ../src/interface/verifycertdialog.cpp:636
 #: ../src/interface/verifycertdialog.cpp:706
 #: ../src/interface/sitemanager_dialog.cpp:346
+#: ../src/interface/fileexistsdlg.cpp:100
+#: ../src/interface/speedlimits_dialog.cpp:78 ../src/interface/dialogex.cpp:313
+#: ../src/interface/manual_transfer.cpp:179
 msgid "&OK"
 msgstr "&OK"
 
-#: ../src/interface/settings/optionspage_ftpproxy.cpp:55
-msgid "&OPEN"
-msgstr "&OPEN"
-
 #: ../src/interface/LocalTreeView.cpp:1125
-#: ../src/interface/LocalListView.cpp:822
+#: ../src/interface/LocalListView.cpp:824
 msgid "&Open"
 msgstr "&Apri"
 
-#: ../src/interface/fileexistsdlg.cpp:82
+#: ../src/interface/fileexistsdlg.cpp:83
 msgid "&Overwrite"
 msgstr "&Sovrascrivi"
 
-#: ../src/interface/sitemanager_controls.cpp:1301
+#: ../src/interface/sitemanager_controls.cpp:1311
 msgid "&Passive"
 msgstr "&Passiva"
 
@@ -832,12 +830,12 @@ msgstr "&Passiva"
 msgid "&Password:"
 msgstr "&Password:"
 
-#: ../src/interface/QueueView.cpp:1817
+#: ../src/interface/QueueView.cpp:1820
 msgid "&Play sound"
 msgstr "&Riproduci suono"
 
 #: ../src/interface/quickconnectbar.cpp:56
-#: ../src/interface/sitemanager_controls.cpp:99
+#: ../src/interface/sitemanager_controls.cpp:142
 msgid "&Port:"
 msgstr "&Porta:"
 
@@ -845,8 +843,8 @@ msgstr "&Porta:"
 msgid "&Preserve timestamps of transferred files"
 msgstr "&Preserva data e ora dei file trasferiti"
 
-#: ../src/interface/sitemanager_controls.cpp:453
-#: ../src/interface/sitemanager_controls.cpp:465
+#: ../src/interface/sitemanager_controls.cpp:514
+#: ../src/interface/sitemanager_controls.cpp:526
 msgid "&Profile:"
 msgstr "&Profilo:"
 
@@ -899,7 +897,7 @@ msgstr "Cartella &remota:"
 msgid "&Remote path:"
 msgstr "Percorso &remoto:"
 
-#: ../src/interface/search.cpp:657
+#: ../src/interface/search.cpp:659
 msgid "&Remote search"
 msgstr "Ricerca &remota"
 
@@ -911,18 +909,18 @@ msgstr "&Rimuovi"
 msgid "&Remove key"
 msgstr "&Rimuovi chiave"
 
-#: ../src/interface/QueueView.cpp:1799
 #: ../src/interface/osx_sandbox_userdirs.cpp:306
+#: ../src/interface/QueueView.cpp:1802
 msgid "&Remove selected"
 msgstr "&Rimuovi selezionato"
 
 #: ../src/interface/LocalTreeView.cpp:1133
-#: ../src/interface/LocalListView.cpp:832
-#: ../src/interface/RemoteListView.cpp:1063
 #: ../src/interface/RemoteTreeView.cpp:910
 #: ../src/interface/bookmarks_dialog.cpp:332
 #: ../src/interface/filteredit.cpp:101
 #: ../src/interface/sitemanager_dialog.cpp:333
+#: ../src/interface/RemoteListView.cpp:1066
+#: ../src/interface/LocalListView.cpp:834
 msgid "&Rename"
 msgstr "&Rinomina"
 
@@ -930,7 +928,7 @@ msgstr "&Rinomina"
 msgid "&Rename..."
 msgstr "&Rinomina..."
 
-#: ../src/interface/edithandler.cpp:1196
+#: ../src/interface/edithandler.cpp:1180
 msgid "&Reopen local file"
 msgstr "&Riapri file locale"
 
@@ -946,11 +944,11 @@ msgstr "&Sostituisci i caratteri non validi con:"
 msgid "&Report a bug..."
 msgstr "&Riporta un errore..."
 
-#: ../src/interface/QueueView.cpp:1814
+#: ../src/interface/QueueView.cpp:1817
 msgid "&Request attention"
 msgstr "&Richiede attenzione"
 
-#: ../src/interface/queueview_failed.cpp:33
+#: ../src/interface/queueview_failed.cpp:36
 msgid "&Reset and requeue all"
 msgstr "&Ripristina e rimetti in coda tutti i file"
 
@@ -958,11 +956,11 @@ msgstr "&Ripristina e rimetti in coda tutti i file"
 msgid "&Restart Wizard"
 msgstr "&Riavvia la procedura guidata"
 
-#: ../src/interface/fileexistsdlg.cpp:88
+#: ../src/interface/fileexistsdlg.cpp:89
 msgid "&Resume"
 msgstr "&Ripristina"
 
-#: ../src/interface/QueueView.cpp:1816
+#: ../src/interface/QueueView.cpp:1819
 msgid "&Run command..."
 msgstr "&Esegui comando..."
 
@@ -974,15 +972,11 @@ msgstr "Avvia configu&razione guidata rete..."
 msgid "&Run update check now..."
 msgstr "&Controlla ora gli aggiornamenti..."
 
-#: ../src/interface/settings/optionspage_ftpproxy.cpp:53
-msgid "&SITE"
-msgstr "&SITE"
-
 #: ../src/interface/filter_manager.cpp:66
 msgid "&Save as..."
 msgstr "&Salva come..."
 
-#: ../src/interface/search.cpp:661
+#: ../src/interface/search.cpp:663
 msgid "&Search"
 msgstr "&Trova"
 
@@ -990,7 +984,7 @@ msgstr "&Trova"
 msgid "&Search remote files..."
 msgstr "&Cerca i file remoti..."
 
-#: ../src/interface/sitemanager_controls.cpp:1427
+#: ../src/interface/sitemanager_controls.cpp:1538
 msgid "&Select a key:"
 msgstr "&Seleziona una chiave:"
 
@@ -1006,15 +1000,15 @@ msgstr "&Seleziona la lingua:"
 msgid "&Select the columns that should be displayed:"
 msgstr "&Seleziona la colonna che vuoi visualizzare:"
 
-#: ../src/interface/manual_transfer.cpp:120 ../src/interface/menu_bar.cpp:118
+#: ../src/interface/menu_bar.cpp:118 ../src/interface/manual_transfer.cpp:120
 msgid "&Server"
 msgstr "&Server"
 
-#: ../src/interface/search.cpp:1240
+#: ../src/interface/search.cpp:1242
 msgid "&Set as local directory and close dialog"
 msgstr "Impo&sta la cartella locale e chiudi finestra di dialogo"
 
-#: ../src/interface/search.cpp:1251
+#: ../src/interface/search.cpp:1253
 msgid "&Set as remote directory and close dialog"
 msgstr "Impo&sta la cartella remota e chiudi finestra di dialogo"
 
@@ -1050,7 +1044,7 @@ msgstr "Gestione &siti..."
 msgid "&Site-specific bookmark"
 msgstr "Preferiti &specifici per sito"
 
-#: ../src/interface/fileexistsdlg.cpp:90
+#: ../src/interface/fileexistsdlg.cpp:91
 msgid "&Skip"
 msgstr "&Salta"
 
@@ -1058,7 +1052,7 @@ msgstr "&Salta"
 msgid "&Speed limits"
 msgstr "&Limiti velocità"
 
-#: ../src/interface/search.cpp:1335
+#: ../src/interface/search.cpp:1337
 msgid "&Start transfer immediately"
 msgstr "Avvia &immediatamente il trasferimento"
 
@@ -1086,7 +1080,7 @@ msgstr "Codice &token:"
 msgid "&Transfer"
 msgstr "&Trasferimento"
 
-#: ../src/interface/sitemanager_controls.cpp:1296
+#: ../src/interface/sitemanager_controls.cpp:1303
 msgid "&Transfer mode:"
 msgstr "Modalità &trasferimento:"
 
@@ -1103,20 +1097,20 @@ msgid "&Trust this certificate on the listed alternative hostnames."
 msgstr ""
 "Considera a&ttendibile questo certificato nell'elenco alternativo nomi host."
 
-#: ../src/interface/edithandler.cpp:1483
+#: ../src/interface/edithandler.cpp:1473
 msgid "&Unedit"
 msgstr "Ann&ulla modifiche"
 
 #: ../src/interface/LocalTreeView.cpp:1117
-#: ../src/interface/LocalListView.cpp:813
+#: ../src/interface/LocalListView.cpp:815
 msgid "&Upload"
 msgstr "&Upload"
 
-#: ../src/interface/search.cpp:1313
+#: ../src/interface/search.cpp:1315
 msgid "&Upload to:"
 msgstr "&Invia in:"
 
-#: ../src/interface/search.cpp:1239
+#: ../src/interface/search.cpp:1241
 msgid "&Upload..."
 msgstr "&Invia..."
 
@@ -1125,11 +1119,11 @@ msgstr "&Invia..."
 msgid "&Uploads:"
 msgstr "&Upload:"
 
-#: ../src/interface/edithandler.cpp:1785
+#: ../src/interface/edithandler.cpp:1775
 msgid "&Use custom program"
 msgstr "&Usa programma personalizzato"
 
-#: ../src/interface/sitemanager_controls.cpp:1079
+#: ../src/interface/sitemanager_controls.cpp:1159
 msgid "&Use synchronized browsing"
 msgstr "&Usa navigazione sincronizzata"
 
@@ -1154,9 +1148,9 @@ msgid "&Use thousands separator"
 msgstr "Usa &separatore delle migliaia"
 
 #: ../src/interface/loginmanager.cpp:193
-#: ../src/interface/sitemanager_controls.cpp:137
-#: ../src/interface/sitemanager_controls.cpp:431
-#: ../src/interface/sitemanager_controls.cpp:549
+#: ../src/interface/sitemanager_controls.cpp:186
+#: ../src/interface/sitemanager_controls.cpp:492
+#: ../src/interface/sitemanager_controls.cpp:610
 msgid "&User:"
 msgstr "&Utente:"
 
@@ -1164,12 +1158,12 @@ msgstr "&Utente:"
 msgid "&Username:"
 msgstr "Nome &utente:"
 
-#: ../src/interface/Mainfrm.cpp:1853
+#: ../src/interface/Mainfrm.cpp:1836
 #, c-format
 msgid "&Version %s"
 msgstr "&Versione %s"
 
-#: ../src/interface/sitemanager_controls.cpp:1676
+#: ../src/interface/sitemanager_controls.cpp:1787
 msgid "&Version 3"
 msgstr "&Versione 3"
 
@@ -1177,7 +1171,7 @@ msgstr "&Versione 3"
 msgid "&View"
 msgstr "&Visualizza"
 
-#: ../src/interface/RemoteListView.cpp:1053 ../src/interface/search.cpp:1252
+#: ../src/interface/RemoteListView.cpp:1056 ../src/interface/search.cpp:1254
 msgid "&View/Edit"
 msgstr "&Visualizza / modifica"
 
@@ -1194,8 +1188,8 @@ msgstr "&Quando controlli gli aggiornamenti, verifica:"
 msgid "&Write"
 msgstr "&Scrittura"
 
-#: ../src/interface/dialogex.cpp:304 ../src/interface/edithandler.cpp:850
-#: ../src/interface/edithandler.cpp:1228
+#: ../src/interface/dialogex.cpp:321 ../src/interface/edithandler.cpp:831
+#: ../src/interface/edithandler.cpp:1212
 msgid "&Yes"
 msgstr "&Sì"
 
@@ -1215,7 +1209,7 @@ msgstr "'%s' non è una cartella."
 msgid "'%s' is not a supported protocol."
 msgstr "'%s' non è un protocollo supportato."
 
-#: ../src/interface/sitemanager_controls.cpp:692
+#: ../src/interface/sitemanager_controls.cpp:753
 msgid ""
 "'Normal' and 'Account' logontypes are not available. Your entry has been "
 "changed to 'Ask for password'."
@@ -1223,7 +1217,7 @@ msgstr ""
 "I tipi di accesso 'Normale' e 'Account' non sono disponibili. L'elemento è "
 "stato modificato in 'Richiedi password'."
 
-#: ../src/interface/Mainfrm.cpp:742
+#: ../src/interface/Mainfrm.cpp:727
 msgid ""
 "'quote' is usually a local command used by commandline clients to send the "
 "arguments following 'quote' to the server. You might want to enter the raw "
@@ -1233,8 +1227,8 @@ msgstr ""
 "inviare al server i parametri che seguono 'quote'. Puoi inserire il comando "
 "senza farlo precedere da 'quote'."
 
-#: ../src/interface/filelist_statusbar.cpp:95
-#: ../src/interface/filelist_statusbar.cpp:102
+#: ../src/interface/filelist_statusbar.cpp:96
+#: ../src/interface/filelist_statusbar.cpp:103
 #, c-format
 msgid "(%d object filtered)"
 msgid_plural "(%d objects filtered)"
@@ -1277,8 +1271,8 @@ msgstr "(esempio: %Y-%m-%d)"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:84
 #: ../src/interface/settings/optionspage_transfer.cpp:92
-#: ../src/interface/speedlimits_dialog.cpp:67
-#: ../src/interface/speedlimits_dialog.cpp:71
+#: ../src/interface/speedlimits_dialog.cpp:68
+#: ../src/interface/speedlimits_dialog.cpp:72
 #, c-format
 msgid "(in %s/s)"
 msgstr "(in %s/s)"
@@ -1301,7 +1295,7 @@ msgstr ""
 "- Negli argomenti, %%f è un segnaposto per il file da aprire. Usa %%%% per "
 "percentuali letterali"
 
-#: ../src/interface/statuslinectrl.cpp:230
+#: ../src/interface/statuslinectrl.cpp:232
 msgid "--:--:-- left"
 msgstr "--:--:-- alla fine"
 
@@ -1395,8 +1389,8 @@ msgstr ""
 msgid "A default editor needs to be set."
 msgstr "È necessario selezionare un editor predefinito."
 
-#: ../src/interface/RemoteListView.cpp:166
 #: ../src/interface/RemoteTreeView.cpp:115 ../src/interface/state.cpp:918
+#: ../src/interface/RemoteListView.cpp:168
 msgid "A directory cannot be dragged into one of its subdirectories."
 msgstr ""
 "Non è possibile trascinare una cartella in una delle sue sotto-cartelle."
@@ -1411,15 +1405,15 @@ msgstr ""
 "questi casi è necessario usare la modalità attiva. In modalità attiva, "
 "FileZilla apre una porta e chiede al server di connettersi a essa."
 
-#: ../src/interface/edithandler.cpp:809
+#: ../src/interface/edithandler.cpp:790
 msgid "A file previously opened has been changed."
 msgstr "Un file precedentemente aperto è stato modificato."
 
-#: ../src/interface/edithandler.cpp:1160
+#: ../src/interface/edithandler.cpp:1144
 msgid "A file with that name is already being transferred."
 msgstr "Stai già trasferendo un file con questo nome."
 
-#: ../src/interface/edithandler.cpp:1164
+#: ../src/interface/edithandler.cpp:1148
 msgid ""
 "A file with that name is still being edited. Please close it and try again."
 msgstr "Si sta già modificando un file con questo nome. Chiuderlo e riprovare."
@@ -1452,7 +1446,7 @@ msgstr ""
 msgid "A new version of FileZilla is available:"
 msgstr "È disponibile una nuova versione di FileZilla:"
 
-#: ../src/interface/Mainfrm.cpp:812
+#: ../src/interface/Mainfrm.cpp:797
 msgid ""
 "A proper server always shows all files, but some broken servers hide files "
 "from the user. Use this option to force the server to show all files."
@@ -1490,11 +1484,11 @@ msgstr "&Aggiungi"
 msgid "A&llow resuming of ASCII files"
 msgstr "Consenti ripresa download fi&le ASCII"
 
-#: ../src/interface/fileexistsdlg.cpp:150
+#: ../src/interface/fileexistsdlg.cpp:151
 msgid "A&pply only to downloads"
 msgstr "A&pplica solo ai download"
 
-#: ../src/interface/fileexistsdlg.cpp:150
+#: ../src/interface/fileexistsdlg.cpp:151
 msgid "A&pply only to uploads"
 msgstr "A&pplica solo agli upload"
 
@@ -1507,7 +1501,7 @@ msgid "A&utomatically remove successful transfers"
 msgstr "Rimuovi a&utomaticamente i trasferimenti completati"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:438
+#: ../src/interface/sitemanager_controls.cpp:499
 msgid "API &Key:"
 msgstr "C&hiave API:"
 
@@ -1519,7 +1513,7 @@ msgstr "Chiave API:"
 msgid "ASCII"
 msgstr "ASCII"
 
-#: ../src/interface/sitemanager_controls.cpp:1421
+#: ../src/interface/sitemanager_controls.cpp:1532
 msgid "AWS &KMS encryption"
 msgstr "Criptazione AVM &KMS"
 
@@ -1532,11 +1526,11 @@ msgid "Above the file lists"
 msgstr "Sopra la lista file"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:446
+#: ../src/interface/sitemanager_controls.cpp:507
 msgid "Access &Grant:"
 msgstr "&Garantisci accesso:"
 
-#: ../src/interface/sitemanager_controls.cpp:472
+#: ../src/interface/sitemanager_controls.cpp:533
 msgid "Access &Key:"
 msgstr "C&hiave accesso:"
 
@@ -1544,27 +1538,27 @@ msgstr "C&hiave accesso:"
 msgid "Access to some local directories could not be restored:"
 msgstr "L'accesso ad alcune cartelle locali non può essere ripristinato:"
 
-#: ../src/interface/sitemanager_controls.cpp:546
+#: ../src/interface/sitemanager_controls.cpp:607
 msgid "Acco&unt ID:"
 msgstr "ID acco&unt:"
 
-#: ../src/engine/server.cpp:769 ../src/engine/server.cpp:798
+#: ../src/engine/server.cpp:757 ../src/engine/server.cpp:786
 msgid "Account"
 msgstr "Account"
 
-#: ../src/interface/QueueView.cpp:1811
+#: ../src/interface/QueueView.cpp:1814
 msgid "Action after queue &completion"
 msgstr "&Azione dopo il complemento della coda"
 
-#: ../src/interface/edithandler.cpp:1478
+#: ../src/interface/edithandler.cpp:1468
 msgid "Action on selected file:"
 msgstr "Azione sul file selezionato:"
 
-#: ../src/interface/edithandler.cpp:1194
+#: ../src/interface/edithandler.cpp:1178
 msgid "Action to perform:"
 msgstr "Azione da eseguire:"
 
-#: ../src/interface/fileexistsdlg.cpp:80
+#: ../src/interface/fileexistsdlg.cpp:81
 msgid "Action:"
 msgstr "Azione:"
 
@@ -1601,7 +1595,7 @@ msgstr ""
 msgid "Active mode IP"
 msgstr "IP in modalità attiva"
 
-#: ../src/interface/search.cpp:1338
+#: ../src/interface/search.cpp:1340
 msgid "Add files to &queue only"
 msgstr "&Aggiungi solo i file alla coda"
 
@@ -1610,8 +1604,8 @@ msgstr "&Aggiungi solo i file alla coda"
 msgid "Add selected directory to the transfer queue"
 msgstr "Aggiungi le cartelle selezionate alla coda di trasferimento"
 
-#: ../src/interface/LocalListView.cpp:816
-#: ../src/interface/RemoteListView.cpp:1049
+#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/LocalListView.cpp:818
 msgid "Add selected files and folders to the transfer queue"
 msgstr "Aggiungi i file e cartelle selezionati alla coda di trasferimento"
 
@@ -1642,7 +1636,7 @@ msgstr ""
 "ti aspetti e anche danneggiare il tuo sistema. Puoi usare le versioni beta e "
 "i rilasci notturni a tuo rischio."
 
-#: ../src/interface/Mainfrm.cpp:2129
+#: ../src/interface/Mainfrm.cpp:2112
 msgid "Al&ways perform this action"
 msgstr "&Esegui sempre questa azione"
 
@@ -1651,12 +1645,12 @@ msgstr "&Esegui sempre questa azione"
 msgid "Algorithm:"
 msgstr "Algoritmo:"
 
-#: ../src/interface/sitemanager_controls.cpp:226
-#: ../src/interface/sitemanager_controls.cpp:229
+#: ../src/interface/sitemanager_controls.cpp:289
+#: ../src/interface/sitemanager_controls.cpp:292
 msgid "All files"
 msgstr "Tutti i file"
 
-#: ../src/interface/QueueView.cpp:2703
+#: ../src/interface/QueueView.cpp:2706
 msgid "All files have been successfully transferred"
 msgstr "Tutti i file sono stati trasferiti correttamente"
 
@@ -1666,7 +1660,7 @@ msgstr ""
 "Tutte le porte nell'intervallo specificato devono essere comprese tra 1024 e "
 "65535."
 
-#: ../src/interface/QueueView.cpp:2699
+#: ../src/interface/QueueView.cpp:2702
 #, c-format
 msgid "All transfers have finished. %d file could not be transferred."
 msgid_plural "All transfers have finished. %d files could not be transferred."
@@ -1687,7 +1681,7 @@ msgstr ""
 "Permetti il passaggio ad altra modalità di trasferimento in caso di "
 "fallimento"
 
-#: ../src/interface/Mainfrm.cpp:2108
+#: ../src/interface/Mainfrm.cpp:2091
 msgid "Already connected"
 msgstr "Già connesso"
 
@@ -1721,7 +1715,7 @@ msgstr ""
 "Alternativamente, puoi anche scaricare la versione aggiornata dal sito web "
 "FileZilla:"
 
-#: ../src/interface/QueueView.cpp:1648
+#: ../src/interface/QueueView.cpp:1651
 #, c-format
 msgid ""
 "An error occurred loading the transfer queue from \"%s\".\n"
@@ -1731,7 +1725,7 @@ msgstr ""
 "\"%s\".\n"
 "Alcuni elementi della coda potrebbero non essere stati ripristinati."
 
-#: ../src/interface/QueueView.cpp:1573
+#: ../src/interface/QueueView.cpp:1576
 #, c-format
 msgid ""
 "An error occurred saving the transfer queue to \"%s\".\n"
@@ -1741,7 +1735,7 @@ msgstr ""
 "\"%s\".\n"
 "Alcuni elementi della coda potrebbero non essere stati ripristinati."
 
-#: ../src/interface/sitemanager_dialog.cpp:1691
+#: ../src/interface/sitemanager_dialog.cpp:1704
 msgid ""
 "An item with the same name as the dragged item already exists at the target "
 "location."
@@ -1749,7 +1743,7 @@ msgstr ""
 "Un oggetto con lo stesso nome del oggetto trascinato già esiste nel percorso "
 "destinazione."
 
-#: ../src/engine/server.cpp:804
+#: ../src/engine/server.cpp:792
 msgid "Anonymous"
 msgstr "Anonimo"
 
@@ -1759,7 +1753,7 @@ msgid ""
 msgstr ""
 "Un'altra operazione remota è in corso. Impossibile cambiare la cartella ora."
 
-#: ../src/interface/sitemanager_dialog.cpp:775
+#: ../src/interface/sitemanager_dialog.cpp:776
 msgid "Any changes made in the Site Manager could not be saved."
 msgstr "Qualsiasi modifica relativa a Gestione siti non sarà salvata."
 
@@ -1776,11 +1770,11 @@ msgid "App&ly to directories only"
 msgstr "App&lica solo alle cartelle"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:491
+#: ../src/interface/sitemanager_controls.cpp:552
 msgid "Application &Key:"
 msgstr "C&hiave applicazione:"
 
-#: ../src/engine/server.cpp:775 ../src/engine/server.cpp:802
+#: ../src/engine/server.cpp:763 ../src/engine/server.cpp:790
 msgid "Application Default Credentials"
 msgstr "Credenziali predefinite applicazione"
 
@@ -1788,7 +1782,7 @@ msgstr "Credenziali predefinite applicazione"
 msgid "Apply"
 msgstr "Applica"
 
-#: ../src/interface/fileexistsdlg.cpp:94
+#: ../src/interface/fileexistsdlg.cpp:95
 msgid "Apply to &current queue only"
 msgstr "Applica solo alla &coda attiva"
 
@@ -1810,7 +1804,7 @@ msgstr "Come scheda nel pannello coda trasferimento"
 msgid "Ask for action"
 msgstr "Richiedi un'azione"
 
-#: ../src/engine/server.cpp:760 ../src/engine/server.cpp:792
+#: ../src/engine/server.cpp:748 ../src/engine/server.cpp:780
 msgid "Ask for password"
 msgstr "Richiedi password"
 
@@ -1858,12 +1852,11 @@ msgstr "Automatico"
 msgid "Automatic file type classification"
 msgstr "Classificazione automatica dei tipi di file"
 
-#: ../src/engine/sizeformatting_base.cpp:167
-#: ../src/engine/sizeformatting_base.cpp:234
+#: ../src/engine/sizeformatting.cpp:136
 msgid "B <Unit symbol for bytes. Only translate first letter>"
 msgstr "B <Simbolo d'unità per i byte. Traduci solo la prima lettera>"
 
-#: ../src/interface/sitemanager_controls.cpp:1054
+#: ../src/interface/sitemanager_controls.cpp:1132
 msgid "B&ypass proxy"
 msgstr "I&gnora proxy"
 
@@ -1875,7 +1868,7 @@ msgstr "Istruzione per l'uso base"
 msgid "Behaviour"
 msgstr "Per conto"
 
-#: ../src/interface/edithandler.cpp:1430 ../src/interface/edithandler.cpp:1457
+#: ../src/interface/edithandler.cpp:1420 ../src/interface/edithandler.cpp:1447
 msgid "Being edited"
 msgstr "Modifiche in corso"
 
@@ -1904,7 +1897,7 @@ msgstr "Preferito:"
 msgid "Bookmarks"
 msgstr "Preferiti"
 
-#: ../src/interface/sitemanager_controls.cpp:158
+#: ../src/interface/sitemanager_controls.cpp:217
 msgid "Browse..."
 msgstr "Sfoglia..."
 
@@ -1939,17 +1932,17 @@ msgstr "A&nnulla operazione attuale"
 msgid "C&lear all"
 msgstr "&Cancella tutto"
 
-#: ../src/interface/search.cpp:658
+#: ../src/interface/search.cpp:660
 msgid "C&omparative search"
 msgstr "Ricerca c&omparativa"
 
-#: ../src/interface/RemoteListView.cpp:1064
-#: ../src/interface/RemoteTreeView.cpp:911 ../src/interface/search.cpp:1260
+#: ../src/interface/RemoteTreeView.cpp:911
+#: ../src/interface/RemoteListView.cpp:1067 ../src/interface/search.cpp:1262
 msgid "C&opy URL(s) to clipboard"
 msgstr "C&opia URL negli Appunti"
 
-#: ../src/interface/RemoteListView.cpp:1065
-#: ../src/interface/RemoteTreeView.cpp:912 ../src/interface/search.cpp:1256
+#: ../src/interface/RemoteTreeView.cpp:912
+#: ../src/interface/RemoteListView.cpp:1068 ../src/interface/search.cpp:1258
 msgid "C&opy URL(s) with password to clipboard"
 msgstr "C&opia le URL con le password negli Appunti"
 
@@ -1957,7 +1950,7 @@ msgstr "C&opia le URL con le password negli Appunti"
 msgid "C&ustom"
 msgstr "&Personalizza"
 
-#: ../src/interface/sitemanager_controls.cpp:1433
+#: ../src/interface/sitemanager_controls.cpp:1544
 msgid "C&ustom KMS ARN:"
 msgstr "KMS ARN personali&zzata:"
 
@@ -1976,22 +1969,22 @@ msgstr "Calcolo scostamento fuso orario del server..."
 #: ../src/interface/settings/settingsdialog.cpp:75
 #: ../src/interface/asksavepassworddialog.cpp:69
 #: ../src/interface/inputdialog.cpp:31 ../src/interface/filter_manager.cpp:126
-#: ../src/interface/manual_transfer.cpp:184
-#: ../src/interface/chmoddialog.cpp:160 ../src/interface/dialogex.cpp:300
-#: ../src/interface/fileexistsdlg.cpp:103 ../src/interface/loginmanager.cpp:75
+#: ../src/interface/chmoddialog.cpp:160 ../src/interface/loginmanager.cpp:75
 #: ../src/interface/loginmanager.cpp:241 ../src/interface/loginmanager.cpp:353
 #: ../src/interface/bookmarks_dialog.cpp:342
 #: ../src/interface/defaultfileexistsdlg.cpp:77
 #: ../src/interface/filteredit.cpp:143
 #: ../src/interface/osx_sandbox_userdirs.cpp:315
-#: ../src/interface/speedlimits_dialog.cpp:82
 #: ../src/interface/verifyhostkeydialog.cpp:77
 #: ../src/interface/clearprivatedata.cpp:56 ../src/interface/listctrlex.cpp:744
 #: ../src/interface/verifycertdialog.cpp:393
 #: ../src/interface/verifycertdialog.cpp:643
 #: ../src/interface/verifycertdialog.cpp:713
-#: ../src/interface/edithandler.cpp:1224 ../src/interface/edithandler.cpp:1810
 #: ../src/interface/sitemanager_dialog.cpp:349
+#: ../src/interface/fileexistsdlg.cpp:104
+#: ../src/interface/speedlimits_dialog.cpp:83 ../src/interface/dialogex.cpp:317
+#: ../src/interface/manual_transfer.cpp:184
+#: ../src/interface/edithandler.cpp:1208 ../src/interface/edithandler.cpp:1800
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -2010,7 +2003,7 @@ msgstr ""
 "Non è possibile accedere a '%s'. Nessun supporto inserito o dispositivo non "
 "pronto."
 
-#: ../src/interface/Mainfrm.cpp:713
+#: ../src/interface/Mainfrm.cpp:698
 msgid "Cannot add server to Site Manager"
 msgstr "Impossibile aggiungere il server in Gestione siti"
 
@@ -2042,17 +2035,17 @@ msgstr ""
 msgid "Cannot create new filter"
 msgstr "Non è possibile creare un nuovo filtro"
 
-#: ../src/interface/LocalListView.cpp:1936 ../src/interface/search.cpp:1662
-#: ../src/interface/search.cpp:2126 ../src/interface/edithandler.cpp:1106
-#: ../src/interface/edithandler.cpp:1332
+#: ../src/interface/LocalListView.cpp:1940 ../src/interface/search.cpp:1663
+#: ../src/interface/search.cpp:2126 ../src/interface/edithandler.cpp:1090
+#: ../src/interface/edithandler.cpp:1316
 msgid "Cannot edit file"
 msgstr "Non è possibile modificare il file"
 
-#: ../src/interface/LocalListView.cpp:1815
+#: ../src/interface/LocalListView.cpp:1817
 msgid "Cannot edit file, not connected to any server."
 msgstr "Impossibile modificare il file. Non connesso a nessun server."
 
-#: ../src/interface/LocalListView.cpp:1824
+#: ../src/interface/LocalListView.cpp:1826
 msgid "Cannot edit file, remote path unknown."
 msgstr "Impossibile modificare il file. Percorso remoto sconosciuto."
 
@@ -2069,11 +2062,11 @@ msgid "Cannot load key file"
 msgstr "Impossibile caricare il file della chiave"
 
 #: ../src/interface/bookmarks_dialog.cpp:834
-#: ../src/interface/sitemanager_dialog.cpp:1015
+#: ../src/interface/sitemanager_dialog.cpp:1016
 msgid "Cannot rename entry"
 msgstr "Non è possibile rinominare la voce"
 
-#: ../src/interface/RemoteListView.cpp:1675
+#: ../src/interface/RemoteListView.cpp:1678
 msgid "Cannot rename file"
 msgstr "Non è possibile rinominare il file"
 
@@ -2086,17 +2079,17 @@ msgstr "Non è possibile salvare un gruppo di filtri"
 msgid "Cannot select filter"
 msgstr "Impossibile selezionare il filtro"
 
-#: ../src/interface/edithandler.cpp:1856 ../src/interface/edithandler.cpp:1861
-#: ../src/interface/edithandler.cpp:1875
+#: ../src/interface/edithandler.cpp:1846 ../src/interface/edithandler.cpp:1851
+#: ../src/interface/edithandler.cpp:1865
 msgid "Cannot set file association"
 msgstr "Impossibile impostare l'associazione dei file"
 
-#: ../src/interface/edithandler.cpp:1382
+#: ../src/interface/edithandler.cpp:1372
 msgid "Cannot show dialog"
 msgstr "Non è possibile visualizzare la finestra"
 
-#: ../src/interface/edithandler.cpp:1141 ../src/interface/edithandler.cpp:1160
-#: ../src/interface/edithandler.cpp:1306
+#: ../src/interface/edithandler.cpp:1125 ../src/interface/edithandler.cpp:1144
+#: ../src/interface/edithandler.cpp:1290
 msgid "Cannot view/edit selected file"
 msgstr "Impossibile visualizzare/modificare il file selezionato"
 
@@ -2144,8 +2137,8 @@ msgstr "Eccezione:"
 msgid "Change file attributes"
 msgstr "Cambia gli attributi del file"
 
-#: ../src/interface/RemoteListView.cpp:1066
 #: ../src/interface/RemoteTreeView.cpp:918
+#: ../src/interface/RemoteListView.cpp:1069
 msgid "Change the file permissions."
 msgstr "Modifica i permessi del file."
 
@@ -2211,17 +2204,17 @@ msgstr "Corrispondenza checksum nel file %s\n"
 msgid "Checksum mismatch on file %s\n"
 msgstr "Discordanza checksum nel file %s\n"
 
-#: ../src/interface/sitemanager_controls.cpp:232
+#: ../src/interface/sitemanager_controls.cpp:295
 msgid "Choose a key file"
 msgstr "Scegli un file chiave"
 
-#: ../src/interface/sitemanager_controls.cpp:1069
+#: ../src/interface/sitemanager_controls.cpp:1148
 msgid "Choose the default local directory"
 msgstr "Seleziona la cartella locale predefinita"
 
 #: ../src/interface/bookmarks_dialog.cpp:195
 #: ../src/interface/bookmarks_dialog.cpp:487
-#: ../src/interface/sitemanager_dialog.cpp:1974
+#: ../src/interface/sitemanager_dialog.cpp:1987
 msgid "Choose the local directory"
 msgstr "Seleziona la cartella locale"
 
@@ -2282,8 +2275,8 @@ msgstr "Chiudi"
 msgid "Close &all other tabs"
 msgstr "Chiudi &tutte le altre schede"
 
-#: ../src/interface/menu_bar.cpp:46 ../src/interface/Mainfrm.cpp:1313
-#: ../src/interface/Mainfrm.cpp:1335
+#: ../src/interface/menu_bar.cpp:46 ../src/interface/Mainfrm.cpp:1298
+#: ../src/interface/Mainfrm.cpp:1319
 msgid "Close FileZilla"
 msgstr "Chiudi FileZilla"
 
@@ -2291,7 +2284,7 @@ msgstr "Chiudi FileZilla"
 msgid "Close all running instances of FileZilla"
 msgstr "Chiudi tutte le istanze in esecuzione di FileZilla"
 
-#: ../src/interface/Mainfrm.cpp:2469
+#: ../src/interface/Mainfrm.cpp:2451
 msgid "Close quick search and continue comparing?"
 msgstr "Vuoi chiudere la ricerca rapida e continuare la comparazione?"
 
@@ -2348,11 +2341,11 @@ msgstr "Nome comune:"
 msgid "Communication tainted by router or firewall"
 msgstr "Comunicazione corrotta dal router"
 
-#: ../src/interface/menu_bar.cpp:74 ../src/interface/Mainfrm.cpp:2520
+#: ../src/interface/menu_bar.cpp:74 ../src/interface/Mainfrm.cpp:2502
 msgid "Compare &modification time"
 msgstr "Confronta data &modifica"
 
-#: ../src/interface/menu_bar.cpp:73 ../src/interface/Mainfrm.cpp:2519
+#: ../src/interface/menu_bar.cpp:73 ../src/interface/Mainfrm.cpp:2501
 msgid "Compare file&size"
 msgstr "Confronta dimen&sione file"
 
@@ -2365,7 +2358,7 @@ msgstr ""
 "certificato che hai ricevuto dall'amministratore del server o dal provider "
 "dell'hosting del server."
 
-#: ../src/interface/search.cpp:694
+#: ../src/interface/search.cpp:696
 msgid "Compare:"
 msgstr "Compara:"
 
@@ -2401,7 +2394,7 @@ msgstr "Compresso"
 msgid "Concurrent transfers"
 msgstr "Trasferimenti concorrenti"
 
-#: ../src/interface/filteredit.cpp:132 ../src/interface/search.cpp:688
+#: ../src/interface/filteredit.cpp:132 ../src/interface/search.cpp:690
 msgid "Conditions are c&ase sensitive"
 msgstr "Le condizioni f&anno distinzione tra maiuscole e minuscole"
 
@@ -2421,15 +2414,14 @@ msgstr "Configura l'intervallo di porte"
 msgid "Configuring FileZilla and your network"
 msgstr "Configurazione di FileZilla e della rete"
 
-#: ../src/interface/search.cpp:1723
+#: ../src/interface/search.cpp:1724
 msgid "Confirm deletion"
 msgstr "Conferma cancellazione"
 
-#: ../src/interface/LocalListView.cpp:1901
-#: ../src/interface/RemoteListView.cpp:1422
-#: ../src/interface/RemoteTreeView.cpp:1092 ../src/interface/search.cpp:1674
-#: ../src/interface/search.cpp:2090 ../src/interface/file_utils.cpp:375
-#: ../src/interface/edithandler.cpp:1118
+#: ../src/interface/RemoteTreeView.cpp:1092 ../src/interface/file_utils.cpp:375
+#: ../src/interface/RemoteListView.cpp:1425
+#: ../src/interface/LocalListView.cpp:1905 ../src/interface/search.cpp:1675
+#: ../src/interface/search.cpp:2090 ../src/interface/edithandler.cpp:1102
 msgid "Confirmation needed"
 msgstr "Richiedi conferma"
 
@@ -2458,12 +2450,12 @@ msgstr "Connetti in una nuova scheda"
 msgid "Connect to specified Site Manager site"
 msgstr "Connetti al sito specificato in Gestione siti"
 
-#: ../src/interface/queue.cpp:398
+#: ../src/interface/queue.cpp:399
 msgid "Connecting"
 msgstr "Connessione"
 
 #: ../src/interface/netconfwizard.cpp:392
-#: ../src/interface/statuslinectrl.cpp:269
+#: ../src/interface/statuslinectrl.cpp:271
 #, c-format
 msgid "Connecting to %s"
 msgstr "Connessione a %s"
@@ -2483,7 +2475,7 @@ msgstr "Connessione a %s..."
 msgid "Connection"
 msgstr "Connessione"
 
-#: ../src/interface/queue.cpp:399
+#: ../src/interface/queue.cpp:400
 msgid "Connection attempt failed"
 msgstr "Tentativo di connessione non riuscito"
 
@@ -2499,7 +2491,7 @@ msgstr ""
 msgid "Connection attempt failed with \"%s\"."
 msgstr "Tentativo di connessione con \"%s\" non riuscito."
 
-#: ../src/engine/controlsocket.cpp:177 ../src/engine/engineprivate.cpp:723
+#: ../src/engine/engineprivate.cpp:723 ../src/engine/controlsocket.cpp:177
 msgid "Connection attempt interrupted by user"
 msgstr "Tentativo di connessione interrotto dall'utente"
 
@@ -2546,7 +2538,7 @@ msgstr[1] "Timeout connessione dopo %d secondi di inattività"
 msgid "Connection timed out."
 msgstr "Tempo scaduto per la connessione."
 
-#: ../src/interface/search.cpp:1068
+#: ../src/interface/search.cpp:1070
 msgid "Connection to server lost."
 msgstr "Connessione al server persa."
 
@@ -2581,14 +2573,14 @@ msgstr "Copia (%d) di %s"
 msgid "Copy of %s"
 msgstr "Copia di %s"
 
-#: ../src/interface/RemoteListView.cpp:1065
 #: ../src/interface/RemoteTreeView.cpp:912
+#: ../src/interface/RemoteListView.cpp:1068
 msgid "Copy the URLs of the selected items to clipboard, including password."
 msgstr ""
 "Copia le URL degli elementi selezionati negli Appunti, incluse le password."
 
-#: ../src/interface/RemoteListView.cpp:1064
 #: ../src/interface/RemoteTreeView.cpp:911
+#: ../src/interface/RemoteListView.cpp:1067
 msgid "Copy the URLs of the selected items to clipboard."
 msgstr "Copia gli URL degli elementi selezionati negli Appunti."
 
@@ -2632,8 +2624,8 @@ msgstr "Impossibile convertire comando alla codifica del server"
 msgid "Could not convert private key"
 msgstr "Impossibile convertire la chiave privata"
 
-#: ../src/interface/RemoteListView.cpp:2682
-#: ../src/interface/RemoteTreeView.cpp:1461 ../src/interface/search.cpp:1962
+#: ../src/interface/RemoteTreeView.cpp:1461
+#: ../src/interface/RemoteListView.cpp:2684 ../src/interface/search.cpp:1963
 msgid "Could not copy URLs"
 msgstr "Impossibile copiare gli URL"
 
@@ -2666,17 +2658,17 @@ msgstr "Impossibile creare il file accesso mutex %s"
 msgid "Could not create security-scoped bookmark from URL:"
 msgstr "Impossibile creare segnalibro scopo sicurezza da URL:"
 
-#: ../src/interface/edithandler.cpp:1306
+#: ../src/interface/edithandler.cpp:1290
 msgid "Could not create temporary file name."
 msgstr "Impossibile creare nome file temporaneo."
 
-#: ../src/interface/RemoteListView.cpp:2313
 #: ../src/interface/RemoteTreeView.cpp:879
+#: ../src/interface/RemoteListView.cpp:2316
 msgid "Could not determine the target of the Drag&Drop operation."
 msgstr "Impossibile determinare la destinazione dell'operazione drag&drop."
 
-#: ../src/interface/RemoteListView.cpp:2311
 #: ../src/interface/RemoteTreeView.cpp:877
+#: ../src/interface/RemoteListView.cpp:2314
 msgid ""
 "Could not determine the target of the Drag&Drop operation.\n"
 "Either the shell extension is not installed properly or you didn't drop the "
@@ -2731,16 +2723,16 @@ msgstr "Impossibile ricevere da fzputtyget."
 msgid "Could not get reply from fzstorj."
 msgstr "Impossibile ottenere risposta da fzstorj."
 
-#: ../src/commonui/xml_file.cpp:245
+#: ../src/commonui/xml_file.cpp:247
 #, c-format
 msgid "Could not get size of '%s'"
 msgstr "Impossibile ottenere la dimensione di \"%s\""
 
-#: ../src/interface/search.cpp:1662 ../src/interface/edithandler.cpp:1106
+#: ../src/interface/search.cpp:1663 ../src/interface/edithandler.cpp:1090
 msgid "Could not get temporary directory to download file into."
 msgstr "Impossibile creare la cartella temporanea per il download del file."
 
-#: ../src/interface/LocalListView.cpp:403
+#: ../src/interface/LocalListView.cpp:405
 msgid "Could not list directory contents"
 msgstr "Impossibile visualizzare elenco cartella"
 
@@ -2813,9 +2805,9 @@ msgstr "Impossibile ottenere la dimensione di '%s'"
 msgid "Could not open '%s'"
 msgstr "Impossibile aprire '%s'"
 
-#: ../src/interface/RemoteListView.cpp:2682
 #: ../src/interface/RemoteTreeView.cpp:1461
-#: ../src/interface/aboutdialog.cpp:220 ../src/interface/search.cpp:1962
+#: ../src/interface/aboutdialog.cpp:220
+#: ../src/interface/RemoteListView.cpp:2684 ../src/interface/search.cpp:1963
 msgid "Could not open clipboard"
 msgstr "Impossibile aprire gli Appunti"
 
@@ -2865,12 +2857,12 @@ msgstr "Impossibile inviare il comando all'eseguibile fzsftp"
 msgid "Could not send command to fzstorj."
 msgstr "Impossibile inviare comando a fzstorj."
 
-#: ../src/interface/queue.cpp:404
+#: ../src/interface/queue.cpp:405
 msgid "Could not start transfer"
 msgstr "Impossibile avviare il trasferimento"
 
 #: ../src/interface/sitemanager.cpp:329
-#: ../src/interface/sitemanager_dialog.cpp:798
+#: ../src/interface/sitemanager_dialog.cpp:799
 #, c-format
 msgid ""
 "Could not write \"%s\", any changes to the Site Manager could not be saved: "
@@ -2891,7 +2883,7 @@ msgstr ""
 "Impossibile scrivere \"%s\". I preferiti globali non saranno salvati: %s"
 
 #: ../src/interface/sitemanager.cpp:422 ../src/interface/sitemanager.cpp:479
-#: ../src/interface/sitemanager_dialog.cpp:1957
+#: ../src/interface/sitemanager_dialog.cpp:1970
 #, c-format
 msgid "Could not write \"%s\", the selected sites could not be exported: %s"
 msgstr ""
@@ -2909,7 +2901,7 @@ msgstr "Impossibile scrivere su \"%s\":"
 msgid "Could not write key file: %s"
 msgstr "Impossibile scrivere il file della chiave: %s"
 
-#: ../src/interface/queue.cpp:403
+#: ../src/interface/queue.cpp:404
 msgid "Could not write to local file"
 msgstr "Impossibile scrivere nel file locale"
 
@@ -2922,7 +2914,7 @@ msgstr "Impossibile scrivere nel socket: %s"
 msgid "Country:"
 msgstr "Nazione:"
 
-#: ../src/interface/RemoteListView.cpp:1058
+#: ../src/interface/RemoteListView.cpp:1061
 msgid "Crea&te new file"
 msgstr "Crea &un nuovo file"
 
@@ -2935,44 +2927,44 @@ msgid "Create &missing remote directory and enter it"
 msgstr "Crea la cartella re&mota mancante ed entra nella cartella"
 
 #: ../src/interface/LocalTreeView.cpp:1128
-#: ../src/interface/LocalListView.cpp:826
-#: ../src/interface/RemoteListView.cpp:1056
 #: ../src/interface/RemoteTreeView.cpp:905
+#: ../src/interface/RemoteListView.cpp:1059
+#: ../src/interface/LocalListView.cpp:828
 msgid "Create a new subdirectory in the current directory"
 msgstr "Creare una nuova sotto-cartella nella cartella attuale"
 
 #: ../src/interface/LocalTreeView.cpp:1129
-#: ../src/interface/LocalListView.cpp:827
-#: ../src/interface/RemoteListView.cpp:1057
 #: ../src/interface/RemoteTreeView.cpp:906
+#: ../src/interface/RemoteListView.cpp:1060
+#: ../src/interface/LocalListView.cpp:829
 msgid "Create a new subdirectory in the current directory and change into it"
 msgstr ""
 "Creare una nuova sotto-cartella nella cartella attuale ed entra nella sotto-"
 "cartella"
 
-#: ../src/interface/RemoteListView.cpp:1058
+#: ../src/interface/RemoteListView.cpp:1061
 msgid "Create a new, empty file in the current directory"
 msgstr "Crea un nuovo file vuoto nella libreria attuale"
 
 #: ../src/interface/LocalTreeView.cpp:1129
-#: ../src/interface/LocalListView.cpp:827
-#: ../src/interface/RemoteListView.cpp:1057
 #: ../src/interface/RemoteTreeView.cpp:906
+#: ../src/interface/RemoteListView.cpp:1060
+#: ../src/interface/LocalListView.cpp:829
 msgid "Create director&y and enter it"
 msgstr "Crea la &cartella ed entra in essa"
 
 #: ../src/interface/LocalTreeView.cpp:1243
-#: ../src/interface/LocalListView.cpp:997
-#: ../src/interface/RemoteListView.cpp:1319
 #: ../src/interface/RemoteTreeView.cpp:1291
+#: ../src/interface/RemoteListView.cpp:1322
+#: ../src/interface/LocalListView.cpp:999
 msgid "Create directory"
 msgstr "Nuova cartella"
 
-#: ../src/interface/RemoteListView.cpp:2771
+#: ../src/interface/RemoteListView.cpp:2773
 msgid "Create empty file"
 msgstr "Crea un file vuoto"
 
-#: ../src/interface/queue.cpp:406
+#: ../src/interface/queue.cpp:407
 msgid "Creating directory"
 msgstr "Creazione cartella"
 
@@ -3030,15 +3022,15 @@ msgstr "Curva:"
 msgid "Cus&tom"
 msgstr "&Personalizza"
 
-#: ../src/interface/sitemanager_controls.cpp:1436
+#: ../src/interface/sitemanager_controls.cpp:1547
 msgid "Cus&tomer encryption"
 msgstr "Crip&tazione utente"
 
-#: ../src/interface/sitemanager_controls.cpp:1430
+#: ../src/interface/sitemanager_controls.cpp:1541
 msgid "Custom KMS ARN"
 msgstr "KMS ARN personalizzata"
 
-#: ../src/interface/sitemanager_controls.cpp:1600
+#: ../src/interface/sitemanager_controls.cpp:1711
 msgid "Custom KMS ARN id cannot be empty."
 msgstr "ID KMS ARN personale non può essere vuoto."
 
@@ -3046,11 +3038,11 @@ msgstr "ID KMS ARN personale non può essere vuoto."
 msgid "Custom filter set"
 msgstr "Set di filtri personalizzato"
 
-#: ../src/interface/sitemanager_controls.cpp:1612
+#: ../src/interface/sitemanager_controls.cpp:1723
 msgid "Custom key cannot be empty."
 msgstr "La chiave personale non può essere vuota."
 
-#: ../src/interface/sitemanager_controls.cpp:1626
+#: ../src/interface/sitemanager_controls.cpp:1737
 msgid "Custom key length must be 256-bit."
 msgstr "La lunghezza della chiave personale deve essere 256 bit."
 
@@ -3059,7 +3051,7 @@ msgstr "La lunghezza della chiave personale deve essere 256 bit."
 msgid "Custom server"
 msgstr "Server personalizzato"
 
-#: ../src/interface/sitemanager_controls.cpp:1441
+#: ../src/interface/sitemanager_controls.cpp:1552
 msgid "Customer Ke&y:"
 msgstr "Chiave utente:"
 
@@ -3075,13 +3067,13 @@ msgstr "Tipo &trasferimento"
 msgid "D&ecimal prefixes using SI symbols (e.g. 1 KB = 1000 bytes)"
 msgstr "Prefissi &decimali usando i simboli SI (es. 1KB = 1000 byte)"
 
-#: ../src/interface/sitemanager_controls.cpp:1299
+#: ../src/interface/sitemanager_controls.cpp:1307
 msgid "D&efault"
 msgstr "Pred&efinita"
 
-#: ../src/interface/RemoteListView.cpp:1062
-#: ../src/interface/RemoteTreeView.cpp:909 ../src/interface/search.cpp:1242
-#: ../src/interface/search.cpp:1253
+#: ../src/interface/RemoteTreeView.cpp:909
+#: ../src/interface/RemoteListView.cpp:1065 ../src/interface/search.cpp:1244
+#: ../src/interface/search.cpp:1255
 msgid "D&elete"
 msgstr "&Elimina"
 
@@ -3127,7 +3119,7 @@ msgstr "Formato data"
 msgid "Date/time format"
 msgstr "Formato data/ora"
 
-#: ../src/interface/fileexistsdlg.cpp:130
+#: ../src/interface/fileexistsdlg.cpp:131
 msgid "Date/time unknown"
 msgstr "Data/ora sconosciute"
 
@@ -3139,11 +3131,11 @@ msgstr "Debug"
 msgid "Debugging settings"
 msgstr "Impostazioni debug"
 
-#: ../src/interface/sitemanager_controls.cpp:1058
+#: ../src/interface/sitemanager_controls.cpp:1137
 msgid "Default &local directory:"
 msgstr "Cartella &locale predefinita:"
 
-#: ../src/interface/sitemanager_controls.cpp:1429
+#: ../src/interface/sitemanager_controls.cpp:1540
 msgid "Default (AWS/S3)"
 msgstr "Predefinita (AWS/S3)"
 
@@ -3161,11 +3153,11 @@ msgstr "L'editor predefinito non è stato specificato correttamente."
 msgid "Default file exists action"
 msgstr "Imposta azione predefinita per i file esistenti"
 
-#: ../src/interface/sitemanager_controls.cpp:1076
+#: ../src/interface/sitemanager_controls.cpp:1155
 msgid "Default r&emote directory:"
 msgstr "Cartella r&emota predefinita:"
 
-#: ../src/interface/sitemanager_controls.cpp:1176
+#: ../src/interface/sitemanager_controls.cpp:1257
 msgid ""
 "Default remote path cannot be parsed. Make sure it is a valid absolute path "
 "for the selected server type."
@@ -3212,7 +3204,7 @@ msgstr[1] ""
 "Ritardo di connessione di %d secondi dovuto a precedenti tentativi di "
 "connessione falliti..."
 
-#: ../src/interface/sitemanager_dialog.cpp:1066
+#: ../src/interface/sitemanager_dialog.cpp:1067
 msgid "Delete Site Manager entries"
 msgstr "Elimina elementi Gestione siti"
 
@@ -3221,8 +3213,8 @@ msgstr "Elimina elementi Gestione siti"
 msgid "Delete selected directory"
 msgstr "Elimina le cartelle selezionate"
 
-#: ../src/interface/LocalListView.cpp:831
-#: ../src/interface/RemoteListView.cpp:1062
+#: ../src/interface/RemoteListView.cpp:1065
+#: ../src/interface/LocalListView.cpp:833
 msgid "Delete selected files and directories"
 msgstr "Elimina i file e cartelle selezionate"
 
@@ -3236,7 +3228,7 @@ msgstr "Eliminazione di \"%s\""
 msgid "Deleting %u files from \"%s\""
 msgstr "Eliminazione di %u file da \"%s\""
 
-#: ../src/interface/RemoteListView.cpp:1430
+#: ../src/interface/RemoteListView.cpp:1433
 msgid "Deleting symbolic link"
 msgstr "Elimina collegamento simbolico"
 
@@ -3249,7 +3241,7 @@ msgstr "Desktop"
 msgid "Details"
 msgstr "Dettagli"
 
-#: ../src/interface/import.cpp:92 ../src/interface/sitemanager_dialog.cpp:723
+#: ../src/interface/import.cpp:92 ../src/interface/sitemanager_dialog.cpp:724
 msgid "Detected newer version of FileZilla"
 msgstr "È disponibile una nuova versione di FileZilla"
 
@@ -3257,7 +3249,7 @@ msgstr "È disponibile una nuova versione di FileZilla"
 msgid "Dire&ctories"
 msgstr "&Cartelle"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Direction"
 msgstr "Direzione"
 
@@ -3270,11 +3262,10 @@ msgid "Directory access permissions"
 msgstr "Permessi accesso cartella"
 
 #: ../src/interface/settings/optionspage_filelists.cpp:64
-#: ../src/interface/Mainfrm.cpp:2467 ../src/interface/Mainfrm.cpp:2487
 #: ../src/interface/filelistctrl.cpp:495 ../src/interface/view.cpp:116
-#: ../src/interface/toolbar.cpp:112
-#: ../src/interface/sitemanager_controls.cpp:1080
-#: ../src/interface/sitemanager_dialog.cpp:283
+#: ../src/interface/toolbar.cpp:112 ../src/interface/sitemanager_dialog.cpp:283
+#: ../src/interface/sitemanager_controls.cpp:1161
+#: ../src/interface/Mainfrm.cpp:2449 ../src/interface/Mainfrm.cpp:2469
 msgid "Directory comparison"
 msgstr "Comparazione cartelle"
 
@@ -3296,7 +3287,7 @@ msgstr "&Filtri elenco cartelle..."
 msgid "Directory listing aborted by user"
 msgstr "Lettura cartella annullata dall'utente"
 
-#: ../src/interface/RemoteListView.cpp:2129
+#: ../src/interface/RemoteListView.cpp:2132
 msgid "Directory listing failed"
 msgstr "Lettura cartella non riuscita"
 
@@ -3317,7 +3308,7 @@ msgstr "Lettura contenuto cartella completato"
 msgid "Disa&ble all"
 msgstr "Disa&bilita tutto"
 
-#: ../src/interface/Mainfrm.cpp:814
+#: ../src/interface/Mainfrm.cpp:799
 msgid ""
 "Disable this option again if you will not be able to see the correct "
 "directory contents anymore."
@@ -3331,7 +3322,7 @@ msgstr "Disconnetti dal server"
 
 #: ../src/engine/ftp/ftpcontrolsocket.cpp:67 ../src/engine/controlsocket.cpp:54
 #: ../src/engine/controlsocket.cpp:739 ../src/engine/controlsocket.cpp:838
-#: ../src/interface/queue.cpp:397
+#: ../src/interface/queue.cpp:398
 msgid "Disconnected from server"
 msgstr "Disconnesso dal server"
 
@@ -3340,7 +3331,7 @@ msgstr "Disconnesso dal server"
 msgid "Disconnected from server: %s"
 msgstr "Disconnesso dal server: %s"
 
-#: ../src/interface/queue.cpp:396 ../src/interface/statuslinectrl.cpp:263
+#: ../src/interface/statuslinectrl.cpp:265 ../src/interface/queue.cpp:397
 msgid "Disconnecting from previous server"
 msgstr "Disconnessione dal server precedente"
 
@@ -3356,11 +3347,11 @@ msgstr "Visualizza la finestra informazioni"
 msgid "Do &not use default editor"
 msgstr "&Non usare il programma predefinito"
 
-#: ../src/interface/edithandler.cpp:1211
+#: ../src/interface/edithandler.cpp:1195
 msgid "Do the same with &all selected files already being edited"
 msgstr "Fai lo stesso con &tutti i file selezionati già modificati"
 
-#: ../src/interface/Mainfrm.cpp:1316 ../src/interface/Mainfrm.cpp:1339
+#: ../src/interface/Mainfrm.cpp:1301 ../src/interface/Mainfrm.cpp:1323
 msgid "Do you really want to close FileZilla?"
 msgstr "Vuoi chiudere FileZilla?"
 
@@ -3374,7 +3365,7 @@ msgstr ""
 msgid "Do you really want to delete all Site Manager entries?"
 msgstr "Vuoi eliminare tutte le voci della Gestione siti?"
 
-#: ../src/interface/sitemanager_dialog.cpp:1068
+#: ../src/interface/sitemanager_dialog.cpp:1069
 msgid "Do you really want to delete the selected entries?"
 msgstr "Vuoi veramente eliminare gli elementi selezionati?"
 
@@ -3382,16 +3373,16 @@ msgstr "Vuoi veramente eliminare gli elementi selezionati?"
 msgid "Do you really want to delete the transfer queue?"
 msgstr "Vuoi svuotare la coda di trasferimento?"
 
-#: ../src/interface/Mainfrm.cpp:743
+#: ../src/interface/Mainfrm.cpp:728
 #, c-format
 msgid "Do you really want to send '%s' to the server?"
 msgstr "Vuoi inviare '%s' al server?"
 
-#: ../src/interface/edithandler.cpp:1191
+#: ../src/interface/edithandler.cpp:1175
 msgid "Do you want to reopen this file?"
 msgstr "Vuoi riaprire questo file?"
 
-#: ../src/interface/sitemanager_controls.cpp:121
+#: ../src/interface/sitemanager_controls.cpp:166
 msgid "Docs"
 msgstr "Documenti"
 
@@ -3416,7 +3407,7 @@ msgid "Download"
 msgstr "Download"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:78
-#: ../src/interface/speedlimits_dialog.cpp:64
+#: ../src/interface/speedlimits_dialog.cpp:65
 msgid "Download &limit:"
 msgstr "Limite &download:"
 
@@ -3429,8 +3420,8 @@ msgstr "Limite download: %s/s"
 msgid "Download limit: none"
 msgstr "Limite download: nessuno"
 
-#: ../src/interface/search.cpp:1292 ../src/interface/search.cpp:1381
-#: ../src/interface/search.cpp:1386
+#: ../src/interface/search.cpp:1294 ../src/interface/search.cpp:1383
+#: ../src/interface/search.cpp:1388
 msgid "Download search results"
 msgstr "Download risultati ricerca"
 
@@ -3438,7 +3429,7 @@ msgstr "Download risultati ricerca"
 msgid "Download selected directory"
 msgstr "Scarica le cartelle selezionate"
 
-#: ../src/interface/RemoteListView.cpp:1046
+#: ../src/interface/RemoteListView.cpp:1049
 msgid "Download selected files and directories"
 msgstr "Scarica file e cartelle selezionate"
 
@@ -3447,11 +3438,11 @@ msgstr "Scarica file e cartelle selezionate"
 msgid "Download: %s/s"
 msgstr "Download: %s/s"
 
-#: ../src/interface/edithandler.cpp:1415
+#: ../src/interface/edithandler.cpp:1405
 msgid "Downloading"
 msgstr "Download"
 
-#: ../src/engine/http/httpcontrolsocket.cpp:139
+#: ../src/engine/http/httpcontrolsocket.cpp:141
 #, c-format
 msgid "Downloading %s"
 msgstr "Download di %s"
@@ -3461,9 +3452,9 @@ msgid "Downloading update..."
 msgstr "Download aggiornamento..."
 
 #: ../src/interface/LocalTreeView.cpp:116
-#: ../src/interface/LocalListView.cpp:119 ../src/interface/QueueView.cpp:103
-#: ../src/interface/RemoteListView.cpp:115
 #: ../src/interface/RemoteTreeView.cpp:91
+#: ../src/interface/RemoteListView.cpp:117
+#: ../src/interface/LocalListView.cpp:120 ../src/interface/QueueView.cpp:103
 msgid ""
 "Drag&drop between different instances of FileZilla has not been implemented "
 "yet."
@@ -3472,15 +3463,15 @@ msgstr ""
 "stata ancora implementata."
 
 #: ../src/interface/LocalTreeView.cpp:122
-#: ../src/interface/LocalListView.cpp:124 ../src/interface/QueueView.cpp:117
-#: ../src/interface/RemoteListView.cpp:120
 #: ../src/interface/RemoteTreeView.cpp:96
+#: ../src/interface/RemoteListView.cpp:122
+#: ../src/interface/LocalListView.cpp:125 ../src/interface/QueueView.cpp:117
 msgid "Drag&drop between different servers has not been implemented yet."
 msgstr ""
 "La funzione &Trascina e rilascia tra diversi server non è stata ancora "
 "implementata."
 
-#: ../src/interface/sitemanager_controls.cpp:1747
+#: ../src/interface/sitemanager_controls.cpp:1858
 msgid "Dropbox for Business:"
 msgstr "Dropbox for Business:"
 
@@ -3492,8 +3483,8 @@ msgstr "Dupl&ica"
 msgid "E&nable all"
 msgstr "A&bilita tutto"
 
-#: ../src/interface/LocalListView.cpp:819
-#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/RemoteListView.cpp:1055
+#: ../src/interface/LocalListView.cpp:821
 msgid "E&nter directory"
 msgstr "I&nserisci cartella"
 
@@ -3505,7 +3496,7 @@ msgstr "Ese&cuzione"
 msgid "E&xit"
 msgstr "&Esci"
 
-#: ../src/interface/QueueView.cpp:1825 ../src/interface/queueview_failed.cpp:38
+#: ../src/interface/QueueView.cpp:1828 ../src/interface/queueview_failed.cpp:41
 #: ../src/interface/queueview_successful.cpp:34
 msgid "E&xport..."
 msgstr "E&sporta..."
@@ -3522,22 +3513,22 @@ msgstr "Ogni filtro richiede almeno una condizione."
 msgid "Edit filters"
 msgstr "Modifica filtri"
 
-#: ../src/interface/LocalListView.cpp:823
+#: ../src/interface/LocalListView.cpp:825
 msgid ""
 "Edit the file with the configured editor and upload changes to the server."
 msgstr ""
 "Modifica il file nell'editor predefinito e carica le modifiche sul server."
 
-#: ../src/interface/search.cpp:1650
+#: ../src/interface/search.cpp:1652
 msgid "Editing directories is not supported"
 msgstr "La modifica delle cartelle non è supportata"
 
-#: ../src/interface/LocalListView.cpp:1815
-#: ../src/interface/LocalListView.cpp:1824
+#: ../src/interface/LocalListView.cpp:1817
+#: ../src/interface/LocalListView.cpp:1826
 msgid "Editing failed"
 msgstr "Modifica non riuscita"
 
-#: ../src/interface/search.cpp:1650
+#: ../src/interface/search.cpp:1652
 msgid "Editing search results"
 msgstr "Modifica risultati ricerca"
 
@@ -3554,15 +3545,15 @@ msgstr ""
 msgid "Email:"
 msgstr "Email:"
 
-#: ../src/interface/QueueView.cpp:1905
+#: ../src/interface/QueueView.cpp:1908
 msgid "Empty command"
 msgstr "Comando vuoto"
 
-#: ../src/interface/RemoteListView.cpp:2132
+#: ../src/interface/RemoteListView.cpp:2135
 msgid "Empty directory listing"
 msgstr "Elenco cartella vuoto"
 
-#: ../src/interface/filelist_statusbar.cpp:17
+#: ../src/interface/filelist_statusbar.cpp:18
 msgid "Empty directory."
 msgstr "Cartella vuota."
 
@@ -3583,7 +3574,7 @@ msgid "Enable invalid character &filtering"
 msgstr "Abilita &filtro caratteri non validi"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:440
+#: ../src/interface/sitemanager_controls.cpp:501
 msgid "Encr&yption Passphrase:"
 msgstr "Pass&word criptazione:"
 
@@ -3619,15 +3610,15 @@ msgstr "Vuoi chiudere la comparazione e aprire la ricerca rapida?"
 msgid "Enter &custom command..."
 msgstr "&Esegui comando personalizzato..."
 
-#: ../src/interface/speedlimits_dialog.cpp:73
+#: ../src/interface/speedlimits_dialog.cpp:74
 msgid "Enter 0 for unlimited speed."
 msgstr "Inserisci 0 per velocità illimitata."
 
-#: ../src/interface/QueueView.cpp:1899
+#: ../src/interface/QueueView.cpp:1902
 msgid "Enter command"
 msgstr "Inserisci comando"
 
-#: ../src/interface/Mainfrm.cpp:725
+#: ../src/interface/Mainfrm.cpp:710
 msgid "Enter custom command"
 msgstr "Inserisci comando personalizzato"
 
@@ -3656,8 +3647,8 @@ msgstr "Inserisci il nome per il gruppo di filtri"
 msgid "Enter password"
 msgstr "Inserisci password"
 
-#: ../src/interface/LocalListView.cpp:819
-#: ../src/interface/RemoteListView.cpp:1052
+#: ../src/interface/RemoteListView.cpp:1055
+#: ../src/interface/LocalListView.cpp:821
 msgid "Enter selected directory"
 msgstr "Inserisci la cartella selezionata"
 
@@ -3730,7 +3721,7 @@ msgstr "Il file inserito verrà trasferito in modo binario"
 msgid "Error"
 msgstr "Errore"
 
-#: ../src/commonui/xml_file.cpp:238
+#: ../src/commonui/xml_file.cpp:240
 #, c-format
 msgid "Error %d opening '%s'"
 msgstr "Errore %d nell'aprire \"%s\""
@@ -3743,7 +3734,7 @@ msgstr "Errore esportazione impostazioni"
 msgid "Error importing"
 msgstr "Errore importazione"
 
-#: ../src/interface/QueueView.cpp:1649
+#: ../src/interface/QueueView.cpp:1652
 msgid "Error loading queue"
 msgstr "Errore caricamento della coda"
 
@@ -3756,17 +3747,17 @@ msgstr "Errore caricamento della coda"
 #: ../src/interface/bookmarks_dialog.cpp:946
 #: ../src/interface/osx_sandbox_userdirs.cpp:67
 #: ../src/interface/osx_sandbox_userdirs.cpp:138
-#: ../src/interface/search.cpp:1818 ../src/interface/search.cpp:1852
 #: ../src/interface/wrapengine.cpp:946 ../src/interface/sitemanager.cpp:44
 #: ../src/interface/sitemanager.cpp:281 ../src/interface/sitemanager.cpp:358
 #: ../src/interface/sitemanager.cpp:446 ../src/interface/sitemanager.cpp:544
 #: ../src/interface/sitemanager.cpp:600
-#: ../src/interface/sitemanager_dialog.cpp:716
-#: ../src/interface/sitemanager_dialog.cpp:776
+#: ../src/interface/sitemanager_dialog.cpp:717
+#: ../src/interface/sitemanager_dialog.cpp:777 ../src/interface/search.cpp:1819
+#: ../src/interface/search.cpp:1853
 msgid "Error loading xml file"
 msgstr "Errore di caricamento file XML"
 
-#: ../src/interface/QueueView.cpp:1574
+#: ../src/interface/QueueView.cpp:1577
 msgid "Error saving queue"
 msgstr "Errore nel salvataggio della coda"
 
@@ -3783,8 +3774,8 @@ msgstr "Errore nell'avvio del programma"
 #: ../src/interface/verifycertdialog.cpp:30
 #: ../src/interface/sitemanager.cpp:330 ../src/interface/sitemanager.cpp:423
 #: ../src/interface/sitemanager.cpp:480
-#: ../src/interface/sitemanager_dialog.cpp:799
-#: ../src/interface/sitemanager_dialog.cpp:1958
+#: ../src/interface/sitemanager_dialog.cpp:800
+#: ../src/interface/sitemanager_dialog.cpp:1971
 msgid "Error writing xml file"
 msgstr "Errore di scrittura file XML"
 
@@ -3793,11 +3784,11 @@ msgstr "Errore di scrittura file XML"
 msgid "Error:"
 msgstr "Errore:"
 
-#: ../src/interface/Mainfrm.cpp:2122
+#: ../src/interface/Mainfrm.cpp:2105
 msgid "Establish connection in a new tab"
 msgstr "Stabilisci connessione in una nuova scheda"
 
-#: ../src/interface/sitemanager_controls.cpp:205
+#: ../src/interface/sitemanager_controls.cpp:268
 msgid "Europe Union"
 msgstr "Unione Europea"
 
@@ -3897,11 +3888,11 @@ msgid "FTPS - FTP over implicit TLS"
 msgstr "FTPS - FTP su TLS implicito"
 
 #: ../src/interface/LocalTreeView.cpp:910
-#: ../src/interface/LocalTreeView.cpp:1220
-#: ../src/interface/LocalListView.cpp:568
-#: ../src/interface/LocalListView.cpp:641
-#: ../src/interface/LocalListView.cpp:984
-#: ../src/interface/LocalListView.cpp:2025 ../src/interface/viewheader.cpp:505
+#: ../src/interface/LocalTreeView.cpp:1220 ../src/interface/viewheader.cpp:505
+#: ../src/interface/LocalListView.cpp:570
+#: ../src/interface/LocalListView.cpp:643
+#: ../src/interface/LocalListView.cpp:986
+#: ../src/interface/LocalListView.cpp:2028
 msgid "Failed to change directory"
 msgstr "Non è stato possibile cambiare la cartella"
 
@@ -3919,11 +3910,11 @@ msgstr "Impossibile convertire il comando nel set caratteri 8bit"
 msgid "Failed to convert reply to local character set."
 msgstr "Conversione della risposta in set di caratteri locali non riuscita."
 
-#: ../src/interface/sitemanager_dialog.cpp:1691
+#: ../src/interface/sitemanager_dialog.cpp:1704
 msgid "Failed to copy or move sites"
 msgstr "Impossibile copiare o spostare siti"
 
-#: ../src/commonui/xml_file.cpp:319
+#: ../src/commonui/xml_file.cpp:321
 msgid "Failed to create backup copy of xml file"
 msgstr "Non è stato possibile creare una copia di backup del file XML"
 
@@ -4056,11 +4047,11 @@ msgstr ""
 msgid "Failed to validate settings"
 msgstr "Verifica delle impostazioni non riuscita"
 
-#: ../src/commonui/xml_file.cpp:367
+#: ../src/commonui/xml_file.cpp:369
 msgid "Failed to write xml file"
 msgstr "Errore di scrittura file xml"
 
-#: ../src/interface/queueview_failed.cpp:18
+#: ../src/interface/queueview_failed.cpp:19
 msgid "Failed transfers"
 msgstr "Trasferimenti non completati"
 
@@ -4068,11 +4059,11 @@ msgstr "Trasferimenti non completati"
 msgid "Fall back to active mode"
 msgstr "Prova la modalità attiva"
 
-#: ../src/interface/sitemanager_controls.cpp:206
+#: ../src/interface/sitemanager_controls.cpp:269
 msgid "FedRAMP"
 msgstr "FedRAMP"
 
-#: ../src/interface/search.cpp:695
+#: ../src/interface/search.cpp:697
 msgid "Fil&e sizes"
 msgstr "Dim&ensioni file"
 
@@ -4096,7 +4087,7 @@ msgstr "Il file non contiene dati importabili."
 msgid "File editing"
 msgstr "Modifica file"
 
-#: ../src/interface/RemoteListView.cpp:1687
+#: ../src/interface/RemoteListView.cpp:1690
 msgid "File exists"
 msgstr "Il file esiste"
 
@@ -4104,7 +4095,7 @@ msgstr "Il file esiste"
 msgid "File exists action"
 msgstr "Azione per file esistenti"
 
-#: ../src/interface/edithandler.cpp:800
+#: ../src/interface/edithandler.cpp:781
 msgid "File has changed"
 msgstr "File modificato"
 
@@ -4113,12 +4104,12 @@ msgid "File lists"
 msgstr "Elenchi file"
 
 #: ../src/interface/settings/optionspage_edit.cpp:194
-#: ../src/interface/FileZilla.cpp:446 ../src/interface/edithandler.cpp:1913
+#: ../src/interface/FileZilla.cpp:446 ../src/interface/edithandler.cpp:1903
 msgid "File not found"
 msgstr "File non trovato"
 
-#: ../src/interface/search.cpp:639 ../src/interface/search.cpp:1035
-#: ../src/interface/toolbar.cpp:114
+#: ../src/interface/toolbar.cpp:114 ../src/interface/search.cpp:641
+#: ../src/interface/search.cpp:1037
 msgid "File search"
 msgstr "Ricerca file"
 
@@ -4154,7 +4145,7 @@ msgstr "Trasferimento file completato"
 msgid "File transfer successful, transferred %s in %s"
 msgstr "Trasferimento file completato; trasferiti %s in %s"
 
-#: ../src/interface/Mainfrm.cpp:1315
+#: ../src/interface/Mainfrm.cpp:1300
 msgid "File transfers still in progress."
 msgstr "Trasferimento file ancora in corso."
 
@@ -4170,11 +4161,11 @@ msgstr ""
 "FileZilla può testare le impostazioni per assicurare che tutto sia "
 "configurato in modo corretto."
 
-#: ../src/interface/Mainfrm.cpp:2120
+#: ../src/interface/Mainfrm.cpp:2103
 msgid "FileZilla is already connected to a server."
 msgstr "FileZilla è già connesso a un server."
 
-#: ../src/interface/Mainfrm.cpp:1627
+#: ../src/interface/Mainfrm.cpp:1610
 msgid "FileZilla needs to be restarted for the language change to take effect."
 msgstr ""
 "Per rendere effettivo il cambio di lingua FileZilla deve essere riavviato."
@@ -4188,10 +4179,10 @@ msgid "Filelist status &bars"
 msgstr "&Barra stato elenco file"
 
 #: ../src/interface/settings/optionspage_connection_sftp.cpp:85
-#: ../src/interface/LocalListView.cpp:290
-#: ../src/interface/RemoteListView.cpp:335
 #: ../src/interface/filter_conditions_dialog.cpp:100
-#: ../src/interface/search.cpp:165 ../src/interface/edithandler.cpp:1401
+#: ../src/interface/RemoteListView.cpp:338
+#: ../src/interface/LocalListView.cpp:292 ../src/interface/search.cpp:166
+#: ../src/interface/edithandler.cpp:1391
 msgid "Filename"
 msgstr "Nome file"
 
@@ -4200,7 +4191,7 @@ msgstr "Nome file"
 msgid "Filename cannot be constructed for directory %s and filename %s"
 msgstr "Il nome file non può essere costruito per la cartella %s e il file %s"
 
-#: ../src/interface/RemoteListView.cpp:1675
+#: ../src/interface/RemoteListView.cpp:1678
 msgid "Filename invalid"
 msgstr "Nome file non valido"
 
@@ -4209,7 +4200,7 @@ msgid "Filename unchanged"
 msgstr "Nome file non modificato"
 
 #: ../src/interface/settings/optionspage_logging.cpp:50
-#: ../src/interface/edithandler.cpp:814
+#: ../src/interface/edithandler.cpp:795
 msgid "Filename:"
 msgstr "Nome file:"
 
@@ -4224,7 +4215,7 @@ msgid ""
 msgstr ""
 "Il nome del file non può contenere caratteri quali: / \\ : * ? \" < > |"
 
-#: ../src/interface/edithandler.cpp:1386
+#: ../src/interface/edithandler.cpp:1376
 msgid "Files currently being edited"
 msgstr "File in corso di modifica"
 
@@ -4234,10 +4225,9 @@ msgstr ""
 "I file corrispondenti alle regola del filtro saranno rimossi dall'elenco "
 "delle cartelle."
 
-#: ../src/interface/LocalListView.cpp:291
-#: ../src/interface/RemoteListView.cpp:336
 #: ../src/interface/filter_conditions_dialog.cpp:104
-#: ../src/interface/search.cpp:167
+#: ../src/interface/RemoteListView.cpp:339
+#: ../src/interface/LocalListView.cpp:293 ../src/interface/search.cpp:168
 msgid "Filesize"
 msgstr "Dimensione file"
 
@@ -4245,8 +4235,8 @@ msgstr "Dimensione file"
 msgid "Filesize format"
 msgstr "Dimensione file"
 
-#: ../src/interface/LocalListView.cpp:292
-#: ../src/interface/RemoteListView.cpp:337 ../src/interface/search.cpp:168
+#: ../src/interface/RemoteListView.cpp:340
+#: ../src/interface/LocalListView.cpp:294 ../src/interface/search.cpp:169
 msgid "Filetype"
 msgstr "Tipo file"
 
@@ -4297,11 +4287,11 @@ msgstr "Filtra il contenuto della cartella"
 msgid "Filter validation failed"
 msgstr "Validazione filtri non riuscita"
 
-#: ../src/interface/search.cpp:689
+#: ../src/interface/search.cpp:691
 msgid "Find &files"
 msgstr "Trova &file"
 
-#: ../src/interface/search.cpp:690
+#: ../src/interface/search.cpp:692
 msgid "Find d&irectories"
 msgstr "Trova &cartelle"
 
@@ -4344,11 +4334,11 @@ msgstr ""
 "Per questa sessione, saranno usate le impostazioni predefinite. Qualsiasi "
 "cambiamento alle impostazioni non sarà memorizzato."
 
-#: ../src/interface/edithandler.cpp:1141
+#: ../src/interface/edithandler.cpp:1125
 msgid "Forbidden character in file extension."
 msgstr "Caratteri non permessi nell'estensione file."
 
-#: ../src/interface/sitemanager_controls.cpp:1215
+#: ../src/interface/sitemanager_controls.cpp:1427
 msgid "Force &UTF-8"
 msgstr "Forza &UTF-8"
 
@@ -4356,7 +4346,7 @@ msgstr "Forza &UTF-8"
 msgid "Force showing &hidden files"
 msgstr "Visualizza file &nascosti"
 
-#: ../src/interface/Mainfrm.cpp:809
+#: ../src/interface/Mainfrm.cpp:794
 msgid "Force showing hidden files"
 msgstr "Visualizza file nascosti"
 
@@ -4444,7 +4434,7 @@ msgstr "Verde"
 msgid "Group permissions"
 msgstr "Permessi di gruppo"
 
-#: ../src/interface/QueueView.cpp:1805
+#: ../src/interface/QueueView.cpp:1808
 msgid "H&igh"
 msgstr "&Alto"
 
@@ -4461,11 +4451,11 @@ msgid "Hidden"
 msgstr "Nascosto"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:97
-#: ../src/interface/queue.cpp:1051 ../src/interface/queue.cpp:1113
+#: ../src/interface/queue.cpp:1052 ../src/interface/queue.cpp:1114
 msgid "High"
 msgstr "Alto"
 
-#: ../src/interface/queue.cpp:1053 ../src/interface/queue.cpp:1115
+#: ../src/interface/queue.cpp:1054 ../src/interface/queue.cpp:1116
 msgid "Highest"
 msgstr "Massima"
 
@@ -4490,11 +4480,11 @@ msgid "Host key mismatch"
 msgstr "La chiave dell'host non corrisponde"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:482
+#: ../src/interface/sitemanager_controls.cpp:543
 msgid "Host name of identity service"
 msgstr "Nome host servizio identità"
 
-#: ../src/commonui/site.cpp:264
+#: ../src/commonui/site.cpp:270
 msgid "Host starts with '[' but no closing bracket found."
 msgstr ""
 "Il nome computer inizia con \"[\" ma non c'è la parentesi quadra di chiusura."
@@ -4515,7 +4505,7 @@ msgstr "Host:"
 msgid "Hostkey algorithm:"
 msgstr "Algoritmo chiave host:"
 
-#: ../src/interface/sitemanager_controls.cpp:1091
+#: ../src/interface/sitemanager_controls.cpp:1173
 msgid "Hours,"
 msgstr "Ore,"
 
@@ -4535,16 +4525,16 @@ msgid "IPv6 addresses are not supported with SOCKS4 proxy"
 msgstr "Gli indirizzi IPv6 non sono supportati con il proxy SOCKS4"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:480
+#: ../src/interface/sitemanager_controls.cpp:541
 msgid "Identity &host:"
 msgstr "&Host identità:"
 
-#: ../src/interface/sitemanager_controls.cpp:1674
+#: ../src/interface/sitemanager_controls.cpp:1785
 msgid "Identity (Keystone):"
 msgstr "Identità (chiave):"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:542
+#: ../src/interface/sitemanager_controls.cpp:603
 msgid "Identity service path:"
 msgstr "Percorso servizio identità:"
 
@@ -4619,7 +4609,7 @@ msgstr ""
 "aggiungendo \".1\" alla fine del nome file (possibilmente sovrascrivendo i "
 "vecchi file nel registro) e verrà creato un nuovo file."
 
-#: ../src/interface/RemoteListView.cpp:1437
+#: ../src/interface/RemoteListView.cpp:1440
 msgid ""
 "If the symlink points to a directory, FileZilla can either delete the "
 "symbolic link or remove the contents of the linked directory."
@@ -4670,7 +4660,7 @@ msgstr ""
 "Facendo clic su [Test], FileZilla si connetterà a probe.filezilla-project."
 "org ed effettuerà alcuni semplici test."
 
-#: ../src/interface/Mainfrm.cpp:1338
+#: ../src/interface/Mainfrm.cpp:1322
 msgid "If you close FileZilla, your changes will be lost."
 msgstr "Se FileZilla verrà chiuso, i cambiamenti andranno persi."
 
@@ -4802,7 +4792,7 @@ msgstr ""
 "FileZilla chiede una porta al server e si connette alla porta indicata. Non "
 "sono richieste altre configurazioni speciali."
 
-#: ../src/interface/queue.cpp:394
+#: ../src/interface/queue.cpp:395
 msgid "Incorrect password"
 msgstr "Password non corretta"
 
@@ -4814,7 +4804,7 @@ msgstr ""
 "Informazioni sulla versione aggiornata di FileZilla non disponibili. Riprova "
 "più tardi."
 
-#: ../src/interface/sitemanager_controls.cpp:1407
+#: ../src/interface/sitemanager_controls.cpp:1518
 msgid "Initial re&gion:"
 msgstr "Re&gione iniziale:"
 
@@ -4839,7 +4829,7 @@ msgstr "Algoritmo non sicuro!"
 msgid "Insecure server, it does not support FTP over TLS."
 msgstr "Server non sicuro. Non supporta FTP su TLS."
 
-#: ../src/engine/server.cpp:766 ../src/engine/server.cpp:796
+#: ../src/engine/server.cpp:754 ../src/engine/server.cpp:784
 msgid "Interactive"
 msgstr "Interattivo"
 
@@ -4851,7 +4841,7 @@ msgstr "Interfaccia"
 msgid "Intermediate certificate"
 msgstr "Certificato intermedio"
 
-#: ../src/engine/controlsocket.cpp:215 ../src/interface/queue.cpp:400
+#: ../src/engine/controlsocket.cpp:215 ../src/interface/queue.cpp:401
 msgid "Interrupted by user"
 msgstr "Interrotto dall'utente"
 
@@ -4884,7 +4874,7 @@ msgstr "Nome file non valido"
 msgid "Invalid hash: %s\n"
 msgstr "Hash non valido: %s\n"
 
-#: ../src/commonui/site.cpp:269
+#: ../src/commonui/site.cpp:275
 msgid "Invalid host, after closing bracket only colon and port may follow."
 msgstr ""
 "Nome computer non valido. Dopo parentesi quadra di chiusura ci possono "
@@ -4907,13 +4897,13 @@ msgstr "Input non valido"
 msgid "Invalid path"
 msgstr "Percorso non valido"
 
-#: ../src/commonui/site.cpp:174 ../src/commonui/site.cpp:297
+#: ../src/commonui/site.cpp:180 ../src/commonui/site.cpp:303
 msgid "Invalid port given. The port has to be a value from 1 to 65535."
 msgstr ""
 "Porta fornita non valida. La porta deve avere un valore compreso tra 1 e "
 "65535."
 
-#: ../src/interface/quickconnectbar.cpp:173 ../src/commonui/site.cpp:201
+#: ../src/interface/quickconnectbar.cpp:173 ../src/commonui/site.cpp:207
 msgid ""
 "Invalid protocol specified. Valid protocols are:\n"
 "ftp:// for normal FTP with optional encryption,\n"
@@ -4938,7 +4928,7 @@ msgstr ""
 msgid "Invalid regular expression"
 msgstr "Espressione regolare non valida"
 
-#: ../src/interface/search.cpp:1035
+#: ../src/interface/search.cpp:1037
 #, c-format
 msgid "Invalid search conditions: %s"
 msgstr "Condizioni non valide di ricerca: %s"
@@ -4952,7 +4942,7 @@ msgstr "Percorso sito non valido"
 msgid "Invalid size in condition"
 msgstr "Dimensione non valida nella condizione"
 
-#: ../src/commonui/site.cpp:245
+#: ../src/commonui/site.cpp:251
 msgid "Invalid username given."
 msgstr "Nome utente fornito non valido."
 
@@ -4964,7 +4954,7 @@ msgstr "Inverti filtro"
 msgid "Issuer"
 msgstr "Emittente"
 
-#: ../src/interface/sitemanager_controls.cpp:229
+#: ../src/interface/sitemanager_controls.cpp:292
 msgid "JSON files"
 msgstr "File JSON"
 
@@ -4980,7 +4970,7 @@ msgstr "Località giurisdizione:"
 msgid "Jurisdiction state or province:"
 msgstr "Provincia giurisdizione:"
 
-#: ../src/interface/sitemanager_controls.cpp:458
+#: ../src/interface/sitemanager_controls.cpp:519
 msgid "Jurisdiction:"
 msgstr "Giurisdizione:"
 
@@ -4988,7 +4978,7 @@ msgstr "Giurisdizione:"
 msgid "Keep directories on top"
 msgstr "Mantieni le cartelle in cima"
 
-#: ../src/interface/Mainfrm.cpp:813
+#: ../src/interface/Mainfrm.cpp:798
 msgid ""
 "Keep in mind that not all servers support this feature and may return "
 "incorrect listings if this option is enabled. Although FileZilla performs "
@@ -5007,7 +4997,7 @@ msgstr "Scambio chiave"
 msgid "Key exchange:"
 msgstr "Scambio chiave:"
 
-#: ../src/engine/server.cpp:763 ../src/engine/server.cpp:794
+#: ../src/engine/server.cpp:751 ../src/engine/server.cpp:782
 msgid "Key file"
 msgstr "File chiave"
 
@@ -5015,7 +5005,7 @@ msgstr "File chiave"
 msgid "Key identifier:"
 msgstr "Identificatore chiave:"
 
-#: ../src/interface/QueueView.cpp:1808
+#: ../src/interface/QueueView.cpp:1811
 msgid "L&owest"
 msgstr "Inferi&ore"
 
@@ -5023,12 +5013,12 @@ msgstr "Inferi&ore"
 msgid "Language"
 msgstr "Lingua"
 
-#: ../src/interface/Mainfrm.cpp:1627
+#: ../src/interface/Mainfrm.cpp:1610
 msgid "Language changed"
 msgstr "Lingua modificata"
 
-#: ../src/interface/LocalListView.cpp:293
-#: ../src/interface/RemoteListView.cpp:338 ../src/interface/search.cpp:169
+#: ../src/interface/RemoteListView.cpp:341
+#: ../src/interface/LocalListView.cpp:295 ../src/interface/search.cpp:170
 msgid "Last modified"
 msgstr "Ultima modifica"
 
@@ -5036,13 +5026,13 @@ msgstr "Ultima modifica"
 msgid "Layout"
 msgstr "Layout"
 
-#: ../src/interface/sitemanager_controls.cpp:314
+#: ../src/interface/sitemanager_controls.cpp:379
 msgid "Leave empty to keep existing data."
 msgstr "Lascia vuoto per mantenere dati esistenti."
 
 #. @translator: Keep this string as short as possible
 #: ../src/interface/settings/optionspage_passwords.cpp:95
-#: ../src/interface/sitemanager_controls.cpp:312
+#: ../src/interface/sitemanager_controls.cpp:377
 msgid "Leave empty to keep existing password."
 msgstr "Lascia vuoto per mantenere la password esistente."
 
@@ -5083,11 +5073,11 @@ msgstr "Elenco:"
 msgid "Lo&west available port:"
 msgstr "P&orta più bassa disponibile:"
 
-#: ../src/interface/edithandler.cpp:1447 ../src/interface/edithandler.cpp:1695
+#: ../src/interface/edithandler.cpp:1437 ../src/interface/edithandler.cpp:1685
 msgid "Local"
 msgstr "Locale"
 
-#: ../src/interface/search.cpp:1190
+#: ../src/interface/search.cpp:1192
 msgid "Local &directory:"
 msgstr "Cartella &locale:"
 
@@ -5112,7 +5102,7 @@ msgstr "Il file locale è una cartella invece di essere un file normale."
 msgid "Local file is not a valid filename."
 msgstr "Il file locale non ha un nome file valido."
 
-#: ../src/interface/search.cpp:1047 ../src/interface/search.cpp:1053
+#: ../src/interface/search.cpp:1049 ../src/interface/search.cpp:1055
 msgid "Local file search"
 msgstr "Ricerca file locale"
 
@@ -5120,11 +5110,11 @@ msgstr "Ricerca file locale"
 msgid "Local filters:"
 msgstr "Filtri locali:"
 
-#: ../src/interface/search.cpp:1325
+#: ../src/interface/search.cpp:1327
 msgid "Local path handling:"
 msgstr "Gestione percorso locale:"
 
-#: ../src/interface/search.cpp:709
+#: ../src/interface/search.cpp:711
 msgid "Local results:"
 msgstr "Risultati locali:"
 
@@ -5155,7 +5145,7 @@ msgstr "Accesso effettuato"
 msgid "Logging"
 msgstr "Connessione"
 
-#: ../src/interface/sitemanager_controls.cpp:538
+#: ../src/interface/sitemanager_controls.cpp:599
 msgid "Login (optional):"
 msgstr "Accesso (opzionale)"
 
@@ -5193,11 +5183,11 @@ msgstr ""
 "Logontype può essere usato insieme a una URL FTP. L'argomento deve essere o "
 "'%s' o '%s'"
 
-#: ../src/interface/queue.cpp:1046 ../src/interface/queue.cpp:1108
+#: ../src/interface/queue.cpp:1047 ../src/interface/queue.cpp:1109
 msgid "Low"
 msgstr "Basso"
 
-#: ../src/interface/queue.cpp:1044 ../src/interface/queue.cpp:1106
+#: ../src/interface/queue.cpp:1045 ../src/interface/queue.cpp:1107
 msgid "Lowest"
 msgstr "Minimo"
 
@@ -5206,7 +5196,7 @@ msgid "Lowest available port has to be a number between 1024 and 65535."
 msgstr ""
 "La minima porta disponibile deve essere un numero compreso tra 1024 e 65535."
 
-#: ../src/interface/sitemanager_controls.cpp:1456
+#: ../src/interface/sitemanager_controls.cpp:1567
 msgid "MFA D&evice Serial:"
 msgstr "S&eriale dispositivo MFA:"
 
@@ -5218,7 +5208,7 @@ msgstr "Mac:"
 msgid "Magenta"
 msgstr "Magenta"
 
-#: ../src/commonui/xml_file.cpp:92
+#: ../src/commonui/xml_file.cpp:94
 msgid "Make sure the file can be accessed and is a well-formed XML document."
 msgstr "Assicurarsi che il file sia accessibile e sia un documento XML valido."
 
@@ -5242,19 +5232,19 @@ msgstr "&Password principale:"
 msgid "Master password:"
 msgstr "Password principale:"
 
-#: ../src/interface/search.cpp:673
+#: ../src/interface/search.cpp:675
 msgid "Match all of the following"
 msgstr "Accetta tutti i seguenti"
 
-#: ../src/interface/search.cpp:674
+#: ../src/interface/search.cpp:676
 msgid "Match any of the following"
 msgstr "Corrispondenza trovata per tutti i seguenti"
 
-#: ../src/interface/search.cpp:675
+#: ../src/interface/search.cpp:677
 msgid "Match none of the following"
 msgstr "Nessuna corrispondenza trovata per i seguenti"
 
-#: ../src/interface/search.cpp:676
+#: ../src/interface/search.cpp:678
 msgid "Match not all of the following"
 msgstr "Non controllare corrispondenza dei seguenti"
 
@@ -5262,7 +5252,7 @@ msgstr "Non controllare corrispondenza dei seguenti"
 msgid "Maximum simultaneous &transfers:"
 msgstr "&Trasferimenti massimi simultanei:"
 
-#: ../src/interface/Mainfrm.cpp:472 ../src/interface/Mainfrm.cpp:1955
+#: ../src/interface/Mainfrm.cpp:462 ../src/interface/Mainfrm.cpp:1938
 msgid "Message log"
 msgstr "Registro messaggi"
 
@@ -5278,11 +5268,11 @@ msgstr "MiB"
 msgid "Minimum allowed TLS &version:"
 msgstr "&Versione TLS minima consentita:"
 
-#: ../src/interface/sitemanager_controls.cpp:1096
+#: ../src/interface/sitemanager_controls.cpp:1178
 msgid "Minutes"
 msgstr "Minuti"
 
-#: ../src/interface/search.cpp:696
+#: ../src/interface/search.cpp:698
 msgid "Modification tim&e"
 msgstr "Data/ora &modifica"
 
@@ -5303,12 +5293,12 @@ msgid "My Documents"
 msgstr "Documenti"
 
 #: ../src/interface/sitemanager.cpp:203
-#: ../src/interface/sitemanager_dialog.cpp:702
-#: ../src/interface/sitemanager_dialog.cpp:705
+#: ../src/interface/sitemanager_dialog.cpp:703
+#: ../src/interface/sitemanager_dialog.cpp:706
 msgid "My Sites"
 msgstr "I miei siti"
 
-#: ../src/interface/sitemanager_controls.cpp:1415
+#: ../src/interface/sitemanager_controls.cpp:1526
 msgid "N&o encryption"
 msgstr "Nessuna criptazi&one"
 
@@ -5322,7 +5312,7 @@ msgid "Name"
 msgstr "Nome"
 
 #: ../src/interface/bookmarks_dialog.cpp:834
-#: ../src/interface/sitemanager_dialog.cpp:1015
+#: ../src/interface/sitemanager_dialog.cpp:1016
 msgid "Name already exists"
 msgstr "Nome già presente"
 
@@ -5331,7 +5321,7 @@ msgstr "Nome già presente"
 msgid "Name of bookmark already exists."
 msgstr "Nome del segnalibro già presente."
 
-#: ../src/engine/server.cpp:957 ../src/engine/server.cpp:1019
+#: ../src/engine/server.cpp:945 ../src/engine/server.cpp:1007
 msgid "Name or email address"
 msgstr "Nome o indirizzo email"
 
@@ -5348,15 +5338,15 @@ msgstr "Ordinamento naturale"
 msgid "Need to enter filter name"
 msgstr "Devi inserire il nome file"
 
-#: ../src/interface/search.cpp:1047
+#: ../src/interface/search.cpp:1049
 msgid "Need to enter valid local path"
 msgstr "Devi inserire un percorso locale valido"
 
-#: ../src/interface/search.cpp:1075
+#: ../src/interface/search.cpp:1077
 msgid "Need to enter valid remote path"
 msgstr "È necessario inserire un percorso remoto valido"
 
-#: ../src/interface/sitemanager_controls.cpp:1275
+#: ../src/interface/sitemanager_controls.cpp:1490
 msgid "Need to specify a character encoding"
 msgstr "Deve essere specificata la codifica del caratteri"
 
@@ -5400,13 +5390,13 @@ msgstr "Nuovo &preferito"
 #: ../src/interface/bookmarks_dialog.cpp:701
 #: ../src/interface/bookmarks_dialog.cpp:958
 #: ../src/interface/sitemanager.cpp:389
-#: ../src/interface/sitemanager_dialog.cpp:1875
+#: ../src/interface/sitemanager_dialog.cpp:1888
 msgid "New bookmark"
 msgstr "Nuovo preferito"
 
 #: ../src/interface/LocalTreeView.cpp:1247
-#: ../src/interface/RemoteListView.cpp:1332
 #: ../src/interface/RemoteTreeView.cpp:1305
+#: ../src/interface/RemoteListView.cpp:1335
 msgid "New directory"
 msgstr "Nuova cartella"
 
@@ -5419,12 +5409,12 @@ msgstr "Nuove funzionalità e miglioramenti in %s"
 msgid "New filter"
 msgstr "Nuovo filtro"
 
-#: ../src/interface/sitemanager_dialog.cpp:884
+#: ../src/interface/sitemanager_dialog.cpp:885
 msgid "New folder"
 msgstr "Nuova cartella"
 
 #: ../src/interface/sitemanager.cpp:301 ../src/interface/sitemanager.cpp:315
-#: ../src/interface/sitemanager_dialog.cpp:1848
+#: ../src/interface/sitemanager_dialog.cpp:1861
 msgid "New site"
 msgstr "Nuovo sito"
 
@@ -5444,7 +5434,7 @@ msgstr "Nessuna categoria da esportare selezionata"
 msgid "No code given."
 msgstr "Nessun codice fornito."
 
-#: ../src/interface/QueueView.cpp:1905
+#: ../src/interface/QueueView.cpp:1908
 msgid "No command given, aborting."
 msgstr "Nessun comando ottenuto, annullamento in corso."
 
@@ -5452,7 +5442,7 @@ msgstr "Nessun comando ottenuto, annullamento in corso."
 msgid "No directory added"
 msgstr "Nessuna cartella aggiunta"
 
-#: ../src/interface/sitemanager_dialog.cpp:1437
+#: ../src/interface/sitemanager_dialog.cpp:1450
 #, c-format
 msgid "No entries found matching '%s'."
 msgstr "Nessun elemento corrispondente '%s'."
@@ -5461,7 +5451,7 @@ msgstr "Nessun elemento corrispondente '%s'."
 msgid "No external IP address set, trying default."
 msgstr "Nessun IP esterno impostato, sarà provato quello predefinito."
 
-#: ../src/interface/edithandler.cpp:1382
+#: ../src/interface/edithandler.cpp:1372
 msgid "No files are currently being edited."
 msgstr "Non sono in corso modifiche a file."
 
@@ -5469,8 +5459,8 @@ msgstr "Non sono in corso modifiche a file."
 msgid "No filter name given"
 msgstr "Nessun nome filtro fornito"
 
-#: ../src/commonui/site.cpp:188 ../src/commonui/site.cpp:283
-#: ../src/commonui/site.cpp:304
+#: ../src/commonui/site.cpp:194 ../src/commonui/site.cpp:289
+#: ../src/commonui/site.cpp:310
 msgid "No host given, please enter a host."
 msgstr "Nessun host fornito, inserisci un host."
 
@@ -5487,32 +5477,32 @@ msgstr "Nessun nome è stato fornito per il gruppo di filtri."
 msgid "No path given"
 msgstr "Nessun percorso fornito"
 
-#: ../src/commonui/xml_file.cpp:232
+#: ../src/commonui/xml_file.cpp:234
 #, c-format
 msgid "No permission to open '%s'"
 msgstr "Nessuna permesso per aprire \"%s\""
 
-#: ../src/interface/edithandler.cpp:1741
+#: ../src/interface/edithandler.cpp:1731
 msgid "No program associated with filetype"
 msgstr "Nessun programma associato con il tipo di file"
 
-#: ../src/interface/edithandler.cpp:1751
+#: ../src/interface/edithandler.cpp:1741
 msgid "No program has been associated to edit dotfiles."
 msgstr "Nessun programma è stato associato alla modifica dei file dotfile."
 
-#: ../src/interface/edithandler.cpp:1748
+#: ../src/interface/edithandler.cpp:1738
 msgid "No program has been associated to edit extensionless files."
 msgstr ""
 "Nessun programma è stato associato alla modifica dei file senza estensione."
 
-#: ../src/interface/edithandler.cpp:1754
+#: ../src/interface/edithandler.cpp:1744
 #, c-format
 msgid "No program has been associated to edit files with the extension '%s'."
 msgstr ""
 "Nessun programma è stato associato per la modifica di file con estensione "
 "'%s'."
 
-#: ../src/interface/search.cpp:715 ../src/interface/search.cpp:721
+#: ../src/interface/search.cpp:717 ../src/interface/search.cpp:723
 msgid "No search results"
 msgstr "Nessun risultato della ricerca"
 
@@ -5542,23 +5532,23 @@ msgstr "Nessuno"
 msgid "None selected yet"
 msgstr "Nessun elemento selezionato"
 
-#: ../src/engine/server.cpp:757 ../src/engine/server.cpp:790
+#: ../src/engine/server.cpp:745 ../src/engine/server.cpp:778
 #: ../src/interface/settings/optionspage_transfer.cpp:96
-#: ../src/interface/queue.cpp:1049 ../src/interface/queue.cpp:1111
+#: ../src/interface/queue.cpp:1050 ../src/interface/queue.cpp:1112
 msgid "Normal"
 msgstr "Normale"
 
-#: ../src/interface/sitemanager_controls.cpp:204
+#: ../src/interface/sitemanager_controls.cpp:267
 msgid "North America"
 msgstr "America del Nord"
 
-#: ../src/commonui/xml_file.cpp:235
+#: ../src/commonui/xml_file.cpp:237
 #, c-format
 msgid "Not a file or does not exist: '%s'"
 msgstr "Non è un file o non esiste: \"%s\""
 
-#: ../src/interface/queueview_failed.cpp:326
-#: ../src/interface/queueview_failed.cpp:355
+#: ../src/interface/queueview_failed.cpp:329
+#: ../src/interface/queueview_failed.cpp:358
 msgid "Not all items could be requeued for transfer."
 msgstr "Non tutti gli elementi possono essere richiesti per il trasferimento."
 
@@ -5566,15 +5556,15 @@ msgstr "Non tutti gli elementi possono essere richiesti per il trasferimento."
 msgid "Not connected"
 msgstr "Non connesso"
 
-#: ../src/interface/RemoteListView.cpp:2126
+#: ../src/interface/RemoteListView.cpp:2129
 msgid "Not connected to any server"
 msgstr "Nessun server collegato"
 
-#: ../src/interface/Mainfrm.cpp:713
+#: ../src/interface/Mainfrm.cpp:698
 msgid "Not connected to any server."
 msgstr "Nessun server collegato."
 
-#: ../src/interface/filelist_statusbar.cpp:18
+#: ../src/interface/filelist_statusbar.cpp:19
 msgid "Not connected."
 msgstr "Non connesso."
 
@@ -5582,7 +5572,7 @@ msgstr "Non connesso."
 msgid "Not yet valid!"
 msgstr "Non ancora valido!"
 
-#: ../src/interface/Mainfrm.cpp:811
+#: ../src/interface/Mainfrm.cpp:796
 msgid "Note that this feature is only supported using the FTP protocol."
 msgstr ""
 "Attenzione che questa caratteristica è supportata solo usando il protocollo "
@@ -5610,10 +5600,11 @@ msgstr "Il numero di nuovi tentativi deve essere compreso tra 0 e 99."
 #: ../src/interface/filter_manager.cpp:123 ../src/interface/aboutdialog.cpp:132
 #: ../src/interface/filteredit.cpp:140
 #: ../src/interface/sftp_crypt_info_dlg.cpp:48
-#: ../src/interface/welcome_dialog.cpp:119 ../src/interface/listctrlex.cpp:741
+#: ../src/interface/listctrlex.cpp:741
 #: ../src/interface/verifycertdialog.cpp:389
-#: ../src/interface/edithandler.cpp:1221 ../src/interface/edithandler.cpp:1498
-#: ../src/interface/edithandler.cpp:1807
+#: ../src/interface/edithandler.cpp:1205 ../src/interface/edithandler.cpp:1488
+#: ../src/interface/edithandler.cpp:1797
+#: ../src/interface/welcome_dialog.cpp:119
 msgid "OK"
 msgstr "OK"
 
@@ -5657,7 +5648,7 @@ msgstr ""
 msgid "Only use plain FTP (insecure)"
 msgstr "Usa solo FTP in chiaro (non sicuro)"
 
-#: ../src/interface/edithandler.cpp:1492
+#: ../src/interface/edithandler.cpp:1482
 msgid "Op&en file"
 msgstr "Apri fil&e"
 
@@ -5685,7 +5676,7 @@ msgstr ""
 "Apri la finestra di dialogo dei permessi di accesso delle cartelle per "
 "impostare le cartelle locali a cui FileZilla avrà accesso."
 
-#: ../src/interface/LocalListView.cpp:822
+#: ../src/interface/LocalListView.cpp:824
 msgid "Open the file."
 msgstr "Apri file."
 
@@ -5693,14 +5684,14 @@ msgstr "Apri file."
 msgid "Open the settings dialog of FileZilla"
 msgstr "Apri la finestra impostazioni di FileZilla"
 
-#: ../src/interface/edithandler.cpp:824
+#: ../src/interface/edithandler.cpp:805
 msgid "Opened as:"
 msgstr "Aperto come:"
 
-#: ../src/interface/LocalListView.cpp:1931
-#: ../src/interface/LocalListView.cpp:1943 ../src/interface/search.cpp:2121
-#: ../src/interface/search.cpp:2132 ../src/interface/edithandler.cpp:383
-#: ../src/interface/edithandler.cpp:1326
+#: ../src/interface/LocalListView.cpp:1935
+#: ../src/interface/LocalListView.cpp:1947 ../src/interface/search.cpp:2121
+#: ../src/interface/search.cpp:2132 ../src/interface/edithandler.cpp:364
+#: ../src/interface/edithandler.cpp:1310
 msgid "Opening failed"
 msgstr "Apertura non riuscita"
 
@@ -5748,7 +5739,7 @@ msgstr "Altro:"
 msgid "Overview"
 msgstr "Descrizione generale"
 
-#: ../src/interface/fileexistsdlg.cpp:85
+#: ../src/interface/fileexistsdlg.cpp:86
 msgid "Overwrite &if source newer"
 msgstr "Sovrascr&ivi se più recente"
 
@@ -5773,11 +5764,11 @@ msgstr ""
 msgid "Overwrite file if source file newer"
 msgstr "Sovrascrivi file se il sorgente è più recente"
 
-#: ../src/interface/fileexistsdlg.cpp:86
+#: ../src/interface/fileexistsdlg.cpp:87
 msgid "Overwrite if &different size"
 msgstr "Sovrascrivi se &dimensione differente"
 
-#: ../src/interface/fileexistsdlg.cpp:87
+#: ../src/interface/fileexistsdlg.cpp:88
 msgid "Overwrite if different si&ze or source newer"
 msgstr "Sovrascrivi se dimensione dif&ferente o sorgente più recente"
 
@@ -5790,7 +5781,7 @@ msgstr "Tipo build proprietario: %s\n"
 msgid "Owner permissions"
 msgstr "Permessi proprietario"
 
-#: ../src/interface/RemoteListView.cpp:340 ../src/interface/search.cpp:171
+#: ../src/interface/RemoteListView.cpp:343 ../src/interface/search.cpp:172
 msgid "Owner/Group"
 msgstr "Proprietario/gruppo"
 
@@ -5807,7 +5798,7 @@ msgstr ""
 msgid "P&roxy host:"
 msgstr "Host p&roxy:"
 
-#: ../src/interface/sitemanager_controls.cpp:226
+#: ../src/interface/sitemanager_controls.cpp:289
 msgid "PEM files"
 msgstr "File PEM"
 
@@ -5815,7 +5806,7 @@ msgstr "File PEM"
 msgid "PORT command tainted by router or firewall."
 msgstr "Comando PORT corrotto dal router."
 
-#: ../src/interface/sitemanager_controls.cpp:226
+#: ../src/interface/sitemanager_controls.cpp:289
 msgid "PPK files"
 msgstr "File PPK"
 
@@ -5823,7 +5814,7 @@ msgstr "File PPK"
 msgid "Pa&ssive (recommended)"
 msgstr "Pa&ssiva (consigliata)"
 
-#: ../src/interface/Mainfrm.cpp:2661
+#: ../src/interface/Mainfrm.cpp:2643
 msgid "Parameter not a valid URL"
 msgstr "Il parametro non è una URL valida"
 
@@ -5833,8 +5824,8 @@ msgid "Parsing %d bytes of version information.\n"
 msgstr "Analisi %d byte informazione versione.\n"
 
 #: ../src/interface/quickconnectbar.cpp:51
-#: ../src/interface/sitemanager_controls.cpp:145
-#: ../src/interface/sitemanager_controls.cpp:432
+#: ../src/interface/sitemanager_controls.cpp:198
+#: ../src/interface/sitemanager_controls.cpp:493
 msgid "Pass&word:"
 msgstr "Pass&word:"
 
@@ -5865,7 +5856,7 @@ msgid "Passwords"
 msgstr "Password"
 
 #: ../src/interface/filter_conditions_dialog.cpp:116
-#: ../src/interface/search.cpp:166
+#: ../src/interface/search.cpp:167
 msgid "Path"
 msgstr "Percorso"
 
@@ -5877,11 +5868,11 @@ msgstr ""
 "Il percorso non può essere costruito per la cartella %s e la sotto-cartella "
 "%s"
 
-#: ../src/interface/Mainfrm.cpp:2619
+#: ../src/interface/Mainfrm.cpp:2601
 msgid "Path not found:"
 msgstr "Percorso non trovato:"
 
-#: ../src/engine/server.cpp:976 ../src/engine/server.cpp:988
+#: ../src/engine/server.cpp:964 ../src/engine/server.cpp:976
 msgid "Path of identity service"
 msgstr "Percorso servizio identità"
 
@@ -5889,8 +5880,8 @@ msgstr "Percorso servizio identità"
 msgid "Paths"
 msgstr "Percorso"
 
-#: ../src/interface/edithandler.cpp:1427 ../src/interface/edithandler.cpp:1581
-#: ../src/interface/edithandler.cpp:1665 ../src/interface/edithandler.cpp:1676
+#: ../src/interface/edithandler.cpp:1417 ../src/interface/edithandler.cpp:1571
+#: ../src/interface/edithandler.cpp:1655 ../src/interface/edithandler.cpp:1666
 msgid "Pending removal"
 msgstr "In attesa di rimozione"
 
@@ -5898,7 +5889,7 @@ msgstr "In attesa di rimozione"
 msgid "Permission"
 msgstr "Permesso"
 
-#: ../src/interface/RemoteListView.cpp:339 ../src/interface/search.cpp:170
+#: ../src/interface/RemoteListView.cpp:342 ../src/interface/search.cpp:171
 msgid "Permissions"
 msgstr "Permessi"
 
@@ -5972,7 +5963,7 @@ msgid ""
 msgstr "Inserisci una data nella forma AAAA-MM-GG come ad esempio 2010-07-18."
 
 #: ../src/interface/settings/optionspage_transfer.cpp:201
-#: ../src/interface/speedlimits_dialog.cpp:109
+#: ../src/interface/speedlimits_dialog.cpp:110
 #, c-format
 msgid "Please enter a download speed limit greater or equal to 0 %s/s."
 msgstr ""
@@ -6040,13 +6031,13 @@ msgid "Please enter an URL where to get your external address from"
 msgstr "Inserisci l'URL da cui ricavare l'indirizzo IP esterno"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:206
-#: ../src/interface/speedlimits_dialog.cpp:115
+#: ../src/interface/speedlimits_dialog.cpp:116
 #, c-format
 msgid "Please enter an upload speed limit greater or equal to 0 %s/s."
 msgstr ""
 "Inserisci un limite di velocità per l'upload superiore o pari a 0 %s/s."
 
-#: ../src/interface/Mainfrm.cpp:725
+#: ../src/interface/Mainfrm.cpp:710
 msgid ""
 "Please enter raw FTP command.\n"
 "Using raw ftp commands will clear the directory cache."
@@ -6058,7 +6049,7 @@ msgstr ""
 msgid "Please enter the 2FA code for this server:"
 msgstr "Inserisci il codice 2FA per questo server:"
 
-#: ../src/interface/QueueView.cpp:1899
+#: ../src/interface/QueueView.cpp:1902
 msgid ""
 "Please enter the complete path of a program and its arguments. This command "
 "will be executed when the queue has finished processing.\n"
@@ -6073,13 +6064,13 @@ msgstr ""
 "contengono spazi."
 
 #: ../src/interface/LocalTreeView.cpp:1243
-#: ../src/interface/LocalListView.cpp:997
-#: ../src/interface/RemoteListView.cpp:1319
 #: ../src/interface/RemoteTreeView.cpp:1291
+#: ../src/interface/RemoteListView.cpp:1322
+#: ../src/interface/LocalListView.cpp:999
 msgid "Please enter the name of the directory which should be created:"
 msgstr "Inserisci il nome della cartella che deve essere creata:"
 
-#: ../src/interface/RemoteListView.cpp:2771
+#: ../src/interface/RemoteListView.cpp:2773
 msgid "Please enter the name of the file which should be created:"
 msgstr "Inserisci il nome del file che deve essere creato:"
 
@@ -6159,7 +6150,7 @@ msgstr ""
 "usata da virus o altro malware. Eventuali falsi allarmi di questo tipo "
 "possono essere ignorati senza problemi."
 
-#: ../src/interface/Mainfrm.cpp:852
+#: ../src/interface/Mainfrm.cpp:837
 msgid ""
 "Please note that preserving timestamps on uploads on FTP, FTPS and FTPES "
 "servers only works if they support the MFMT command."
@@ -6185,7 +6176,7 @@ msgstr ""
 "variazioni della configurazione di rete o al verificarsi di problemi su "
 "server precedentemente funzionanti."
 
-#: ../src/interface/RemoteListView.cpp:1438
+#: ../src/interface/RemoteListView.cpp:1441
 msgid "Please select an action:"
 msgstr "Seleziona un'azione:"
 
@@ -6253,11 +6244,11 @@ msgid "Preallocation"
 msgstr "Preallocazione"
 
 #: ../src/interface/sitemanager.cpp:202
-#: ../src/interface/sitemanager_dialog.cpp:1525
+#: ../src/interface/sitemanager_dialog.cpp:1538
 msgid "Predefined Sites"
 msgstr "Siti predefiniti"
 
-#: ../src/interface/Mainfrm.cpp:851
+#: ../src/interface/Mainfrm.cpp:836
 msgid "Preserving file timestamps"
 msgstr "Preserva data e ora file"
 
@@ -6277,7 +6268,7 @@ msgstr "Invia informazioni versione a stdout ed esci"
 msgid "Prioritize directories (default)"
 msgstr "Cartelle prioritizzate (predefinito)"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Priority"
 msgstr "Priorità"
 
@@ -6289,15 +6280,15 @@ msgstr "Politica sulla riservatezza"
 msgid "Private &keys:"
 msgstr "Chiavi &private:"
 
-#: ../src/interface/sitemanager_controls.cpp:475
+#: ../src/interface/sitemanager_controls.cpp:536
 msgid "Pro&ject ID:"
 msgstr "ID &progetto:"
 
-#: ../src/interface/sitemanager_controls.cpp:483
+#: ../src/interface/sitemanager_controls.cpp:544
 msgid "Pro&ject:"
 msgstr "Pro&getto:"
 
-#: ../src/interface/sitemanager_controls.cpp:89
+#: ../src/interface/sitemanager_controls.cpp:130
 msgid "Pro&tocol:"
 msgstr "Pro&tocollo:"
 
@@ -6306,7 +6297,7 @@ msgstr "Pro&tocollo:"
 msgid "Pro&xy password:"
 msgstr "Password pro&xy:"
 
-#: ../src/interface/menu_bar.cpp:93 ../src/interface/QueueView.cpp:1795
+#: ../src/interface/menu_bar.cpp:93 ../src/interface/QueueView.cpp:1798
 msgid "Process &Queue"
 msgstr "Elabora co&da"
 
@@ -6316,12 +6307,12 @@ msgstr "Elabora co&da"
 msgid "Processed %s in %s."
 msgstr "Elaborato %s in %s."
 
-#: ../src/engine/server.cpp:772 ../src/engine/server.cpp:800
+#: ../src/engine/server.cpp:760 ../src/engine/server.cpp:788
 msgid "Profile"
 msgstr "Profilo"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:485
+#: ../src/interface/sitemanager_controls.cpp:546
 msgid "Project (or tenant) name or ID"
 msgstr "Nome progetto (o ospite) o ID"
 
@@ -6395,7 +6386,7 @@ msgstr "Algoritmo chiave pubblica:"
 msgid "Public permissions"
 msgstr "Permessi pubblici"
 
-#: ../src/interface/QueueView.cpp:2825
+#: ../src/interface/QueueView.cpp:2828
 msgid "Queue has been fully processed"
 msgstr "Coda elaborata completamente"
 
@@ -6417,7 +6408,7 @@ msgstr "Coda: vuota"
 msgid "Queued files"
 msgstr "File in coda"
 
-#: ../src/interface/search.cpp:1333
+#: ../src/interface/search.cpp:1335
 msgid "Queueing:"
 msgstr "In coda:"
 
@@ -6433,11 +6424,11 @@ msgstr ""
 #: ../src/interface/settings/optionspage_edit.cpp:41
 #: ../src/interface/settings/optionspage_edit.cpp:78
 #: ../src/interface/settings/optionspage_edit_associations.cpp:33
-#: ../src/interface/edithandler.cpp:1795
+#: ../src/interface/edithandler.cpp:1785
 msgid "Quoting rules"
 msgstr "Regole quotatura"
 
-#: ../src/interface/QueueView.cpp:1820
+#: ../src/interface/QueueView.cpp:1823
 msgid "R&eboot system once"
 msgstr "Riavvia il sist&ema"
 
@@ -6445,12 +6436,12 @@ msgstr "Riavvia il sist&ema"
 msgid "R&emote directory tree"
 msgstr "Struttura cartella r&emota"
 
-#: ../src/interface/queueview_failed.cpp:37
+#: ../src/interface/queueview_failed.cpp:40
 #: ../src/interface/queueview_successful.cpp:30
 msgid "R&eset and requeue selected files"
 msgstr "Ripristina e m&etti in coda i file selezionati"
 
-#: ../src/interface/Mainfrm.cpp:740
+#: ../src/interface/Mainfrm.cpp:725
 msgid "Raw FTP command"
 msgstr "Comando FTP"
 
@@ -6458,12 +6449,12 @@ msgstr "Comando FTP"
 msgid "Re&ad"
 msgstr "Le&ttura"
 
-#: ../src/interface/LocalListView.cpp:828
-#: ../src/interface/RemoteListView.cpp:1059
+#: ../src/interface/RemoteListView.cpp:1062
+#: ../src/interface/LocalListView.cpp:830
 msgid "Re&fresh"
 msgstr "Aggio&rna"
 
-#: ../src/interface/fileexistsdlg.cpp:89
+#: ../src/interface/fileexistsdlg.cpp:90
 msgid "Re&name"
 msgstr "Ri&nomina"
 
@@ -6483,16 +6474,16 @@ msgstr "Lettur&a"
 msgid "Read-only"
 msgstr "Sola lettura"
 
-#: ../src/commonui/xml_file.cpp:258
+#: ../src/commonui/xml_file.cpp:260
 #, c-format
 msgid "Reading from '%s' failed."
 msgstr "Lettura da \"%s\" non riuscita."
 
-#: ../src/interface/Mainfrm.cpp:1197
+#: ../src/interface/Mainfrm.cpp:1182
 msgid "Really cancel current operation?"
 msgstr "Vuoi annullare l'operazione attiva?"
 
-#: ../src/interface/RemoteListView.cpp:1414 ../src/interface/search.cpp:1715
+#: ../src/interface/RemoteListView.cpp:1417 ../src/interface/search.cpp:1716
 #, c-format
 msgid "Really delete %d directory with its contents from the server?"
 msgid_plural ""
@@ -6500,14 +6491,14 @@ msgid_plural ""
 msgstr[0] "Eliminare %d cartelle e il loro contenuto nel server?"
 msgstr[1] "Vuoi eliminare %d cartelle e il loro contenuto nel server?"
 
-#: ../src/interface/RemoteListView.cpp:1411 ../src/interface/search.cpp:1712
+#: ../src/interface/RemoteListView.cpp:1414 ../src/interface/search.cpp:1713
 #, c-format
 msgid "Really delete %d file from the server?"
 msgid_plural "Really delete %d files from the server?"
 msgstr[0] "Eliminare %d file nel server?"
 msgstr[1] "Vuoi eliminare %d file nel server?"
 
-#: ../src/interface/RemoteListView.cpp:1419 ../src/interface/search.cpp:1720
+#: ../src/interface/RemoteListView.cpp:1422 ../src/interface/search.cpp:1721
 #, c-format
 msgid "Really delete %s and %s from the server?"
 msgstr "Vuoi eliminare %s e %s nel server?"
@@ -6520,11 +6511,11 @@ msgstr "Vuoi eliminare tutti i file e/o cartelle selezionati nel server?"
 msgid "Really delete all selected files and/or directories from your computer?"
 msgstr "Vuoi eliminare tutti i file e/o cartelle selezionati nel computer?"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Reason"
 msgstr "Motivo"
 
-#: ../src/interface/QueueView.cpp:2818
+#: ../src/interface/QueueView.cpp:2821
 msgid "Reboot now"
 msgstr "Riavvia adesso"
 
@@ -6612,7 +6603,7 @@ msgstr "Ridirezione a un indirizzo non valido o non supportato: %s"
 msgid "Refresh the file and folder lists"
 msgstr "Aggiorna l'elenco file e cartelle"
 
-#: ../src/interface/sitemanager_controls.cpp:1468
+#: ../src/interface/sitemanager_controls.cpp:1579
 msgid "Regio&n:"
 msgstr "Region&e:"
 
@@ -6620,15 +6611,15 @@ msgstr "Region&e:"
 msgid "Remember passwords?"
 msgstr "Vuoi memorizzare la password?"
 
-#: ../src/interface/edithandler.cpp:1411
+#: ../src/interface/edithandler.cpp:1401
 msgid "Remote"
 msgstr "Remoto"
 
-#: ../src/interface/manual_transfer.cpp:101 ../src/interface/queue.cpp:1329
+#: ../src/interface/manual_transfer.cpp:101 ../src/interface/queue.cpp:1330
 msgid "Remote file"
 msgstr "File remoto"
 
-#: ../src/interface/search.cpp:1068 ../src/interface/search.cpp:1075
+#: ../src/interface/search.cpp:1070 ../src/interface/search.cpp:1077
 msgid "Remote file search"
 msgstr "Ricerca file remota"
 
@@ -6636,7 +6627,7 @@ msgstr "Ricerca file remota"
 msgid "Remote filters:"
 msgstr "File remoti:"
 
-#: ../src/interface/edithandler.cpp:1403
+#: ../src/interface/edithandler.cpp:1393
 msgid "Remote path"
 msgstr "Percorso remoto"
 
@@ -6650,7 +6641,7 @@ msgstr ""
 "un percorso assoluto valido e supportato dal tipo di server (%s) attualmente "
 "attivo."
 
-#: ../src/interface/sitemanager_dialog.cpp:931
+#: ../src/interface/sitemanager_dialog.cpp:932
 #, c-format
 msgid ""
 "Remote path cannot be parsed. Make sure it is a valid absolute path and is "
@@ -6661,7 +6652,7 @@ msgstr ""
 
 #: ../src/interface/bookmarks_dialog.cpp:546
 #: ../src/interface/bookmarks_dialog.cpp:551
-#: ../src/interface/sitemanager_dialog.cpp:934
+#: ../src/interface/sitemanager_dialog.cpp:935
 msgid "Remote path cannot be parsed. Make sure it is a valid absolute path."
 msgstr ""
 "Il percorso remoto non può essere analizzato. Assicurati che sia un percorso "
@@ -6671,15 +6662,15 @@ msgstr ""
 msgid "Remote path could not be parsed."
 msgstr "Il percorso remoto non ha potuto essere analizzato."
 
-#: ../src/interface/search.cpp:1325
+#: ../src/interface/search.cpp:1327
 msgid "Remote path handling:"
 msgstr "Gestione percorso remoto:"
 
-#: ../src/interface/edithandler.cpp:832
+#: ../src/interface/edithandler.cpp:813
 msgid "Remote path:"
 msgstr "Percorso remoto:"
 
-#: ../src/interface/search.cpp:710
+#: ../src/interface/search.cpp:712
 msgid "Remote results:"
 msgstr "Risultati remoti:"
 
@@ -6687,12 +6678,12 @@ msgstr "Risultati remoti:"
 msgid "Remote site:"
 msgstr "Sito remoto:"
 
-#: ../src/interface/queueview_failed.cpp:32
+#: ../src/interface/queueview_failed.cpp:35
 #: ../src/interface/queueview_successful.cpp:25
 msgid "Remove &all"
 msgstr "Rimuovi &tutto"
 
-#: ../src/interface/queueview_failed.cpp:36
+#: ../src/interface/queueview_failed.cpp:39
 #: ../src/interface/queueview_successful.cpp:29
 msgid "Remove &selected"
 msgstr "Rimuovi gli elementi &selezionati"
@@ -6708,8 +6699,8 @@ msgstr "Rinomina file"
 msgid "Rename selected directory"
 msgstr "Rinomina le cartelle selezionate"
 
-#: ../src/interface/LocalListView.cpp:832
-#: ../src/interface/RemoteListView.cpp:1063
+#: ../src/interface/RemoteListView.cpp:1066
+#: ../src/interface/LocalListView.cpp:834
 msgid "Rename selected files and directories"
 msgstr "Rinomina i file e cartelle selezionate"
 
@@ -6743,7 +6734,7 @@ msgstr ""
 msgid "Request rejected or failed"
 msgstr "Richiesta rifiutata o fallita"
 
-#: ../src/engine/http/httpcontrolsocket.cpp:149
+#: ../src/engine/http/httpcontrolsocket.cpp:151
 #, c-format
 msgid "Requesting %s"
 msgstr "Richiesta di %s"
@@ -6774,7 +6765,7 @@ msgstr "Risposta:"
 msgid "Restore ta&bs and reconnect"
 msgstr "Ripristina sc&hede e riconnetti"
 
-#: ../src/interface/search.cpp:701
+#: ../src/interface/search.cpp:703
 msgid "Results:"
 msgstr "Risultati:"
 
@@ -6807,11 +6798,11 @@ msgstr "Lettura elenco cartelle..."
 msgid "Retrieving external IP address from %s"
 msgstr "È in corso la lettura dell'indirizzo IP esterno da %s"
 
-#: ../src/interface/sitemanager_controls.cpp:1454
+#: ../src/interface/sitemanager_controls.cpp:1565
 msgid "Ro&le ARN:"
 msgstr "Ruo&lo ARN:"
 
-#: ../src/interface/sitemanager_controls.cpp:1470
+#: ../src/interface/sitemanager_controls.cpp:1581
 msgid "Ro&le name:"
 msgstr "Nome ruo&lo:"
 
@@ -6820,8 +6811,8 @@ msgid "Root certificate"
 msgstr "Certificato principale"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:436
-#: ../src/interface/sitemanager_controls.cpp:444
+#: ../src/interface/sitemanager_controls.cpp:497
+#: ../src/interface/sitemanager_controls.cpp:505
 msgid "S&atellite:"
 msgstr "S&atellite:"
 
@@ -6833,7 +6824,7 @@ msgstr "Visualizza i file in cui &sono in corso modifiche..."
 msgid "S&how the Site Manager on startup"
 msgstr "&Visualizza Gestione siti all'avvio"
 
-#: ../src/interface/QueueView.cpp:1821
+#: ../src/interface/QueueView.cpp:1824
 msgid "S&hutdown system once"
 msgstr "&Arresta il sistema"
 
@@ -6841,11 +6832,11 @@ msgstr "&Arresta il sistema"
 msgid "S&tart normally"
 msgstr "Avvia normalmen&te"
 
-#: ../src/interface/search.cpp:664
+#: ../src/interface/search.cpp:666
 msgid "S&top"
 msgstr "&Ferma"
 
-#: ../src/interface/QueueView.cpp:1822
+#: ../src/interface/QueueView.cpp:1825
 msgid "S&uspend system once"
 msgstr "S&ospendi il sistema"
 
@@ -6853,7 +6844,7 @@ msgstr "S&ospendi il sistema"
 msgid "S&ynchronized browsing"
 msgstr "Navigazione s&incronizzata"
 
-#: ../src/interface/sitemanager_controls.cpp:1463
+#: ../src/interface/sitemanager_controls.cpp:1574
 msgid "S3 via IAM Identity Center (formerly SSO):"
 msgstr "S3 tramite IAM Identity Center (in precedenza SSO):"
 
@@ -6902,12 +6893,12 @@ msgstr "Sal&va password"
 msgid "Save settings?"
 msgstr "Vuoi salvare le impostazioni?"
 
-#: ../src/interface/sitemanager_controls.cpp:686
+#: ../src/interface/sitemanager_controls.cpp:747
 msgid "Saving of password has been disabled by your system administrator."
 msgstr ""
 "Il salvataggio password è stato disabilitato dall'amministratore del sistema."
 
-#: ../src/interface/sitemanager_controls.cpp:689
+#: ../src/interface/sitemanager_controls.cpp:750
 msgid "Saving of passwords has been disabled by you."
 msgstr "Il salvataggio password è stato disabilitato dall'utente."
 
@@ -6915,16 +6906,16 @@ msgstr "Il salvataggio password è stato disabilitato dall'utente."
 msgid "Scale factor:"
 msgstr "Fattore di scala:"
 
-#: ../src/interface/search.cpp:670
+#: ../src/interface/search.cpp:672
 msgid "Search &conditions:"
 msgstr "Cerca &condizioni:"
 
-#: ../src/interface/search.cpp:662 ../src/interface/search.cpp:667
-#: ../src/interface/search.cpp:1193
+#: ../src/interface/search.cpp:664 ../src/interface/search.cpp:669
+#: ../src/interface/search.cpp:1195
 msgid "Search &directory:"
 msgstr "Cerca &cartella:"
 
-#: ../src/interface/sitemanager_dialog.cpp:1394
+#: ../src/interface/sitemanager_dialog.cpp:1407
 msgid "Search for entries containing the entered text."
 msgstr "Ricerca elementi contenenti il testo inserito."
 
@@ -6932,7 +6923,7 @@ msgstr "Ricerca elementi contenenti il testo inserito."
 msgid "Search for files recursively."
 msgstr "Ricerca ricorsiva file."
 
-#: ../src/interface/sitemanager_dialog.cpp:1437
+#: ../src/interface/sitemanager_dialog.cpp:1450
 msgid "Search result"
 msgstr "Risultati ricerca"
 
@@ -6940,20 +6931,20 @@ msgstr "Risultati ricerca"
 msgid "Search server for files"
 msgstr "Cerca nei server i file"
 
-#: ../src/interface/sitemanager_dialog.cpp:1394
+#: ../src/interface/sitemanager_dialog.cpp:1407
 msgid "Search sites"
 msgstr "Siti ricerca"
 
-#: ../src/interface/search.cpp:652
+#: ../src/interface/search.cpp:654
 msgid "Search type:"
 msgstr "Tipo ricerca::"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:456
+#: ../src/interface/sitemanager_controls.cpp:517
 msgid "Secret Access &Key:"
 msgstr "C&hiave segreta accesso:"
 
-#: ../src/interface/sitemanager_controls.cpp:1449
+#: ../src/interface/sitemanager_controls.cpp:1560
 msgid "Security Token Service:"
 msgstr "Servizio token sicurezza:"
 
@@ -6984,7 +6975,7 @@ msgid ""
 msgstr "Imposta l'azione da eseguire se il file di destinazione esiste già."
 
 #: ../src/interface/settings/optionspage_edit.cpp:173
-#: ../src/interface/edithandler.cpp:1892
+#: ../src/interface/edithandler.cpp:1882
 msgid "Select default editor"
 msgstr "Seleziona l'editor predefinito"
 
@@ -7016,7 +7007,7 @@ msgstr "Seleziona il file per l'esportazione dei dati"
 msgid "Select file for exported filters"
 msgstr "Seleziona file per filtri esportati"
 
-#: ../src/interface/export.cpp:58 ../src/interface/queue.cpp:1615
+#: ../src/interface/export.cpp:58 ../src/interface/queue.cpp:1616
 msgid "Select file for exported queue"
 msgstr "Seleziona il file per l'esportazione delle code"
 
@@ -7024,7 +7015,7 @@ msgstr "Seleziona il file per l'esportazione delle code"
 msgid "Select file for exported settings"
 msgstr "Seleziona il file per l'esportazione delle impostazioni"
 
-#: ../src/interface/export.cpp:55 ../src/interface/sitemanager_dialog.cpp:1918
+#: ../src/interface/export.cpp:55 ../src/interface/sitemanager_dialog.cpp:1931
 msgid "Select file for exported sites"
 msgstr "Seleziona il file per l'esportazione dei siti"
 
@@ -7040,11 +7031,11 @@ msgstr "Seleziona il file da inviare"
 msgid "Select filename for converted key file"
 msgstr "Seleziona il nome per il file convertito della chiave"
 
-#: ../src/interface/edithandler.cpp:1757
+#: ../src/interface/edithandler.cpp:1747
 msgid "Select how these files should be opened."
 msgstr "Seleziona come questi file devono essere aperti."
 
-#: ../src/interface/search.cpp:1370
+#: ../src/interface/search.cpp:1372
 msgid "Select target download directory"
 msgstr "Seleziona cartella per il download"
 
@@ -7060,62 +7051,62 @@ msgstr "Seleziona le categorie da esportare:"
 msgid "Select the private data you would like to delete."
 msgstr "Seleziona gli elementi privati da eliminare."
 
-#: ../src/interface/search.cpp:1305
+#: ../src/interface/search.cpp:1307
 #, c-format
 msgid "Selected %d directory with its contents for transfer."
 msgid_plural "Selected %d directories with their contents for transfer."
 msgstr[0] "Selezionato per il trasferimento %d cartella con il suo contenuto."
 msgstr[1] "Selezionato per il trasferimento %d cartelle con il loro contenuto."
 
-#: ../src/interface/filelist_statusbar.cpp:46
+#: ../src/interface/filelist_statusbar.cpp:47
 #, c-format
 msgid "Selected %d directory."
 msgid_plural "Selected %d directories."
 msgstr[0] "Selezionata %d cartella."
 msgstr[1] "Selezionate %d cartelle."
 
-#: ../src/interface/search.cpp:1302
+#: ../src/interface/search.cpp:1304
 #, c-format
 msgid "Selected %d file for transfer."
 msgid_plural "Selected %d files for transfer."
 msgstr[0] "Selezionato %d file per il trasferimento."
 msgstr[1] "Selezionati %d file per il trasferimento."
 
-#: ../src/interface/filelist_statusbar.cpp:54
+#: ../src/interface/filelist_statusbar.cpp:55
 #, c-format
 msgid "Selected %d file. Total size: %s"
 msgid_plural "Selected %d files. Total size: %s"
 msgstr[0] "Selezionato %d file. Dimensione totale: %s"
 msgstr[1] "Selezionati %d file. Dimensione totale: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:51
+#: ../src/interface/filelist_statusbar.cpp:52
 #, c-format
 msgid "Selected %d file. Total size: At least %s"
 msgid_plural "Selected %d files. Total size: At least %s"
 msgstr[0] "Selezionato %d file. Dimensione totale: almeno %s"
 msgstr[1] "Selezionati %d file. Dimensione totale: almeno %s"
 
-#: ../src/interface/search.cpp:1310
+#: ../src/interface/search.cpp:1312
 #, c-format
 msgid "Selected %s and %s for transfer."
 msgstr "Selezionati %s e %s per il trasferimento."
 
-#: ../src/interface/filelist_statusbar.cpp:65
+#: ../src/interface/filelist_statusbar.cpp:66
 #, c-format
 msgid "Selected %s and %s. Total size: %s"
 msgstr "Selezionati %s e %s. Dimensione totale: %s"
 
-#: ../src/interface/filelist_statusbar.cpp:62
+#: ../src/interface/filelist_statusbar.cpp:63
 #, c-format
 msgid "Selected %s and %s. Total size: At least %s"
 msgstr "Selezionati %s e %s. Dimensione totale: almeno %s"
 
 #: ../src/interface/settings/optionspage_edit.cpp:194
-#: ../src/interface/edithandler.cpp:1861 ../src/interface/edithandler.cpp:1913
+#: ../src/interface/edithandler.cpp:1851 ../src/interface/edithandler.cpp:1903
 msgid "Selected editor does not exist."
 msgstr "Il programma selezionato non esiste."
 
-#: ../src/interface/edithandler.cpp:1173
+#: ../src/interface/edithandler.cpp:1157
 msgid "Selected file already being edited"
 msgstr "Si sta già modificando il file selezionato"
 
@@ -7123,11 +7114,11 @@ msgstr "Si sta già modificando il file selezionato"
 msgid "Selected file is already loaded"
 msgstr "Il file selezionato è già stato caricato"
 
-#: ../src/interface/edithandler.cpp:1164
+#: ../src/interface/edithandler.cpp:1148
 msgid "Selected file is already opened"
 msgstr "Il file selezionato è già aperto"
 
-#: ../src/interface/edithandler.cpp:1281
+#: ../src/interface/edithandler.cpp:1265
 msgid "Selected file is still being edited"
 msgstr "Si sta ancora modificando il file selezionato"
 
@@ -7148,7 +7139,7 @@ msgstr ""
 msgid "Selected port usually in use by a different protocol."
 msgstr "La porta selezionata di solito viene usata da un protocollo diverso."
 
-#: ../src/commonui/site.cpp:341
+#: ../src/commonui/site.cpp:347
 msgid "Selected protocol has no concept of usernames."
 msgstr "Il protocollo selezionato non ha il concetto di nomi utente."
 
@@ -7176,11 +7167,11 @@ msgstr "Numero seriale:"
 msgid "Serial:"
 msgstr "Seriale:"
 
-#: ../src/interface/sitemanager_controls.cpp:1043
+#: ../src/interface/sitemanager_controls.cpp:1120
 msgid "Server &type:"
 msgstr "&Tipo server:"
 
-#: ../src/interface/sitemanager_controls.cpp:1413
+#: ../src/interface/sitemanager_controls.cpp:1524
 msgid "Server Side Encryption:"
 msgstr "Criptazione lato server:"
 
@@ -7280,12 +7271,12 @@ msgstr "Server a client MAC:"
 msgid "Server to client cipher:"
 msgstr "Server a client cipher:"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Server/Local file"
 msgstr "File server/locale"
 
 #: ../src/interface/manual_transfer.cpp:133
-#: ../src/interface/edithandler.cpp:829
+#: ../src/interface/edithandler.cpp:810
 msgid "Server:"
 msgstr "Server:"
 
@@ -7293,7 +7284,7 @@ msgstr "Server:"
 msgid "Session details"
 msgstr "Dettagli sessione"
 
-#: ../src/interface/QueueView.cpp:1803
+#: ../src/interface/QueueView.cpp:1806
 msgid "Set &Priority"
 msgstr "Imposta &priorità"
 
@@ -7310,7 +7301,7 @@ msgstr "Impostazioni"
 msgid "Settings directory:"
 msgstr "Cartella impostazioni:"
 
-#: ../src/interface/QueueView.cpp:1813
+#: ../src/interface/QueueView.cpp:1816
 msgid "Sh&ow notification bubble"
 msgstr "Visualizza fumett&o notifica"
 
@@ -7322,7 +7313,7 @@ msgstr "Visualizza elenco ca&rtelle"
 msgid "Show &welcome dialog..."
 msgstr "Visualizza finestra di &benvenuto..."
 
-#: ../src/interface/Mainfrm.cpp:2490
+#: ../src/interface/Mainfrm.cpp:2472
 msgid "Show both directory trees and continue comparing?"
 msgstr ""
 "Visualizzared entrambi gli alberi delle cartelle e continuare la "
@@ -7337,7 +7328,7 @@ msgstr "Visualizza dettagli"
 msgid "Show details about custom date and time formats"
 msgstr "Visualizza dettagli su formati personalizzati data e ora"
 
-#: ../src/interface/search.cpp:1241
+#: ../src/interface/search.cpp:1243
 msgid "Show in file &manager"
 msgstr "Visualizza nel &Gestore file"
 
@@ -7349,7 +7340,7 @@ msgstr "Visualizza crittografie TLS disponibili"
 msgid "Shows this help dialog"
 msgstr "Visualizza questa finestra di aiuto"
 
-#: ../src/interface/QueueView.cpp:2814
+#: ../src/interface/QueueView.cpp:2817
 msgid "Shutdown now"
 msgstr "Arresta il sistema"
 
@@ -7357,7 +7348,7 @@ msgstr "Arresta il sistema"
 msgid "Signature algorithm:"
 msgstr "Algoritmo firma:"
 
-#: ../src/interface/sitemanager_controls.cpp:122
+#: ../src/interface/sitemanager_controls.cpp:168
 msgid "Signup"
 msgstr "Registrazione"
 
@@ -7369,29 +7360,29 @@ msgstr "Voci &Gestione siti"
 msgid "Site Manager"
 msgstr "Gestione siti"
 
-#: ../src/interface/sitemanager_controls.cpp:693
+#: ../src/interface/sitemanager_controls.cpp:754
 msgid "Site Manager - Cannot remember password"
 msgstr "Gestione siti - non memorizzare le password"
 
-#: ../src/interface/sitemanager_controls.cpp:645
-#: ../src/interface/sitemanager_controls.cpp:656
-#: ../src/interface/sitemanager_controls.cpp:714
-#: ../src/interface/sitemanager_controls.cpp:731
-#: ../src/interface/sitemanager_controls.cpp:746
-#: ../src/interface/sitemanager_controls.cpp:758
-#: ../src/interface/sitemanager_controls.cpp:803
-#: ../src/interface/sitemanager_controls.cpp:827
-#: ../src/interface/sitemanager_controls.cpp:852
-#: ../src/interface/sitemanager_controls.cpp:1176
-#: ../src/interface/sitemanager_controls.cpp:1189
-#: ../src/interface/sitemanager_controls.cpp:1275
-#: ../src/interface/sitemanager_controls.cpp:1600
-#: ../src/interface/sitemanager_controls.cpp:1612
-#: ../src/interface/sitemanager_controls.cpp:1626
-#: ../src/interface/sitemanager_controls.cpp:1650
-#: ../src/interface/sitemanager_dialog.cpp:936
-#: ../src/interface/sitemanager_dialog.cpp:945
-#: ../src/interface/sitemanager_dialog.cpp:952
+#: ../src/interface/sitemanager_dialog.cpp:937
+#: ../src/interface/sitemanager_dialog.cpp:946
+#: ../src/interface/sitemanager_dialog.cpp:953
+#: ../src/interface/sitemanager_controls.cpp:706
+#: ../src/interface/sitemanager_controls.cpp:717
+#: ../src/interface/sitemanager_controls.cpp:775
+#: ../src/interface/sitemanager_controls.cpp:792
+#: ../src/interface/sitemanager_controls.cpp:807
+#: ../src/interface/sitemanager_controls.cpp:819
+#: ../src/interface/sitemanager_controls.cpp:864
+#: ../src/interface/sitemanager_controls.cpp:888
+#: ../src/interface/sitemanager_controls.cpp:913
+#: ../src/interface/sitemanager_controls.cpp:1257
+#: ../src/interface/sitemanager_controls.cpp:1270
+#: ../src/interface/sitemanager_controls.cpp:1490
+#: ../src/interface/sitemanager_controls.cpp:1711
+#: ../src/interface/sitemanager_controls.cpp:1723
+#: ../src/interface/sitemanager_controls.cpp:1737
+#: ../src/interface/sitemanager_controls.cpp:1761
 msgid "Site Manager - Invalid data"
 msgstr "Gestione siti - dati non validi"
 
@@ -7423,7 +7414,7 @@ msgstr ""
 "siti.\n"
 "Vuoi aggiungere la connessione attuale in Gestione siti?"
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Size"
 msgstr "Dimensione"
 
@@ -7431,7 +7422,7 @@ msgstr "Dimensione"
 msgid "Size formatting"
 msgstr "Formato Dimensione"
 
-#: ../src/interface/fileexistsdlg.cpp:124
+#: ../src/interface/fileexistsdlg.cpp:125
 msgid "Size unknown"
 msgstr "Dimensione sconosciuta"
 
@@ -7457,7 +7448,7 @@ msgstr "Salta file chiave non esistente \"%s\""
 msgid "Skipping upload of %s"
 msgstr "Salta l'invio di %s"
 
-#: ../src/interface/Mainfrm.cpp:1337
+#: ../src/interface/Mainfrm.cpp:1321
 msgid "Some files are still being edited or need to be uploaded."
 msgstr ""
 "Sono in corso modifiche ad alcuni file remoti oppure dei file hanno bisogno "
@@ -7498,21 +7489,21 @@ msgstr "Sorgente e percorso dell'operazione trascina e rilascia coincidono"
 msgid "Source and target file may not be the same"
 msgstr "Sorgente e destinazione non possono essere lo stesso"
 
-#: ../src/interface/RemoteListView.cpp:153
+#: ../src/interface/RemoteListView.cpp:155
 msgid "Source and target of the drop operation are identical"
 msgstr "Sorgente e destinazione dell'operazione trascina e rilascia coincidono"
 
-#: ../src/interface/fileexistsdlg.cpp:53
+#: ../src/interface/fileexistsdlg.cpp:54
 msgid "Source file:"
 msgstr "File sorgente:"
 
-#: ../src/interface/speedlimits_dialog.cpp:109
-#: ../src/interface/speedlimits_dialog.cpp:115
+#: ../src/interface/speedlimits_dialog.cpp:110
+#: ../src/interface/speedlimits_dialog.cpp:116
 msgid "Speed Limits"
 msgstr "Limiti di velocità"
 
 #: ../src/interface/settings/optionspage_transfer.cpp:71
-#: ../src/interface/speedlimits_dialog.cpp:40
+#: ../src/interface/speedlimits_dialog.cpp:41
 msgid "Speed limits"
 msgstr "Limiti di velocità"
 
@@ -7536,7 +7527,7 @@ msgstr "Solo versioni stabili"
 msgid "Stable, beta and nightly versions"
 msgstr "Versioni stabili, beta e build notturne"
 
-#: ../src/interface/sitemanager_controls.cpp:1472
+#: ../src/interface/sitemanager_controls.cpp:1583
 msgid "Start &URL:"
 msgstr "&URL iniziale:"
 
@@ -7573,7 +7564,7 @@ msgstr "Avvia il sito locale nel percorso indicato"
 msgid "State or province:"
 msgstr "Provincia:"
 
-#: ../src/interface/queue.cpp:1329 ../src/interface/edithandler.cpp:1404
+#: ../src/interface/queue.cpp:1330 ../src/interface/edithandler.cpp:1394
 msgid "Status"
 msgstr "Stato"
 
@@ -7582,7 +7573,7 @@ msgstr "Stato"
 msgid "Status:"
 msgstr "Stato:"
 
-#: ../src/interface/QueueView.cpp:1796
+#: ../src/interface/QueueView.cpp:1799
 msgid "Stop and remove &all"
 msgstr "Ferm&a e rimuovi tutto"
 
@@ -7591,7 +7582,7 @@ msgid "Stop recursive operation"
 msgstr "Ferma operazioni ricorsive"
 
 #. @translator: Keep short
-#: ../src/interface/sitemanager_controls.cpp:471
+#: ../src/interface/sitemanager_controls.cpp:532
 msgid "Storage &account:"
 msgstr "&Account storage:"
 
@@ -7623,11 +7614,11 @@ msgstr "Trasferimenti completati"
 msgid "Summary of test results:"
 msgstr "Riepilogo dei risultati del test:"
 
-#: ../src/interface/QueueView.cpp:2822
+#: ../src/interface/QueueView.cpp:2825
 msgid "Suspend now"
 msgstr "Sospendi ora"
 
-#: ../src/interface/RemoteListView.cpp:1446
+#: ../src/interface/RemoteListView.cpp:1449
 msgid ""
 "Symlinks to files are not affected by this choice, such symlinks are always "
 "deleted."
@@ -7655,10 +7646,10 @@ msgstr "La navigazione sincronizzata è stata disabilitata."
 msgid "Syntax error"
 msgstr "Errore di sintassi"
 
-#: ../src/interface/Mainfrm.cpp:2621 ../src/interface/Mainfrm.cpp:2663
 #: ../src/interface/cmdline.cpp:82 ../src/interface/cmdline.cpp:87
 #: ../src/interface/cmdline.cpp:92 ../src/interface/cmdline.cpp:99
-#: ../src/interface/cmdline.cpp:104
+#: ../src/interface/cmdline.cpp:104 ../src/interface/Mainfrm.cpp:2603
+#: ../src/interface/Mainfrm.cpp:2645
 msgid "Syntax error in command line"
 msgstr "Errore di sintassi nella linea di comando"
 
@@ -7707,19 +7698,19 @@ msgstr ""
 msgid "TTL expired"
 msgstr "TTL scaduto"
 
-#: ../src/interface/fileexistsdlg.cpp:36
+#: ../src/interface/fileexistsdlg.cpp:37
 msgid "Target file already exists"
 msgstr "Il file destinazione esiste già"
 
-#: ../src/interface/fileexistsdlg.cpp:65
+#: ../src/interface/fileexistsdlg.cpp:66
 msgid "Target file:"
 msgstr "File destinazione:"
 
-#: ../src/interface/RemoteListView.cpp:2789 ../src/interface/file_utils.cpp:407
+#: ../src/interface/file_utils.cpp:407 ../src/interface/RemoteListView.cpp:2791
 msgid "Target filename already exists!"
 msgstr "Il file destinazione esiste già!"
 
-#: ../src/interface/RemoteListView.cpp:1687
+#: ../src/interface/RemoteListView.cpp:1690
 msgid "Target filename already exists, really continue?"
 msgstr "Il file destinazione esiste già. Vuoi continuare?"
 
@@ -7739,11 +7730,11 @@ msgstr "Risultati del test"
 msgid "Testing resume capabilities of server"
 msgstr "Verifica del supporto al ripristino trasferimenti sul server"
 
-#: ../src/interface/edithandler.cpp:1393
+#: ../src/interface/edithandler.cpp:1383
 msgid "The &following files are currently being edited:"
 msgstr "Sono in corso modifiche ai seguenti &file remoti:"
 
-#: ../src/interface/sitemanager_dialog.cpp:715
+#: ../src/interface/sitemanager_dialog.cpp:716
 msgid "The Site Manager cannot be used unless the file gets repaired."
 msgstr "Gestione siti non può essere usato a meno che il file venga sistemato."
 
@@ -7770,7 +7761,7 @@ msgstr ""
 msgid "The address you entered was: %s"
 msgstr "L'indirizzo inserito è: %s"
 
-#: ../src/interface/edithandler.cpp:1875
+#: ../src/interface/edithandler.cpp:1865
 msgid "The associated program could not be found."
 msgstr "Il programma associato non è stato trovato."
 
@@ -7810,11 +7801,11 @@ msgstr ""
 msgid "The data connection could not be established: %s"
 msgstr "Impossibile stabilire la connessione dati. %s"
 
-#: ../src/interface/edithandler.cpp:1779
+#: ../src/interface/edithandler.cpp:1769
 msgid "The default editor for text files is:"
 msgstr "L'editor predefinito per i file testo è:"
 
-#: ../src/interface/edithandler.cpp:1766
+#: ../src/interface/edithandler.cpp:1756
 msgid "The default editor for this file type is:"
 msgstr "L'editor predefinito per questo tipo di file è:"
 
@@ -7843,8 +7834,8 @@ msgstr ""
 "Il file %s esiste già.\n"
 "Inserisci un nuovo nome:"
 
-#: ../src/interface/LocalListView.cpp:1935 ../src/interface/search.cpp:2125
-#: ../src/interface/edithandler.cpp:1331
+#: ../src/interface/LocalListView.cpp:1939 ../src/interface/search.cpp:2125
+#: ../src/interface/edithandler.cpp:1315
 #, c-format
 msgid ""
 "The file '%s' cannot be opened:\n"
@@ -7871,13 +7862,13 @@ msgstr ""
 "Non è stato possibile caricare il file '%s' o non contiene una chiave "
 "privata."
 
-#: ../src/commonui/xml_file.cpp:90
+#: ../src/commonui/xml_file.cpp:92
 #, c-format
 msgid "The file '%s' could not be loaded."
 msgstr "Impossibile caricare il file '%s'."
 
-#: ../src/interface/LocalListView.cpp:1931 ../src/interface/search.cpp:2121
-#: ../src/interface/edithandler.cpp:1326
+#: ../src/interface/LocalListView.cpp:1935 ../src/interface/search.cpp:2121
+#: ../src/interface/edithandler.cpp:1310
 #, c-format
 msgid ""
 "The file '%s' could not be opened:\n"
@@ -7886,8 +7877,8 @@ msgstr ""
 "Non è stato possibile aprire il file '%s':\n"
 "Nessun programma è stato associato sul vostro sistema con questo file."
 
-#: ../src/interface/LocalListView.cpp:1943 ../src/interface/search.cpp:2132
-#: ../src/interface/edithandler.cpp:383
+#: ../src/interface/LocalListView.cpp:1947 ../src/interface/search.cpp:2132
+#: ../src/interface/edithandler.cpp:364
 #, c-format
 msgid ""
 "The file '%s' could not be opened:\n"
@@ -7896,7 +7887,7 @@ msgstr ""
 "Non è stato possibile aprire il file '%s':\n"
 "Il comando associato è fallito"
 
-#: ../src/interface/import.cpp:91 ../src/interface/sitemanager_dialog.cpp:722
+#: ../src/interface/import.cpp:91 ../src/interface/sitemanager_dialog.cpp:723
 #, c-format
 msgid ""
 "The file '%s' has been created by a more recent version of FileZilla.\n"
@@ -8029,11 +8020,11 @@ msgid ""
 msgstr ""
 "Il file selezionato contiene dati importabili per le seguenti categorie:"
 
-#: ../src/interface/edithandler.cpp:1182
+#: ../src/interface/edithandler.cpp:1166
 msgid "The selected file is already being edited:"
 msgstr "Si sta già modificando il file selezionato:"
 
-#: ../src/interface/edithandler.cpp:1281
+#: ../src/interface/edithandler.cpp:1265
 msgid ""
 "The selected file is still opened in some other program, please close it."
 msgstr "Il file selezionato è in uso da un'altra applicazione."
@@ -8046,7 +8037,7 @@ msgstr "Il server non può essere aggiunto."
 msgid "The server sent an unexpected or unrecognized reply."
 msgstr "Il server ha inviato una risposta inaspettata o sconosciuta."
 
-#: ../src/interface/sitemanager_controls.cpp:1210
+#: ../src/interface/sitemanager_controls.cpp:1422
 msgid "The server uses following charset encoding for filenames:"
 msgstr "Il server usa la seguente codifica per i nomi di file:"
 
@@ -8084,15 +8075,15 @@ msgstr ""
 "Le impostazioni sono state importate. FileZilla deve essere riavviato per "
 "rendere effettive le nuove impostazioni."
 
-#: ../src/interface/QueueView.cpp:2817
+#: ../src/interface/QueueView.cpp:2820
 msgid "The system will soon reboot unless you click Cancel."
 msgstr "Il sistema sarà riavviato a meno che non fai clic su [Annulla]."
 
-#: ../src/interface/QueueView.cpp:2813
+#: ../src/interface/QueueView.cpp:2816
 msgid "The system will soon shut down unless you click Cancel."
 msgstr "Il sistema si chiuderà a meno che non fai clic su [Annulla]."
 
-#: ../src/interface/fileexistsdlg.cpp:49
+#: ../src/interface/fileexistsdlg.cpp:50
 msgid ""
 "The target file already exists.\n"
 "Please choose an action."
@@ -8104,7 +8095,7 @@ msgstr ""
 msgid "The test did not succeed. Do you really want to save the settings?"
 msgstr "Il test ha avuto esito negativo. Salvare comunque le impostazioni?"
 
-#: ../src/commonui/xml_file.cpp:129
+#: ../src/commonui/xml_file.cpp:131
 #, c-format
 msgid "The valid backup file %s could not be restored"
 msgstr "Il file %s (backup valido) non può essere ripristinato"
@@ -8166,7 +8157,7 @@ msgstr ""
 "Questa procedura guidata vi aiuterà a configurare correttamente router e "
 "firewall e a testare le nuove impostazioni di connessione."
 
-#: ../src/interface/queue.cpp:1329
+#: ../src/interface/queue.cpp:1330
 msgid "Time"
 msgstr "Ora"
 
@@ -8179,7 +8170,7 @@ msgid "Time&out in seconds:"
 msgstr "Timeout in sec&ondi:"
 
 #: ../src/interface/settings/optionspage_connection.cpp:39
-#: ../src/interface/queue.cpp:395
+#: ../src/interface/queue.cpp:396
 msgid "Timeout"
 msgstr "Timeout"
 
@@ -8200,16 +8191,16 @@ msgstr ""
 "Vengono inviati solo i dati necessari.\n"
 "Vengono raccolti esclusivamente in forma anonima e aggregata."
 
-#: ../src/interface/Mainfrm.cpp:2468
+#: ../src/interface/Mainfrm.cpp:2450
 msgid "To compare directories quick search must be closed."
 msgstr "Per comparare le cartelle, la ricerca rapida deve essere chiusa."
 
-#: ../src/interface/Mainfrm.cpp:2488
+#: ../src/interface/Mainfrm.cpp:2470
 msgid "To compare directories, both file lists have to be aligned."
 msgstr ""
 "Per comparare le cartelle, entrambi gli elenchi file devono essere allineati."
 
-#: ../src/interface/Mainfrm.cpp:2489
+#: ../src/interface/Mainfrm.cpp:2471
 msgid "To do this, the directory trees need to be both shown or both hidden."
 msgstr ""
 "Per fare ciò, gli alberi delle cartelle devono essered entrambi visibili o "
@@ -8318,7 +8309,7 @@ msgstr "Connessione interrotta: %s"
 msgid "Transferred data got tainted."
 msgstr "I dati trasferiti sono stati alterati."
 
-#: ../src/interface/queue.cpp:405 ../src/interface/statuslinectrl.cpp:272
+#: ../src/interface/statuslinectrl.cpp:274 ../src/interface/queue.cpp:406
 msgid "Transferring"
 msgstr "Trasferimento in corso"
 
@@ -8326,7 +8317,7 @@ msgstr "Trasferimento in corso"
 msgid "Transfers"
 msgstr "Trasferimenti"
 
-#: ../src/interface/QueueView.cpp:2695
+#: ../src/interface/QueueView.cpp:2698
 msgid "Transfers finished"
 msgstr "Trasferimenti completati"
 
@@ -8378,7 +8369,7 @@ msgid "Try again"
 msgstr "Riprova"
 
 #: ../src/interface/bookmarks_dialog.cpp:65
-#: ../src/interface/edithandler.cpp:1402
+#: ../src/interface/edithandler.cpp:1392
 msgid "Type"
 msgstr "Tipo"
 
@@ -8390,21 +8381,17 @@ msgstr "Tipo proxy FTP:"
 msgid "Type of generic proxy:"
 msgstr "Tipo di proxy generico:"
 
-#: ../src/interface/edithandler.cpp:1486
+#: ../src/interface/edithandler.cpp:1476
 msgid "U&pload"
 msgstr "&Invia"
 
-#: ../src/interface/speedlimits_dialog.cpp:68
+#: ../src/interface/speedlimits_dialog.cpp:69
 msgid "U&pload limit:"
 msgstr "Limite &upload:"
 
 #: ../src/interface/settings/optionspage_edit.cpp:85
 msgid "U&se filetype associations if available"
 msgstr "U&sa associazione tipi file se disponibile"
-
-#: ../src/interface/settings/optionspage_ftpproxy.cpp:51
-msgid "USER@&HOST"
-msgstr "USER@&HOST"
 
 #: ../src/engine/proxy.cpp:335 ../src/engine/proxy.cpp:464
 #, c-format
@@ -8420,10 +8407,10 @@ msgstr ""
 msgid "Unit:"
 msgstr "Unità:"
 
-#: ../src/engine/sizeformatting_base.cpp:63
+#: ../src/engine/sizeformatting.cpp:147
 #: ../src/interface/sftp_crypt_info_dlg.cpp:31
 #: ../src/interface/verifyhostkeydialog.cpp:63
-#: ../src/interface/edithandler.cpp:1433 ../src/interface/edithandler.cpp:1460
+#: ../src/interface/edithandler.cpp:1423 ../src/interface/edithandler.cpp:1450
 msgid "Unknown"
 msgstr "Sconosciuto"
 
@@ -8471,12 +8458,12 @@ msgid ""
 msgstr ""
 "Versione sconosciuta protocollo della negoziazione utente/password SOCKS: %d"
 
-#: ../src/commonui/xml_file.cpp:278
+#: ../src/commonui/xml_file.cpp:280
 msgid ""
 "Unknown root element, the file does not appear to be generated by FileZilla."
 msgstr "Elemento root sconosciuto. Il file non sembra generato da FileZilla."
 
-#: ../src/interface/Mainfrm.cpp:1853
+#: ../src/interface/Mainfrm.cpp:1836
 msgid "Unknown version"
 msgstr "Versione sconosciuta"
 
@@ -8501,7 +8488,7 @@ msgstr ""
 msgid "Unsupported redirect"
 msgstr "Redirezione non supportata"
 
-#: ../src/interface/edithandler.cpp:1489
+#: ../src/interface/edithandler.cpp:1479
 msgid "Up&load and unedit"
 msgstr "Invia e annulla le modifi&che"
 
@@ -8522,7 +8509,7 @@ msgstr "Invia"
 msgid "Upload &limit:"
 msgstr "&Limite upload:"
 
-#: ../src/interface/edithandler.cpp:1424
+#: ../src/interface/edithandler.cpp:1414
 msgid "Upload failed"
 msgstr "Invio non riuscito"
 
@@ -8535,7 +8522,7 @@ msgstr "Limite upload: %s/s"
 msgid "Upload limit: none"
 msgstr "Limite upload: nessuno"
 
-#: ../src/interface/search.cpp:1393
+#: ../src/interface/search.cpp:1395
 msgid "Upload search results"
 msgstr "Carica risultati ricerca"
 
@@ -8543,15 +8530,15 @@ msgstr "Carica risultati ricerca"
 msgid "Upload selected directory"
 msgstr "Invia le cartelle selezionate"
 
-#: ../src/interface/LocalListView.cpp:813
+#: ../src/interface/LocalListView.cpp:815
 msgid "Upload selected files and directories"
 msgstr "Invia file e cartelle selezionate"
 
-#: ../src/interface/edithandler.cpp:843
+#: ../src/interface/edithandler.cpp:824
 msgid "Upload this file back to the server?"
 msgstr "Invia il file modificato al server?"
 
-#: ../src/interface/edithandler.cpp:839
+#: ../src/interface/edithandler.cpp:820
 msgid "Upload this file to the server?"
 msgstr "Invia questo file al server?"
 
@@ -8560,16 +8547,16 @@ msgstr "Invia questo file al server?"
 msgid "Upload: %s/s"
 msgstr "Upload: %s/s"
 
-#: ../src/interface/edithandler.cpp:1418 ../src/interface/edithandler.cpp:1451
-#: ../src/interface/edithandler.cpp:1622
+#: ../src/interface/edithandler.cpp:1408 ../src/interface/edithandler.cpp:1441
+#: ../src/interface/edithandler.cpp:1612
 msgid "Uploading"
 msgstr "Invio in corso"
 
-#: ../src/interface/edithandler.cpp:1421 ../src/interface/edithandler.cpp:1625
+#: ../src/interface/edithandler.cpp:1411 ../src/interface/edithandler.cpp:1615
 msgid "Uploading and pending removal"
 msgstr "Invio in corso e in attesa di rimozione"
 
-#: ../src/interface/edithandler.cpp:1454 ../src/interface/edithandler.cpp:1628
+#: ../src/interface/edithandler.cpp:1444 ../src/interface/edithandler.cpp:1618
 msgid "Uploading and unediting"
 msgstr "Invia e annulla le modifiche"
 
@@ -8577,7 +8564,7 @@ msgstr "Invia e annulla le modifiche"
 msgid "Us&e system defaults for current language"
 msgstr "Usa impostazioni pr&edefinite sistema per lingua attuale"
 
-#: ../src/interface/sitemanager_controls.cpp:1217
+#: ../src/interface/sitemanager_controls.cpp:1429
 msgid "Use &custom charset"
 msgstr "Usa un set di &caratteri personalizzato"
 
@@ -8585,7 +8572,7 @@ msgstr "Usa un set di &caratteri personalizzato"
 msgid "Use &custom editor:"
 msgstr "Usa &programma personalizzato:"
 
-#: ../src/interface/edithandler.cpp:1773
+#: ../src/interface/edithandler.cpp:1763
 msgid "Use &default editor for text files"
 msgstr "Usa programma pre&definito per i file di testo"
 
@@ -8594,7 +8581,7 @@ msgstr "Usa programma pre&definito per i file di testo"
 msgid "Use &synchronized browsing"
 msgstr "Usa navigazione &sincronizzata"
 
-#: ../src/interface/sitemanager_controls.cpp:1749
+#: ../src/interface/sitemanager_controls.cpp:1860
 msgid "Use &team root namespace"
 msgstr "Usa nome spazio root &team"
 
@@ -8602,7 +8589,7 @@ msgstr "Usa nome spazio root &team"
 msgid "Use Regular Expressions"
 msgstr "Usa un'espressione regolare"
 
-#: ../src/interface/sitemanager_controls.cpp:1410
+#: ../src/interface/sitemanager_controls.cpp:1521
 msgid "Use a&ccelerated endpoint"
 msgstr "Usa un endpoint a&ccelerato"
 
@@ -8626,7 +8613,7 @@ msgstr "Usa server da Gestione siti"
 msgid "Use system &defaults for current language"
 msgstr "Usa valori pre&definiti sistema per la lingua attuale"
 
-#: ../src/interface/edithandler.cpp:1762
+#: ../src/interface/edithandler.cpp:1752
 msgid "Use system association"
 msgstr "Usa associazione di sistema"
 
@@ -8665,11 +8652,11 @@ msgstr ""
 msgid "User:"
 msgstr "Utente:"
 
-#: ../src/interface/sitemanager_controls.cpp:731
+#: ../src/interface/sitemanager_controls.cpp:792
 msgid "Username cannot be a series of spaces"
 msgstr "Il nome utente non può essere una serie di spazi"
 
-#: ../src/interface/sitemanager_controls.cpp:1213
+#: ../src/interface/sitemanager_controls.cpp:1425
 msgid "Uses UTF-8 if the server supports it, else uses local charset."
 msgstr ""
 "Usa UTF-8 se il server lo supporta altrimenti usa set caratteri locale."
@@ -8687,7 +8674,7 @@ msgstr "L'uso di %s in chiaro non è sicuro."
 msgid "Using secure HTTPS"
 msgstr "Usa HTTPS sicuro"
 
-#: ../src/interface/sitemanager_controls.cpp:1226
+#: ../src/interface/sitemanager_controls.cpp:1438
 msgid ""
 "Using the wrong charset can result in filenames not displaying properly."
 msgstr ""
@@ -8719,15 +8706,15 @@ msgstr "Colonne visibili"
 msgid "W&rite"
 msgstr "S&crittura"
 
-#: ../src/interface/queue.cpp:401
+#: ../src/interface/queue.cpp:402
 msgid "Waiting for browsing connection"
 msgstr "In attesa di connessione"
 
-#: ../src/interface/queue.cpp:402
+#: ../src/interface/queue.cpp:403
 msgid "Waiting for password"
 msgstr "In attesa della password"
 
-#: ../src/interface/statuslinectrl.cpp:266
+#: ../src/interface/statuslinectrl.cpp:268
 msgid "Waiting for transfer to be cancelled"
 msgstr "In attesa che il trasferimento venga annullato"
 
@@ -8891,7 +8878,7 @@ msgstr ""
 msgid "You can download the latest version from the FileZilla website:"
 msgstr "Puoi scaricare la versione più recente di FileZilla dal sito web:"
 
-#: ../src/commonui/site.cpp:176
+#: ../src/commonui/site.cpp:182
 msgid "You can leave the port field empty to use the default port."
 msgstr ""
 "Puoi lasciare vuoto il valore della porta per usare la porta predefinita."
@@ -8925,41 +8912,41 @@ msgid "You did not enter a new name for the file. Overwrite the file instead?"
 msgstr ""
 "Non è stato inserito un nuovo nome per il file. Vuoi sovrascrivere il file?"
 
-#: ../src/interface/LocalListView.cpp:400
+#: ../src/interface/LocalListView.cpp:402
 msgid "You do not have permission to list this directory"
 msgstr "Non hai i permessi per visualizzare questa cartella"
 
-#: ../src/interface/RemoteListView.cpp:1436
+#: ../src/interface/RemoteListView.cpp:1439
 msgid "You have selected at least one symbolic link."
 msgstr "È necessario selezionare almeno un collegamento simbolico."
 
-#: ../src/interface/search.cpp:1675 ../src/interface/edithandler.cpp:1119
+#: ../src/interface/search.cpp:1676 ../src/interface/edithandler.cpp:1103
 msgid ""
 "You have selected more than 10 files for editing, do you really want to "
 "continue?"
 msgstr ""
 "Sono stati selezionati più di 10 file per le modifiche. Vuoi continuare?"
 
-#: ../src/interface/LocalListView.cpp:1902 ../src/interface/search.cpp:2091
+#: ../src/interface/LocalListView.cpp:1906 ../src/interface/search.cpp:2091
 msgid ""
 "You have selected more than 10 files or directories to open, do you really "
 "want to continue?"
 msgstr ""
 "Sono stati selezionati più di 10 file o cartelle da aprire. Vuoi continuare?"
 
-#: ../src/interface/sitemanager_controls.cpp:645
+#: ../src/interface/sitemanager_controls.cpp:706
 msgid "You have to enter a hostname."
 msgstr "Inserisci un nome host."
 
-#: ../src/interface/sitemanager_controls.cpp:758
+#: ../src/interface/sitemanager_controls.cpp:819
 msgid "You have to enter a key file path"
 msgstr "Devi inserire il percorso del file chiave"
 
-#: ../src/interface/search.cpp:1381
+#: ../src/interface/search.cpp:1383
 msgid "You have to enter a local directory."
 msgstr "Inserisci il nome di una cartella locale."
 
-#: ../src/interface/search.cpp:1393
+#: ../src/interface/search.cpp:1395
 msgid "You have to enter a remote directory."
 msgstr "Devi indicare una cartella remota."
 
@@ -8972,7 +8959,7 @@ msgstr "Devi inserire un resolver."
 msgid "You have to enter a valid IPv4 address."
 msgstr "Devi inserire un indirizzo IP v4 valido."
 
-#: ../src/interface/sitemanager_controls.cpp:851
+#: ../src/interface/sitemanager_controls.cpp:912
 #, c-format
 msgid ""
 "You have to enter a valid access grant.\n"
@@ -8981,19 +8968,19 @@ msgstr ""
 "Devi fornire un'accesso valido.\n"
 "Errore: %s"
 
-#: ../src/interface/search.cpp:1386
+#: ../src/interface/search.cpp:1388
 msgid "You have to enter a writable local directory."
 msgstr "Inserisci il nome di una cartella locale scrivibile."
 
-#: ../src/interface/sitemanager_controls.cpp:746
+#: ../src/interface/sitemanager_controls.cpp:807
 msgid "You have to enter an account name"
 msgstr "Inserisci un nome account"
 
-#: ../src/interface/sitemanager_controls.cpp:1650
+#: ../src/interface/sitemanager_controls.cpp:1761
 msgid "You have to enter both role name and start URL."
 msgstr "Devi inserire sia il nome del ruolo che l'URL iniziale."
 
-#: ../src/interface/sitemanager_controls.cpp:714
+#: ../src/interface/sitemanager_controls.cpp:775
 msgid "You have to specify a user name"
 msgstr "Specifica un nome utente"
 
@@ -9016,7 +9003,7 @@ msgstr "Inserisci il nome per il preferito."
 msgid "You need to enter a name for the log file."
 msgstr "Inserisci un nome per il nuovo file del log."
 
-#: ../src/interface/edithandler.cpp:1856
+#: ../src/interface/edithandler.cpp:1846
 msgid "You need to enter a properly quoted command."
 msgstr "Inserisci un appropriato comando quotato."
 
@@ -9029,17 +9016,17 @@ msgstr "Inserisci il nome di un host proxy."
 msgid "You need to enter a proxy port in the range from 1 to 65535"
 msgstr "Inserisci un valore nell'intervallo 1-65535 per la porta proxy"
 
-#: ../src/interface/sitemanager_controls.cpp:803
+#: ../src/interface/sitemanager_controls.cpp:864
 msgid "You need to enter a value."
 msgstr "Devi inserire un valore."
 
-#: ../src/interface/sitemanager_controls.cpp:827
+#: ../src/interface/sitemanager_controls.cpp:888
 msgid "You need to enter an access grant."
 msgstr "È necessario garantire l'accesso."
 
 #: ../src/interface/bookmarks_dialog.cpp:142
 #: ../src/interface/bookmarks_dialog.cpp:561
-#: ../src/interface/sitemanager_dialog.cpp:945
+#: ../src/interface/sitemanager_dialog.cpp:946
 msgid "You need to enter at least one path, empty bookmarks are not supported."
 msgstr ""
 "È necessario inserire almeno un percorso, i preferiti vuoti non sono "
@@ -9047,7 +9034,7 @@ msgstr ""
 
 #: ../src/interface/bookmarks_dialog.cpp:148
 #: ../src/interface/bookmarks_dialog.cpp:567
-#: ../src/interface/sitemanager_dialog.cpp:952
+#: ../src/interface/sitemanager_dialog.cpp:953
 msgid ""
 "You need to enter both a local and a remote path to enable synchronized "
 "browsing for this bookmark."
@@ -9055,7 +9042,7 @@ msgstr ""
 "Inserisci sia il percorso locale che quello remoto per abilitare la "
 "navigazione sincronizzata per questo preferito."
 
-#: ../src/interface/sitemanager_controls.cpp:1189
+#: ../src/interface/sitemanager_controls.cpp:1270
 msgid ""
 "You need to enter both a local and a remote path to enable synchronized "
 "browsing for this site."
@@ -9095,7 +9082,7 @@ msgstr ""
 "Non si dovrebbero avere problemi di connessione ad altri server, i "
 "trasferimenti dei file dovrebbero funzionare correttamente."
 
-#: ../src/interface/QueueView.cpp:2821
+#: ../src/interface/QueueView.cpp:2824
 msgid "Your computer will suspend unless you click Cancel."
 msgstr "Il sistema sarà messo in sospensione a meno fai clic su [Annulla]."
 
@@ -9255,3 +9242,15 @@ msgstr "scrivibile per gli altri"
 #: ../src/interface/aboutdialog.cpp:79
 msgid "wxWidgets:"
 msgstr "wxWidgets:"
+
+#~ msgid "Retrying..."
+#~ msgstr "Nuovo tentativo..."
+
+#~ msgid "&OPEN"
+#~ msgstr "&OPEN"
+
+#~ msgid "&SITE"
+#~ msgstr "&SITE"
+
+#~ msgid "USER@&HOST"
+#~ msgstr "USER@&HOST"
