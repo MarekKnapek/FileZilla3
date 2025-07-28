@@ -243,7 +243,7 @@ CLocalTreeView::CLocalTreeView(wxWindow* parent, wxWindowID id, CState& state, C
 	, CStateEventHandler(state)
 	, COptionChangeEventHandler(this)
 	, m_pQueueView(pQueueView)
-    , options_(options)
+	, options_(options)
 {
 	wxGetApp().AddStartupProfileRecord("CLocalTreeView::CLocalTreeView"sv);
 #ifdef __WXMAC__
@@ -485,14 +485,14 @@ void CLocalTreeView::DisplayDir(wxTreeItemId parent, std::wstring const& dirname
 	bool matchedKnown = false;
 
 	fz::native_string file;
-	bool wasLink{};
+	bool was_link{};
 	int attributes{};
 	fz::local_filesys::type t{};
 	static int64_t const size(-1);
 	fz::datetime date;
 
 	wxTreeItemId last;
-	while (local_filesys.get_next_file(file, wasLink, t, 0, &date, &attributes)) {
+	while (local_filesys.get_next_file(file, was_link, t, 0, &date, &attributes)) {
 		std::wstring wfile = fz::to_wstring(file);
 		if (file.empty() || wfile.empty()) {
 			wxGetApp().DisplayEncodingWarning();
@@ -514,13 +514,18 @@ void CLocalTreeView::DisplayDir(wxTreeItemId parent, std::wstring const& dirname
 			matchedKnown = true;
 		}
 
-		last = InsertItem(parent, last, wfile, GetIconIndex(iconType::dir, fullName, true, wasLink),
+		last = InsertItem(parent, last, wfile, GetIconIndex(iconType::dir, fullName, true, was_link),
 #ifdef __WXMSW__
 				-1
 #else
-				GetIconIndex(iconType::opened_dir, fullName, true, wasLink)
+				GetIconIndex(iconType::opened_dir, fullName, true, was_link)
 #endif
 			);
+#if FZ_WINDOWS
+		if (was_link) {
+			TreeView_SetItemState(GetHWND(), reinterpret_cast<HTREEITEM>(last.GetID()), INDEXTOOVERLAYMASK(GetLinkOverlayIndex()), TVIS_OVERLAYMASK);
+		}
+#endif
 
 		CheckSubdirStatus(last, fullName);
 	}
@@ -553,12 +558,12 @@ std::wstring CLocalTreeView::HasSubdir(std::wstring const& dirname)
 	}
 
 	fz::native_string file;
-	bool wasLink{};
+	bool was_link{};
 	int attributes{};
 	fz::local_filesys::type t{};
 	static int64_t const size(-1);
 	fz::datetime date;
-	while (local_filesys.get_next_file(file, wasLink, t, 0, &date, &attributes)) {
+	while (local_filesys.get_next_file(file, was_link, t, 0, &date, &attributes)) {
 
 		std::wstring wfile = fz::to_wstring(file);
 		if (file.empty() || wfile.empty()) {
@@ -868,6 +873,12 @@ void CLocalTreeView::RefreshListing()
 						GetIconIndex(iconType::opened_dir, fullname, true, iter->second)
 #endif
 					);
+
+#if FZ_WINDOWS
+				if (was_link) {
+					TreeView_SetItemState(GetHWND(), reinterpret_cast<HTREEITEM>(last.GetID()), INDEXTOOVERLAYMASK(GetLinkOverlayIndex()), TVIS_OVERLAYMASK);
+				}
+#endif
 
 				if (!firstInserted) {
 					firstInserted = last;
@@ -1491,15 +1502,15 @@ bool CLocalTreeView::CheckSubdirStatus(wxTreeItemId& item, std::wstring const& p
 
 		CTreeItemData* pData = (CTreeItemData*)GetItemData(child);
 		if (pData) {
-			bool wasLink;
+			bool was_link;
 			int attributes;
 			fz::local_filesys::type type;
 			fz::datetime date;
 			if (!path.empty() && path.back() == fz::local_filesys::path_separator) {
-				type = fz::local_filesys::get_file_info(fz::to_native(path + pData->m_known_subdir), wasLink, 0, &date, &attributes);
+				type = fz::local_filesys::get_file_info(fz::to_native(path + pData->m_known_subdir), was_link, 0, &date, &attributes);
 			}
 			else {
-				type = fz::local_filesys::get_file_info(fz::to_native(path + fz::local_filesys::path_separator + pData->m_known_subdir), wasLink, 0, &date, &attributes);
+				type = fz::local_filesys::get_file_info(fz::to_native(path + fz::local_filesys::path_separator + pData->m_known_subdir), was_link, 0, &date, &attributes);
 			}
 			if (type == fz::local_filesys::dir) {
 				CFilterManager filter;

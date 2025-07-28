@@ -667,7 +667,7 @@ void CLocalListView::DisplayDrives()
 		CLocalFileData data;
 		data.name = drive;
 		data.label = fz::sparse_optional<std::wstring>(data.name);
-		data.dir = true;
+		data.flags = CLocalFileData::flag_dir;
 		data.size = -1;
 		data.icon = GetIconIndex(iconType::dir, std::wstring(), false);
 
@@ -728,7 +728,7 @@ void CLocalListView::DisplayShares(wxString computer)
 #ifdef __WXMSW__
 			data.label = fz::sparse_optional<std::wstring>(data.name);
 #endif
-			data.dir = true;
+			data.flags = CLocalFileData::flag_dir;
 			data.size = -1;
 
 			m_fileData.push_back(data);
