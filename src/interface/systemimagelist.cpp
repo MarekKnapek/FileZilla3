@@ -177,21 +177,26 @@ int CSystemImageList::GetIconIndex(iconType type, std::wstring const& fileName, 
 	}
 
 	if (symlink) {
-		auto cacheIter = m_iconCache.find(ext);
-		if (cacheIter != m_iconCache.cend()) {
+		auto cacheIter = m_iconSymlinkCache.find(ext);
+		if (cacheIter != m_iconSymlinkCache.cend()) {
 			return cacheIter->second;
 		}
 	}
 	else {
-		auto cacheIter = m_iconSymlinkCache.find(ext);
-		if (cacheIter != m_iconSymlinkCache.cend()) {
+		auto cacheIter = m_iconCache.find(ext);
+		if (cacheIter != m_iconCache.cend()) {
 			return cacheIter->second;
 		}
 	}
 
 	wxFileType *pType = wxTheMimeTypesManager->GetFileTypeFromExtension(ext);
 	if (!pType) {
-		m_iconCache[ext] = icon;
+		if (symlink) {
+			m_iconSymlinkCache[ext] = icon;
+		}
+		else {
+			m_iconCache[ext] = icon;
+		}
 		return icon;
 	}
 
@@ -214,10 +219,10 @@ int CSystemImageList::GetIconIndex(iconType type, std::wstring const& fileName, 
 	delete pType;
 
 	if (symlink) {
-		m_iconCache[ext] = icon;
+		m_iconSymlinkCache[ext] = icon;
 	}
 	else {
-		m_iconSymlinkCache[ext] = icon;
+		m_iconCache[ext] = icon;
 	}
 	return icon;
 #endif

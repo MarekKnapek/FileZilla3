@@ -95,6 +95,8 @@ protected:
 	std::unique_ptr<CWindowTinter> m_windowTinter;
 
 	COptionsBase & options_;
+
+	bool changing_dir_{};
 };
 
 #endif

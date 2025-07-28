@@ -178,6 +178,11 @@ void local_recursive_operation::thread_entry()
 					entry.name = fz::to_wstring(name);
 
 					if (!filter_manager::FilenameFiltered(filters, entry.name, d.localPath.GetPath(), t == fz::local_filesys::dir, entry.size, entry.attributes, entry.time)) {
+						entry.flags = (t == fz::local_filesys::type::dir) ? listing::entry::flag_dir : 0;
+						if (isLink) {
+							entry.flags |= listing::entry::flag_link;
+						}
+
 						if (t == fz::local_filesys::dir) {
 							d.dirs.emplace_back(std::move(entry));
 						}

@@ -24,8 +24,13 @@ public:
 	fz::datetime time;
 	int64_t size;
 	int attributes;
-	bool dir;
-	bool is_dir() const { return dir; }
+	enum : uint8_t {
+		flag_dir = 0x1u,
+		flag_link = 0x2u
+	};
+	uint8_t flags;
+	bool is_dir() const { return flags & flag_dir; }
+	bool is_link() const { return flags & flag_link; }
 };
 
 class CLocalListView final : public CFileListCtrl<CLocalFileData>, CStateEventHandler
@@ -60,6 +65,8 @@ protected:
 #ifdef __WXMSW__
 	void DisplayDrives();
 	void DisplayShares(wxString computer);
+
+	virtual int GetOverlayIndex(int item);
 #endif
 
 public:

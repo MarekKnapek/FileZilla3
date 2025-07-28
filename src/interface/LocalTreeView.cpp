@@ -295,7 +295,7 @@ CLocalTreeView::~CLocalTreeView()
 
 void CLocalTreeView::SetDir(wxString const& localDir)
 {
-	if (m_currentDir == localDir) {
+	if (m_currentDir == localDir && !changing_dir_) {
 		RefreshListing();
 		return;
 	}
@@ -514,11 +514,11 @@ void CLocalTreeView::DisplayDir(wxTreeItemId parent, std::wstring const& dirname
 			matchedKnown = true;
 		}
 
-		last = InsertItem(parent, last, wfile, GetIconIndex(iconType::dir, fullName),
+		last = InsertItem(parent, last, wfile, GetIconIndex(iconType::dir, fullName, true, wasLink),
 #ifdef __WXMSW__
 				-1
 #else
-				GetIconIndex(iconType::opened_dir, fullName)
+				GetIconIndex(iconType::opened_dir, fullName, true, wasLink)
 #endif
 			);
 
@@ -774,7 +774,7 @@ void CLocalTreeView::RefreshListing()
 		}
 
 		// Step 2: Enumerate subdirectories on disk and sort them
-		std::vector<std::wstring> dirs;
+		std::vector<std::pair<std::wstring, bool>> dirs;
 
 		fz::native_string file;
 		static int64_t const size(-1);
@@ -793,9 +793,9 @@ void CLocalTreeView::RefreshListing()
 				continue;
 			}
 
-			dirs.emplace_back(std::move(wfile));
+			dirs.emplace_back(std::move(wfile), was_link);
 		}
-		std::sort(dirs.begin(), dirs.end(), [&](auto const& lhs, auto const& rhs) { return sortFunction_(lhs, rhs) < 0; });
+		std::sort(dirs.begin(), dirs.end(), [&](auto const& lhs, auto const& rhs) { return sortFunction_(lhs.first, rhs.first) < 0; });
 
 		// Step 3: Merge list of subdirectories with subtree.
 		std::vector<wxTreeItemId> toDelete;
@@ -810,7 +810,7 @@ void CLocalTreeView::RefreshListing()
 			int cmp;
 			if (child && iter != dirs.end()) {
 				wxString const& childName = GetItemText(child);
-				cmp = sortFunction_(*iter, std::wstring_view(childName.data(), childName.size()));
+				cmp = sortFunction_(iter->first, std::wstring_view(childName.data(), childName.size()));
 			}
 			else if (child) {
 				cmp = 1;
@@ -822,7 +822,7 @@ void CLocalTreeView::RefreshListing()
 			if (!cmp) {
 				// Found item with same name. Mark it for further processing
 				if (!IsExpanded(child)) {
-					std::wstring path = dir.dir + *iter + separator;
+					std::wstring path = dir.dir + iter->first + separator;
 					if (!CheckSubdirStatus(child, path)) {
 						t_dir subdir;
 						subdir.dir = path;
@@ -832,7 +832,7 @@ void CLocalTreeView::RefreshListing()
 				}
 				else {
 					t_dir subdir;
-					subdir.dir = dir.dir + *iter + separator;
+					subdir.dir = dir.dir + iter->first + separator;
 					subdir.item = child;
 					dirsToCheck.push_front(subdir);
 				}
@@ -860,12 +860,12 @@ void CLocalTreeView::RefreshListing()
 			}
 			else if (cmp < 0) {
 				// New subdirectory, add treeitem
-				std::wstring fullname = dir.dir + *iter + separator;
-				last = InsertItem(dir.item, last, *iter, GetIconIndex(iconType::dir, fullname),
+				std::wstring fullname = dir.dir + iter->first + separator;
+				last = InsertItem(dir.item, last, iter->first, GetIconIndex(iconType::dir, fullname, true, iter->second),
 #ifdef __WXMSW__
 						-1
 #else
-						GetIconIndex(iconType::opened_dir, fullname)
+						GetIconIndex(iconType::opened_dir, fullname, true, iter->second)
 #endif
 					);
 
@@ -905,6 +905,7 @@ void CLocalTreeView::OnSelectionChanged(wxTreeEvent& event)
 	std::wstring dir = GetDirFromItem(item);
 
 	std::wstring error;
+	changing_dir_ = true;
 	if (!m_state.SetLocalDir(dir, &error)) {
 		if (!error.empty()) {
 			wxMessageBoxEx(error, _("Failed to change directory"), wxICON_INFORMATION);
@@ -916,6 +917,7 @@ void CLocalTreeView::OnSelectionChanged(wxTreeEvent& event)
 		SelectItem(event.GetOldItem());
 		--m_setSelection;
 	}
+	changing_dir_ = false;
 }
 
 void CLocalTreeView::OnStateChange(t_statechange_notifications notification, std::wstring const&, const void*)

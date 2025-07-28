@@ -500,7 +500,15 @@ bool CLocalPath::Exists(std::wstring *error, bool * is_link) const
 	}
 
 	struct stat buf;
-	int result = stat(path.c_str(), &buf);
+	int result = lstat(path.c_str(), &buf);
+#ifdef S_ISLNK
+	if (!result) {
+		if (is_link && S_ISLNK(buf.st_mode)) {
+			*is_link = true;
+			result = stat(path.c_str(), &buf);
+		}
+	}
+#endif
 
 	if (!result) {
 		if (S_ISDIR(buf.st_mode)) {
