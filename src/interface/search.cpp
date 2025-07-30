@@ -1813,19 +1813,19 @@ void CSearchDialog::OnCharHook(wxKeyEvent& event)
 #ifdef __WXMSW__
 int CSearchDialogFileList::GetOverlayIndex(int item)
 {
-	if (mode_ == CSearchDialog::search_mode::local) {
-		return 0;
-	}
 	if (item < 0 || item >= (int)m_indexMapping.size()) {
 		return 0;
 	}
 	int index = m_indexMapping[item];
 
-	if (remoteFileData_[index].is_link()) {
-		return GetLinkOverlayIndex();
+	if (mode_ == CSearchDialog::search_mode::local) {
+		auto const& file = localFileData_[index];
+		return file.is_link() ? GetLinkOverlayIndex() : 0;
 	}
-
-	return 0;
+	else {
+		auto const& file = remoteFileData_[index];
+		return file.is_link() ? GetLinkOverlayIndex() : 0;
+	}
 }
 #endif
 

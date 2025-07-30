@@ -2015,7 +2015,11 @@ void CLocalListView::OnVolumesEnumerated(wxCommandEvent& event)
 
 int CLocalListView::GetOverlayIndex(int item)
 {
-	return 0;
+	CLocalFileData* data = GetData(item);
+	if (!data || !data->is_link()) {
+		return 0;
+	}
+	return GetLinkOverlayIndex();
 }
 
 #endif
