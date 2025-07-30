@@ -293,11 +293,12 @@ bool CState::DoSetLocalDir(CLocalPath & dir, std::wstring *error, bool rememberP
 		if (!dir.Exists(error, &is_link)) {
 			return false;
 		}
-		if (!is_link) {
+		if (!is_link || !m_mainFrame.GetOptions().get_bool(OPTION_RESOLVE_LOCAL_SYMLINKS)) {
 			break;
 		}
-
-		if (!dir.ChangePath(fz::to_wstring(fz::local_filesys::get_link_target(fz::to_native(dir.GetPath()))))) {
+		auto path = dir.GetPath();
+		dir.MakeParent();
+		if (!dir.ChangePath(fz::to_wstring(fz::local_filesys::get_link_target(fz::to_native(path))))) {
 			return false;
 		}
 	}

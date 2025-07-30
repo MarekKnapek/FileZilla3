@@ -15,9 +15,11 @@ COptions* COptions::m_theOptions = 0;
 #ifdef FZ_WINDOWS
 //case insensitive
 #define DEFAULT_FILENAME_SORT   0
+#define DEFAULT_LOCAL_SYMLINK_RESOLVE true
 #else
 //case sensitive
 #define DEFAULT_FILENAME_SORT   1
+#define DEFAULT_LOCAL_SYMLINK_RESOLVE false
 #endif
 
 namespace {
@@ -115,7 +117,8 @@ static unsigned int register_interface_options()
 		{ "Drag and Drop disabled", false, option_flags::normal },
 		{ "Disable update footer", false, option_flags::normal },
 		{ "Tab data", L"", option_flags::normal | option_flags::sensitive_data, option_type::xml },
-		{ "Highest shown overlay id", 0, option_flags::normal }
+		{ "Highest shown overlay id", 0, option_flags::normal },
+		{ "Resolve local symlinks", DEFAULT_LOCAL_SYMLINK_RESOLVE, option_flags::platform }
 	});
 	return value;
 }
