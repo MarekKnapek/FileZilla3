@@ -85,7 +85,7 @@ struct FZC_PUBLIC_SYMBOL option_def final
 	std::vector<std::wstring_view> const& mnemonics() const { return mnemonics_; }
 
 	int val_from_mnemonic(std::wstring_view const& val) const {
-		return std::distance(mnemonics_.begin(), std::find(mnemonics_.begin(), mnemonics_.end(), val));
+		return static_cast<int>(std::distance(mnemonics_.begin(), std::find(mnemonics_.begin(), mnemonics_.end(), val)));
 	}
 
 private:
