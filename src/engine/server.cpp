@@ -930,6 +930,8 @@ std::vector<ParameterTraits> const& ExtraServerParameterTraits(ServerProtocol pr
 	switch (protocol) {
 	case FTP:
 	case FTPS:
+	case FTPES:
+	case INSECURE_FTP:
 		{
 			static std::vector<ParameterTraits> const ret = []() {
 				std::vector<ParameterTraits> ret;
