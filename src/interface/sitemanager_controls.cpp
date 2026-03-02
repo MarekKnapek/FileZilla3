@@ -846,6 +846,9 @@ bool GeneralSiteControls::UpdateSite(Site & site, bool silent)
 
 		site.credentials.keyFile_ = keyFile;
 	}
+	else {
+		site.credentials.keyFile_.clear();
+	}
 
 	site.server.ClearExtraParameters();
 
