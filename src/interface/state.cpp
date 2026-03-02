@@ -297,8 +297,14 @@ bool CState::DoSetLocalDir(CLocalPath & dir, std::wstring *error, bool rememberP
 			break;
 		}
 		auto path = dir.GetPath();
+		auto target = fz::local_filesys::get_link_target(fz::to_native(path));
+#ifdef FZ_WINDOWS
+		if (fz::starts_with(target, L"\\??\\Volume{")) {
+			break;
+		}
+#endif
 		dir.MakeParent();
-		if (!dir.ChangePath(fz::to_wstring(fz::local_filesys::get_link_target(fz::to_native(path))))) {
+		if (!dir.ChangePath(fz::to_wstring(target))) {
 			return false;
 		}
 	}
