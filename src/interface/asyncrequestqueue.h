@@ -8,13 +8,15 @@
 #include <list>
 
 class cert_store;
+class HostkeyStore;
 class COptionsBase;
 class CQueueView;
+class KeyfilePasswordManager;
 
 class CAsyncRequestQueue final : public wxEvtHandler, protected CGlobalStateEventHandler
 {
 public:
-	CAsyncRequestQueue(wxTopLevelWindow * parent, COptionsBase & options, cert_store & certStore);
+	CAsyncRequestQueue(wxTopLevelWindow * parent, COptionsBase & options, login_manager & lim, cert_store & certStore, KeyfilePasswordManager & keyfilePasswordManager, HostkeyStore & hostkeyStore);
 	~CAsyncRequestQueue();
 
 	bool AddRequest(CFileZillaEngine *pEngine, std::unique_ptr<CAsyncRequestNotification> && pNotification);
@@ -36,7 +38,10 @@ protected:
 	CQueueView *m_pQueueView{};
 
 	COptionsBase & options_;
+	login_manager & login_manager_;
 	cert_store & certStore_;
+	KeyfilePasswordManager & keyfilePasswordManager_;
+	HostkeyStore & hostkeyStore_;
 
 	bool ProcessNextRequest();
 	bool ProcessDefaults(CFileZillaEngine *pEngine, std::unique_ptr<CAsyncRequestNotification> & pNotification);
@@ -49,6 +54,11 @@ protected:
 		{
 		}
 
+		bool IsPending() const
+		{
+			return pEngine && pNotification && pNotification->IsPending();
+		}
+
 		CFileZillaEngine *pEngine{};
 		std::unique_ptr<CAsyncRequestNotification> pNotification;
 	};
@@ -56,7 +66,7 @@ protected:
 
 	bool ProcessFileExistsNotification(t_queueEntry &entry);
 
-	bool SendReply(t_queueEntry & entry);
+	void SendReply(t_queueEntry & entry);
 
 	DECLARE_EVENT_TABLE()
 	void OnProcessQueue(wxCommandEvent &event);

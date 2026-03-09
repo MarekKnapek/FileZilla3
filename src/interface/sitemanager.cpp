@@ -318,7 +318,7 @@ std::wstring CSiteManager::AddServer(Site site)
 	site.SetName(name);
 
 	auto xServer = element.append_child("Server");
-	SetServer(xServer, site);
+	SetServer(xServer, site, CLoginManager::Get(), *COptions::Get());
 	AddTextElement(xServer, name);
 
 	if (!file.Save()) {

@@ -1,4 +1,4 @@
-AC_INIT([FileZilla],[3.69.6], [tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
+AC_INIT([FileZilla],[3.70.0-beta2], [tim.kosse@filezilla-project.org],[],[https://filezilla-project.org/])
 
 ENGINE_VERSION="$PACKAGE_VERSION"
 
@@ -194,6 +194,14 @@ if test "$buildmain" = "yes"; then
   AC_SUBST(LIBFILEZILLA_CFLAGS)
   AC_SUBST(LIBFILEZILLA_LIBS)
 
+  # Find fzssh
+  # -----------------
+  PKG_CHECK_MODULES(LIBFZSSH, [libfzssh-client >= 0.0.2],, [
+	AC_MSG_ERROR([libfzssh-client not found: $LIBFZSSH_PKG_ERRORS. You can download it from https://fzssh.filezilla-project.org/])
+  ])
+  AC_SUBST(LIBFZSSH_CFLAGS)
+  AC_SUBST(LIBFZSSH_LIBS)
+
   # Detect wxWidgets
   # ----------------
 
@@ -274,44 +282,6 @@ if test "$buildmain" = "yes"; then
 
     AC_CACHE_SAVE
   fi
-
-  # Checks for PuTTY
-  # ----------------
-
-  AC_CHECK_HEADERS([utmpx.h sys/select.h],,,[
-  #include <sys/types.h>
-  #include <utmp.h>])
-
-  AC_SEARCH_LIBS([socket], [xnet])
-  AC_SEARCH_LIBS([getaddrinfo], [xnet])
-  AC_SEARCH_LIBS([in6addr_loopback], [socket])
-
-  AC_CHECK_FUNCS([getaddrinfo ptsname setresuid strsignal updwtmpx])
-  AC_CHECK_FUNCS([gettimeofday ftime])
-  AC_CHECK_FUNCS([in6addr_loopback in6addr_any])
-  AC_CHECK_DECLS([CLOCK_MONOTONIC], [], [], [[#include <time.h>]])
-
-  AC_CACHE_CHECK([for SO_PEERCRED and dependencies], [x_cv_linux_so_peercred], [
-      AC_COMPILE_IFELSE([
-          AC_LANG_PROGRAM([[
-              #define _GNU_SOURCE
-              #include <features.h>
-              #include <sys/socket.h>
-            ]],[[
-              struct ucred cr;
-              socklen_t crlen = sizeof(cr);
-              return getsockopt(0, SOL_SOCKET, SO_PEERCRED, &cr, &crlen) +
-              cr.pid + cr.uid + cr.gid;
-            ]]
-          )],
-          AS_VAR_SET(x_cv_linux_so_peercred, yes),
-          AS_VAR_SET(x_cv_linux_so_peercred, no)
-      )
-  ])
-  AS_IF([test AS_VAR_GET(x_cv_linux_so_peercred) = yes],
-      [AC_DEFINE([HAVE_SO_PEERCRED], [1],
-       [Define if SO_PEERCRED works in the Linux fashion.])]
-  )
 
   if test "$windows" = "1"; then
     FZ_CHECK_ICOPYHOOKW
@@ -833,7 +803,6 @@ src/interface/resources/minimal/Makefile
 src/interface/resources/opencrystal/Makefile
 src/interface/resources/sun/Makefile
 src/interface/resources/tango/Makefile
-src/putty/Makefile
 src/storj/Makefile
 tests/Makefile
 src/interface/resources/version.rc

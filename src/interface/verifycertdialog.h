@@ -28,10 +28,10 @@ class CVerifyCertDialog final : protected wxDialogEx
 public:
 	static void ShowVerificationDialog(cert_store & certStore, CCertificateNotification& notification, COptionsBase & options);
 
-	static void DisplayCertificate(CCertificateNotification const& notification, COptionsBase & options);
+	static void DisplayCertificate(fz::tls_session_info const& info, COptionsBase & options);
 
 private:
-	bool CreateVerificationDialog(CCertificateNotification const& notification, COptionsBase & options, bool displayOnly);
+	bool CreateVerificationDialog(fz::tls_session_info const& info, COptionsBase & options, bool displayOnly);
 
 	CVerifyCertDialog();
 	~CVerifyCertDialog();

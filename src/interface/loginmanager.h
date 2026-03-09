@@ -18,11 +18,20 @@ public:
 
 	bool AskDecryptor(fz::public_key const& pub, bool allowForgotten, bool allowCancel);
 
+	static std::string get_topt(Site const& site);
+	static std::vector<std::string> interactive_prompt(Site const& site, std::string const& name, std::string const& instruction, fz::ssh::keyboard_interactive_prompts const& p);
+
 protected:
-	bool query_unprotect_site(Site & site);
-	bool query_credentials(Site & site, std::wstring const& challenge, bool otp, bool canRemember);
+	virtual bool query_unprotect_site(Site & site) override;
+	virtual bool query_credentials(Site & site, bool canRemember) override;
 
 	static CLoginManager m_theLoginManager;
+};
+
+class KeyfilePasswordManager final : public keyfile_password_manager
+{
+protected:
+	virtual std::optional<std::string> query_password(Site const& site, std::string const& file, std::string const& fingerprint, std::string const& comment, bool & remember) override;
 };
 
 #endif

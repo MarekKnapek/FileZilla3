@@ -49,6 +49,8 @@ public:
 protected:
 	std::unique_ptr<CXmlFile> xmlFile_;
 
+	virtual bool RunMigrations(int64_t old_version);
+
 private:
 
 	void FZCUI_PRIVATE_SYMBOL Load(pugi::xml_node& settings, bool predefined, bool importing);

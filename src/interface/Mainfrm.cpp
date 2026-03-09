@@ -50,7 +50,9 @@
 #include "window_state_manager.h"
 #include "../include/version.h"
 #include "verifycertdialog.h"
+#include "verifyhostkeydialog.h"
 #include "../commonui/auto_ascii_files.h"
+#include "../commonui/hostkey_store.h"
 
 #if FZ_MANUALUPDATECHECK
 #include "overlay.h"
@@ -379,8 +381,11 @@ CMainFrame::CMainFrame(COptions& options)
 		CreateQuickconnectBar();
 	}
 
+	login_manager_ = std::make_unique<CLoginManager>();
 	cert_store_ = std::make_unique<CertStore>(options_.get_int(OPTION_DEFAULT_KIOSKMODE) == 2);
-	async_request_queue_ = std::make_unique<CAsyncRequestQueue>(this, options_, *cert_store_);
+	keyfilePasswordManager_ = std::make_unique<KeyfilePasswordManager>();
+	hostkeyStore_ = std::make_unique<CVerifyHostkeyDialog>(options_);
+	async_request_queue_ = std::make_unique<CAsyncRequestQueue>(this, options_, *login_manager_, *cert_store_, *keyfilePasswordManager_, *hostkeyStore_);
 
 	edit_handler_ = std::make_unique<CEditHandler>(options_);
 
@@ -1079,7 +1084,7 @@ void CMainFrame::OnEngineEvent(CFileZillaEngine* engine)
 				}
 				else {
 					if (pAsyncRequest->GetRequestID() == reqId_certificate) {
-						pState->SetSecurityInfo(static_cast<CCertificateNotification&>(*pAsyncRequest));
+						pState->SetTlsSessionInfo(static_cast<CCertificateNotification&>(*pAsyncRequest).info_);
 					}
 					if (async_request_queue_) {
 						async_request_queue_->AddRequest(pState->engine_.get(), std::move(pAsyncRequest));
@@ -1094,7 +1099,8 @@ void CMainFrame::OnEngineEvent(CFileZillaEngine* engine)
 			break;
 		case nId_sftp_encryption:
 			{
-				pState->SetSecurityInfo(static_cast<CSftpEncryptionNotification&>(*pNotification));
+				auto & info = static_cast<CSftpEncryptionNotification&>(*pNotification);
+				pState->SetSshSessionInfo(info.algorithms_, info.hostkey_fingerprint_);
 			}
 			break;
 		case nId_local_dir_created:
@@ -2072,7 +2078,7 @@ void CMainFrame::OnSitemanagerDropdown(wxCommandEvent& event)
 bool CMainFrame::ConnectToSite(Site & data, Bookmark const& bookmark, CState* pState)
 {
 	// First check if we need to ask user for a password
-	if (!CLoginManager::Get().GetPassword(data, false)) {
+	if (!login_manager_ || !login_manager_->GetPassword(data, false)) {
 		return false;
 	}
 

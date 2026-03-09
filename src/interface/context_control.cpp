@@ -245,8 +245,8 @@ void CContextControl::CreateContextControls(CState& state)
 
 	context_controls.pRemoteTreeViewPanel = new CView(context_controls.pRemoteSplitter);
 	context_controls.pRemoteListViewPanel = new CView(context_controls.pRemoteSplitter);
-	context_controls.pRemoteTreeView = new CRemoteTreeView(context_controls.pRemoteTreeViewPanel, -1, state, m_mainFrame.GetQueue(), m_mainFrame.GetOptions());
-	context_controls.pRemoteListView = new CRemoteListView(context_controls.pRemoteListViewPanel, state, m_mainFrame.GetQueue(), m_mainFrame.GetOptions(), m_mainFrame.GetEditHandler());
+	context_controls.pRemoteTreeView = new CRemoteTreeView(context_controls.pRemoteTreeViewPanel, -1, state, m_mainFrame.GetQueue(), m_mainFrame.GetLoginManager(), m_mainFrame.GetOptions());
+	context_controls.pRemoteListView = new CRemoteListView(context_controls.pRemoteListViewPanel, state, m_mainFrame.GetQueue(), m_mainFrame.GetLoginManager(), m_mainFrame.GetOptions(), m_mainFrame.GetEditHandler());
 	context_controls.pRemoteTreeViewPanel->SetWindow(context_controls.pRemoteTreeView);
 	context_controls.pRemoteListViewPanel->SetWindow(context_controls.pRemoteListView);
 
@@ -698,7 +698,7 @@ void CContextControl::SaveTabs()
 		Site const site = controls->pState->GetLastSite();
 
 		auto tab = tabs.append_child("Tab");
-		SetServer(tab, site);
+		SetServer(tab, site, m_mainFrame.GetLoginManager(), m_mainFrame.GetOptions());
 		tab.append_child("Site").text().set(fz::to_utf8(site.SitePath()).c_str());
 		tab.append_child("RemotePath").text().set(fz::to_utf8(controls->pState->GetLastServerPath().GetSafePath()).c_str());
 		tab.append_child("LocalPath").text().set(fz::to_utf8(controls->pState->GetLocalDir().GetPath()).c_str());

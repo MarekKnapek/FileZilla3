@@ -65,7 +65,7 @@ public:
 	CDirectoryListing Parse(const CServerPath &path);
 
 	bool AddData(char *pData, int len);
-	bool AddLine(std::wstring && line, std::wstring && name, fz::datetime const& time);
+	bool AddLine(std::wstring && line, std::wstring && name, fz::datetime const& time, std::optional<uint64_t> const& size);
 
 	void Reset();
 

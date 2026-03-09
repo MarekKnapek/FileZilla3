@@ -900,6 +900,9 @@ done:
 		if (!override->time.empty()) {
 			entry.time = override->time;
 		}
+		if (!entry.is_dir() && override->size != -1) {
+			entry.size = override->size;
+		}
 	}
 
 	m_maybeMultilineVms = false;
@@ -2130,7 +2133,7 @@ bool CDirectoryListingParser::AddData(char *pData, int len)
 	return ParseData(true);
 }
 
-bool CDirectoryListingParser::AddLine(std::wstring && line, std::wstring && name, fz::datetime const& time)
+bool CDirectoryListingParser::AddLine(std::wstring && line, std::wstring && name, fz::datetime const& time, std::optional<uint64_t> const& size)
 {
 	if (m_pControlSocket) {
 		m_pControlSocket->log_raw(logmsg::listing, line);
@@ -2139,6 +2142,7 @@ bool CDirectoryListingParser::AddLine(std::wstring && line, std::wstring && name
 	CDirentry override;
 	override.name = std::move(name);
 	override.time = time;
+	override.size = size ? *size : -1;
 	CLine l(std::move(line));
 	ParseLine(l, m_server.GetType(), true, &override);
 

@@ -26,7 +26,6 @@ unsigned int register_engine_options()
 		},
 		{ "Logging Debug Level", 0, option_flags::normal, 0, 4 },
 		{ "Logging Raw Listing", false, option_flags::normal },
-		{ "fzsftp executable", L"", option_flags::internal },
 		{ "fzstorj executable", L"", option_flags::internal },
 		{ "Allow transfermode fallback", true, option_flags::normal },
 		{ "Reconnect count", 2, option_flags::numeric_clamp, 0, 99 },

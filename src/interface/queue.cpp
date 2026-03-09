@@ -757,10 +757,11 @@ void CServerItem::QueueImmediateFile(CFileItem* pItem)
 	wxASSERT(false);
 }
 
+#include "loginmanager.h"
 void CServerItem::SaveItem(pugi::xml_node& element) const
 {
 	auto server_node = element.append_child("Server");
-	SetServer(server_node, site_);
+	SetServer(server_node, site_, CLoginManager::Get(), *COptions::Get());
 
 	for (auto iter = m_children.cbegin() + m_removed_at_front; iter != m_children.cend(); ++iter) {
 		(*iter)->SaveItem(server_node);

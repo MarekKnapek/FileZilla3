@@ -177,7 +177,7 @@ void CVerifyCertDialog::AddAlgorithm(wxWindow* parent, wxGridBagSizer* sizer, st
 void CVerifyCertDialog::ShowVerificationDialog(cert_store & certStore, CCertificateNotification& notification, COptionsBase & options)
 {
 	CVerifyCertDialog dlg;
-	if (!dlg.CreateVerificationDialog(notification, options, false)) {
+	if (!dlg.CreateVerificationDialog(notification.info_, options, false)) {
 		return;
 	}
 
@@ -196,21 +196,19 @@ void CVerifyCertDialog::ShowVerificationDialog(cert_store & certStore, CCertific
 	}
 }
 
-void CVerifyCertDialog::DisplayCertificate(CCertificateNotification const& notification, COptionsBase & options)
+void CVerifyCertDialog::DisplayCertificate(fz::tls_session_info const& info, COptionsBase & options)
 {
 	CVerifyCertDialog dlg;
-	if (dlg.CreateVerificationDialog(notification, options, true)) {
+	if (dlg.CreateVerificationDialog(info, options, true)) {
 		dlg.ShowModal();
 	}
 }
 
 
-bool CVerifyCertDialog::CreateVerificationDialog(CCertificateNotification const& notification, COptionsBase & options, bool displayOnly)
+bool CVerifyCertDialog::CreateVerificationDialog(fz::tls_session_info const& info, COptionsBase & options, bool displayOnly)
 {
-	fz::tls_session_info const& info = notification.info_;
-
 	auto& lay = layout();
-	if (!Create(m_parent, nullID, displayOnly ? _("Certificate details") : _("Unknown certificate"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER)) {
+	if (!Create(wxGetApp().GetTopWindow(), nullID, displayOnly ? _("Certificate details") : _("Unknown certificate"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER)) {
 		return false;
 	}
 	impl_ = std::make_unique<impl>();
@@ -424,7 +422,7 @@ bool CVerifyCertDialog::CreateVerificationDialog(CCertificateNotification const&
 	}
 
 	if (!displayOnly) {
-		bool const dnsname = fz::get_address_type(info.get_host()) == fz::address_type::unknown;
+		bool const dnsname = !info.get_host().empty() && fz::get_address_type(info.get_host()) == fz::address_type::unknown;
 		sanTrustAllowed_ = !warning_ && dnsname && !info.mismatched_hostname();
 		impl_->san_trust_->Enable(sanTrustAllowed_);
 

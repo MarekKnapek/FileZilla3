@@ -754,9 +754,6 @@ bool CQueueStorage::Impl::SaveServer(CServerItem const& item)
 	switch (site.server.GetEncodingType())
 	{
 	default:
-	case ENCODING_AUTO:
-		Bind(insertServerQuery_, server_table_column_names::encoding, _T("Auto"));
-		break;
 	case ENCODING_UTF8:
 		Bind(insertServerQuery_, server_table_column_names::encoding, _T("UTF-8"));
 		break;
@@ -1114,10 +1111,7 @@ int64_t CQueueStorage::Impl::ParseServerFromRow(Site & site)
 	site.connection_limit_ = static_cast<unsigned int>(maximumMultipleConnections);
 
 	std::wstring encodingType = GetColumnText(selectServersQuery_, server_table_column_names::encoding);
-	if (encodingType.empty() || encodingType == _T("Auto")) {
-		site.server.SetEncodingType(ENCODING_AUTO);
-	}
-	else if (encodingType == _T("UTF-8")) {
+	if (encodingType.empty() || encodingType == L"Auto" || encodingType == L"UTF-8") {
 		site.server.SetEncodingType(ENCODING_UTF8);
 	}
 	else {

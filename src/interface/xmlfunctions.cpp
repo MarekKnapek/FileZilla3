@@ -21,8 +21,3 @@ bool SaveWithErrorDialog(CXmlFile& file, bool updateMetadata)
 	}
 	return res;
 }
-
-void SetServer(pugi::xml_node node, Site const& site)
-{
-	SetServer(node, site, CLoginManager::Get(), *COptions::Get());
-}

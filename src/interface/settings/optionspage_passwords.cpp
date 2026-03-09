@@ -168,7 +168,7 @@ bool COptionsPagePasswords::SavePage()
 			}
 			protect(site.credentials);
 		}
-		CRecentServerList::SetMostRecentServers(recentServers, *m_pOptions);
+		CRecentServerList::SetMostRecentServers(recentServers, CLoginManager::Get(), *m_pOptions);
 	}
 
 	for (auto state : *CContextManager::Get()->GetAllStates()) {

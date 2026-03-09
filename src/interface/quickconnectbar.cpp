@@ -193,7 +193,7 @@ void CQuickconnectBar::OnQuickconnect(wxCommandEvent& event)
 		return;
 	}
 
-	CRecentServerList::SetMostRecentServer(site, options_);
+	CRecentServerList::SetMostRecentServer(site, CLoginManager::Get(), options_);
 }
 
 void CQuickconnectBar::OnQuickconnectDropdown(wxCommandEvent& event)
