@@ -196,7 +196,7 @@ if test "$buildmain" = "yes"; then
 
   # Find fzssh
   # -----------------
-  PKG_CHECK_MODULES(LIBFZSSH, [libfzssh-client >= 0.0.2],, [
+  PKG_CHECK_MODULES(LIBFZSSH, [libfzssh-client >= 1.1.4],, [
 	AC_MSG_ERROR([libfzssh-client not found: $LIBFZSSH_PKG_ERRORS. You can download it from https://fzssh.filezilla-project.org/])
   ])
   AC_SUBST(LIBFZSSH_CFLAGS)
