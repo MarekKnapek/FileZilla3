@@ -1,6 +1,9 @@
 #ifndef FILEZILLA_INTERFACE_WRAPENGINE_HEADER
 #define FILEZILLA_INTERFACE_WRAPENGINE_HEADER
 
+#include <map>
+#include <wx/window.h>
+
 class CWrapEngine
 {
 public:

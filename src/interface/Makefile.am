@@ -19,6 +19,7 @@ libfzmac_a_CPPFLAGS += $(WX_CPPFLAGS)
 filezilla_DEPENDENCIES += libfzmac.a
 
 libfzmac_a_SOURCES = \
+	dialogex_mac.mm \
 	dropsource_mac.mm \
 	power_management_osx.mm \
 	toolbar.mm
