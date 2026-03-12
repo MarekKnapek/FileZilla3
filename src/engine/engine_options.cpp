@@ -48,14 +48,6 @@ unsigned int register_engine_options()
 				return true;
 			}
 		},
-		{ "Socket send buffer size (v2)", 262144, option_flags::numeric_clamp, -1, 64 * 1024 * 1024, [](int& v)
-			{
-				if (v >= 0 && v < 4096) {
-					v = 4096;
-				}
-				return true;
-			}
-		},
 		{ "FTP Keep-alive commands", false, option_flags::normal },
 		{ "FTP Proxy type", 0, option_flags::normal, 0, 4 },
 		{ "FTP Proxy host", L"", option_flags::normal },
