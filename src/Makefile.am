@@ -24,8 +24,6 @@ endif
 SUBDIRS = include engine $(MAYBE_PUGIXML) $(MAYBE_DBUS) commonui $(MAYBE_GUI) $(MAYBE_STORJ) $(MAYBE_FZSHELLEXT) .
 DIST_SUBDIRS = include engine pugixml dbus commonui interface storj fzshellext/64 .
 
-dist_noinst_DATA = FileZilla.sln Dependencies.props.example
-
 dist-hook:
 	mkdir -p $(distdir)/fzshellext/32
 	mv -f $(distdir)/fzshellext/64/* $(distdir)/fzshellext

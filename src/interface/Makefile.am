@@ -337,8 +337,6 @@ else
 filezilla_DEPENDENCIES += $(PUGIXML_LIBS)
 endif
 
-dist_noinst_DATA = interface.vcxproj
-
 if MACAPPBUNDLE
 noinst_DATA = $(top_builddir)/FileZilla.app/Contents/MacOS/filezilla$(EXEEXT)
 filezilla_LDFLAGS += libfzmac.a

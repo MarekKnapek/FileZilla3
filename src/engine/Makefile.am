@@ -155,8 +155,6 @@ if FZ_MAC
 libfzclient_private_la_LDFLAGS += -framework CoreServices
 endif
 
-dist_noinst_DATA = engine.vcxproj
-
 CLEANFILES = filezilla.h.gch
 DISTCLEANFILES = ./$(DEPDIR)/filezilla.Po
 
