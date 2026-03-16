@@ -10,6 +10,12 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+3.70.0-rc1 (2026-03-16)
+
+- Fix detection of OTP requests from FileZilla Pro Enterprise Server if using non-default FTP encryption options
+- MSW: Improve handling of volumes mounted as path instead of as drive letter
+- *nix, macOS: Remove custom send buffer option, rely on operating system auto-tuning
+
 3.70.0-beta2 (2026-03-02)
 
 - SFTP: Migrate saved hostkey data from prior versions
