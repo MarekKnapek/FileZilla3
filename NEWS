@@ -23,7 +23,6 @@ Legend:
 3.70.0-beta1 (2026-02-24)
 
 + SFTP support is now based on the fzssh library
-+ Option to disable drag and drop of files and directories
 
 3.69.6 (2026-02-12)
 
