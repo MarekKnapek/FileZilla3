@@ -11,6 +11,8 @@
 #include "rmd.h"
 #include "sftpcontrolsocket.h"
 
+#include "../../include/engine_options.h"
+
 #include <fzssh/client.hpp>
 
 #include <libfilezilla/hash.hpp>
@@ -278,6 +280,16 @@ void CSftpControlSocket::ChangeDir(CServerPath const& path, std::wstring const& 
 void CSftpControlSocket::Mkdir(CServerPath const& path, transfer_flags const&)
 {
 	Push(std::make_unique<CSftpMkdirOpData>(*this, path));
+}
+
+void CSftpControlSocket::SetSocketBufferSizes()
+{
+	if (socket_) {
+		const int size_read = engine_.GetOptions().get_int(OPTION_SOCKET_BUFFERSIZE_RECV);
+		log(fz::logmsg::error, "Buffer: %u", size_read);
+		socket_->set_buffer_sizes(size_read, -1);
+		return;
+	}
 }
 
 CSftpOpData::~CSftpOpData()

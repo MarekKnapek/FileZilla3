@@ -30,6 +30,8 @@ public:
 	virtual void Chmod(CChmodCommand const& command) override;
 
 protected:
+	virtual void SetSocketBufferSizes() override;
+
 	std::wstring QuoteFilename(std::wstring const& filename);
 
 	virtual void Push(std::unique_ptr<COpData> && pNewOpData) override;
