@@ -34,7 +34,7 @@
 #endif
 
 CControlSocket::CControlSocket(CFileZillaEnginePrivate & engine, bool use_shm)
-	: event_handler(engine.event_loop_)
+	: event_handler(engine, fz::child_event_handler)
 	, engine_(engine)
 	, opLockManager_(engine.opLockManager_)
 	, logger_(engine.GetLogger())
@@ -445,7 +445,7 @@ int CControlSocket::CheckOverwriteFile()
 
 SleepOpData::SleepOpData(CControlSocket & controlSocket, fz::duration const& delay)
 	: COpData(Command::sleep, L"SleepOpData")
-	, fz::event_handler(controlSocket.event_loop_)
+	, fz::event_handler(controlSocket, fz::child_event_handler)
 	, controlSocket_(controlSocket)
 {
 	add_timer(delay, true);

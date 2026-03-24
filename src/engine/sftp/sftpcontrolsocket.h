@@ -66,8 +66,8 @@ public:
 	using continuation = fz::ssh::sftp::continuation;
 
 	CSftpOpData(CSftpControlSocket & controlSocket)
-		:  CProtocolOpData<CSftpControlSocket>(controlSocket)
-		, event_handler(controlSocket_.event_loop_)
+		: CProtocolOpData<CSftpControlSocket>(controlSocket)
+		, event_handler(controlSocket_, fz::child_event_handler)
 		, sftp_(controlSocket_.sftp_)
 	{}
 

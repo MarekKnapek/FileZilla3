@@ -21,10 +21,10 @@ using namespace std::literals;
 #endif
 
 CTransferSocket::CTransferSocket(CFileZillaEnginePrivate & engine, CFtpControlSocket & controlSocket, TransferMode transferMode)
-: fz::event_handler(controlSocket.event_loop_)
-, engine_(engine)
-, controlSocket_(controlSocket)
-, m_transferMode(transferMode)
+	: fz::event_handler(controlSocket, fz::child_event_handler)
+	, engine_(engine)
+	, controlSocket_(controlSocket)
+	, m_transferMode(transferMode)
 {
 }
 

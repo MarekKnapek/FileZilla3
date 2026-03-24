@@ -28,7 +28,7 @@ enum handshake_state
 };
 
 ProxyBase::ProxyBase(fz::event_handler* pEvtHandler, fz::socket_interface & next_layer, CControlSocket* pOwner, ProxyType t, fz::native_string const& proxy_host, unsigned int proxy_port, std::wstring const& user, std::wstring const& pass)
-	: fz::event_handler(pOwner->event_loop_)
+	: fz::event_handler(*pOwner, fz::child_event_handler)
 	, fz::socket_layer(pEvtHandler, next_layer, false)
 	, m_pOwner(pOwner)
 	, type_(t)
