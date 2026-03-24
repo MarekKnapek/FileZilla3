@@ -10,6 +10,11 @@ Legend:
     *nix: Unix (e.g BSD) and Unix-like systems (e.g. Linux)
     macOS/OS X: Apple macOS
 
+
+3.70.0-rc3 (2026-03-23)
+
+- SFTP: Updated fzssh to 1.1.7 to address corrupted uploads
+
 3.70.0-rc2 (2026-03-23)
 
 - Updated fzssh to 1.1.6 to improve SSH channel window handling
