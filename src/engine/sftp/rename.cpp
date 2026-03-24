@@ -7,6 +7,10 @@ using namespace std::literals;
 
 int CSftpRenameOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	auto const oldname = command_.GetFromPath().FormatFilename(command_.GetFromFile());
 	auto const newname = command_.GetToPath().FormatFilename(command_.GetToFile());
 

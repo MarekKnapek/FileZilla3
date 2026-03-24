@@ -37,6 +37,10 @@ CSftpFileTransferOpData::~CSftpFileTransferOpData()
 
 int CSftpFileTransferOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	if (opState == filetransfer_init) {
 		if (download()) {
 			std::wstring filename = remotePath_.FormatFilename(remoteFile_);
@@ -532,7 +536,7 @@ void CSftpFileTransferOpData::on_can_send(fz::ssh::sftp::sftp_client*)
 	}
 
 	auto size = std::min(blocksize_, buffer_->size());
-	sftp_->write(this, handle_, offset_, size, buffer_->to_view().substr(0, size));
+	sftp_->write(this, handle_, offset_, buffer_->to_view().substr(0, size));
 	offset_ += size;
 	buffer_->consume(size);
 

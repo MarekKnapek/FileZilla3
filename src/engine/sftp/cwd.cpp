@@ -19,6 +19,10 @@ enum cwdStates
 
 int CSftpChangeDirOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	switch (opState)
 	{
 	case cwd_init:

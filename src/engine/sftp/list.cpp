@@ -17,6 +17,10 @@ enum listStates
 
 int CSftpListOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	if (opState == list_init) {
 		if (path_.GetType() == DEFAULT) {
 			path_.SetType(currentServer_.GetType());

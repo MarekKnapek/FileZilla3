@@ -10,6 +10,10 @@
 
 int CSftpMkdirOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	if (!opLock_) {
 		opLock_ = controlSocket_.Lock(locking_reason::mkdir, path_);
 	}

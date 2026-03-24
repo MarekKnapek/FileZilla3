@@ -6,6 +6,10 @@
 
 int CSftpRemoveDirOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	CServerPath fullPath = engine_.GetPathCache().Lookup(currentServer_, path_, subDir_);
 	if (fullPath.empty()) {
 		fullPath = path_;

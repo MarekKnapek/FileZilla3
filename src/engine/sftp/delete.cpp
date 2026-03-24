@@ -9,6 +9,10 @@ size_t constexpr pipeline = 100;
 
 int CSftpDeleteOpData::Send()
 {
+	if (!sftp_) {
+		return FZ_REPLY_ERROR | FZ_REPLY_DISCONNECTED;
+	}
+
 	if (time_.empty()) {
 		time_ = fz::datetime::now();
 	}
