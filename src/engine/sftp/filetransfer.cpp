@@ -105,8 +105,8 @@ int CSftpFileTransferOpData::Send()
 				flags |= fz::ssh::sftp::file_flags::SSH_FXF_CREAT | fz::ssh::sftp::file_flags::SSH_FXF_TRUNC;
 			}
 
-			offset_ = resume_ ? remoteFileSize_ : 0;
-			reader_ = reader_factory_->open(*controlSocket_.buffer_pool_, offset_, fz::aio_base::nosize, controlSocket_.max_buffer_count());
+			request_offset_ = resume_ ? remoteFileSize_ : 0;
+			reader_ = reader_factory_->open(*controlSocket_.buffer_pool_, request_offset_, fz::aio_base::nosize, controlSocket_.max_buffer_count());
 			if (!reader_) {
 				return FZ_REPLY_ERROR;
 			}
@@ -351,18 +351,19 @@ CSftpOpData::continuation CSftpFileTransferOpData::process_handle(std::string_vi
 
 	if (download()) {
 		if (resume_) {
-			offset_ = writer_factory_.size();
-			if (offset_ == fz::aio_base::nosize) {
+			request_offset_ = writer_factory_.size();
+			if (request_offset_ == fz::aio_base::nosize) {
 				log(fz::logmsg::error, fztranslate("Cannot resume, could not get size of local file"));
 				trigger_reset(FZ_REPLY_ERROR);
 				return continuation::next;
 			}
 		}
 		else {
-			offset_ = 0;
+			request_offset_ = 0;
 		}
+		response_offset_ = request_offset_;
 
-		writer_ = controlSocket_.OpenWriter(writer_factory_, offset_, true);
+		writer_ = controlSocket_.OpenWriter(writer_factory_, request_offset_, true);
 		if (!writer_) {
 			trigger_reset(FZ_REPLY_ERROR);
 			return continuation::next;
@@ -390,9 +391,44 @@ CSftpOpData::continuation CSftpFileTransferOpData::process_handle(std::string_vi
 
 void CSftpFileTransferOpData::request_data()
 {
-	for (size_t i = 0; i < 2 && sftp_->pending_requests() < max_pending_ && sftp_->can_send_packets(); ++i) {
-		sftp_->read(this, handle_, offset_, blocksize_);
-		offset_ += blocksize_;
+	if (rtt_.requested_ && response_offset_ == rtt_.offset_) {
+		// We've got the RTT
+		auto ms = (fz::monotonic_clock::now() - rtt_.requested_).get_milliseconds();
+		rtt_.requested_ = fz::monotonic_clock();
+
+		if (ms < 1) {
+			ms = 1;
+		}
+
+		// Aim for 500ms between queuing the request and the reply
+		size_t ideal_pending = max_pending_ * 500 / ms;
+
+		if (ideal_pending > max_pending_) {
+			size_t divisor = (ideal_pending > max_pending_ * 2) ? 2 : 8;
+			max_pending_ += max_pending_ / divisor;
+			if (max_pending_ > 1024*16) {
+				max_pending_ = 1024*16;
+			}
+		}
+		else if (ideal_pending < max_pending_) {
+			size_t divisor = (ideal_pending * 2 < max_pending_) ? 2 : 8;
+			max_pending_ -= max_pending_ / divisor;
+			if (max_pending_ < initial_max_pending_) {
+				max_pending_ = initial_max_pending_;
+			}
+		}
+	}
+
+	size_t i{};
+	for (i = 0; i < 2 && sftp_->pending_requests() < max_pending_ && sftp_->can_send_packets(); ++i) {
+		sftp_->read(this, handle_, request_offset_, blocksize_);
+		request_offset_ += blocksize_;
+	}
+
+	if (i && sftp_->pending_requests() == max_pending_ && !rtt_.requested_) {
+		// Begin RTT measurement at full capacity
+		rtt_.requested_ = fz::monotonic_clock::now();
+		rtt_.offset_ = request_offset_;
 	}
 }
 
@@ -416,6 +452,8 @@ CSftpOpData::continuation CSftpFileTransferOpData::process_data(std::string_view
 	}
 
 	buffer_->append(data);
+
+	response_offset_ += data.size();
 
 	if (buffer_->capacity() - buffer_->size() < blocksize_) {
 		auto r = get_next_download_buffer();
@@ -536,8 +574,8 @@ void CSftpFileTransferOpData::on_can_send(fz::ssh::sftp::sftp_client*)
 	}
 
 	auto size = std::min(blocksize_, buffer_->size());
-	sftp_->write(this, handle_, offset_, buffer_->to_view().substr(0, size));
-	offset_ += size;
+	sftp_->write(this, handle_, request_offset_, buffer_->to_view().substr(0, size));
+	request_offset_ += size;
 	buffer_->consume(size);
 
 	engine_.transfer_status_.Update(size);

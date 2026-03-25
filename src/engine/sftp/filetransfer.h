@@ -34,7 +34,8 @@ private:
 	void finalize();
 	void request_data();
 
-	uint64_t offset_{};
+	uint64_t request_offset_{};
+	uint64_t response_offset_{};
 
 	std::unique_ptr<fz::reader_base> reader_;
 	std::unique_ptr<fz::writer_base> writer_;
@@ -45,8 +46,14 @@ private:
 
 	std::string handle_;
 
+	struct rtt {
+		fz::monotonic_clock requested_;
+		uint64_t offset_{};
+	} rtt_;
+
 	constexpr static size_t blocksize_{32768};
-	constexpr static size_t max_pending_{4 * 1024 * 1024 / blocksize_};
+	constexpr static size_t initial_max_pending_{16};
+	size_t max_pending_{initial_max_pending_};
 };
 
 #endif
